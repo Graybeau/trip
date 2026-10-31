@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#faf7f2">
+<meta name="color-scheme" content="light">
+<meta name="description" content="藏东秘境 · 川西天路：拉萨到成都 12 天越野穿越，雅鲁藏布、南迦巴瓦、墨脱雨林、边坝冰川与亚青寺，含费用、用车与装备清单。">
+<title>藏东秘境 · 川西天路 | 拉萨—成都 12 天穿越</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23ad412c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' fill='%23faf7f2' text-anchor='middle'%3E%E8%97%8F%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --ink:#1b1a17;
+    --ink-2:#46423b;
+ --muted:#6f675e;
+    --paper:#faf7f2;
+    --paper-2:#f3ece1;
+    --paper-3:#efe6d8;
+    --line:#e3d9ca;
+    --accent:#ad412c;
+    --accent-2:#c9603f;
+    --accent-soft:#f5e4dc;
+    --jade:#4c6a5b;
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"STSong",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+a,button,summary{touch-action:manipulation;}
+a:focus-visible,button:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);outline-offset:4px;
+}
+.skip-link{position:fixed;top:12px;left:12px;z-index:100;padding:10px 14px;background:var(--ink);color:var(--paper);transform:translateY(-160%);}
+.skip-link:focus{transform:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  section{padding:72px 0;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.28em;color:var(--accent);
+    text-transform:uppercase;font-weight:600;margin-bottom:18px;
+  }
+  h2{
+    font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.3;
+    letter-spacing:.01em;margin-bottom:14px;
+  }
+  h2 .thin{color:var(--muted);font-weight:400;}
+  .lede{color:var(--ink-2);font-size:16px;max-width:64ch;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 12% 0%, #fffdf9 0%, rgba(255,253,249,0) 55%),
+      linear-gradient(178deg,#f7f1e7 0%, #f2e8d9 58%, #ece0cd 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:140%;
+    background:repeating-radial-gradient(circle at 78% 18%,
+      rgba(173,65,44,.075) 0 1px, transparent 1px 26px);
+    opacity:.85;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:180px;
+    background:linear-gradient(to top, rgba(250,247,242,.95), rgba(250,247,242,0));
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;padding:34px 0 84px;}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-bottom:64px;font-size:13px;letter-spacing:.14em;color:var(--ink-2);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;}
+  .brand .mark{
+    width:22px;height:22px;border:1.5px solid var(--accent);border-radius:50%;
+    display:grid;place-items:center;color:var(--accent);font-size:10px;font-family:var(--serif);
+  }
+  .price-chip{
+    border:1px solid rgba(173,65,44,.35);color:var(--accent);
+    padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:.08em;
+    background:rgba(255,255,255,.5);
+  }
+  .hero h1{
+    font-family:var(--serif);font-size:clamp(30px,7.6vw,68px);line-height:1.16;
+    font-weight:600;letter-spacing:.02em;margin-bottom:26px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero .sub{
+    font-size:clamp(15px,2vw,18px);color:var(--ink-2);max-width:52ch;
+    border-left:2px solid var(--accent);padding-left:18px;line-height:1.85;
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:34px 56px;margin-top:52px;
+  }
+  .hm .k{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:6px;}
+  .hm .v{font-family:var(--serif);font-size:22px;font-weight:600;}
+  .hm .v small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-left:4px;}
+
+  /* ---------- STATS BAR ---------- */
+  .stats-sec{padding:0 0 56px;margin-top:-40px;position:relative;z-index:3;}
+  .stats{
+    display:grid;grid-template-columns:repeat(5,1fr);
+    border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#fffdf9;
+  }
+  .stat{padding:26px 20px;border-right:1px solid var(--line);text-align:center;}
+  .stat:last-child{border-right:0;}
+  .stat .n{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--accent);}
+  .stat .t{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:4px;}
+
+  /* ---------- ROUTE MAP ---------- */
+  .route{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .route-scroll{overflow-x:auto;padding:8px 0 0;-webkit-overflow-scrolling:touch;}
+  .route-scroll svg{display:block;min-width:920px;width:100%;height:auto;}
+  .hint{display:none;font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:10px;}
+
+  /* ---------- WHY ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px;}
+  .why{background:#fffdf9;padding:26px 20px 30px;}
+  .why .num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.1em;}
+  .why h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:10px 0 8px;line-height:1.45;}
+  .why p{font-size:13px;color:var(--ink-2);line-height:1.8;}
+  .pull{
+    margin-top:46px;padding-top:24px;border-top:1px solid var(--line);
+    font-family:var(--serif);font-size:17px;line-height:1.9;color:var(--ink-2);
+    letter-spacing:.03em;
+  }
+  .pull em{font-style:normal;color:var(--accent);}
+
+  /* ---------- DAYS ---------- */
+  .days{padding-top:20px;}
+  .day{
+    display:grid;grid-template-columns:78px 1fr;gap:0;
+    padding:38px 0;position:relative;
+  }
+  .day::before{
+    content:"";position:absolute;left:23.5px;top:0;bottom:0;width:1px;z-index:0;
+    background-image:repeating-linear-gradient(to bottom,
+      rgba(173,65,44,.42) 0 5px, rgba(173,65,44,0) 5px 12px);
+  }
+  .day-first{padding-top:42px;}
+  .day-first::before{top:66px;}
+  .day-last{padding-bottom:18px;}
+  .day-last::before{bottom:auto;height:62px;}
+  .rail{position:relative;}
+  .rail .d{
+    font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.06em;
+    color:var(--accent);width:48px;height:48px;border:1px solid rgba(173,65,44,.4);
+    border-radius:50%;display:grid;place-items:center;background:var(--paper);
+    position:relative;z-index:2;
+  }
+  .body h3{
+    font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.4;margin-bottom:6px;
+  }
+  .body h3 .arrow{color:var(--accent);font-weight:400;margin:0 6px;font-size:18px;vertical-align:1px;}
+  .stay{
+    display:inline-block;font-size:12px;letter-spacing:.06em;color:var(--jade);
+    background:rgba(76,106,91,.09);padding:3px 10px;border-radius:2px;margin-bottom:14px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
+  .chip{
+    font-size:12.5px;color:var(--ink-2);border:1px solid var(--line);
+    padding:4px 11px;border-radius:999px;background:#fffdf9;letter-spacing:.02em;
+  }
+  .chip.hi{border-color:rgba(173,65,44,.35);color:var(--accent);background:var(--accent-soft);}
+  .desc{font-size:15px;color:var(--ink-2);max-width:70ch;line-height:1.85;}
+  .note{
+    margin-top:14px;font-size:13px;color:var(--muted);
+    padding-left:12px;border-left:2px solid var(--paper-3);
+  }
+  .note b{color:var(--accent);font-weight:600;}
+
+  /* ---------- INCLUDE ---------- */
+  .inc-wrap{display:grid;grid-template-columns:1fr;gap:36px;margin-top:40px;}
+  .inc-list{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .inc-title{
+    font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.4;
+    margin-bottom:8px;color:var(--ink);
+  }
+  .inc{
+    display:flex;gap:12px;align-items:flex-start;padding:13px 0;
+    border-bottom:1px solid var(--line);font-size:14.5px;
+  }
+  .inc .tick{
+    flex:0 0 16px;height:16px;margin-top:5px;border-radius:50%;
+    background:rgba(76,106,91,.12);color:var(--jade);
+    display:grid;place-items:center;font-size:10px;line-height:1;
+  }
+  .excl{
+    background:#fffdf9;border:1px solid var(--line);padding:28px 26px;align-self:start;
+  }
+  .excl h4{font-family:var(--serif);font-size:16px;font-weight:600;margin-bottom:14px;letter-spacing:.04em;}
+  .excl p{font-size:14px;color:var(--ink-2);line-height:1.85;}
+  .excl p+p{margin-top:10px;}
+  .excl .tag{color:var(--accent);font-weight:600;}
+
+  /* ---------- CARS ---------- */
+  .cars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;}
+  .car{
+    background:#fffdf9;border:1px solid var(--line);padding:28px 24px 30px;position:relative;
+    transition:.25s ease;
+  }
+  .car:hover{transform:translateY(-3px);border-color:rgba(173,65,44,.4);}
+  .car .cn{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:4px;}
+  .car .en{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:16px;}
+  .car .row{font-size:13px;color:var(--ink-2);display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--paper-3);}
+  .car .row span:last-child{color:var(--ink);font-weight:500;}
+
+  /* ---------- TIPS ---------- */
+  .tips{background:var(--paper-2);border-top:1px solid var(--line);}
+  .tip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:36px;}
+  .tip{padding:20px 0;border-top:1px solid var(--line);}
+  .tip h4{font-size:14px;font-weight:600;margin-bottom:8px;letter-spacing:.02em;}
+  .tip h4 i{color:var(--accent);font-style:normal;font-family:var(--serif);margin-right:8px;}
+  .tip p{font-size:13.5px;color:var(--ink-2);line-height:1.85;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);color:#f3ece1;padding:64px 0 48px;
+  }
+  footer .big{font-family:var(--serif);font-size:clamp(26px,4vw,40px);line-height:1.35;font-weight:600;letter-spacing:.02em;}
+  footer .big em{font-style:normal;color:#e08363;}
+  footer .meta{display:flex;flex-wrap:wrap;gap:40px;margin-top:36px;font-size:13px;color:#a8a094;}
+  footer .meta b{display:block;color:#f3ece1;font-size:15px;font-weight:600;margin-top:4px;font-family:var(--serif);}
+  .fine{margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,236,225,.15);font-size:11.5px;color:#8b8378;line-height:1.9;letter-spacing:.02em;}
+  .print-btn{
+    margin-top:32px;background:transparent;border:1px solid rgba(243,236,225,.28);
+    color:#f3ece1;min-height:44px;padding:9px 22px;border-radius:999px;font-size:12.5px;
+    letter-spacing:.12em;cursor:pointer;font-family:var(--sans);transition:.25s;
+  }
+  .print-btn:hover{border-color:#e08363;color:#e08363;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:rgba(250,247,242,.9);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transform:translateY(-101%);transition:transform .38s cubic-bezier(.4,0,.2,1),border-color .3s;
+  }
+  .nav.on{transform:translateY(0);border-bottom-color:var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:56px;}
+.nav-brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.1em;text-decoration:none;}
+  .nav-brand span{color:var(--accent);}
+  .nav-links{display:flex;gap:24px;}
+  .nav-links a{
+    font-size:13px;color:var(--ink-2);text-decoration:none;letter-spacing:.08em;
+    display:inline-flex;align-items:center;min-height:44px;padding:3px 0;border-bottom:1px solid transparent;transition:.2s;
+  }
+  .nav-links a:hover{color:var(--accent);border-bottom-color:var(--accent);}
+  .nav-cta{
+    font-size:12.5px;color:#fff;background:var(--accent);text-decoration:none;
+    display:inline-flex;align-items:center;min-height:44px;padding:7px 16px;border-radius:999px;letter-spacing:.06em;white-space:nowrap;
+  }
+  .progress{position:absolute;left:0;bottom:0;height:2px;width:100%;overflow:hidden;}
+  .progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:0 50%;will-change:transform;}
+
+  /* ---------- BACK TO TOP ---------- */
+  .backtop{
+    position:fixed;right:24px;bottom:28px;z-index:50;
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:#fffdf9;color:var(--accent);cursor:pointer;
+    display:grid;place-items:center;font-size:15px;
+    opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:.3s ease;box-shadow:0 8px 24px rgba(27,26,23,.09);
+  }
+  .backtop.on{opacity:1;pointer-events:auto;transform:none;}
+
+  /* ---------- ELEVATION ---------- */
+  .elev{background:#fffdf9;border-bottom:1px solid var(--line);}
+  .elev-scroll{overflow-x:auto;margin-top:30px;-webkit-overflow-scrolling:touch;}
+  .elev-scroll svg{display:block;min-width:860px;width:100%;height:auto;}
+  .elev-legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:12px;color:var(--muted);}
+  .elev-legend b{font-weight:600;color:var(--ink-2);}
+
+  /* ---------- OVERVIEW TABLE ---------- */
+  .ov{margin-top:34px;border:1px solid var(--line);background:#fffdf9;overflow:hidden;}
+  .ov-scroll{overflow-x:auto;}
+  table.ov-t{width:100%;border-collapse:collapse;font-size:13.5px;min-width:660px;}
+  .ov-t th{
+    text-align:left;font-weight:600;font-size:11px;letter-spacing:.16em;color:var(--muted);
+    padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--paper);
+  }
+  .ov-t td{padding:13px 16px;border-bottom:1px solid var(--paper-3);vertical-align:top;line-height:1.6;}
+  .ov-t tr:last-child td{border-bottom:0;}
+  .ov-t tbody tr{transition:background .18s;}
+  .ov-t tbody tr:hover{background:var(--paper);}
+  .ov-t td.dn{font-family:var(--serif);color:var(--accent);font-weight:600;white-space:nowrap;}
+  .ov-t td.st{color:var(--jade);white-space:nowrap;}
+  .ov-t td.al{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap;}
+  .ov-t td.kw{color:var(--ink-2);font-size:12.5px;}
+
+  /* ---------- FAQ ---------- */
+  .faq{margin-top:34px;border-top:1px solid var(--line);}
+  .faq details{border-bottom:1px solid var(--line);}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:21px 44px 21px 0;position:relative;
+    font-size:15.5px;font-weight:600;letter-spacing:.01em;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{
+    content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    font-size:20px;font-weight:300;color:var(--accent);transition:transform .28s ease;
+  }
+  .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg);}
+  .faq .a{padding:0 64px 24px 0;font-size:14px;color:var(--ink-2);line-height:1.95;max-width:78ch;}
+  .faq .a b{color:var(--accent);font-weight:600;}
+
+  /* ---------- REVEAL ---------- */
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease;}
+  .js .reveal.in{opacity:1;transform:none;}
+
+  section[id]{scroll-margin-top:64px;}
+
+  @media (prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2n){border-right:0;}
+    .stat{border-bottom:1px solid var(--line);}
+    .stat:last-child{grid-column:1 / -1;border-bottom:0;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .inc-wrap{grid-template-columns:1fr;gap:32px;}
+    .cars{grid-template-columns:1fr;}
+    .tip-grid{grid-template-columns:1fr;gap:0;}
+    .hint{display:block;}
+    .nav-links{gap:16px;}
+  }
+  @media (max-width:720px){
+    .nav-links{display:none;}
+    .nav-inner{height:52px;}
+    .faq .a{padding-right:12px;}
+    .backtop{right:16px;bottom:18px;width:40px;height:40px;}
+    .stats-sec{margin-top:0;padding-bottom:40px;}
+    .hero-inner{padding-bottom:64px;}
+    /* 移动端关闭 backdrop-filter：滚动时避免整条导航反复重算高斯模糊 */
+    .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,247,242,.97);}
+  }
+  @media (max-width:640px){
+    section{padding:52px 0;}
+    .wrap{padding:0 18px;}
+    h2{font-size:26px;}
+    .day{grid-template-columns:52px 1fr;}
+    .rail .d{width:38px;height:38px;font-size:13px;}
+    .day::before{left:18.5px;}
+    .day-first::before{top:61px;}
+    .day-last::before{height:57px;}
+    .body h3{font-size:19px;}
+    .body h3 .arrow{font-size:15px;margin:0 4px;}
+    .hero-meta{gap:22px 34px;}
+    .hm .v{font-size:18px;}
+    .inc-list{grid-template-columns:1fr;}
+    .topbar{padding-bottom:40px;font-size:11px;}
+    .why-grid{grid-template-columns:1fr;}
+  }
+  @page{size:A4;margin:13mm 12mm 14mm;}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;font-size:11pt;}
+    .hero::before{display:none;}
+    section{padding:20px 0;}
+    .hero-inner{padding-bottom:44px;}
+    .stats-sec{padding-bottom:34px;}
+    .why-grid{margin-top:28px;}
+    .elev-scroll{margin-top:20px;}
+    .ov{margin-top:24px;}
+    .inc-wrap{margin-top:24px;}
+    .cars{margin-top:24px;}
+    .faq{margin-top:24px;}
+    .tip-grid{margin-top:22px;}
+    .day{padding:26px 0;}
+    .day-first{padding-top:26px;}
+    .day-first::before{top:50px;}
+    .day-last::before{height:50px;}
+    .nav,.backtop,.hint,.print-btn{display:none!important;}
+    .js .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+    /* 打印宽度约 700px，会命中 900px 断点，这里强制恢复桌面栅格 */
+    .stats{grid-template-columns:repeat(5,1fr)!important;}
+    .stat{border-bottom:0!important;}
+    .stat:nth-child(2n){border-right:1px solid var(--line)!important;}
+    .stat:last-child{grid-column:auto!important;border-right:0!important;}
+    .why-grid{grid-template-columns:repeat(3,1fr)!important;}
+    .inc-wrap{grid-template-columns:1fr!important;gap:28px!important;}
+    .inc-list{grid-template-columns:1fr 1fr!important;}
+    .cars{grid-template-columns:repeat(3,1fr)!important;}
+    .tip-grid{grid-template-columns:repeat(2,1fr)!important;gap:0 40px!important;}
+    /* 滚动容器在打印时必须展开，否则 SVG 被裁切 */
+    .route-scroll,.elev-scroll,.ov-scroll{overflow:visible!important;}
+    .route-scroll svg,.elev-scroll svg{min-width:0!important;width:100%!important;}
+    table.ov-t{min-width:0!important;font-size:12.5px;}
+    .ov-t td{padding:6px 12px;}
+    .ov-t th{padding:9px 12px;}
+    #days h2{font-size:28px;margin-bottom:8px;}
+    #days .eyebrow{margin-bottom:12px;}
+    .why{padding:32px 24px 36px;}
+    .why h3{font-size:18px;margin:12px 0 10px;}
+    .why p{font-size:13px;line-height:1.9;}
+    /* 分页控制 */
+    .day,.why,.car,.excl,.faq details,.tip,.ov,.inc{page-break-inside:avoid;break-inside:avoid;}
+    .route,.elev,.why-sec,#cost,#cars,#faq,#tips{page-break-inside:avoid;break-inside:avoid;}
+    h2,.eyebrow{page-break-after:avoid;break-after:avoid;}
+    .car:hover{transform:none;}
+    .faq .a{display:block;}
+    .faq summary::after{display:none;}
+    .faq summary{pointer-events:none;padding-right:0;}
+    .fine{page-break-before:avoid;}
+  }
+
+/* ---------- 移动端增强 ---------- */
+@media (max-width: 640px){
+  html{overflow-x:hidden;}
+ body{min-width:0;overflow-x:hidden;font-size:16px;line-height:1.8;}
+  .wrap{width:100%;max-width:none;padding-left:18px;padding-right:18px;}
+  section{padding-top:48px;padding-bottom:48px;}
+
+  .hero{min-height:100svh;min-height:100dvh;}
+  .hero-inner{padding-top:24px;padding-bottom:48px;}
+  .topbar{gap:12px;align-items:flex-start;flex-wrap:wrap;}
+  .brand{font-size:11px;line-height:1.4;}
+  .price-chip{font-size:10px;padding:5px 8px;white-space:nowrap;}
+  .hero h1{font-size:clamp(31px,9.5vw,44px);line-height:1.25;word-break:keep-all;}
+ .hero .sub{max-width:none;font-size:16px;line-height:1.85;padding-left:12px;}
+  img,video{max-width:100%;height:auto;}
+  .hero-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin-top:34px;}
+  .hm .v{font-size:18px;white-space:nowrap;}
+  .hm small{font-size:11px;}
+
+  .stats-sec{padding:0 0 34px;margin-top:0;}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .stat{min-width:0;padding:18px 10px;}
+  .stat .n{font-size:22px;}
+  .stat .t{font-size:11px;letter-spacing:.04em;}
+  .stat:last-child{grid-column:1 / -1;}
+
+  .route-scroll,.elev-scroll,.ov-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;}
+  .route-scroll svg{min-width:760px;width:760px;}
+  .elev-scroll svg{min-width:680px;width:680px;}
+  .hint{display:block;}
+
+  .why-grid{grid-template-columns:1fr;margin-top:28px;}
+  .why{padding:22px 18px;}
+  .why h3{font-size:17px;}
+ .why p{font-size:15px;}
+
+  .day{grid-template-columns:48px minmax(0,1fr);}
+  .rail .d{width:38px;height:38px;font-size:13px;}
+  .day::before{left:18px;}
+  .body h3{font-size:18px;line-height:1.5;overflow-wrap:anywhere;}
+  .body .arrow{font-size:14px;margin:0 3px;}
+ .desc{font-size:16px;line-height:1.85;}
+  .chip{font-size:12px;max-width:100%;}
+
+  .inc-wrap{grid-template-columns:1fr;gap:28px;margin-top:26px;}
+  .inc-list{grid-template-columns:1fr;}
+  .excl{padding:22px 18px;}
+  .cars{grid-template-columns:1fr;gap:12px;margin-top:26px;}
+  .car{padding:22px 18px 24px;}
+  .tip-grid{grid-template-columns:1fr;gap:0;margin-top:24px;}
+ .tip p{font-size:15px;}
+
+  .ov{margin-top:24px;}
+  table.ov-t{min-width:660px;}
+  .faq summary{padding-right:28px;font-size:15px;}
+ .faq .a{font-size:15px;line-height:1.9;}
+  footer{padding-bottom:calc(48px + env(safe-area-inset-bottom));}
+  footer .big{font-size:28px;}
+  .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;}
+  .backtop{right:14px;bottom:calc(18px + env(safe-area-inset-bottom));}
+}
+
+@media (max-width: 380px){
+  .wrap{padding-left:15px;padding-right:15px;}
+  .hero h1{font-size:30px;}
+  .price-chip{letter-spacing:0;}
+  .hero-meta{gap:16px 12px;}
+  .hm .v{font-size:17px;}
+  .stat{padding-left:6px;padding-right:6px;}
+  .stat .n{font-size:20px;}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">藏东 <span>·</span> 川西</a>
+      <div class="nav-links">
+        <a href="#route">路线</a>
+        <a href="#elev">海拔</a>
+        <a href="#days">行程</a>
+        <a href="#cost">费用</a>
+        <a href="#cars">用车</a>
+        <a href="#tips">提示</a>
+      </div>
+      <a class="nav-cta" href="#cost">13880 元 / 人</a>
+    </div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<main id="main-content" tabindex="-1">
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="topbar">
+      <div class="brand"><span class="mark">藏</span> 藏东 · 川西 越野穿越</div>
+      <div class="price-chip">12 天 11 晚 · 13880 元 / 人</div>
+    </div>
+
+    <h1>从拉萨到成都<br>沿着<em>雪山的背面</em>走一趟</h1>
+    <p class="sub">
+      雅鲁藏布的江湾、南迦巴瓦的日落、墨脱的雨林云海、边坝的冰川，
+      再翻过金沙江，从亚青寺一路回到川西。12 天，把藏东与川西最不被走过的那几条路连成一条线。
+    </p>
+
+    <div class="hero-meta">
+      <div class="hm"><div class="k">起 / 止</div><div class="v">拉萨 <small>→</small> 成都</div></div>
+      <div class="hm"><div class="k">行程</div><div class="v">12 天 <small>11 晚</small></div></div>
+      <div class="hm"><div class="k">用车</div><div class="v">3 人 <small>1 车</small></div></div>
+      <div class="hm"><div class="k">海拔跨度</div><div class="v">1100 <small>— 4728 m</small></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="stats-sec">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">12</div><div class="t">天 11 晚</div></div>
+      <div class="stat"><div class="n">3</div><div class="t">人 1 车</div></div>
+      <div class="stat"><div class="n">13880</div><div class="t">元 / 人</div></div>
+      <div class="stat"><div class="n">13</div><div class="t">项费用包含</div></div>
+      <div class="stat"><div class="n">2</div><div class="t">省 · 藏 + 川</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUTE ============ -->
+<section class="route" id="route">
+  <div class="wrap">
+    <div class="eyebrow">The Route</div>
+    <h2>一条线，两个世界 <span class="thin">／ 藏东秘境 · 川西天路</span></h2>
+    <p class="lede">前 8 天在西藏东部：峡谷、冰川、雨林；后 4 天翻过金沙江进入川西：草原、寺院、藏寨。全程以越野车为主，不走回头路。</p>
+
+    <div class="route-scroll">
+      <svg viewBox="0 0 1000 320" role="img" aria-label="拉萨至成都 12 天路线示意">
+        <!-- region labels & divider -->
+        <text x="26" y="56" font-size="11" letter-spacing="4" fill="#ad412c" font-family="sans-serif">藏 东 秘 境　D1 — D8</text>
+        <text x="668" y="56" font-size="11" letter-spacing="4" fill="#4c6a5b" font-family="sans-serif">川 西 天 路　D9 — D12</text>
+        <line x1="26" y1="70" x2="645" y2="70" stroke="#ad412c" stroke-opacity="0.18" stroke-width="1"/>
+        <line x1="668" y1="70" x2="960" y2="70" stroke="#4c6a5b" stroke-opacity="0.2" stroke-width="1"/>
+        <line x1="662" y1="84" x2="662" y2="292" stroke="#8b8378" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 5"/>
+
+        <!-- leader lines -->
+        <g stroke="#ad412c" stroke-opacity="0.22" stroke-width="1">
+          <line x1="55" y1="207" x2="55" y2="240"/>
+          <line x1="136" y1="221" x2="136" y2="240"/>
+          <line x1="217" y1="203" x2="217" y2="240"/>
+          <line x1="298" y1="219" x2="298" y2="240"/>
+          <line x1="379" y1="197" x2="379" y2="240"/>
+          <line x1="460" y1="213" x2="460" y2="240"/>
+          <line x1="541" y1="199" x2="541" y2="240"/>
+          <line x1="622" y1="183" x2="622" y2="240"/>
+        </g>
+        <g stroke="#4c6a5b" stroke-opacity="0.25" stroke-width="1">
+          <line x1="703" y1="167" x2="703" y2="240"/>
+          <line x1="784" y1="185" x2="784" y2="240"/>
+          <line x1="865" y1="203" x2="865" y2="240"/>
+          <line x1="946" y1="217" x2="946" y2="240"/>
+        </g>
+
+        <!-- track -->
+        <path d="M55,200 C95,200 96,214 136,214 C176,214 177,196 217,196 C257,196 258,212 298,212 C338,212 339,190 379,190 C419,190 420,206 460,206 C500,206 501,192 541,192 C581,192 582,176 622,176 C662,176 663,160 703,160 C743,160 744,178 784,178 C824,178 825,196 865,196 C905,196 906,210 946,210"
+              fill="none" stroke="#ad412c" stroke-opacity="0.10" stroke-width="9" stroke-linecap="round"/>
+        <path d="M55,200 C95,200 96,214 136,214 C176,214 177,196 217,196 C257,196 258,212 298,212 C338,212 339,190 379,190 C419,190 420,206 460,206 C500,206 501,192 541,192 C581,192 582,176 622,176 C662,176 663,160 703,160 C743,160 744,178 784,178 C824,178 825,196 865,196 C905,196 906,210 946,210"
+              fill="none" stroke="#ad412c" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- nodes + labels -->
+        <g font-family="sans-serif" text-anchor="middle">
+          <circle cx="55" cy="200" r="6.5" fill="#faf7f2" stroke="#ad412c" stroke-width="2.4"/>
+          <text x="55" y="187" font-size="9.5" letter-spacing="1" fill="#ad412c">D1</text>
+          <text x="55" y="258" font-size="14.5" font-weight="600" fill="#1b1a17">拉萨</text>
+          <text x="55" y="277" font-size="10.5" fill="#8b8378">集合</text>
+
+          <circle cx="136" cy="214" r="5" fill="#faf7f2" stroke="#ad412c" stroke-width="2"/>
+          <text x="136" y="201" font-size="9.5" letter-spacing="1" fill="#ad412c">D2</text>
+          <text x="136" y="258" font-size="13.5" fill="#1b1a17">索松村</text>
+          <text x="136" y="277" font-size="10.5" fill="#8b8378">南迦巴瓦</text>
+
+          <circle cx="217" cy="196" r="5" fill="#faf7f2" stroke="#ad412c" stroke-width="2"/>
+          <text x="217" y="183" font-size="9.5" letter-spacing="1" fill="#ad412c">D3</text>
+          <text x="217" y="258" font-size="13.5" fill="#1b1a17">波密</text>
+          <text x="217" y="277" font-size="10.5" fill="#8b8378">鲁朗 · 划艇</text>
+
+          <circle cx="298" cy="212" r="5.5" fill="#ad412c"/>
+          <text x="298" y="199" font-size="9.5" letter-spacing="1" fill="#ad412c">D4</text>
+          <text x="298" y="258" font-size="13.5" fill="#1b1a17">墨脱</text>
+          <text x="298" y="277" font-size="10.5" fill="#8b8378">雨林 · 云海</text>
+
+          <circle cx="379" cy="190" r="5" fill="#faf7f2" stroke="#ad412c" stroke-width="2"/>
+          <text x="379" y="177" font-size="9.5" letter-spacing="1" fill="#ad412c">D5</text>
+          <text x="379" y="258" font-size="13.5" fill="#1b1a17">波密</text>
+          <text x="379" y="277" font-size="10.5" fill="#8b8378">岗云杉林</text>
+
+          <circle cx="460" cy="206" r="5" fill="#faf7f2" stroke="#ad412c" stroke-width="2"/>
+          <text x="460" y="193" font-size="9.5" letter-spacing="1" fill="#ad412c">D6</text>
+          <text x="460" y="258" font-size="13.5" fill="#1b1a17">边坝</text>
+          <text x="460" y="277" font-size="10.5" fill="#8b8378">易贡藏布</text>
+
+          <circle cx="541" cy="192" r="5" fill="#faf7f2" stroke="#ad412c" stroke-width="2"/>
+          <text x="541" y="179" font-size="9.5" letter-spacing="1" fill="#ad412c">D7</text>
+          <text x="541" y="258" font-size="13.5" fill="#1b1a17">洛隆</text>
+          <text x="541" y="277" font-size="10.5" fill="#8b8378">三色湖</text>
+
+          <circle cx="622" cy="176" r="5" fill="#faf7f2" stroke="#ad412c" stroke-width="2"/>
+          <text x="622" y="163" font-size="9.5" letter-spacing="1" fill="#ad412c">D8</text>
+          <text x="622" y="258" font-size="13.5" fill="#1b1a17">贡觉</text>
+          <text x="622" y="277" font-size="10.5" fill="#8b8378">察芒公路</text>
+
+          <circle cx="703" cy="160" r="5.5" fill="#4c6a5b"/>
+          <text x="703" y="147" font-size="9.5" letter-spacing="1" fill="#4c6a5b">D9</text>
+          <text x="703" y="258" font-size="13.5" fill="#1b1a17">白玉</text>
+          <text x="703" y="277" font-size="10.5" fill="#8b8378">麦当劳线</text>
+
+          <circle cx="784" cy="178" r="5" fill="#faf7f2" stroke="#4c6a5b" stroke-width="2"/>
+          <text x="784" y="165" font-size="9.5" letter-spacing="1" fill="#4c6a5b">D10</text>
+          <text x="784" y="258" font-size="13.5" fill="#1b1a17">甘孜</text>
+          <text x="784" y="277" font-size="10.5" fill="#8b8378">亚青寺</text>
+
+          <circle cx="865" cy="196" r="5" fill="#faf7f2" stroke="#4c6a5b" stroke-width="2"/>
+          <text x="865" y="183" font-size="9.5" letter-spacing="1" fill="#4c6a5b">D11</text>
+          <text x="865" y="258" font-size="13.5" fill="#1b1a17">丹巴</text>
+          <text x="865" y="277" font-size="10.5" fill="#8b8378">丹道秘境</text>
+
+          <circle cx="946" cy="210" r="6.5" fill="#faf7f2" stroke="#4c6a5b" stroke-width="2.4"/>
+          <text x="946" y="197" font-size="9.5" letter-spacing="1" fill="#4c6a5b">D12</text>
+          <text x="946" y="258" font-size="14.5" font-weight="600" fill="#1b1a17">成都</text>
+          <text x="946" y="277" font-size="10.5" fill="#8b8378">散团</text>
+        </g>
+      </svg>
+    </div>
+    <div class="hint">← 左右滑动查看完整动线 →</div>
+  </div>
+</section>
+
+<!-- ============ ELEVATION ============ -->
+<section class="elev" id="elev">
+  <div class="wrap">
+    <div class="eyebrow">Altitude Profile</div>
+    <h2>海拔剖面 <span class="thin">／ 12 天的上下起伏</span></h2>
+    <p class="lede">从 3650 米的拉萨出发，先下到 1100 米的墨脱，再抬升到 3900 米的边坝——这条线的海拔是有节奏的，不是一路往上爬。</p>
+
+    <div class="elev-scroll">
+      <svg viewBox="0 0 1000 310" role="img" aria-label="12 天行程夜宿海拔剖面示意">
+        <defs>
+          <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ad412c" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#ad412c" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+
+        <!-- grid -->
+        <g stroke="#e3d9ca" stroke-width="1">
+          <line x1="60" y1="226" x2="960" y2="226"/>
+          <line x1="60" y1="177" x2="960" y2="177"/>
+          <line x1="60" y1="128" x2="960" y2="128"/>
+          <line x1="60" y1="79" x2="960" y2="79"/>
+        </g>
+
+        <!-- area -->
+        <path d="M70,96 L149,126 L228,140 L307,221 L386,140 L465,84 L544,99 L623,99 L702,128 L781,109 L860,187 L939,250 L939,262 L70,262 Z" fill="url(#eg)"/>
+        <path d="M70,96 L149,126 L228,140 L307,221 L386,140 L465,84 L544,99 L623,99 L702,128 L781,109 L860,187 L939,250"
+              fill="none" stroke="#ad412c" stroke-width="2" stroke-linejoin="round"/>
+
+        <!-- pass annotation -->
+        <line x1="188" y1="52" x2="188" y2="132" stroke="#ad412c" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+        <circle cx="188" cy="52" r="3" fill="#ad412c"/>
+        <text x="198" y="46" font-family="sans-serif" font-size="10" fill="#ad412c">色季拉山口 4728m</text>
+
+        <!-- points -->
+        <g font-family="sans-serif" text-anchor="middle">
+          <circle cx="70" cy="96" r="4.5" fill="#fffdf9" stroke="#ad412c" stroke-width="2"/>
+          <text x="70" y="85" font-size="9.5" fill="#46423b">3650</text>
+          <text x="70" y="282" font-size="9.5" fill="#8b8378">D1</text>
+
+          <circle cx="149" cy="126" r="4.5" fill="#fffdf9" stroke="#ad412c" stroke-width="2"/>
+          <text x="149" y="115" font-size="9.5" fill="#46423b">3050</text>
+          <text x="149" y="282" font-size="9.5" fill="#8b8378">D2</text>
+
+          <circle cx="228" cy="140" r="4.5" fill="#fffdf9" stroke="#ad412c" stroke-width="2"/>
+          <text x="228" y="129" font-size="9.5" fill="#46423b">2750</text>
+          <text x="228" y="282" font-size="9.5" fill="#8b8378">D3</text>
+
+          <circle cx="307" cy="221" r="5" fill="#ad412c"/>
+          <text x="307" y="240" font-size="9.5" fill="#ad412c">1100</text>
+          <text x="307" y="282" font-size="9.5" fill="#8b8378">D4</text>
+
+          <circle cx="386" cy="140" r="4.5" fill="#fffdf9" stroke="#ad412c" stroke-width="2"/>
+          <text x="386" y="129" font-size="9.5" fill="#46423b">2750</text>
+          <text x="386" y="282" font-size="9.5" fill="#8b8378">D5</text>
+
+          <circle cx="465" cy="84" r="4.5" fill="#fffdf9" stroke="#ad412c" stroke-width="2"/>
+          <text x="465" y="73" font-size="9.5" fill="#46423b">3900</text>
+          <text x="465" y="282" font-size="9.5" fill="#8b8378">D6</text>
+
+          <circle cx="544" cy="99" r="4.5" fill="#fffdf9" stroke="#ad412c" stroke-width="2"/>
+          <text x="544" y="88" font-size="9.5" fill="#46423b">3600</text>
+          <text x="544" y="282" font-size="9.5" fill="#8b8378">D7</text>
+
+          <circle cx="623" cy="99" r="4.5" fill="#fffdf9" stroke="#ad412c" stroke-width="2"/>
+          <text x="623" y="88" font-size="9.5" fill="#46423b">3600</text>
+          <text x="623" y="282" font-size="9.5" fill="#8b8378">D8</text>
+
+          <circle cx="702" cy="128" r="4.5" fill="#fffdf9" stroke="#4c6a5b" stroke-width="2"/>
+          <text x="702" y="117" font-size="9.5" fill="#46423b">3000</text>
+          <text x="702" y="282" font-size="9.5" fill="#8b8378">D9</text>
+
+          <circle cx="781" cy="109" r="4.5" fill="#fffdf9" stroke="#4c6a5b" stroke-width="2"/>
+          <text x="781" y="98" font-size="9.5" fill="#46423b">3390</text>
+          <text x="781" y="282" font-size="9.5" fill="#8b8378">D10</text>
+
+          <circle cx="860" cy="187" r="4.5" fill="#fffdf9" stroke="#4c6a5b" stroke-width="2"/>
+          <text x="860" y="176" font-size="9.5" fill="#46423b">1800</text>
+          <text x="860" y="282" font-size="9.5" fill="#8b8378">D11</text>
+
+          <circle cx="939" cy="250" r="4.5" fill="#fffdf9" stroke="#4c6a5b" stroke-width="2"/>
+          <text x="939" y="239" font-size="9.5" fill="#46423b">500</text>
+          <text x="939" y="282" font-size="9.5" fill="#8b8378">D12</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hint">← 左右滑动查看完整曲线 →</div>
+
+    <div class="elev-legend">
+      <span><b>夜宿海拔</b>　每天住的地方有多高，单位：米</span>
+      <span><b>最高点</b>　D3 途经色季拉山口 4728m</span>
+      <span><b>最低点</b>　D4 墨脱 1100m，全程唯一的雨林之夜</span>
+    </div>
+    <p class="note" style="margin-top:14px;">海拔为县城 / 驻地参考值，非垭口最高点；实际住宿点可能因排期微调。</p>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why-sec">
+  <div class="wrap">
+    <div class="eyebrow">Why This Line</div>
+    <h2>这条线的六个<em style="font-style:normal;color:var(--accent)">非常规</em>时刻</h2>
+    <p class="lede">不是把景点串起来，而是把几段真正难走、也真正值得的路连起来。</p>
+
+    <div class="why-grid">
+      <div class="why">
+        <div class="num">01</div>
+        <h3>索松村的日落</h3>
+        <p>正对南迦巴瓦主峰。7782 米的雪墙在最后一缕光里变成金色，只有住在村里才等得到。</p>
+      </div>
+      <div class="why">
+        <div class="num">02</div>
+        <h3>一天下到雨林</h3>
+        <p>穿过嘎隆拉隧道，海拔从 3700 米直落 1100 米，从寒带荒漠开进亚热带。</p>
+      </div>
+      <div class="why">
+        <div class="num">03</div>
+        <h3>岗云杉林</h3>
+        <p>波密城外的一片原始云杉，树龄多在数百年，走进去只剩水声和自己的脚步声。</p>
+      </div>
+      <div class="why">
+        <div class="num">04</div>
+        <h3>三色湖与冰川</h3>
+        <p>边坝的黑、白、黄三湖一字排开，湖后就是祥格拉冰川，游客极少。</p>
+      </div>
+      <div class="why">
+        <div class="num">05</div>
+        <h3>麦当劳线</h3>
+        <p>贡觉到白玉的非铺装穿越段，无信号、无补给，全程最硬核的一天。</p>
+      </div>
+      <div class="why">
+        <div class="num">06</div>
+        <h3>亚青寺的河湾</h3>
+        <p>昌台草原上，数千间红色小屋围成觉姆岛，是川西最震撼的一幕。</p>
+      </div>
+    </div>
+
+    <p class="pull">这条线上没有打卡点，只有一段接一段的路，<em>和路边那些还没被拍烂的地方。</em></p>
+  </div>
+</section>
+
+<!-- ============ DAYS ============ -->
+<section class="days" id="days" style="padding-top:0;">
+  <div class="wrap">
+    <div class="eyebrow">Day By Day</div>
+    <h2>每日行程</h2>
+
+    <div class="ov">
+      <div class="ov-scroll">
+        <table class="ov-t">
+          <thead>
+            <tr><th>天</th><th>路段</th><th>住宿</th><th>夜宿海拔</th><th>关键点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="dn">D1</td><td>拉萨集合</td><td class="st">拉萨</td><td class="al">3650 m</td><td class="kw">接机 · 行前会 · 装备核对</td></tr>
+            <tr><td class="dn">D2</td><td>拉萨 → 雅鲁藏布 → 索松村</td><td class="st">索松村</td><td class="al">3050 m</td><td class="kw">大峡谷 · 佛掌沙丘 · 南迦巴瓦日落</td></tr>
+            <tr><td class="dn">D3</td><td>索松村 → 鲁朗 → 波密</td><td class="st">波密</td><td class="al">2750 m</td><td class="kw">色季拉山口 4728m · 通麦三桥 · 皮划艇</td></tr>
+            <tr><td class="dn">D4</td><td>波密 → 墨脱</td><td class="st">墨脱</td><td class="al">1100 m</td><td class="kw">嘎隆拉隧道 · 果果塘大拐弯</td></tr>
+            <tr><td class="dn">D5</td><td>墨脱 → 岗云杉林 → 波密</td><td class="st">波密</td><td class="al">2750 m</td><td class="kw">墨脱云海 · 岗云杉林</td></tr>
+            <tr><td class="dn">D6</td><td>波密 → 易贡藏布 → 边坝</td><td class="st">边坝</td><td class="al">3900 m</td><td class="kw">通麦 · 易贡藏布峡谷 · 日卡村 · 八盖</td></tr>
+            <tr><td class="dn">D7</td><td>边坝 → 洛隆</td><td class="st">洛隆</td><td class="al">3600 m</td><td class="kw">三色湖 · 祥格拉冰川</td></tr>
+            <tr><td class="dn">D8</td><td>洛隆 → 贡觉</td><td class="st">贡觉</td><td class="al">3600 m</td><td class="kw">察芒公路 · 香堆公路</td></tr>
+            <tr><td class="dn">D9</td><td>贡觉 → 白玉</td><td class="st">白玉</td><td class="al">3000 m</td><td class="kw">麦当劳线穿越 · 金沙江</td></tr>
+            <tr><td class="dn">D10</td><td>白玉 → 甘孜</td><td class="st">甘孜</td><td class="al">3390 m</td><td class="kw">亚青寺 · 甘白路</td></tr>
+            <tr><td class="dn">D11</td><td>甘孜 → 丹巴</td><td class="st">丹巴</td><td class="al">1800 m</td><td class="kw">丹道秘境 · 甲居藏寨</td></tr>
+            <tr><td class="dn">D12</td><td>丹巴 → 成都</td><td class="st">不含</td><td class="al">500 m</td><td class="kw">理小路 · 散团</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="hint">← 左右滑动查看完整表格 →</div>
+
+    <div class="day day-first">
+      <div class="rail"><div class="d">D1</div></div>
+      <div class="body">
+        <h3>拉萨 · 集合日</h3>
+        <span class="stay">住宿：拉萨（3650m）</span>
+        <div class="chips"><span class="chip">接机 / 接站</span><span class="chip">行前说明会</span><span class="chip">装备核对</span></div>
+        <p class="desc">全天接机接站，入住市区酒店。傍晚开行前会：领队讲清 12 天路书、车辆与座位安排、证件与装备清单。第一天不安排任何行程，只做一件事——让身体适应 3650 米。</p>
+        <p class="note"><b>提示：</b>当晚不洗澡、不饮酒、不剧烈运动，早睡。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D2</div></div>
+      <div class="body">
+        <h3>拉萨<span class="arrow">→</span>雅鲁藏布<span class="arrow">→</span>南迦巴瓦<span class="arrow">→</span>佛掌沙丘<span class="arrow">→</span>索松村</h3>
+        <span class="stay">住宿：索松村（观景客栈）</span>
+        <div class="chips"><span class="chip">雅鲁藏布大峡谷</span><span class="chip">丹娘佛掌沙丘</span><span class="chip hi">南迦巴瓦日落</span></div>
+        <p class="desc">沿尼洋河谷一路向东，进入雅鲁藏布大峡谷。江对岸的佛掌沙丘，是江水、风沙与雪山同框的奇景，很少有人在正确的光线下拍到它。日落前抵达索松村，推窗就是南迦巴瓦——运气好的话，能看到"日照金山"。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D3</div></div>
+      <div class="body">
+        <h3>索松村<span class="arrow">→</span>色季拉山<span class="arrow">→</span>鲁朗<span class="arrow">→</span>通麦大桥<span class="arrow">→</span>白普隆沟皮划艇<span class="arrow">→</span>波密</h3>
+        <span class="stay">住宿：波密（2750m）</span>
+        <div class="chips"><span class="chip">色季拉山口 4728m</span><span class="chip">鲁朗林海</span><span class="chip">通麦三桥</span><span class="chip hi">皮划艇</span></div>
+        <p class="desc">翻色季拉山口，回望南迦巴瓦与加拉白垒；下到鲁朗林海，石锅鸡是这一天的标配午餐。通麦三桥并立，是川藏线上最著名的一段历史。下午在帕隆藏布畔的白普隆沟下水划艇，从水面仰看雪山峡谷。</p>
+        <p class="note"><b>含：</b>皮划艇体验、户外座椅、救生装备。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D4</div></div>
+      <div class="body">
+        <h3>波密<span class="arrow">→</span>嘎隆拉<span class="arrow">→</span>果果塘<span class="arrow">→</span>墨脱</h3>
+        <span class="stay">住宿：墨脱（1100m）</span>
+        <div class="chips"><span class="chip">嘎隆拉隧道</span><span class="chip">墨脱公路</span><span class="chip">果果塘大拐弯</span></div>
+        <p class="desc">穿过嘎隆拉隧道，气候在一小时里彻底翻页：雪山、杜鹃、芭蕉林、水稻田依次出现。果果塘大拐弯是雅鲁藏布在墨脱境内最漂亮的一道弯。墨脱，中国最后一个通公路的县。</p>
+        <p class="note"><b>提示：</b>进入墨脱需办理边境通行证，请提前准备。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D5</div></div>
+      <div class="body">
+        <h3>墨脱云海<span class="arrow">→</span>岗云杉林<span class="arrow">→</span>波密</h3>
+        <span class="stay">住宿：波密（2750m）</span>
+        <div class="chips"><span class="chip hi">墨脱晨雾</span><span class="chip hi">岗云杉林</span><span class="chip">帕隆藏布</span></div>
+        <p class="desc">清晨在墨脱等云海：雅鲁藏布的湿气在谷底积成雾，天一亮就漫过整条山谷，是全程最柔和的一段画面。出山后拐进岗云杉林——波密境内一片原始云杉，树龄多在数百年，林间步道走半小时，安静得只剩水声。夜宿波密，海拔回到 2750 米。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D6</div></div>
+      <div class="body">
+        <h3>波密<span class="arrow">→</span>通麦<span class="arrow">→</span>易贡藏布大峡谷<span class="arrow">→</span>日卡村<span class="arrow">→</span>八盖<span class="arrow">→</span>边坝</h3>
+        <span class="stay">住宿：边坝（3900m）</span>
+        <div class="chips"><span class="chip">通麦三桥</span><span class="chip hi">易贡藏布大峡谷</span><span class="chip">日卡村</span><span class="chip">八盖</span></div>
+        <p class="desc">过通麦后转入易贡藏布峡谷，公路贴着江走，两岸是原始森林和落差极大的支流沟口。经日卡村、八盖乡一路北上，翻山进入边坝。这是全程风景密度最高、也最长的一天。</p>
+        <p class="note"><b>提示：</b>峡谷段弯多路窄、行车时间长、中途补给点少，建议早出发。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D7</div></div>
+      <div class="body">
+        <h3>边坝<span class="arrow">→</span>三色湖<span class="arrow">→</span>祥格拉冰川<span class="arrow">→</span>洛隆</h3>
+        <span class="stay">住宿：洛隆</span>
+        <div class="chips"><span class="chip hi">三色湖</span><span class="chip hi">祥格拉冰川</span></div>
+        <p class="desc">三色湖的黑湖、白湖、黄湖一字排开，颜色各异却同处一谷。湖背后的祥格拉冰川属念青唐古拉东段，冰舌几乎贴到路边，是这条线上最"近"的一条冰川。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D8</div></div>
+      <div class="body">
+        <h3>洛隆<span class="arrow">→</span>察芒公路<span class="arrow">→</span>香堆公路<span class="arrow">→</span>贡觉</h3>
+        <span class="stay">住宿：贡觉</span>
+        <div class="chips"><span class="chip">察芒公路</span><span class="chip">香堆</span><span class="chip">澜沧江流域</span></div>
+        <p class="desc">进入藏东峡谷地带，公路贴着澜沧江的支流一路向东，村庄、青稞地、寺院散落在河谷台地上。今天是路程较长的一天，也是从"景区"进入"生活"的一天。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D9</div></div>
+      <div class="body">
+        <h3>贡觉<span class="arrow">→</span>麦当劳线穿越<span class="arrow">→</span>白玉</h3>
+        <span class="stay">住宿：白玉（金沙江畔）</span>
+        <div class="chips"><span class="chip hi">越野穿越段</span><span class="chip">高海拔垭口</span><span class="chip">金沙江</span></div>
+        <p class="desc">全程最硬核的一段。非铺装山路翻越高海拔垭口，无信号、无补给、无加油站，靠车队的节奏和经验通过。下山即抵金沙江畔的白玉，从西藏进入四川。</p>
+        <p class="note"><b>提示：</b>穿越段路况受天气影响较大，领队有权根据实际情况调整顺序或改道。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D10</div></div>
+      <div class="body">
+        <h3>白玉<span class="arrow">→</span>亚青寺<span class="arrow">→</span>甘白路<span class="arrow">→</span>甘孜</h3>
+        <span class="stay">住宿：甘孜（3390m）</span>
+        <div class="chips"><span class="chip hi">亚青寺 · 觉姆岛</span><span class="chip">昌台草原</span><span class="chip">甘白路</span></div>
+        <p class="desc">亚青寺建在昌台草原的河湾上，数千间红色小屋围成"觉姆岛"，清晨与黄昏的光线最好。午后沿甘白路南下，草甸、牦牛、雪山一路铺开，开到甘孜。</p>
+        <p class="note"><b>提示：</b>寺内拍摄请遵守当地规定，不拍佛像、不打扰修行者。</p>
+      </div>
+    </div>
+
+    <div class="day">
+      <div class="rail"><div class="d">D11</div></div>
+      <div class="body">
+        <h3>甘孜<span class="arrow">→</span>丹道秘境<span class="arrow">→</span>丹巴</h3>
+        <span class="stay">住宿：丹巴（1800m）</span>
+        <div class="chips"><span class="chip hi">丹道秘境</span><span class="chip">雅拉雪山方向</span><span class="chip">甲居藏寨</span></div>
+        <p class="desc">丹道一线是川西被严重低估的一条景观道：峡谷、原始森林、藏寨层层展开，车少景密。傍晚抵达丹巴，甲居藏寨的碉楼在暮色里一栋一栋立着。</p>
+      </div>
+    </div>
+
+    <div class="day day-last">
+      <div class="rail"><div class="d">D12</div></div>
+      <div class="body">
+        <h3>丹巴<span class="arrow">→</span>小金<span class="arrow">→</span>理小路<span class="arrow">→</span>理县<span class="arrow">→</span>成都</h3>
+        <span class="stay">住宿：不含（可代订）</span>
+        <div class="chips"><span class="chip">小金川</span><span class="chip">理小路</span><span class="chip">散团</span></div>
+        <p class="desc">最后一天沿小金川北上，走理小路（小金→理县方向）翻山到理县，再上高速回成都。约傍晚抵达成都，行程结束。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INCLUDE ============ -->
+<section id="cost" style="border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow">Included</div>
+    <h2>费用说明 <span class="thin">／ 13880 元 / 人（3 人 1 车）</span></h2>
+
+    <div class="inc-wrap">
+      <div>
+        <h3 class="inc-title">费用包含</h3>
+        <div class="inc-list">
+          <div class="inc"><span class="tick">✓</span><span>专业领队全程服务</span></div>
+          <div class="inc"><span class="tick">✓</span><span>全程车辆使用（3 人 1 车）</span></div>
+          <div class="inc"><span class="tick">✓</span><span>过路费、停车费</span></div>
+          <div class="inc"><span class="tick">✓</span><span>旅游意外保险</span></div>
+          <div class="inc"><span class="tick">✓</span><span>11 晚品质住宿</span></div>
+          <div class="inc"><span class="tick">✓</span><span>皮划艇体验</span></div>
+          <div class="inc"><span class="tick">✓</span><span>户外座椅</span></div>
+          <div class="inc"><span class="tick">✓</span><span>随车医用氧气</span></div>
+          <div class="inc"><span class="tick">✓</span><span>随车零食与饮用水</span></div>
+          <div class="inc"><span class="tick">✓</span><span>景区卫生费</span></div>
+          <div class="inc"><span class="tick">✓</span><span>当地向导费</span></div>
+          <div class="inc"><span class="tick">✓</span><span>行程内门票</span></div>
+          <div class="inc"><span class="tick">✓</span><span>单反 + 无人机跟拍</span></div>
+        </div>
+      </div>
+
+      <div class="excl">
+        <h4>费用不含</h4>
+        <p><span class="tag">主餐</span>　沿途餐饮丰俭由人，领队会推荐当地餐馆，费用自理或同行 AA。</p>
+        <p>除上述包含项目外的其他个人消费。</p>
+        <p style="margin-top:18px;font-size:12.5px;color:var(--muted);">报价按 3 人 1 车核算；如需 2 人 1 车或单独包车，另行核算。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARS ============ -->
+<section id="cars" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="eyebrow">Vehicles</div>
+    <h2>用车 <span class="thin">／ 路虎车队</span></h2>
+    <p class="lede">全程硬派越野车，3 人 1 车，保证后排每人一个独立座位与足够行李空间。车型按车队排期分配。</p>
+
+    <div class="cars">
+      <div class="car">
+        <div class="cn">路虎揽胜运动版</div>
+        <div class="en">Range Rover Sport</div>
+        <div class="row"><span>定位</span><span>公路 + 轻度越野</span></div>
+        <div class="row"><span>乘坐</span><span>3 人 / 车</span></div>
+        <div class="row"><span>适合</span><span>舒适优先</span></div>
+      </div>
+      <div class="car">
+        <div class="cn">路虎揽胜行政版</div>
+        <div class="en">Range Rover Vogue</div>
+        <div class="row"><span>定位</span><span>长途豪华</span></div>
+        <div class="row"><span>乘坐</span><span>3 人 / 车</span></div>
+        <div class="row"><span>适合</span><span>后排体验</span></div>
+      </div>
+      <div class="car">
+        <div class="cn">路虎发现 4</div>
+        <div class="en">Discovery 4</div>
+        <div class="row"><span>定位</span><span>硬派穿越</span></div>
+        <div class="row"><span>乘坐</span><span>3 人 / 车</span></div>
+        <div class="row"><span>适合</span><span>复杂路况</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>出发前最常被问到的</h2>
+
+    <div class="faq">
+      <details open>
+        <summary>高原反应该怎么准备？</summary>
+        <div class="a">行程从 3650 米的拉萨开始，逐日抬升、有升有降，中间还插了一天 1100 米的墨脱，对适应其实更友好。随车配备医用氧气，领队每天关注队员状态。建议出发前一周作息规律、避免感冒，抵达当天<b>不洗澡、不饮酒、不剧烈运动</b>。有严重心肺疾病、未控制的高血压者不建议参加。</div>
+      </details>
+      <details open>
+        <summary>边防证一定要办吗？怎么办？</summary>
+        <div class="a">墨脱属边境地区，<b>必须持边境通行证</b>才能进入。可在户籍所在地公安出入境部门办理（通常当场可取），也可到拉萨代办，需预留 1—2 个工作日。身份证原件请全程随身携带，沿途检查站较多。</div>
+      </details>
+      <details open>
+        <summary>天气不好会取消行程吗？</summary>
+        <div class="a">不会取消，但可能调整顺序或改道。墨脱公路与 D9 穿越段受降雨影响最大，领队以安全为第一判断标准，必要时绕行或调整住宿点。这类调整属于行程的一部分，也是越野线路的常态。</div>
+      </details>
+      <details open>
+        <summary>住宿是什么标准？单房差怎么算？</summary>
+        <div class="a">全程 11 晚品质住宿：拉萨、波密为当地舒适型酒店，索松村、墨脱、边坝等地为精选客栈（当地条件所限，请以实景为准）。默认<b>双人标间</b>，如需单住需补单房差，具体金额按出发日期核算。D12 成都住宿不含，可代订。</div>
+      </details>
+      <details open>
+        <summary>可以带无人机吗？</summary>
+        <div class="a">可以，但边境地区、寺院、检查站及部分景区禁飞，需遵守当地规定并听从领队安排。行程已含<b>单反 + 无人机跟拍</b>，个人设备使用前请先确认当天是否允许起飞。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIPS ============ -->
+<section class="tips" id="tips">
+  <div class="wrap">
+    <div class="eyebrow">Before You Go</div>
+    <h2>出行提示</h2>
+
+    <div class="tip-grid">
+      <div class="tip">
+        <h4><i>01</i>边防证</h4>
+        <p>进入墨脱需办理边境通行证。建议出发前在户籍所在地办理，或在拉萨代办（需预留 1—2 个工作日）。</p>
+      </div>
+      <div class="tip">
+        <h4><i>02</i>高原适应</h4>
+        <p>行程从 3650 米开始，逐日抬升、有升有降。随车配备医用氧气，领队全程关注队员状态；如有心肺疾病请提前告知。</p>
+      </div>
+      <div class="tip">
+        <h4><i>03</i>装备建议</h4>
+        <p>保暖外套、冲锋衣、徒步鞋、墨镜与高倍防晒、泳衣（皮划艇用）、保温杯。行李以软包为主，便于装车。</p>
+      </div>
+      <div class="tip">
+        <h4><i>04</i>路况与调整</h4>
+        <p>墨脱公路与 D9 穿越段受天气影响较大，领队有权根据实时路况调整顺序或改道，安全优先。</p>
+      </div>
+      <div class="tip">
+        <h4><i>05</i>最佳窗口</h4>
+        <p>4—6 月、9—11 月为最佳季节：雨季结束、雪线清晰、垭口通行率高。</p>
+      </div>
+      <div class="tip">
+        <h4><i>06</i>信号与补给</h4>
+        <p>墨脱、边坝及穿越段信号较弱，建议提前下载离线地图；沿途现金少量备用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="big">12 天，<em>把藏东和川西</em><br>连成一条没有人挤人的线。</div>
+    <div class="meta">
+      <div>行程天数<b>12 天 11 晚</b></div>
+      <div>起止城市<b>拉萨 → 成都</b></div>
+      <div>成行方式<b>3 人 1 车</b></div>
+      <div>报价<b>13880 元 / 人</b></div>
+    </div>
+    <button class="print-btn" onclick="window.print()">打印 / 存为 PDF</button>
+    <div class="fine">
+      本行程为越野穿越线路，部分路段为非铺装路面，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。
+      报价含项与不含项以本页"费用说明"为准；住宿为双人标间，单房差另计。
+    </div>
+  </div>
+</footer>
+</main>
+
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),
+      bar=document.getElementById('bar'),
+      top=document.getElementById('backtop');
+
+  /* 滚动条进度用 transform 驱动（合成层，不触发布局） */
+  var maxScroll=0, navOn=false, topOn=false, ticking=false;
+
+  function measure(){
+    maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+  }
+
+  function update(){
+    ticking=false;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+
+    if(nav && (y>420)!==navOn){ navOn=!navOn; nav.classList.toggle('on',navOn); }
+    if(top && (y>800)!==topOn){ topOn=!topOn; top.classList.toggle('on',topOn); }
+    if(bar){
+      var p=maxScroll>0?Math.min(1,y/maxScroll):0;
+      bar.style.transform='scaleX('+p+')';
+    }
+  }
+
+  function onScroll(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  }
+
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){ measure(); onScroll(); },{passive:true});
+  window.addEventListener('orientationchange',function(){ setTimeout(measure,150); },{passive:true});
+  if('ResizeObserver' in window){ new ResizeObserver(measure).observe(document.body); }
+  else { window.addEventListener('load',measure); }
+  measure();
+  update();
+
+  if(top) top.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var items=document.querySelectorAll('.why,.day,.car,.ov,.inc-list,.excl,.tip,.faq details');
+  if('IntersectionObserver' in window && items.length){
+    var io=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        var e=entries[i];
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      }
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    /* 同步注册：必须在首帧前给元素加上 .reveal，否则会先亮后隐 */
+    for(var i=0;i<items.length;i++){
+      var el=items[i];
+      el.classList.add('reveal');
+      el.style.transitionDelay=(i%4*55)+'ms';
+      io.observe(el);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
