@@ -1,5 +1,7 @@
-node_modules
-dist
-.DS_Store
 *.local
+.DS_Store
+.agents/
 .workbuddy-ai/
+dist
+k44mt7f_
+node_modules

@@ -2,37 +2,62 @@
 
 ## Project Structure & Module Organization
 
-This is a static, mobile-first travel route site. `index.html` is the landing page; `trip/藏东川藏中线穿越12日.html` is the itinerary detail page. Shared design-system styles live in `assets/design-system/`:
+Vue 3 + Vite 旅行站（PC 优先、全自适应），两个页面：`/`（线路入口）与 `/trip/cangdong-12d`（行程详情）。
 
-- `tokens.css` is the source of truth for colors, spacing, type, breakpoints, and motion.
-- `base.css` provides resets, typography, focus states, and accessibility defaults.
-- `components.css` contains reusable UI components.
-- `spec.css` is for `design-system.html` only and must not be used by business pages.
+```
+src/
+├── main.ts              # 入口：挂载 app、注册 v-reveal、引入全局样式
+├── App.vue              # 只有 <RouterView />
+├── router/index.ts      # 路由 + 每页 title / description / theme-color
+├── views/               # HomeView.vue / TripView.vue（页面级骨架）
+├── components/          # SiteHeader、SiteFooter、home/*、trip/*
+├── data/                # trip.ts / home.ts：所有文案与行程数据
+├── composables/         # useScroll：全局 rAF 合并的滚动订阅
+├── directives/          # reveal：IntersectionObserver 淡入指令
+└── styles/              # home.css（.home-page 作用域）/ trip.css（.trip-page 作用域）
+public/                  # 静态资源：assets/img 首屏图、assets/design-system、design-system.html、favicon.svg
+scripts/                 # 构建后处理：inline-entry-css.mjs
+```
 
-Page-specific styles are in `assets/home.css`; keep new page styles in a separate page stylesheet. `DESIGN.md` documents the component and accessibility contract. Images and other static assets should stay under `assets/`.
+**内容改动只动 `src/data/*.ts`**，不要直接改组件里的文案。页面样式按页面作用域隔离（`.home-page` / `.trip-page`），避免两个页面互相污染。
+
+设计令牌仍以 `public/assets/design-system/tokens.css` 为唯一事实来源，`design-system.html` 是可查阅的规范站；`spec.css` 只给规范站用。
 
 ## Build, Test, and Development Commands
 
-There is no package manager or build step. Preview the site locally with:
-
 ```bash
-python3 -m http.server 8000
+npm install          # 首次
+npm run dev          # 本地开发（默认 5173）
+npm run build        # vue-tsc 类型检查 → vite build → 内联入口 CSS
+npm run preview      # 预览 dist 产物
+npm run typecheck    # 只跑类型检查
 ```
 
-Open `http://localhost:8000/`. For a quick static check, verify both pages load directly and that all relative links resolve. Use browser DevTools to check the console, responsive layouts, and print preview.
+`npm run build` 里的 `emptyOutDir` 为 false，CI 部署前请先 `rm -rf dist`，避免旧 hash 文件堆积。
 
 ## Coding Style & Naming Conventions
 
-Use two-space indentation in HTML and CSS, lowercase kebab-case for new filenames and classes, and semantic HTML with `lang="zh-CN"`. Follow the existing BEM-like component names (for example, `.trip-card__meta`). Load styles in this order: `tokens.css`, `base.css`, `components.css`, then the page stylesheet. Use design tokens instead of hard-coded colors or spacing; keep spacing on the 4px scale. Preserve visible focus rings, reduced-motion behavior, and touch targets of at least 44px.
+- 组件文件名 PascalCase（`HeroSection.vue`），其余文件 kebab-case；组件内类名沿用原有 BEM-like 命名。
+- 缩进 2 空格，`<script setup lang="ts">` 放最前，`<template>` 其次。
+- 数据统一放 `src/data/`，用 `v-for` 渲染，不要在模板里重复写死同一份内容。
+- 交互状态用 `ref` + 组合式函数，滚动类逻辑走 `composables/useScroll.ts`，不要在组件里各自绑 `scroll`。
+- 保留可见 focus ring、`prefers-reduced-motion`、44px 触控尺寸；SVG 必须带 `role="img"` 与完整 `aria-label`。
 
 ## Testing Guidelines
 
-No automated test suite is configured. Before submitting changes, manually test at 375px and 390px widths, desktop width, keyboard-only Tab navigation, reduced-motion settings, and print preview. Confirm route SVGs include `role="img"`, a complete `aria-label`, and a text legend where applicable.
+没有自动化测试。提交前手动过一遍：
+
+1. `npm run build` 通过（含类型检查）；
+2. 375px / 390px / 桌面三档宽度下两个页面无横向滚动、无遮挡；
+3. 首页 → 详情页 → 返回，路由切换后滚动位置归零、标题正确；
+4. 详情页导航栏在滚动 420px 后出现、进度条随滚动增长、回到顶部按钮可用；
+5. 键盘 Tab 走查一遍，`prefers-reduced-motion` 下动画关闭；
+6. 详情页「打印 / 存为 PDF」预览正常。
 
 ## Commit & Pull Request Guidelines
 
-No local Git history is available in this checkout, so use short imperative commit subjects such as `Refine itinerary timeline` or `Fix mobile route overflow`. Keep commits focused. Pull requests should describe the affected page and visual or accessibility behavior, include screenshots for UI changes, list manual checks performed, and link the related issue when one exists.
+短祈使句标题，例如 `Migrate itinerary to data-driven components`。PR 需说明影响页面、附改动前后截图，并列出已手动验证的检查项。
 
 ## Security & Configuration Tips
 
-Keep the site deployable as static files; do not add secrets or server-side configuration. Review externally hosted images and links before shipping, and prefer local assets when practical.
+保持纯静态部署，不加服务端依赖、不写死密钥。外链资源尽量本地化；`src/data/` 中的 FAQ 文案通过 `v-html` 渲染，只允许项目内静态内容进入该字段。

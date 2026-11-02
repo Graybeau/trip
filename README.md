@@ -1,87 +1,119 @@
-# TripH5
+# Trip
 
-纯静态旅行线路项目，可直接部署到 Docker Nginx 的静态目录。
+藏东川藏中线旅行站，PC 优先、全自适应的 Vue 3 + Vite + TypeScript 单页应用。两个路由：线路入口 `/`，行程详情 `/trip/cangdong-12d`。
 
-## 页面
+## 技术栈
 
-- `index.html`：主页面，展示线路入口
-- `trip/藏东川藏中线穿越12日.html`：线路详情页
-- `assets/home.css`：主页面样式（**已内联进 `index.html`**，改动后需重新生成）
-- `assets/img/`：首屏图，AVIF / WebP 各 4 档宽度 + JPEG 兜底
+- Vue 3.5（`<script setup>` + TypeScript）
+- Vue Router 4（history 模式，路由级代码分割）
+- Vite 8（`target: es2020`，详情页 CSS/JS 按需加载）
 
-## 性能优化说明
+## 开发
 
-首屏只发 **2 个请求**（HTML + 1 张图），CSS 与图标全部内联，图片走本地多格式响应式资源。
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # 类型检查 → 构建 → 内联入口 CSS
+npm run preview   # 预览 dist
+```
 
-| 指标（Slow 4G · 4× CPU · 390×844） | 优化前 | 优化后 |
-| --- | --- | --- |
-| FCP | 516 ms | **308 ms** |
-| LCP | 2472 ms | **624 ms** |
-| 首屏传输量 | 367.6 KB | **74.3 KB** |
-| 请求数 | 4（HTML + CSS + 外链图 + favicon） | **2** |
-| CLS | 0 | 0 |
+> `vite.config.ts` 里 `emptyOutDir: false`，部署前请先 `rm -rf dist` 再构建，避免旧 hash 文件残留。
 
-具体做法：
+## 目录
 
-1. **CSS 内联**：`<style id="critical">` 内联全部页面层样式，去掉 1 个渲染阻塞请求。
-   源文件仍是 `assets/home.css`，改完执行：
-   ```bash
-   node tools/inline-css.mjs
-   ```
-2. **首屏图本地化 + 响应式**：Unsplash 外链（349 KB）换成本地 `assets/img/hero-*.avif|webp`，
-   480/720/1080/1440 四档宽度 + `sizes` + `srcset`，浏览器按视口与 DPR 取最小够用的一档
-   （桌面 1440 只下 27 KB，手机 390@3x 下 55 KB），`<link rel="preload">` 提前发起，
-   `width/height` 固定比例，CLS 为 0。
-3. **跳过离屏渲染**：首屏以下的三个区块加 `content-visibility: auto` + `contain-intrinsic-size`，
-   首帧只布局视口内的内容。
-4. **图标内联**：favicon 用 data URI SVG，省掉一次 404 请求。
-5. **行程页滚动优化**：滚动监听改为 `requestAnimationFrame` 合并、缓存文档高度、
-   进度条从改 `width` 换成 `transform: scaleX()`（合成层，不触发布局）；
-   移动端关闭导航栏 `backdrop-filter`，避免滚动时反复重算高斯模糊。
+```
+src/
+├── router/index.ts      # 路由表 + 每页 title/description/theme-color
+├── views/               # HomeView / TripView
+├── components/
+│   ├── SiteHeader.vue  SiteFooter.vue
+│   ├── home/            # Hero / TripCard / FieldNotes
+│   └── trip/            # Nav / Hero / Stats / RouteMap / ElevationChart / DaySection …
+├── data/
+│   ├── trip.ts          # 12 天行程、费用、用车、FAQ、提示（改文案只动这里）
+│   └── home.ts          # 首页文案与路线节点
+├── composables/useScroll.ts   # 全局唯一的 rAF 滚动订阅
+├── directives/reveal.ts       # v-reveal 滚动淡入
+└── styles/                    # home.css / trip.css（各自作用域）
+public/
+├── assets/img/          # 首屏图 AVIF/WebP 各 4 档 + JPEG 兜底
+├── assets/design-system/# tokens / base / components / spec
+├── design-system.html   # 规范站（/design-system.html）
+└── trip/藏东川藏中线穿越12日.html  # 旧链接 → /trip/cangdong-12d 的重定向页
+```
+
+## 数据驱动
+
+每条路线一份独立 JSON，**文件名就是路线 slug**：
+
+```
+src/data/routes/cangdong-12d.json   # 藏东秘境 · 川藏中线（12 天）
+src/data/types.ts                   # 路线数据结构（TripDetail / DayPlan / ...）
+src/data/trips.ts                   # slug → JSON 的加载、校验与摘要一致性检查
+```
+
+新增一条路线只需三步：
+
+1. 在 `src/data/routes/` 放一份同结构的 `<slug>.json`；
+2. 在 `home.ts` 的 `routeCards` 增加轻量摘要（首页不加载完整 JSON）；
+3. 在 `trips.ts` 的 `tripLoaders` 注册 `slug → import('./routes/<slug>.json')`。
+
+路线数据随详情路由分包，只有打开该路线才会下载对应 JSON。
+
+## 性能
+
+构建后实测（Slow 4G 1.6Mbps / 150ms RTT、4× CPU、390×844@3x）：
+
+| | FCP | LCP | CLS | 首屏传输 |
+| --- | --- | --- | --- | --- |
+| 首页 | 872 ms | 872 ms | 0 | 98 KB |
+| 详情页（直达） | 1108 ms | 1108 ms | 0 | 60 KB |
+
+已做的处理：
+
+- 入口 CSS 由 `scripts/inline-entry-css.mjs` 内联进 HTML，少一个渲染阻塞请求；
+- 详情页 CSS(5KB gz) / JS(12KB gz) 走路由级分割，首页不下载；
+- 首屏图本地 AVIF/WebP 多档 + `srcset` + `preload`（只在首页注入）；
+- 滚动监听全局只绑一次，rAF 合并；进度条用 `transform: scaleX()` 不触发布局；
+- `v-reveal` 共用单个 IntersectionObserver，元素露出即取消监听。
+
+**代价**：相比改造前的静态页（FCP 308ms），SPA 需要先下载并执行 Vue 运行时（约 39KB gzip）才能出首屏。若首屏时间要求更严，可加构建期预渲染（`vite-ssg` 或 `@vue/server-renderer` 手写 prerender），把首屏 HTML 提前生成、客户端只做 hydration。
 
 ## 部署
 
-将 `TripH5/` 目录下的全部内容上传到服务器的 Nginx 静态目录：
-
 ```bash
-scp -r ./TripH5/. root@你的服务器IP:/opt/nginx-static/site/
+rm -rf dist && npm run build
+scp -r ./dist/. root@你的服务器IP:/opt/nginx-static/site/
 ```
 
-访问：
-
-```text
-https://你的域名/
-```
-
-主页面会链接到：
-
-```text
-https://你的域名/trip/藏东川藏中线穿越12日.html
-```
-
-**建议开启压缩与缓存**（Nginx）：
+Nginx（history 路由必须配 `try_files`，否则刷新 `/trip/cangdong-12d` 会 404）：
 
 ```nginx
+root /opt/nginx-static/site;
+
+location / {
+    try_files $uri $uri/ /index.html;
+}
+
 gzip on;
 gzip_comp_level 6;
 gzip_min_length 1k;
 gzip_types text/html text/css application/javascript image/svg+xml;
 
-location ~* \.(avif|webp|jpg|png|svg)$ {
+location /assets/ {
     expires 30d;
     add_header Cache-Control "public, max-age=2592000, immutable";
 }
 ```
 
-`assets/img/` 下的文件名带尺寸后缀，换图时请一并更换文件名，才能吃到长缓存。
+`index.html` 不要加长缓存（每次发版 hash 会变）。旧的 `/trip/藏东川藏中线穿越12日.html` 会命中 `public/trip/` 里的重定向页并跳到新地址。
 
 ## 设计规范
 
-- `design-system.html`：设计规范站，浏览器直接打开即可查阅全部令牌与组件
+- `public/design-system.html`：设计规范站，浏览器直接打开查阅令牌与组件
 - `DESIGN.md`：规范文档（令牌表、组件用法、无障碍标准、迁移对照）
-- `assets/design-system/tokens.css`：设计令牌（唯一事实来源）
-- `assets/design-system/base.css`：重置 / 排版基线 / 无障碍
-- `assets/design-system/components.css`：组件库
-- `assets/design-system/spec.css`：仅规范站外壳使用，业务页面勿引用
+- `public/assets/design-system/tokens.css`：设计令牌（唯一事实来源）
+- `public/assets/design-system/base.css` / `components.css`：重置与组件库
+- `public/assets/design-system/spec.css`：仅规范站外壳，业务页面勿引用
 
-新页面请按 `tokens.css → base.css → components.css → 页面样式` 的顺序引入，页面层不再写死色值与间距。
+业务页目前仍使用各自的页面级样式（`src/styles/home.css`、`src/styles/trip.css`），尚未迁到 design-system 三层；迁移时按 `tokens → base → components → 页面层` 的顺序在 `src/main.ts` 引入即可。

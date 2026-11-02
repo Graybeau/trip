@@ -1,6 +1,6 @@
-# TripH5 · 设计规范系统 v1.0
+# Trip · 设计规范系统 v1.0
 
-> 面向手机浏览器的旅行线路页面。视觉语言来自三件事：**宣纸的底色、路书的排版、高原土墙的赭红**。
+> 面向桌面浏览器、全自适应的旅行线路站点。视觉语言来自三件事：**宣纸的底色、路书的排版、高原土墙的赭红**。
 > 本规范把这套语言拆成可复用的令牌与组件，让新页面不需要重新「找感觉」。
 
 ---
@@ -8,35 +8,55 @@
 ## 1. 文件结构
 
 ```
-TripH5/
-├── design-system.html              # 规范站：可视化查阅（浏览器直接打开）
-├── DESIGN.md                       # 本文档：开发者交接说明
-├── assets/
-│   ├── home.css                    # 页面层（待迁移）
-│   ├── img/                        # 首屏图：AVIF / WebP 多尺寸 + JPEG 兜底
-│   └── design-system/
+Trip/
+├── index.html                      # Vite 入口（app 挂载点 + 首屏底色 + 首页图片预加载）
+├── src/
+│   ├── styles/
+│   │   ├── brandmark.css           # BrandMark 共享样式（全局类 .brandmark）
+│   │   ├── home.css                # 首页页面层，作用域 .home-page（已接 tokens）
+│   │   └── trip.css                # 详情页页面层，作用域 .trip-page（已接 tokens）
+│   ├── components/                 # BrandMark / SiteFooter / home/* / trip/*
+│   └── data/                       # trip.ts · home.ts：文案与行程数据
+├── public/
+│   ├── design-system.html          # 规范站：可视化查阅（浏览器直接打开）
+│   ├── assets/img/                 # 首屏 hero-namcha-{720…1920}.webp + 路线 / 行程实景图
+│   └── assets/design-system/
 │       ├── tokens.css              # Layer 0 · 设计令牌（唯一事实来源）
 │       ├── base.css                # Layer 1 · 重置 / 排版基线 / 无障碍
 │       ├── components.css          # Layer 2 · 组件库
 │       └── spec.css                # 仅规范站外壳，业务页面勿引用
-├── tools/inline-css.mjs            # 把页面层 CSS 内联进 index.html（消除阻塞请求）
-├── index.html                      # 入口页
-└── trip/藏东川藏中线穿越12日.html    # 行程详情页
+└── DESIGN.md                       # 本文档：开发者交接说明
 ```
 
 **引入顺序不可颠倒：**
 
-```html
-<link rel="stylesheet" href="./assets/design-system/tokens.css">
-<link rel="stylesheet" href="./assets/design-system/base.css">
-<link rel="stylesheet" href="./assets/design-system/components.css">
-<link rel="stylesheet" href="./assets/home.css">   <!-- 页面层：只写布局 -->
+```ts
+<!-- index.html：令牌层由 <link> 引入，构建后内联，首屏零额外请求 -->
+<link rel="stylesheet" href="/assets/design-system/tokens.css">
 ```
 
-> 入口页 `index.html` 为消除首屏阻塞请求，已把上述样式**内联**进 `<style id="critical" data-src="...">`。
-> 改完 `assets/home.css`（或后续迁入的 design-system 三层）后执行 `node tools/inline-css.mjs` 重新生成，
-> 多文件按 `data-src` 中逗号分隔的顺序拼接，例如
-> `data-src="./assets/design-system/tokens.css,./assets/design-system/base.css,./assets/home.css"`。
+```ts
+// src/main.ts
+import './styles/brandmark.css'     // 共享品牌标识
+import './styles/home.css'          // 页面层：只写布局，值全部取自令牌
+// trip.css 由 TripView 按需引入
+```
+
+> **H-P2-17 现状**：home.css / trip.css 的颜色、字体、间距、圆角、阴影、动效均读 `tokens.css`，页面里不再重复声明色板。
+> base.css / components.css 尚未接入（两页各有重置与组件写法，接入需整体回归，另排期）。
+>
+> **页面级变量（有意保留）**
+>
+> | 变量 | 作用域 | 原因 |
+> |------|--------|------|
+> | `--nav-h` 56px | `.home-page` / `.trip-page` | 令牌在 ≤640 收到 52px；页面断点与 `useScroll` 锚点偏移按 56 实测，断点改造前不动 |
+> | `--gutter` 24px / `--content-max` 1200px | `.home-page` | 首页容器宽度，令牌 `--content-max` 用于正文宽 |
+> | `--ease-cinematic` `cubic-bezier(.2,.65,.3,1)` | `.home-page` | 唯一例外：首屏路线舞台 / 轮播转场的电影式减速；交互类动效一律 `--ease-standard` |
+> | `--bb-h` / `--anchor-gap` / `--day-strip-h` / `--cream` / `--content-max` | `.trip-page` | 详情页底栏、锚点、日程条布局尺寸 |
+>
+> 照片上的文字与渐变（`#fff`、`rgba(...)`、`#2b2a26`、`#4a4339`）属于"压图"色，不进令牌。
+> 入口 CSS 由 `scripts/inline-entry-css.mjs` 在构建后内联进 HTML，少一个渲染阻塞请求；
+> 详情页样式随路由按需加载，首页不下载。
 
 ---
 
@@ -47,7 +67,7 @@ TripH5/
 | 01 | **细线优于阴影** | 层级靠 1px 细线与底色深浅区分，不用投影堆叠；圆角只出现在「可点」元素上 |
 | 02 | **衬线只给标题和数字** | 中文衬线承担路书气质，正文一律无衬线；两者不混用在同一段落内 |
 | 03 | **一种强调色** | 赭红是全站唯一强调色；松绿只表达「川西 / 地理分界」这一种语义 |
-| 04 | **移动优先 + 可打印** | 默认样式即手机样式；行程页必须能一键打印成 PDF |
+| 04 | **桌面优先 + 全自适应 + 可打印** | 默认样式面向桌面；向下适配平板与手机；行程页必须能一键打印成 PDF |
 | 05 | **令牌是唯一事实来源** | 页面与组件内禁止出现写死的十六进制色值、字号、间距 |
 
 ---
@@ -136,7 +156,7 @@ TripH5/
 
 **容器**：`--container-wide` 1160（入口页）· `--container` 1080（内容页）· `--container-narrow` 720（长文）
 
-**断点**（移动优先，逐级增强）
+**断点**（令牌暂保留；后续按桌面优先统一）
 
 | 令牌 | 宽度 | 变化 |
 |------|------|------|
@@ -154,13 +174,15 @@ TripH5/
 
 ## 6. 形状、层级与动效
 
-**圆角**：`none` 0（区块/图片）· `xs` 2px（卡片/表格）· `sm` 4px（徽标）· `pill` 999px（按钮/Chip）· `full` 50%（日期节点/品牌徽标）
+**圆角**：`none` 0（区块/图片）· `xs` 2px（表格/细线卡）· `sm` 4px（徽标/输入框/小图）· `md` 8px（首页内容卡片 / 弹层 / 浮层面板）· `lg` 12px（详情页大卡片；首页主推路线卡 `.trip-card` 与空状态）· `pill` 999px（按钮/Chip）· `full` 50%（日期节点/圆形控件）
+
+**深度**：优先 1px 细线（`--line` / `--line-soft`）表达层级；阴影只给真正浮起的元素（弹层 `--shadow-3`、卡片 hover `--shadow-2`）。首页主推路线卡常态 `--line-soft` + `--shadow-1`，hover 换 `--line` + `--shadow-2`；风景笔记无底无框，只有图片圆角；hover 不做位移，只换细线 / 阴影 / 透明度，图片最多 `scale(1.02)`。
 
 **阴影**（极少用）：`--shadow-1` 极轻浮起 · `--shadow-2` 回到顶部/卡片 hover · `--shadow-3` 弹层 · `--ring-focus` 输入框
 
 **层级**：`--z-raise` 10 · `--z-float` 50 · `--z-nav` 60 · `--z-overlay` 90 · `--z-skiplink` 100
 
-**动效**：`--dur-fast` 150ms（颜色）· `--dur-base` 200ms（按钮 hover）· `--dur-mid` 250ms（卡片浮起）· `--dur-slow` 300ms（吸顶导航）· `--dur-reveal` 750ms（入场）；曲线统一 `cubic-bezier(.4,0,.2,1)`
+**动效**：`--dur-fast` 150ms（颜色）· `--dur-base` 200ms（按钮 hover）· `--dur-mid` 250ms（卡片浮起）· `--dur-slow` 300ms（吸顶导航，首页为淡入 + 毛玻璃，不再整条下滑）· `--dur-reveal` 750ms（入场；首页 `v-reveal` 只做淡入 + 8px 轻抬）；曲线统一 `cubic-bezier(.4,0,.2,1)`
 
 > 基础层已全局声明 `prefers-reduced-motion` 降级，新增动效不要再写自己的降级分支。
 
@@ -170,7 +192,7 @@ TripH5/
 
 | 组件 | 类名 | 说明 |
 |------|------|------|
-| 品牌标识 | `.brand` / `.brand-mark` | 圆形单字徽标 + 衬线字标 |
+| 品牌标识 | `<BrandMark>`（`.brandmark`） | 线框地球 + `TRIP` 字标（15px / .24em），可带路线名；首页头部与详情页导航共用，不再使用「T」圆形徽标 |
 | 区块小标签 | `.eyebrow` | 全大写 + .24em 字距，永远在 h2 之前 |
 | 区块标题组 | `.section-head` | eyebrow + h2（可带 `.thin`）+ `.lede` |
 | 入口区 | `.hero` / `.hero__sub` | 纸纹渐变 + 赭红左边线导语 |

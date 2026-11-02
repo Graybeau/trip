@@ -1,0 +1,9 @@
+/* H-P2-18：BrandMark 共享样式（首页头部 + 详情页导航）。全局类名，不依赖 .home-page / .trip-page 作用域；
+   只读 tokens.css 令牌。字号全部 ≥12px（P0 底线）。 */
+.brandmark{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0;min-height:var(--touch-min);color:inherit;text-decoration:none;white-space:nowrap;}
+.brandmark-globe{display:block;flex:none;width:28px;height:28px;}
+.brandmark-word{font-family:var(--font-sans);font-size:15px;font-weight:var(--fw-semibold);line-height:1;letter-spacing:var(--ls-eyebrow);}
+.brandmark .brandmark-route{overflow:hidden;min-width:0;padding-left:var(--sp-3);border-left:1px solid var(--line);color:var(--ink-2);font-family:var(--font-serif);font-size:14px;font-weight:var(--fw-semibold);line-height:1.2;letter-spacing:var(--ls-label);text-overflow:ellipsis;}
+.brandmark--sm{gap:var(--sp-2);}
+.brandmark--sm .brandmark-globe{width:22px;height:22px;}
+.brandmark--sm .brandmark-word{font-size:14px;}

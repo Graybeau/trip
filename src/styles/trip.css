@@ -1,0 +1,3202 @@
+/* H-P2-17：颜色 / 字体 / 间距 / 动效令牌统一来自 public/assets/design-system/tokens.css（index.html 引入）。
+   这里只保留详情页自己的布局变量：--bb-h / --nav-h / --anchor-gap / --day-strip-h。
+   P2-1：硬编码色值已换成 DS 令牌（--surface / --paper / --paper-2 / --dark-*）；原 --cream(#fffaf1) 并入 --surface。
+   保留的十六进制只有：照片 / 灯箱上的黑白半透明叠层与 #111009 灯箱舞台、费用表内的定制浅色分档、Hero 渐变纸色——它们在 DS 中没有等价令牌。 */
+.trip-page {
+  /* 底部价格栏高度，回到顶部按钮与页脚留白都要避开它 */
+  --bb-h: 64px;
+  /* P0-4 / P2.1：阅读 / 内容宽度统一读 DS 令牌 --container（1200），标题、eyebrow 与卡片共用同一左缘 */
+  /* P1-14：锚点偏移单一来源——吸顶导航高 + 安全留白；
+       scroll-margin-top / scrollToId / 路由 scrollBehavior / 滚动高亮阈值都读这两个变量 */
+  --nav-h: 56px;
+  --anchor-gap: 16px;
+  /* 天数快速跳转条吸顶时占的高度（PC 侧栏不占高度） */
+  --day-strip-h: 56px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+.trip-page, .trip-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* P2.1 base.css 隔离（页面层，:where 只占 0,1,0：压过 DS 元素规则，让位于页面具体规则）
+   标题颜色 / 字族 / 行高 / 字距随容器继承——深色区标题保持浅色字；卡片 / 栏内段落不受 68ch 限制；
+   锚点偏移继续由 --nav-h + --anchor-gap 的页面规则决定；深色区 em 继承容器色。 */
+.trip-page :where(h1,h2,h3,h4,h5,h6) {
+  color: inherit;
+  font-family: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-wrap: wrap;
+}
+.trip-page :where(p) {
+  max-width: none;
+}
+.trip-page :where([id]) {
+  scroll-margin-top: 0;
+}
+/* 图片署名链接保留浏览器默认下划线（base.css 全局 a 去下划线） */
+.trip-page :where(.footer-credits a) {
+  text-decoration: underline;
+}
+.trip-page a, .trip-page button, .trip-page summary {
+  touch-action: manipulation;
+}
+.trip-page a:focus-visible,
+.trip-page button:focus-visible,
+.trip-page summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.trip-page .skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: inherit;
+  border-radius: 0;
+  text-decoration: underline;
+  transform: translateY(-160%);
+}
+.trip-page .skip-link:focus {
+  transform: none;
+}
+.trip-page .wrap {
+  width: min(calc(100% - 48px), var(--container));
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+}
+/* P0-7：main 仅作为跳转/挂载时的程序化焦点目标，不画整页焦点框；交互控件仍保留 :focus-visible */
+.trip-page main:focus, .trip-page main:focus-visible {
+  outline: none;
+}
+.trip-page section {
+  padding: 72px 0;
+}
+.trip-page.missing-trip {
+  min-height: 100svh;
+  padding: 96px 0;
+}
+.trip-page.missing-trip h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px,5vw,42px);
+  margin-bottom: 20px;
+}
+.trip-page .missing-trip-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--accent);
+  font-weight: 600;
+}
+/* .eyebrow 颜色 / 字号 / 字重 / 大写来自 DS；详情页字距更开、下距 18 */
+.trip-page .eyebrow {
+  letter-spacing: .28em;
+  margin-bottom: 18px;
+}
+.trip-page h2 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  margin-bottom: 14px;
+}
+.trip-page h2 .thin {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+/* .lede 颜色 / 字号来自 DS；详情页阅读宽 68ch、行高随页面 */
+.trip-page .lede {
+  max-width: 68ch;
+  line-height: inherit;
+}
+
+/* ---------- HERO ---------- */
+.trip-page .hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 0;
+  background: radial-gradient(120% 90% at 12% 0%, var(--surface) 0%, rgba(255,253,249,0) 55%), linear-gradient(178deg,#f7f1e7 0%, #f2e8d9 58%, #ece0cd 100%);
+}
+.trip-page .hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 140%;
+  background: repeating-radial-gradient(circle at 78% 18%, rgba(173,65,44,.075) 0 1px, transparent 1px 26px);
+  opacity: .85;
+  pointer-events: none;
+}
+/* 底部渐隐收在 --paper（首屏之后直接是每日行程） */
+.trip-page .hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  background: linear-gradient(to top, rgba(250,247,242,.95), rgba(250,247,242,0));
+  pointer-events: none;
+}
+.trip-page .hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 34px 0 84px;
+}
+.trip-page .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 64px;
+  font-size: 13px;
+  letter-spacing: .14em;
+  color: var(--ink-2);
+}
+.trip-page .trip-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.trip-page .topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* 44px 触控区里居中 30px 视觉圆环；(44-30)/2=7px 负边距把圆环左缘对齐到内容边界 */
+.trip-page .back-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.trip-page .back-btn .ring {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid rgba(173,65,44,.5);
+  border-radius: 50%;
+  transition: background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.trip-page .back-btn:hover .ring {
+  background: rgba(173,65,44,.1);
+  border-color: var(--accent);
+}
+.trip-page .back-btn:active .ring {
+  transform: scale(.92);
+}
+/* hero：上下负边距抵消 44px 触控区，不撑高顶栏行高 */
+.trip-page .back-btn--hero {
+  margin: -11px 0 -11px -7px;
+}
+/* 吸顶栏：nav-inner 定高 56px 且垂直居中，只调水平 */
+.trip-page .back-btn--nav {
+  margin: 0 2px 0 -7px;
+}
+.trip-page .hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(30px,7.6vw,68px);
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: .02em;
+  margin-bottom: 26px;
+}
+.trip-page .hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.trip-page .hero .sub {
+  font-size: clamp(16px,2vw,18px);
+  color: var(--ink-2);
+  max-width: 52ch;
+  line-height: 1.85;
+}
+.trip-page .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px 56px;
+  margin-top: 52px;
+}
+.trip-page .hm .k {
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.trip-page .hm .v {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+.trip-page .hm .v small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+
+/* ---------- ROUTE MAP ---------- */
+.trip-page .route-scroll {
+  overflow-x: auto;
+  padding: 8px 0 0;
+  -webkit-overflow-scrolling: touch;
+}
+.trip-page .route-scroll svg {
+  display: block;
+  min-width: 920px;
+  width: 100%;
+  height: auto;
+}
+.trip-page .hint {
+  display: none;
+  text-align: start;
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: .1em;
+  margin-top: 10px;
+}
+
+/* ---------- DAYS（收起预览 / 展开时间线） ---------- */
+.trip-page .itinerary-card {
+  --day-rail: 48px;
+  --day-gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding: clamp(24px,2vw,36px);
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 8px 36px -20px rgba(27,26,23,.2);
+}
+.trip-page .itinerary-heading {
+  margin: 0 0 28px;
+  padding-bottom: 0;
+  border-bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+.trip-page .itinerary-heading h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.trip-page .itinerary-heading__hint {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.trip-page .day {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: calc(var(--nav-h) + var(--day-strip-h) + var(--anchor-gap));
+}
+.trip-page .day + .day {
+  margin-top: 32px;
+  padding-top: 0;
+  border-top: 0;
+}
+.trip-page .day-heading {
+  display: grid;
+  grid-template-columns: var(--day-rail) minmax(0,1fr) auto;
+  align-items: start;
+  column-gap: var(--day-gap);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.trip-page .day-badge {
+  display: grid;
+  place-items: center;
+  margin-top: 5px;
+  min-height: 32px;
+  padding: 2px 4px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.trip-page .day-heading h4 {
+  padding: 5px 0 2px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: color .2s;
+}
+.trip-page .day-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 76px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s,transform .2s;
+}
+.trip-page .day-toggle:hover {
+  background: var(--paper-3);
+}
+.trip-page .day-toggle:active {
+  transform: scale(.97);
+}
+.trip-page .day-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform .25s cubic-bezier(.4,0,.2,1);
+}
+.trip-page .is-expanded .day-toggle svg {
+  transform: rotate(180deg);
+}
+.trip-page .itinerary-highlight {
+  display: grid;
+  grid-template-columns: 112px minmax(0,1fr);
+  gap: 16px;
+  background: var(--paper-2);
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+}
+.trip-page .highlight-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--paper-3);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--jade);
+}
+.trip-page .highlight-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.trip-page .highlight-visual > svg {
+  width: 30px;
+  height: 30px;
+}
+.trip-page .highlight-copy {
+  align-self: center;
+  min-width: 0;
+}
+.trip-page .highlight-copy h5 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.trip-page .highlight-category {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--jade);
+  margin: 6px 0;
+}
+.trip-page .highlight-copy p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+/* 徒步 / 体验的量化数据：两列以上自适应，窄栏里也能读 */
+.trip-page .highlight-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+  gap: 1px;
+  margin-top: 12px;
+  background: var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.trip-page .highlight-stats > div {
+  background: var(--paper);
+  padding: 8px 10px;
+}
+.trip-page .highlight-stats dt {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-4);
+}
+.trip-page .highlight-stats dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+.trip-page .highlight-notes {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  list-style: decimal;
+}
+.trip-page .highlight-notes li {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.trip-page .itinerary-highlight.is-compact {
+  position: relative;
+  display: block;
+  flex: 0 1 220px;
+  width: 220px;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.trip-page .is-compact .highlight-visual {
+  aspect-ratio: 3 / 2;
+  border-radius: 0;
+}
+.trip-page .is-compact .highlight-visual > svg {
+  width: 28px;
+  height: 28px;
+  align-self: start;
+  margin-top: 24px;
+}
+.trip-page .highlight-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 12px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink);
+}
+.trip-page .has-photo .highlight-caption {
+  color: #fff;
+  background: linear-gradient(transparent,rgba(27,26,23,.75));
+}
+.trip-page .highlight-compact-category {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.trip-page .has-photo .highlight-compact-category {
+  color: rgba(255,255,255,.78);
+}
+.trip-page .day-panel {
+  padding-top: 24px;
+}
+.trip-page .day-timeline {
+  list-style: none;
+}
+.trip-page .timeline-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--day-rail) minmax(0,1fr);
+  gap: var(--day-gap);
+  padding-bottom: 28px;
+}
+.trip-page .timeline-event::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--day-rail) / 2 - 1px);
+  top: 26px;
+  bottom: 0;
+  border-left: 2px dashed var(--line);
+}
+.trip-page .timeline-event:last-child {
+  padding-bottom: 0;
+}
+.trip-page .timeline-event:last-child::before {
+  display: none;
+}
+.trip-page .timeline-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  height: 28px;
+  color: var(--ink-3);
+  background: var(--surface);
+}
+.trip-page .timeline-icon svg {
+  width: 23px;
+  height: 23px;
+}
+.trip-page .timeline-title {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.trip-page .timeline-content {
+  min-width: 0;
+}
+.trip-page .timeline-highlights {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.trip-page .timeline-highlights > li {
+  min-width: 0;
+}
+
+/* ---------- 图片素材查看器 ---------- */
+.trip-page .itinerary-highlight.is-clickable {
+  cursor: zoom-in;
+}
+.trip-page .itinerary-highlight.is-clickable .highlight-visual img {
+  transition: transform .45s cubic-bezier(.2,.65,.3,1);
+}
+.trip-page .itinerary-highlight.is-clickable:hover .highlight-visual img {
+  transform: scale(1.04);
+}
+.trip-page .itinerary-highlight.is-clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.trip-page .highlight-gallery {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dark-1);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.trip-page .highlight-gallery::backdrop {
+  background: rgba(15,14,12,.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.trip-page .gallery-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: min(1120px,calc(100vw - 48px));
+  height: min(92vh,900px);
+  margin: 4vh auto;
+  padding: 26px 28px 22px;
+  background: var(--dark-bg);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+.trip-page .gallery-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.trip-page .gallery-eyebrow {
+  font-size: 10px;
+  letter-spacing: .28em;
+  color: var(--accent-2);
+  margin-bottom: 6px;
+}
+.trip-page .gallery-head h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.trip-page .gallery-count {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-left: auto;
+}
+.trip-page .gallery-count strong {
+  font-family: Impact,"Arial Narrow",var(--font-sans);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+}
+.trip-page .gallery-count span {
+  font-size: 12px;
+  color: var(--dark-3);
+}
+.trip-page .gallery-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px 0 0;
+  border: 1px solid rgba(243,236,225,.24);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dark-1);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s,border-color .2s;
+}
+.trip-page .gallery-close:hover {
+  background: rgba(243,236,225,.1);
+  border-color: rgba(243,236,225,.5);
+}
+.trip-page .gallery-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: #111009;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.trip-page .gallery-stage img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.trip-page .gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,236,225,.3);
+  background: rgba(15,14,12,.5);
+  color: var(--dark-1);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s;
+}
+.trip-page .gallery-nav:hover {
+  background: rgba(243,236,225,.16);
+}
+.trip-page .gallery-nav--prev {
+  left: 14px;
+}
+.trip-page .gallery-nav--next {
+  right: 14px;
+}
+.trip-page .gallery-foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.trip-page .gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 2px;
+}
+.trip-page .gallery-thumbs button {
+  flex: none;
+  width: 72px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111009;
+  cursor: pointer;
+  opacity: .6;
+  transition: opacity .2s,border-color .2s;
+}
+.trip-page .gallery-thumbs button.active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.trip-page .gallery-thumbs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.trip-page .gallery-credit {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--dark-3);
+  white-space: nowrap;
+}
+.trip-page .timeline-lines {
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--ink-3);
+  list-style: disc;
+}
+.trip-page .timeline-lines li + li {
+  margin-top: 4px;
+}
+.trip-page .timeline-description {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+.trip-page .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+/* P2.1：胶囊 = DS .chip / .chip--hi；详情页只保留 12px 字号与行高 */
+.trip-page .chip {
+  display: block;
+  padding: 4px 11px;
+  font-size: 12px;
+  line-height: inherit;
+}
+
+/* ---------- ROUTE STORY（竖长图文动线） ---------- */
+.trip-page .route-story {
+  padding: 72px 0 80px;
+  background: linear-gradient(180deg,var(--paper) 0,var(--paper-2) 120px);
+}
+
+/* ---------- COST（卡片 + 分类对照表） ---------- */
+.trip-page .cost-card {
+  margin-top: 32px;
+  padding: 28px 28px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27,26,23,.03), 0 18px 40px -30px rgba(27,26,23,.3);
+}
+.trip-page .cost-sub {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trip-page .cost-table + .cost-sub {
+  margin-top: 28px;
+}
+.trip-page .cost-table {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.trip-page .cost-row {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+}
+.trip-page .cost-row + .cost-row {
+  border-top: 1px solid var(--line);
+}
+.trip-page .cost-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 10px;
+  background: var(--paper-2);
+  border-right: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.trip-page .cost-desc {
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.trip-page .cost-desc p + p {
+  margin-top: 4px;
+}
+
+/* ---------- CARS ---------- */
+.trip-page .cars {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+.trip-page .car {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.trip-page .car:hover, .trip-page .car:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(173,65,44,.4);
+  box-shadow: 0 18px 36px -28px rgba(60,40,20,.5);
+}
+.trip-page .car-media {
+  aspect-ratio: 16/9;
+  background: var(--paper-3);
+  overflow: hidden;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+}
+.trip-page .car-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s cubic-bezier(.2,.65,.3,1);
+}
+.trip-page .car-body {
+  padding: 22px 24px 26px;
+}
+.trip-page .car .cn {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.trip-page .car .en {
+  font-size: 12px;
+  letter-spacing: .16em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ---------- TIPS ---------- */
+.trip-page .tips {
+  background: linear-gradient(180deg,var(--paper) 0,var(--paper-2) 150px);
+}
+.trip-page .tip-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 48px;
+  margin-top: 36px;
+}
+.trip-page .tip {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 40px minmax(0,1fr);
+  gap: 16px;
+  align-items: start;
+}
+.trip-page .tip h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: .02em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+}
+.trip-page .tip h4 i {
+  color: var(--accent);
+  font-style: normal;
+  font-family: var(--font-serif);
+  margin-right: 8px;
+}
+.trip-page .tip p {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.85;
+}
+
+/* ---------- FOOTER ---------- */
+.trip-page footer {
+  background: var(--ink);
+  color: var(--dark-1);
+  padding: 64px 0 calc(48px + var(--bb-h) + env(safe-area-inset-bottom));
+}
+.trip-page footer .big {
+  font-family: var(--font-serif);
+  font-size: clamp(26px,4vw,40px);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.trip-page footer .big em {
+  font-style: normal;
+  color: var(--dark-accent);
+}
+.trip-page footer .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 36px;
+  font-size: 13px;
+  color: var(--dark-2);
+}
+.trip-page footer .meta b {
+  display: block;
+  color: var(--dark-1);
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 4px;
+  font-family: var(--font-serif);
+}
+.trip-page .fine {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(243,236,225,.15);
+  font-size: 12px;
+  color: var(--dark-3);
+  line-height: 1.9;
+  letter-spacing: .02em;
+}
+.trip-page .footer-credits {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--dark-3);
+}
+.trip-page .footer-credits summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  cursor: pointer;
+  color: var(--dark-2);
+  letter-spacing: .04em;
+}
+.trip-page .footer-credits p {
+  margin: 6px 0 10px;
+  line-height: 1.85;
+}
+.trip-page .footer-credits ul {
+  padding-left: 16px;
+  line-height: 1.9;
+}
+.trip-page .footer-credits a {
+  color: #c9c0b2;
+  text-underline-offset: 3px;
+}
+
+/* ---------- NAV ---------- */
+.trip-page .nav-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+}
+/* P2.1：吸顶栏迁到 DS .nav / .nav__inner / .nav__links / .nav__progress（.is-on 出现）；
+   详情页差异：实色纸底不做毛玻璃、常显细线、z 60、更快的位移动效 */
+.trip-page .nav {
+  z-index: 60;
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--line);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.trip-page .nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--nav-h);
+}
+.trip-page .nav-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* H-P2-18：吸顶导航品牌 = BrandMark（地球 + TRIP 字标 + 路线名），样式见 src/styles/brandmark.css */
+.trip-page .nav-brand {
+  min-width: 0;
+}
+.trip-page .nav__links {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+.trip-page .nav__links a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.trip-page .nav__links a {
+  border-bottom: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  text-decoration: none;
+  letter-spacing: .08em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px 0;
+  transition: color .2s;
+}
+/* P1-11：hover 只变色；当前项由一条 2px 陶土色下划线滑动指示 */
+.trip-page .nav__links a:hover {
+  color: var(--accent);
+}
+.trip-page .nav__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  overflow: hidden;
+}
+.trip-page .nav__progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* ---------- BACK TO TOP ---------- */
+.trip-page .backtop {
+  right: 24px;
+  bottom: calc(28px + var(--bb-h) + env(safe-area-inset-bottom));
+  z-index: 50;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: .3s ease;
+  box-shadow: 0 8px 24px rgba(27,26,23,.09);
+  position: fixed;
+  width: 48px;
+  height: 48px;
+}
+.trip-page .backtop.on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* ---------- BOTTOM BAR（滚动后浮出：价格 + 费用入口） ---------- */
+.trip-page .bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: rgba(250,247,242,.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(101%);
+  transition: transform .38s cubic-bezier(.4,0,.2,1);
+}
+.trip-page .bottom-bar.on {
+  transform: translateY(0);
+}
+.trip-page .bottom-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--bb-h);
+}
+.trip-page .bb-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.trip-page .bb-num {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--accent);
+  letter-spacing: .01em;
+}
+.trip-page .bb-num small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-left: 5px;
+  letter-spacing: .06em;
+}
+.trip-page .bb-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trip-page .bb-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  transition: background .2s ease,transform .2s ease;
+}
+.trip-page .bb-cta:hover {
+  background: var(--accent-2);
+}
+.trip-page .bb-cta:active {
+  transform: scale(.97);
+}
+
+/* ---------- ELEVATION ---------- */
+.trip-page .elev-scroll {
+  overflow-x: auto;
+  margin-top: 30px;
+  -webkit-overflow-scrolling: touch;
+}
+.trip-page .elev-scroll svg {
+  display: block;
+  min-width: 860px;
+  width: 100%;
+  height: auto;
+}
+.trip-page .elev-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.trip-page .elev-legend b {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* ---------- FAQ ---------- */
+.trip-page .trip-faq {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+  max-width: 880px;
+}
+.trip-page .trip-faq .a {
+  padding: 0 64px 24px 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.95;
+  max-width: 78ch;
+}
+.trip-page .trip-faq .a b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- REVEAL ---------- */
+.js .trip-page .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .75s ease var(--reveal-delay, 0ms),transform .75s ease var(--reveal-delay, 0ms);
+}
+.js .trip-page .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.trip-page section[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--anchor-gap));
+}
+/* 链接默认继承文字色，避免未设色时出现浏览器默认蓝 */
+.trip-page a {
+  color: inherit;
+}
+.trip-page .days {
+  padding-top: 40px;
+}
+.trip-page #cars {
+  background: linear-gradient(180deg,var(--paper) 0,var(--paper-2) 150px,var(--paper-2) calc(100% - 150px),var(--paper) 100%);
+}
+.trip-page .day-previews {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.trip-page .day-previews-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  padding: 2px 2px 10px;
+}
+.trip-page .day-previews-track > .itinerary-highlight.is-compact {
+  flex: 0 0 auto;
+  width: 220px;
+}
+
+/* =====================================================================
+   P0 视觉修正（Hero / 手帐 / 费用汇总 / 占位图）
+   ===================================================================== */
+
+/* ---------- 通用按钮 ---------- */
+/* P2.1：基础形态（inline-flex / 胶囊 / 透明描边 / 半粗 / 不换行）来自 DS components.css .btn，这里只保留详情页尺寸与动效 */
+.trip-page .btn {
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 26px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.2;
+  transition: background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.trip-page .btn:active {
+  transform: scale(.97);
+}
+/* .btn--primary 实心赭红与 hover 来自 DS；详情页只加投影 */
+.trip-page .btn--primary {
+  color: #fff;
+  box-shadow: 0 10px 24px -14px rgba(173,65,44,.8);
+}
+.trip-page .btn--ghost {
+  background: rgba(255,253,249,.6);
+  border-color: rgba(173,65,44,.4);
+  color: var(--accent);
+}
+.trip-page .btn--ghost:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+/* ---------- P0-1 HERO：左文右图 ---------- */
+.trip-page .topbar-right {
+  font-size: 12px;
+  letter-spacing: .14em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.trip-page .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 40px;
+}
+.trip-page .hero-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 30px;
+}
+.trip-page .hero-price__num {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+}
+.trip-page .hero-price__unit {
+  font-size: 16px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.trip-page .hero-price__meta {
+  font-size: 16px;
+  color: var(--ink-2);
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  margin-left: 4px;
+}
+.trip-page .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.trip-page .hero .hero-meta {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(173,65,44,.16);
+  gap: 24px 44px;
+}
+.trip-page .hero-visual {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background: var(--paper-3);
+  box-shadow: 0 30px 60px -36px rgba(80,40,20,.55);
+}
+.trip-page .hero-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 45%;
+}
+/* 暖色渐变蒙版：顶部轻压暖纸色、底部陶土色收边，让冷色天空融进品牌色 */
+.trip-page .hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(120,48,30,.55) 0%, rgba(173,65,44,.14) 34%, rgba(173,65,44,0) 58%), linear-gradient(160deg, rgba(250,236,215,.28), rgba(250,236,215,0) 50%);
+  mix-blend-mode: normal;
+}
+.trip-page .hero-visual figcaption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+}
+.trip-page .hero-visual figcaption span {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+.trip-page .hero-visual figcaption a {
+  font-size: 11px;
+  color: rgba(255,255,255,.75);
+  text-decoration: none;
+  letter-spacing: .04em;
+}
+.trip-page .hero-visual figcaption a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- P0-2 手帐长图：相册装裱 + 默认收起 ---------- */
+.trip-page .route-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 28px;
+}
+.trip-page .route-story-stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  list-style: none;
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.trip-page .route-story-stops li {
+  display: inline-flex;
+  align-items: center;
+}
+.trip-page .route-story-stops li + li::before {
+  content: "→";
+  margin: 0 8px;
+  color: var(--accent);
+  opacity: .7;
+}
+.trip-page .route-story-raw {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: .04em;
+}
+.trip-page .route-story-raw:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trip-page .route-album {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 18px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(60,40,20,.04), 0 26px 50px -30px rgba(60,40,20,.38);
+}
+/* 胶带 */
+.trip-page .route-album::before, .trip-page .route-album::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 104px;
+  height: 26px;
+  z-index: 4;
+  background: rgba(226,203,163,.72);
+  box-shadow: 0 1px 2px rgba(60,40,20,.08);
+  -webkit-mask: linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent calc(100% - 3px));
+  mask: linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent calc(100% - 3px));
+}
+.trip-page .route-album::before {
+  left: 28px;
+  transform: rotate(-5deg);
+}
+.trip-page .route-album::after {
+  right: 28px;
+  transform: rotate(4deg);
+}
+.trip-page .route-album-progress {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 3;
+  height: 3px;
+  margin: -18px -18px 15px;
+  background: rgba(173,65,44,.12);
+  overflow: hidden;
+}
+.trip-page .route-album-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+.trip-page .route-longform {
+  position: relative;
+  margin: 0;
+  max-height: 150vh;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--paper-2);
+}
+.trip-page .route-longform picture, .trip-page .route-longform img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.trip-page .route-longform::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(220px,30vh);
+  pointer-events: none;
+  background: linear-gradient(to top, var(--surface) 8%, rgba(255,253,249,0));
+}
+.trip-page .route-album.is-expanded .route-longform {
+  max-height: none;
+}
+.trip-page .route-album.is-expanded .route-longform::after {
+  display: none;
+}
+.trip-page .route-album-actions {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 20px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trip-page .route-album:not(.is-expanded) .route-album-actions {
+  margin-top: -30px;
+  position: relative;
+  z-index: 2;
+}
+.trip-page .route-album.is-expanded .route-album-actions {
+  position: sticky;
+  bottom: calc(var(--bb-h) + 12px + env(safe-area-inset-bottom));
+  padding-top: 16px;
+  z-index: 2;
+}
+.trip-page .route-album-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(173,65,44,.45);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -12px rgba(60,40,20,.4);
+  transition: background .2s,border-color .2s;
+}
+.trip-page .route-album-toggle:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* ---------- P0-3 费用：左侧汇总卡 + 包含 / 不含对照 ---------- */
+.trip-page .cost-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 24px;
+  margin-top: 32px;
+  align-items: start;
+}
+.trip-page .cost-layout .cost-card {
+  margin-top: 0;
+}
+.trip-page .cost-summary {
+  padding: 26px 24px 22px;
+  background: var(--surface);
+  border: 1px solid rgba(173,65,44,.28);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(27,26,23,.03), 0 18px 40px -30px rgba(173,65,44,.45);
+}
+.trip-page .cost-summary__k {
+  font-size: 12px;
+  letter-spacing: .24em;
+  color: var(--ink-3);
+}
+.trip-page .cost-summary__price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 18px;
+  color: var(--accent);
+}
+.trip-page .cost-summary__price b {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.trip-page .cost-summary__price span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.trip-page .cost-summary__facts {
+  margin: 0 0 20px;
+  border-top: 1px solid var(--line);
+}
+.trip-page .cost-summary__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.trip-page .cost-summary__facts dt {
+  color: var(--ink-3);
+}
+.trip-page .cost-summary__facts dd {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+.trip-page .cost-summary__status {
+  min-height: 0;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--jade);
+}
+.trip-page .cost-summary__status:empty {
+  margin-top: 0;
+}
+.trip-page .cost-summary__message {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--paper-2);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  -webkit-user-select: all;
+  user-select: all;
+}
+.trip-page .cost-summary__note {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+.trip-page .cost-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.trip-page .cost-sub--in .cost-mark {
+  background: rgba(76,106,91,.14);
+  color: var(--jade);
+}
+.trip-page .cost-sub--ex {
+  color: var(--ink-2);
+}
+.trip-page .cost-sub--ex .cost-mark {
+  background: #ece4d7;
+  color: var(--ink-3);
+}
+.trip-page .cost-table--in .cost-label {
+  background: #eef1ec;
+}
+.trip-page .cost-table--ex {
+  background: #f7f2ea;
+  border-style: dashed;
+}
+.trip-page .cost-table--ex .cost-label {
+  background: #efe8dc;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.trip-page .cost-table--ex .cost-desc {
+  color: var(--ink-3);
+}
+
+/* ---------- P0-5 暖色占位图：说明文字改深色 ---------- */
+.trip-page .is-placeholder .highlight-visual {
+  background: var(--paper-2);
+}
+.trip-page .is-placeholder .highlight-caption {
+  color: var(--ink);
+  background: linear-gradient(rgba(243,233,219,0),rgba(243,233,219,.92));
+}
+.trip-page .is-placeholder .highlight-compact-category {
+  color: var(--accent);
+}
+
+/* =====================================================================
+   P1 体验优化（总览 / 日卡 / 天数跳转 / 导航 / 灯箱 / 用车）
+   ===================================================================== */
+
+/* ---------- P1-8 路线总览：路线图 + 海拔剖面放在逐日行程之前 ---------- */
+.trip-page .overview {
+  padding: 48px 0 24px;
+}
+.trip-page .overview-card {
+  margin-top: 28px;
+  padding: clamp(20px,2.2vw,32px);
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 8px 36px -20px rgba(27,26,23,.2);
+}
+.trip-page .overview-figure {
+  margin: 0;
+}
+.trip-page .overview-figure + .overview-figure {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.trip-page .overview-figure__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.trip-page .overview-figure__cap b {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+.trip-page .overview-scroll {
+  margin-top: 8px;
+  padding-top: 0;
+}
+.trip-page .overview .elev-legend {
+  margin-top: 12px;
+}
+.trip-page .overview-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.trip-page .overview .hint {
+  margin-top: 16px;
+}
+.trip-page .map-hit {
+  cursor: pointer;
+  outline: none;
+}
+.trip-page .map-hit rect {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+  transition: fill .2s,stroke .2s;
+}
+.trip-page .map-hit:hover rect {
+  fill: rgba(173,65,44,.06);
+}
+.trip-page .map-hit:focus {
+  outline: none;
+}
+.trip-page .map-hit:focus-visible rect {
+  fill: rgba(173,65,44,.08);
+  stroke: var(--accent);
+}
+
+/* ---------- P1-9 日卡：整行可点 + 概要 meta + 预览栅格 + 全部展开 ---------- */
+.trip-page .itinerary-toggle-all {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: border-color .2s,color .2s,background .2s;
+}
+.trip-page .itinerary-toggle-all:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.trip-page .day-heading:hover h4 {
+  color: var(--accent);
+}
+.trip-page .day-heading:hover .day-toggle {
+  background: var(--paper-3);
+}
+.trip-page .day-heading__main {
+  min-width: 0;
+}
+.trip-page .day-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  list-style: none;
+  padding: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.trip-page .day-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.trip-page .day-meta__item svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.trip-page .day-meta__item--alt {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.trip-page .day-meta__item--kw {
+  color: var(--accent);
+}
+.trip-page .day-meta__item--kw::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .7;
+}
+
+/* ---------- P1-10 天数快速跳转：PC 左侧吸附竖条 / 移动端顶部横向条 ---------- */
+.trip-page .days-layout {
+  position: relative;
+}
+.trip-page .day-jump__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.trip-page .day-jump__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color .2s,background .2s,border-color .2s;
+}
+.trip-page .day-jump__link b {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  transition: color .2s;
+}
+.trip-page .day-jump__link:hover, .trip-page .day-jump__link:hover b {
+  color: var(--accent);
+}
+.trip-page .day-jump__link.is-active, .trip-page .day-jump__link.is-active b {
+  color: var(--accent);
+}
+
+/* ---------- P1-11 导航：滑动下划线 / PC 价格 + 咨询 / 移动端章节条 ---------- */
+.trip-page .nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .3s cubic-bezier(.4,0,.2,1),width .3s cubic-bezier(.4,0,.2,1),opacity .2s;
+}
+.trip-page .nav-indicator.on {
+  opacity: 1;
+}
+.trip-page .nav-cta {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.trip-page .nav-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-decoration: none;
+  transition: background .2s;
+}
+.trip-page .nav-cta__btn:hover {
+  background: var(--accent-2);
+}
+
+/* ---------- P1-13 灯箱：淡入 + 缩放 / 交叉淡化；用车卡片 ---------- */
+.trip-page .highlight-gallery.is-open {
+  opacity: 1;
+}
+.trip-page .highlight-gallery.is-open::backdrop {
+  opacity: 1;
+}
+.trip-page .highlight-gallery .gallery-panel {
+  transform: scale(.96);
+  transition: transform .22s cubic-bezier(.2,.7,.3,1);
+}
+.trip-page .highlight-gallery.is-open .gallery-panel {
+  transform: none;
+}
+.trip-page .gallery-fade-enter-active, .trip-page .gallery-fade-leave-active {
+  transition: opacity .28s ease;
+}
+.trip-page .gallery-fade-enter-from, .trip-page .gallery-fade-leave-to {
+  opacity: 0;
+}
+.trip-page .cars-shared {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.trip-page .car-media:hover img {
+  transform: scale(1.04);
+}
+.trip-page .car-media:focus-visible {
+  outline-offset: -3px;
+}
+.trip-page .car-media__zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(27,26,23,.55);
+  color: #fff;
+  opacity: .85;
+  transition: opacity .2s;
+}
+.trip-page .car-media:hover .car-media__zoom {
+  opacity: 1;
+}
+.trip-page .car-media__zoom svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.trip-page .car-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.trip-page .car-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 14px;
+  color: var(--ink);
+}
+.trip-page .car-tag span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* =====================================================================
+   P2 打磨：页面背景 / 平滑滚动 / FAQ / 提示 / 页脚 / 回到顶部 / 手帐长图
+   ===================================================================== */
+
+/* ---------- P2-17 页面底色：index.html 的 #3c5052 不再从页脚下方漏出 ---------- */
+html:has(.trip-page:not(.missing-trip)) {
+  background: var(--dark-bg);
+}
+html:has(.missing-trip) {
+  background: var(--paper);
+}
+
+/* ---------- P2-18 平滑滚动只作用于路线页 ---------- */
+.trip-page .trip-end {
+  height: 1px;
+  margin-top: -1px;
+  pointer-events: none;
+}
+
+/* ---------- P2-17 FAQ：收窄 + 高度动画 ---------- */
+.trip-page .faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.trip-page .faq-q {
+  font: inherit;
+}
+.trip-page .faq-q button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 21px 44px 21px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .02em;
+}
+.trip-page .faq-q button:hover {
+  color: var(--accent);
+}
+.trip-page .faq-q button::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform .25s cubic-bezier(.4,0,.2,1);
+}
+.trip-page .faq-q button[aria-expanded="true"]::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+.trip-page .faq-a {
+  overflow: hidden;
+}
+
+/* ---------- P2-17 出行提示：图标 + 重点项 ---------- */
+.trip-page .tip-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.trip-page .tip-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.trip-page .tip-body {
+  min-width: 0;
+}
+.trip-page .tip--key {
+  padding-left: 16px;
+  padding-right: 12px;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg,rgba(245,228,220,.7),rgba(245,228,220,0) 70%);
+}
+.trip-page .tip-flag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(173,65,44,.35);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .08em;
+}
+
+/* ---------- P2-17 页脚操作 ---------- */
+.trip-page .footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.trip-page .btn--light {
+  background: transparent;
+  border-color: rgba(243,236,225,.35);
+  color: var(--dark-1);
+}
+.trip-page .btn--light:hover {
+  background: rgba(243,236,225,.1);
+  border-color: rgba(243,236,225,.6);
+}
+.trip-page .footer-status {
+  min-height: 22px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #c9c0b2;
+}
+.trip-page .footer-share-url {
+  display: block;
+  width: min(100%,480px);
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(243,236,225,.3);
+  background: rgba(243,236,225,.06);
+  color: var(--dark-1);
+  font: inherit;
+  font-size: 13px;
+}
+
+/* ---------- P2-18 回到顶部：SVG 图标 + 阅读进度环 ---------- */
+.trip-page .backtop-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  overflow: visible;
+}
+.trip-page .backtop-ring circle {
+  fill: none;
+}
+.trip-page .backtop-ring__track {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.trip-page .backtop-ring__bar {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.trip-page .backtop-icon {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.trip-page .backtop:hover {
+  background: var(--accent-soft);
+}
+
+/* ---------- P2-19 手帐长图：LQIP + 2x + 全屏查看 ---------- */
+.trip-page .route-longform__media {
+  position: relative;
+}
+.trip-page .route-longform__lqip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: blur(14px);
+  transform: scale(1.04);
+  opacity: 1;
+  transition: opacity .5s ease;
+}
+.trip-page .route-longform__media picture {
+  position: relative;
+  z-index: 1;
+}
+.trip-page .route-longform__media img {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.trip-page .route-longform__media.is-loaded img {
+  opacity: 1;
+}
+.trip-page .route-longform__media.is-loaded .route-longform__lqip {
+  opacity: 0;
+}
+.trip-page .longform-viewer .gallery-head {
+  align-items: center;
+}
+.trip-page .longform-zoom {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(243,236,225,.3);
+  background: transparent;
+  color: var(--dark-1);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s,border-color .2s;
+}
+.trip-page .longform-zoom:hover {
+  background: rgba(243,236,225,.1);
+  border-color: rgba(243,236,225,.55);
+}
+.trip-page .longform-viewer .gallery-close {
+  margin-top: 0;
+}
+.trip-page .longform-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: #111009;
+  border-radius: 12px;
+}
+.trip-page .longform-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.trip-page .longform-stage picture {
+  display: block;
+}
+.trip-page .longform-stage img {
+  display: block;
+  width: min(100%,720px);
+  height: auto;
+  margin: 0 auto;
+  cursor: zoom-in;
+}
+.trip-page .longform-viewer.is-zoomed .longform-stage img {
+  width: max(1440px,200%);
+  max-width: none;
+  cursor: zoom-out;
+}
+
+@page{size:A4;margin:13mm 12mm 14mm;}
+
+@media (min-width: 900px) {
+  /* PC：预览改为 3 列 4:3 栅格（每天景点 ≤3），与标题左缘对齐 */
+  .trip-page .day-previews {
+    overflow: visible;
+    margin-left: calc(var(--day-rail) + var(--day-gap));
+  }
+  .trip-page .day-previews-track {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    width: auto;
+    padding: 2px 0 4px;
+  }
+  .trip-page .day-previews-track > .itinerary-highlight.is-compact {
+    width: auto;
+  }
+  .trip-page .day-previews .is-compact .highlight-visual {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .trip-page .hero-inner {
+    padding-bottom: 96px;
+  }
+  .trip-page .topbar {
+    padding-bottom: 48px;
+  }
+  .trip-page .hero-grid {
+    grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .trip-page .hero h1 {
+    font-size: clamp(40px,4.2vw,56px);
+  }
+  .trip-page .hero-visual {
+    aspect-ratio: 1 / 1.08;
+  }
+  .trip-page .route-story-grid {
+    grid-template-columns: minmax(0,1fr) minmax(0,760px);
+    gap: 56px;
+    align-items: start;
+  }
+  .trip-page .route-story-intro {
+    position: sticky;
+    top: calc(var(--nav-h) + 40px);
+  }
+  .trip-page .cost-layout {
+    grid-template-columns: 340px minmax(0,1fr);
+    gap: 28px;
+  }
+  .trip-page .cost-summary {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .trip-page {
+    --day-strip-h: 0px;
+  }
+  .trip-page .days-layout {
+    display: grid;
+    grid-template-columns: 132px minmax(0,1fr);
+    gap: 28px;
+    align-items: start;
+    margin-top: 32px;
+  }
+  .trip-page .days-layout .itinerary-card {
+    margin-top: 0;
+  }
+  .trip-page .day-jump {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    padding-top: clamp(24px,2vw,36px);
+  }
+  .trip-page .day-jump__list {
+    position: relative;
+    border-left: 1px solid var(--line);
+  }
+  .trip-page .day-jump__link {
+    min-height: 36px;
+    padding: 0 0 0 14px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+  }
+  .trip-page .day-jump__link b {
+    min-width: 26px;
+  }
+  .trip-page .day-jump__link span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .trip-page .day-jump__link.is-active {
+    border-left-color: var(--accent);
+    font-weight: 600;
+  }
+  .trip-page .nav-cta {
+    display: flex;
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 1099px) {
+  /* 窄桌面 / 平板：导航只留 TRIP 字标，路线名让位给章节链接 */
+  .trip-page .nav-brand .brandmark-route {
+    display: none;
+  }
+  .trip-page .day-jump {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 20;
+    margin: 24px 0 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .trip-page .day-jump__list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 0;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-mask: linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 24px),transparent);
+    mask: linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 24px),transparent);
+  }
+  .trip-page .day-jump__list::-webkit-scrollbar {
+    display: none;
+  }
+  .trip-page .day-jump__list li {
+    flex: none;
+  }
+  .trip-page .day-jump__list li:first-child {
+    padding-left: 4px;
+  }
+  .trip-page .day-jump__list li:last-child {
+    padding-right: 24px;
+  }
+  .trip-page .day-jump__link {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12px;
+    gap: 6px;
+  }
+  .trip-page .day-jump__link b {
+    font-size: 14px;
+  }
+  .trip-page .day-jump__link.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .trip-page .day-jump__link.is-active b {
+    color: var(--paper);
+  }
+  .trip-page .days-layout .itinerary-card {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .trip-page .cars {
+    grid-template-columns: 1fr;
+  }
+  .trip-page .tip-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .trip-page .hint {
+    display: block;
+  }
+  .trip-page .nav__links {
+    gap: 16px;
+  }
+  .trip-page .day-previews {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 899px) {
+  .trip-page .day-previews {
+    margin-left: calc(var(--day-rail) + var(--day-gap));
+  }
+}
+
+@media (max-width: 720px) {
+  .trip-page {
+    --nav-h: 52px;
+  }
+  .trip-page .trip-faq .a {
+    padding-right: 12px;
+  }
+  .trip-page .backtop {
+    right: 16px;
+    bottom: calc(18px + var(--bb-h) + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+  }
+  .trip-page .hero-inner {
+    padding-bottom: 64px;
+  }
+  /* 移动端关闭 backdrop-filter：滚动时避免整条导航反复重算高斯模糊 */
+  .trip-page .bottom-bar {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(250,247,242,.97);
+  }
+  .trip-page .nav__inner {
+    gap: 4px;
+  }
+  .trip-page .nav-brand {
+    display: none;
+  }
+  .trip-page .nav__links {
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    padding-right: 16px;
+    -webkit-mask: linear-gradient(90deg,#000 calc(100% - 20px),transparent);
+    mask: linear-gradient(90deg,#000 calc(100% - 20px),transparent);
+  }
+  .trip-page .nav__links::-webkit-scrollbar {
+    display: none;
+  }
+  .trip-page .nav__links a {
+    flex: none;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    letter-spacing: .04em;
+  }
+  .trip-page .nav__links a.active {
+    background: var(--accent-soft);
+  }
+  .trip-page .nav-indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .trip-page .itinerary-card {
+    --day-rail: 36px;
+    --day-gap: 10px;
+    width: 100%;
+    max-width: none;
+    padding: 20px 16px;
+    margin-top: 24px;
+    border-radius: 16px;
+  }
+  .trip-page .itinerary-heading {
+    margin-bottom: 24px;
+  }
+  .trip-page .itinerary-heading h3 {
+    font-size: 18px;
+  }
+  .trip-page .gallery-panel {
+    width: calc(100vw - 24px);
+    height: 88vh;
+    margin: 6vh auto;
+    padding: 18px 16px 16px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+  .trip-page .gallery-head {
+    gap: 12px;
+  }
+  .trip-page .gallery-head h2 {
+    font-size: 18px;
+  }
+  .trip-page .gallery-count strong {
+    font-size: 24px;
+  }
+  .trip-page .gallery-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+  .trip-page .gallery-thumbs button {
+    width: 58px;
+    height: 44px;
+  }
+  .trip-page .gallery-credit {
+    display: none;
+  }
+  .trip-page .itinerary-heading__hint {
+    display: block;
+    margin-top: 8px;
+  }
+  .trip-page .day + .day {
+    margin-top: 32px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .trip-page .day-badge {
+    font-size: 14px;
+    min-height: 28px;
+    margin-top: 6px;
+    border-radius: 6px;
+  }
+  .trip-page .day-heading {
+    column-gap: 8px;
+  }
+  .trip-page .day-heading h4 {
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 5px 0 2px;
+  }
+  .trip-page .day-toggle {
+    min-width: 60px;
+    padding: 0 8px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .trip-page .day-toggle svg {
+    width: 12px;
+    height: 12px;
+  }
+  .trip-page .day-previews {
+    display: block;
+    padding-top: 12px;
+    margin-left: 0;
+  }
+  .trip-page .highlight-caption {
+    font-size: 12px;
+    padding: 18px 8px 8px;
+  }
+  .trip-page .is-compact .highlight-visual > svg {
+    width: 22px;
+    height: 22px;
+    margin-top: 18px;
+  }
+  .trip-page .highlight-compact-category {
+    top: 6px;
+    right: 6px;
+    font-size: 12px;
+  }
+  .trip-page .itinerary-highlight {
+    grid-template-columns: 72px minmax(0,1fr);
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+  }
+  .trip-page .highlight-copy h5 {
+    font-size: 16px;
+  }
+  .trip-page .highlight-copy p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .trip-page .highlight-category {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+  .trip-page .timeline-title {
+    font-size: 16px;
+  }
+  .trip-page .timeline-description, .trip-page .timeline-lines {
+    font-size: 16px;
+  }
+  .trip-page section {
+    padding: 52px 0;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .trip-page .wrap {
+    padding: 0 18px;
+    width: 100%;
+    max-width: none;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .trip-page h2 {
+    font-size: 28px;
+  }
+  .trip-page .hm .v {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .trip-page .cost-row {
+    grid-template-columns: 88px 1fr;
+  }
+  .trip-page .cost-desc {
+    padding: 13px 14px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .trip-page .topbar {
+    padding-bottom: 40px;
+    font-size: 11px;
+    gap: 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  html {
+    overflow-x: clip;
+  }
+  .trip-page {
+    min-width: 0;
+    overflow-x: clip;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .trip-page .hero {
+    min-height: 0;
+  }
+  .trip-page .hero-inner {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+  .trip-page .trip-brand {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  /* 第二行「沿着雪山的背面走一趟」共 10 字且 keep-all 不换行，
+     字号上限取 (内容宽 - 36px 内边距) / 10.2（10 字 + .02em 字距），避免 381~485px 区间右侧被裁 */
+  .trip-page .hero h1 {
+    font-size: min(clamp(31px,9.5vw,44px),calc((100vw - 36px) / 10.2));
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+  .trip-page .hero .sub {
+    max-width: none;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .trip-page img, .trip-page video {
+    max-width: 100%;
+    height: auto;
+  }
+  .trip-page .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .trip-page .hm small {
+    font-size: 11px;
+  }
+  .trip-page .route-scroll, .trip-page .elev-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .trip-page .route-scroll svg {
+    min-width: 760px;
+    width: 760px;
+  }
+  .trip-page .elev-scroll svg {
+    min-width: 680px;
+    width: 680px;
+  }
+  .trip-page .hint {
+    display: block;
+  }
+  .trip-page .chip {
+    font-size: 12px;
+    max-width: 100%;
+  }
+  .trip-page .cost-card {
+    margin-top: 24px;
+    padding: 20px 16px 16px;
+    border-radius: 12px;
+  }
+  .trip-page .cost-sub {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  .trip-page .cost-table + .cost-sub {
+    margin-top: 22px;
+  }
+  .trip-page .cost-label {
+    font-size: 12px;
+    padding: 14px 8px;
+    letter-spacing: .02em;
+  }
+  .trip-page .route-story {
+    padding: 48px 0 56px;
+  }
+  .trip-page .cars {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .trip-page .car {
+    padding: 0;
+  }
+  .trip-page .car-body {
+    padding: 18px 18px 22px;
+  }
+  .trip-page .tip-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 24px;
+  }
+  .trip-page .tip p {
+    font-size: 15px;
+  }
+  .trip-page .trip-faq .a {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .trip-page footer {
+    padding-bottom: calc(40px + var(--bb-h) + env(safe-area-inset-bottom));
+  }
+  .trip-page footer .big {
+    font-size: 28px;
+  }
+  .trip-page .meta {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px 20px;
+  }
+  .trip-page .backtop {
+    right: 14px;
+    bottom: calc(18px + var(--bb-h) + env(safe-area-inset-bottom));
+  }
+  .trip-page .topbar-right {
+    display: none;
+  }
+  .trip-page .hero-price__num {
+    font-size: 28px;
+  }
+  .trip-page .hero-price__unit, .trip-page .hero-price__meta {
+    font-size: 15px;
+  }
+  .trip-page .hero-actions .btn {
+    flex: 1 1 auto;
+    padding: 0 18px;
+  }
+  .trip-page .hero .hero-meta {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+  .trip-page .hero-visual {
+    border-radius: 14px;
+  }
+  .trip-page .route-album {
+    padding: 10px 10px 0;
+  }
+  .trip-page .route-album-progress {
+    margin: -10px -10px 7px;
+  }
+  .trip-page .route-album::before, .trip-page .route-album::after {
+    width: 76px;
+    height: 20px;
+    top: -9px;
+  }
+  .trip-page .day-meta {
+    font-size: 12px;
+    gap: 0 12px;
+  }
+  .trip-page .day-meta__item svg {
+    width: 12px;
+    height: 12px;
+  }
+  .trip-page .itinerary-toggle-all {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .trip-page .faq-q button {
+    padding-right: 36px;
+  }
+  .trip-page .tip {
+    grid-template-columns: 36px minmax(0,1fr);
+    gap: 12px;
+  }
+  .trip-page .tip-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .trip-page .tip-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .trip-page footer .meta {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px 20px;
+  }
+  .trip-page .footer-actions {
+    gap: 10px;
+  }
+  .trip-page .footer-actions .btn {
+    flex: 1 1 auto;
+    padding: 0 18px;
+  }
+  .trip-page .longform-viewer.is-zoomed .longform-stage img {
+    width: 200%;
+  }
+}
+
+/* P0-2 手机双 CTA：≤640 两个按钮各占一整行，等宽、48px 高、文字居中不换行，次按钮不允许省略号截断 */
+@media (max-width: 640px) {
+  .trip-page .hero-actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .trip-page .hero-actions .btn {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+@media (max-width: 380px) {
+  .trip-page .itinerary-card {
+    --day-rail: 32px;
+    --day-gap: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .trip-page .day-heading {
+    column-gap: 6px;
+  }
+  .trip-page .day-toggle {
+    min-width: 56px;
+    padding: 0 6px;
+  }
+  .trip-page .highlight-caption {
+    font-size: 11px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .trip-page .itinerary-highlight:not(.is-compact) {
+    grid-template-columns: 56px minmax(0,1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+  .trip-page .wrap {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .trip-page .hero h1 {
+    font-size: 30px;
+  }
+  .trip-page .hm .v {
+    font-size: 17px;
+  }
+  .trip-page .cost-row {
+    grid-template-columns: 76px 1fr;
+  }
+  .trip-page .cost-label {
+    font-size: 12px;
+    padding: 12px 6px;
+  }
+  .trip-page .cost-desc {
+    padding: 12px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.trip-page) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-page .day-toggle, .trip-page .day-toggle svg {
+    transition: none;
+  }
+  .js .trip-page .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .trip-page .highlight-gallery,
+  .trip-page .highlight-gallery::backdrop,
+  .trip-page .highlight-gallery .gallery-panel,
+  .trip-page .gallery-fade-enter-active,
+  .trip-page .gallery-fade-leave-active,
+  .trip-page .nav-indicator,
+  .trip-page .car,
+  .trip-page .car-media img,
+  .trip-page .map-hit rect {
+    transition: none;
+  }
+  .trip-page .highlight-gallery .gallery-panel {
+    transform: none;
+  }
+  .trip-page .car:hover, .trip-page .car:focus-within {
+    transform: none;
+  }
+  .trip-page *, .trip-page *::before, .trip-page *::after {
+    animation-duration: .01ms!important;
+    animation-iteration-count: 1!important;
+    transition-duration: .01ms!important;
+  }
+  .trip-page .car-media:hover img,
+  .trip-page .itinerary-highlight.is-clickable:hover .highlight-visual img,
+  .trip-page .btn:active,
+  .trip-page .bb-cta:active,
+  .trip-page .day-toggle:active,
+  .trip-page .back-btn:active .ring {
+    transform: none;
+  }
+  .trip-page .route-longform__lqip {
+    transform: none;
+  }
+}
+
+@media print {
+  .trip-page .itinerary-card {
+    padding: 20px;
+    box-shadow: none;
+  }
+  .trip-page .day-previews, .trip-page .day-toggle {
+    display: none!important;
+  }
+  .trip-page .day-panel {
+    display: block!important;
+    height: auto!important;
+    opacity: 1!important;
+    padding-top: 24px;
+  }
+  .trip-page .day-heading {
+    grid-template-columns: var(--day-rail) minmax(0,1fr);
+    cursor: auto;
+  }
+  .trip-page .day {
+    break-inside: auto!important;
+  }
+  .trip-page .timeline-event {
+    break-inside: avoid;
+  }
+  .trip-page, .trip-page * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .trip-page {
+    background: #fff;
+    font-size: 11pt;
+  }
+  .trip-page .hero::before {
+    display: none;
+  }
+  .trip-page section {
+    padding: 20px 0;
+  }
+  .trip-page .hero-inner {
+    padding-bottom: 44px;
+  }
+  .trip-page .cost-card {
+    margin-top: 24px;
+  }
+  .trip-page .cars {
+    margin-top: 24px;
+    grid-template-columns: repeat(3,1fr)!important;
+  }
+  .trip-page .trip-faq {
+    margin-top: 24px;
+  }
+  .trip-page .tip-grid {
+    margin-top: 22px;
+    grid-template-columns: repeat(2,1fr)!important;
+    gap: 0 40px!important;
+  }
+  .trip-page .nav,
+  .trip-page .bottom-bar,
+  .trip-page .backtop,
+  .trip-page .hint,
+  .trip-page .back-btn {
+    display: none!important;
+  }
+  .js .trip-page .reveal {
+    opacity: 1!important;
+    transform: none!important;
+    transition: none!important;
+  }
+  /* 打印宽度约 700px，会命中 900px 断点，这里强制恢复桌面栅格 */
+  .trip-page .cost-row {
+    grid-template-columns: 124px 1fr!important;
+  }
+  /* 滚动容器在打印时必须展开，否则 SVG 被裁切 */
+  .trip-page .elev-scroll {
+    overflow: visible!important;
+  }
+  .trip-page .route-scroll {
+    overflow: visible!important;
+  }
+  .trip-page .route-scroll svg, .trip-page .elev-scroll svg {
+    min-width: 0!important;
+    width: 100%!important;
+  }
+  .trip-page #days h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  /* 分页控制 */
+  .trip-page .day, .trip-page .car, .trip-page .tip, .trip-page .cost-row {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .trip-page #cost, .trip-page #cars, .trip-page #faq, .trip-page #tips {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .trip-page h2, .trip-page .eyebrow {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .trip-page .car:hover {
+    transform: none;
+  }
+  .trip-page .trip-faq .a {
+    display: block;
+  }
+  .trip-page .fine {
+    page-break-before: avoid;
+  }
+  .trip-page .hero-actions,
+  .trip-page .route-album-actions,
+  .trip-page .route-album-progress,
+  .trip-page .route-story-raw,
+  .trip-page .cost-summary .btn,
+  .trip-page .cost-summary__status,
+  .trip-page .cost-summary__message {
+    display: none!important;
+  }
+  .trip-page .route-longform {
+    max-height: none!important;
+  }
+  .trip-page .route-longform::after {
+    display: none!important;
+  }
+  .trip-page .route-story-intro, .trip-page .cost-summary {
+    position: static!important;
+  }
+  .trip-page .hero-grid {
+    grid-template-columns: 1fr!important;
+  }
+  .trip-page .hero-visual {
+    aspect-ratio: 16 / 7!important;
+    box-shadow: none;
+  }
+  .trip-page .cost-layout {
+    grid-template-columns: 1fr!important;
+  }
+  .trip-page .day-jump,
+  .trip-page .itinerary-toggle-all,
+  .trip-page .nav-cta,
+  .trip-page .car-media__zoom {
+    display: none!important;
+  }
+  .trip-page .days-layout {
+    display: block!important;
+  }
+  .trip-page .overview-card {
+    box-shadow: none;
+    padding: 16px;
+  }
+  .trip-page .overview {
+    break-inside: avoid;
+  }
+  .trip-page .car {
+    border-radius: 14px;
+  }
+  .trip-page .faq-a {
+    display: block!important;
+    height: auto!important;
+    opacity: 1!important;
+    overflow: visible!important;
+  }
+  .trip-page .faq-q button {
+    padding-right: 0;
+    pointer-events: none;
+  }
+  .trip-page .faq-q button::after {
+    display: none;
+  }
+  .trip-page .faq-item, .trip-page .tip {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .trip-page .footer-actions,
+  .trip-page .footer-status,
+  .trip-page .footer-share-url,
+  .trip-page .longform-viewer {
+    display: none!important;
+  }
+  .trip-page .tip--key {
+    background: none;
+  }
+  .trip-page .route-longform__lqip {
+    display: none;
+  }
+  .trip-page .route-longform__media img {
+    opacity: 1!important;
+  }
+}

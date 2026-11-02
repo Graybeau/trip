@@ -1,0 +1,2727 @@
+{
+  "info": {
+    "slug": "cangdong-12d",
+    "title": "藏东秘境 · 川藏中线",
+    "subtitle": "拉萨—成都 12 天穿越",
+    "days": 12,
+    "nights": 11,
+    "price": 13880,
+    "start": "拉萨",
+    "end": "成都",
+    "headline": [
+      "从拉萨到成都",
+      "沿着雪山的背面走一趟"
+    ],
+    "intro": "雅鲁藏布的江湾、南迦巴瓦的日落、墨脱的雨林云海、边坝的冰川，再翻过金沙江，从亚青寺一路回到川西。12 天，把藏东与川西最不被走过的那几条路连成一条线。",
+    "meta": [
+      {
+        "k": "起 / 止",
+        "v": "拉萨",
+        "v2": "→ 成都"
+      },
+      {
+        "k": "行程",
+        "v": "12 天",
+        "v2": "11 晚"
+      },
+      {
+        "k": "用车",
+        "v": "3 人",
+        "v2": "1 车"
+      },
+      {
+        "k": "海拔跨度",
+        "v": "1100",
+        "v2": "— 4728 m"
+      }
+    ],
+    "routeIntro": "前 8 天在西藏东部：峡谷、冰川、雨林；后 4 天翻过金沙江进入川西：草原、寺院、藏寨。全程以越野车为主，不走回头路。",
+    "elevationIntro": "从 3650 米的拉萨出发，先下到 1100 米的墨脱，再抬升到 3900 米的边坝——这条线的海拔是有节奏的，不是一路往上爬。",
+    "whyIntro": "不是把景点串起来，而是把几段真正难走、也真正值得的路连起来。",
+    "pull": "这条线上没有打卡点，只有一段接一段的路，",
+    "pullEm": "和路边那些还没被拍烂的地方。",
+    "cover": {
+      "src": "/assets/img/hero-namcha-1440.webp",
+      "srcset": "/assets/img/hero-namcha-720.webp 720w, /assets/img/hero-namcha-1080.webp 1080w, /assets/img/hero-namcha-1440.webp 1440w, /assets/img/hero-namcha-1920.webp 1920w",
+      "alt": "南迦巴瓦峰在云海之上，山脚是雅鲁藏布江畔的藏式村落",
+      "caption": "南迦巴瓦峰 · 西藏林芝",
+      "width": 1440,
+      "height": 810,
+      "author": "钉钉",
+      "source": "https://commons.wikimedia.org/wiki/File:Namcha_Barwa,_Tibet.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "days": [
+    {
+      "id": "d1",
+      "label": "D1",
+      "title": "拉萨 · 集合日",
+      "stops": [
+        "拉萨"
+      ],
+      "suffix": " · 集合日",
+      "stay": "住宿：拉萨西藏大学滨河路亚朵酒店（3650m）",
+      "chips": [
+        {
+          "text": "接机 / 接站"
+        },
+        {
+          "text": "装备核对"
+        }
+      ],
+      "desc": "全天接机接站，入住市区酒店。傍晚开行前会：领队讲清 12 天路书、车辆与座位安排、证件与装备清单。第一天不安排任何行程，只做一件事——让身体适应 3650 米。",
+      "note": {
+        "label": "提示：",
+        "text": "当晚不洗澡、不饮酒、不剧烈运动，早睡。"
+      },
+      "overview": {
+        "segment": "拉萨集合",
+        "stay": "拉萨西藏大学滨河路亚朵酒店",
+        "altitude": "3650 m",
+        "keyword": "接机 · 行前会 · 装备核对"
+      },
+      "highlights": [
+        {
+          "title": "接机 / 接站",
+          "category": "抵达拉萨",
+          "description": "全天接机接站，入住市区酒店。",
+          "kind": "gather"
+        }
+      ],
+      "opening": {
+        "kind": "gather",
+        "title": "集合",
+        "lines": [
+          "集合城市：拉萨",
+          "接机 / 接站，入住市区酒店"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3650 m"
+        ],
+        "highlights": [
+          {
+            "title": "拉萨西藏大学滨河路亚朵酒店",
+            "category": "高档型",
+            "description": "第一晚入住，海拔约 3650 米。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/lhasa-atour.webp",
+              "alt": "拉萨西藏大学滨河路亚朵酒店外观夜景",
+              "width": 960,
+              "height": 639,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "label": "D2",
+      "title": "拉萨 → 雅鲁藏布 → 南迦巴瓦 → 佛掌沙丘 → 索松村",
+      "stops": [
+        "拉萨",
+        "雅鲁藏布",
+        "南迦巴瓦",
+        "佛掌沙丘",
+        "索松村"
+      ],
+      "stay": "住宿：季枫度假酒店(索松村店)",
+      "chips": [
+        {
+          "text": "雅鲁藏布大峡谷"
+        },
+        {
+          "text": "丹娘佛掌沙丘"
+        },
+        {
+          "text": "南迦巴瓦日落",
+          "hi": true
+        }
+      ],
+      "desc": "沿尼洋河谷一路向东，进入雅鲁藏布大峡谷。江对岸的佛掌沙丘，是江水、风沙与雪山同框的奇景，很少有人在正确的光线下拍到它。日落前抵达索松村，推窗就是南迦巴瓦——运气好的话，能看到“日照金山”。",
+      "overview": {
+        "segment": "拉萨 → 雅鲁藏布 → 索松村",
+        "stay": "季枫度假酒店(索松村店)",
+        "altitude": "3050 m",
+        "keyword": "大峡谷 · 佛掌沙丘 · 南迦巴瓦日落"
+      },
+      "highlights": [
+        {
+          "title": "雅鲁藏布大峡谷",
+          "category": "峡谷风光",
+          "description": "沿尼洋河谷向东，进入雅鲁藏布大峡谷。",
+          "kind": "sight"
+        },
+        {
+          "title": "佛掌沙丘",
+          "category": "自然景观",
+          "description": "江水、风沙与雪山同框的奇景。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/foyu-dune.webp",
+            "alt": "佛掌沙丘与雅鲁藏布江、雪山同框",
+            "width": 1080,
+            "height": 719,
+            "author": "PANSHU",
+            "source": "",
+            "license": "已授权使用",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "author": "PANSHU",
+              "source": "",
+              "license": "已授权使用",
+              "licenseUrl": "",
+              "src": "/assets/img/itinerary/foyu-hand.webp",
+              "alt": "佛掌沙丘佛手雕塑与雪山",
+              "width": 719,
+              "height": 1080
+            },
+            {
+              "author": "PANSHU",
+              "source": "",
+              "license": "已授权使用",
+              "licenseUrl": "",
+              "src": "/assets/img/itinerary/foyu-camel.webp",
+              "alt": "佛掌沙丘骆驼与雪山沙丘",
+              "width": 720,
+              "height": 1080
+            },
+            {
+              "src": "/assets/img/itinerary/foyu-dune.webp",
+              "alt": "佛掌沙丘与雅鲁藏布江、雪山同框",
+              "width": 1080,
+              "height": 719,
+              "author": "PANSHU",
+              "source": "",
+              "license": "已授权使用",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "南迦巴瓦峰",
+          "category": "雪山观景",
+          "description": "日落前抵达索松村，等待南迦巴瓦的光影。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/namcha-cover.webp",
+            "alt": "南迦巴瓦日照金山与江面皮划艇",
+            "width": 1920,
+            "height": 1080,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/namcha-cover.webp",
+              "alt": "南迦巴瓦日照金山与江面皮划艇",
+              "width": 1920,
+              "height": 1080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/namcha-barwa.webp",
+              "alt": "南迦巴瓦峰实景",
+              "width": 480,
+              "height": 270,
+              "author": "钉钉",
+              "source": "https://commons.wikimedia.org/wiki/File:Namcha_Barwa,_Tibet.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：拉萨 → 雅鲁藏布 → 南迦巴瓦 → 佛掌沙丘 → 索松村"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3050 m"
+        ],
+        "highlights": [
+          {
+            "title": "季枫度假酒店(索松村店)",
+            "category": "舒适型",
+            "description": "夜宿索松村，海拔约 3050 米。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/jifeng-sosong-1.webp",
+              "alt": "季枫度假酒店(索松村店)外观与环境",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0206f12000resko7v2507_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0206f12000resko7v2507_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/jifeng-sosong-1.webp",
+                "alt": "季枫度假酒店(索松村店)外观与环境",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0206f12000resko7v2507_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0206f12000resko7v2507_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/jifeng-sosong-2.webp",
+                "alt": "季枫度假酒店(索松村店)客房",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0e12000reze21sEBC0_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0e12000reze21sEBC0_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/jifeng-sosong-3.webp",
+                "alt": "季枫度假酒店(索松村店)细节",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3712000rey70ub79B6_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3712000rey70ub79B6_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/jifeng-sosong-4.webp",
+                "alt": "季枫度假酒店(索松村店)设施",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5r12000rezexy0D793_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5r12000rezexy0D793_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3",
+      "label": "D3",
+      "title": "索松村 → 色季拉山 → 鲁朗 → 通麦大桥 → 白普隆沟 → 波密",
+      "stops": [
+        "索松村",
+        "色季拉山",
+        "鲁朗",
+        "通麦大桥",
+        "白普隆沟",
+        "波密"
+      ],
+      "stay": "住宿：全季酒店(林芝米林市政府店)",
+      "chips": [
+        {
+          "text": "色季拉山口 4728m"
+        },
+        {
+          "text": "鲁朗林海"
+        },
+        {
+          "text": "通麦三桥"
+        },
+        {
+          "text": "皮划艇",
+          "hi": true
+        }
+      ],
+      "desc": "翻色季拉山口，回望南迦巴瓦与加拉白垒；下到鲁朗林海，石锅鸡是这一天的标配午餐。通麦三桥并立，是川藏线上最著名的一段历史。下午在帕隆藏布畔的白普隆沟下水划艇，从水面仰看雪山峡谷。",
+      "note": {
+        "label": "含：",
+        "text": "皮划艇体验、户外座椅、救生装备。"
+      },
+      "overview": {
+        "segment": "索松村 → 鲁朗 → 波密",
+        "stay": "全季酒店(林芝米林市政府店)",
+        "altitude": "2750 m",
+        "keyword": "色季拉山口 4728m · 通麦三桥 · 皮划艇"
+      },
+      "highlights": [
+        {
+          "title": "色季拉山",
+          "category": "山口 · 4728m",
+          "description": "海拔 4728 米的色季拉山口，是回望南迦巴瓦与加拉白垒的位置。天气通透时，雪山群会在身后一路铺开。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/sejila-peak.webp",
+            "alt": "色季拉山日照金山峰峦",
+            "width": 1204,
+            "height": 1600,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/sejila-peak.webp",
+              "alt": "色季拉山日照金山峰峦",
+              "width": 1204,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/sejila-portrait.webp",
+              "alt": "色季拉山观景留影与雪峰",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "鲁朗林海",
+          "category": "森林风光",
+          "description": "翻过色季拉山口，下到鲁朗林海。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/lulang-forest.webp",
+            "alt": "鲁朗林海历史实景",
+            "width": 480,
+            "height": 683,
+            "author": "卢传雄",
+            "source": "https://commons.wikimedia.org/wiki/File:%E6%9E%97%E8%8A%9D-%E9%B2%81%E6%9C%97%E6%9E%97%E6%B5%B7_-_panoramio.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "title": "白普隆沟",
+          "category": "峡谷 · 皮划艇",
+          "description": "帕隆藏布畔的一条支沟。下午在这里下水划艇，从水面仰看雪山与峡谷。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/baipulong-raft-1.webp",
+            "alt": "白普隆沟皮划艇与雪山峡谷",
+            "width": 1600,
+            "height": 906,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/baipulong-raft-1.webp",
+              "alt": "白普隆沟皮划艇与雪山峡谷",
+              "width": 1600,
+              "height": 906,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/baipulong-peak.webp",
+              "alt": "白普隆沟雪山峰峦",
+              "width": 1600,
+              "height": 904,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/baipulong-raft-2.webp",
+              "alt": "白普隆沟河面划艇与雪峰",
+              "width": 1600,
+              "height": 905,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：索松村 → 色季拉山 → 鲁朗 → 通麦大桥 → 白普隆沟 → 波密"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：2750 m"
+        ],
+        "highlights": [
+          {
+            "title": "全季酒店(林芝米林市政府店)",
+            "category": "高档型",
+            "description": "夜宿林芝米林，海拔约 2750 米。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/quanji-milin-1.webp",
+              "alt": "全季酒店(林芝米林市政府店)外观",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/quanji-milin-1.webp",
+                "alt": "全季酒店(林芝米林市政府店)外观",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/quanji-milin-2.webp",
+                "alt": "全季酒店(林芝米林市政府店)大堂或公区",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4d12000qse03r30F97_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4d12000qse03r30F97_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/quanji-milin-3.webp",
+                "alt": "全季酒店(林芝米林市政府店)客房",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3612000qsei4c450F6_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3612000qsei4c450F6_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/quanji-milin-4.webp",
+                "alt": "全季酒店(林芝米林市政府店)细节",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc2c12000qsekk7y1837_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2c12000qsekk7y1837_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d4",
+      "label": "D4",
+      "title": "波密 → 嘎隆拉 → 果果塘 → 墨脱",
+      "stops": [
+        "波密",
+        "嘎隆拉",
+        "果果塘",
+        "墨脱"
+      ],
+      "stay": "住宿：林芝墨脱莲花公园亚朵酒店",
+      "chips": [
+        {
+          "text": "嘎隆拉隧道"
+        },
+        {
+          "text": "墨脱公路"
+        },
+        {
+          "text": "果果塘大拐弯"
+        }
+      ],
+      "desc": "穿过嘎隆拉隧道，气候在一小时里彻底翻页：雪山、杜鹃、芭蕉林、水稻田依次出现。果果塘大拐弯是雅鲁藏布在墨脱境内最漂亮的一道弯。墨脱，中国最后一个通公路的县。",
+      "note": {
+        "label": "提示：",
+        "text": "进入墨脱需办理边境通行证，请提前准备。"
+      },
+      "overview": {
+        "segment": "波密 → 墨脱",
+        "stay": "林芝墨脱莲花公园亚朵酒店",
+        "altitude": "1100 m",
+        "keyword": "嘎隆拉隧道 · 果果塘大拐弯"
+      },
+      "highlights": [
+        {
+          "title": "果果塘大拐弯",
+          "category": "峡谷风光",
+          "description": "雅鲁藏布在墨脱境内的一道江湾。",
+          "kind": "sight"
+        },
+        {
+          "title": "墨脱",
+          "category": "雨林山城",
+          "description": "穿过嘎隆拉隧道，进入亚热带山谷。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/medog-town.webp",
+            "alt": "墨脱镇及周围山谷历史实景",
+            "width": 480,
+            "height": 360,
+            "author": "卢传雄",
+            "source": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E8%97%8F%E6%9E%97%E8%8A%9D-%E5%A2%A8%E8%84%B1_-_panoramio.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：波密 → 嘎隆拉 → 果果塘 → 墨脱"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：1100 m"
+        ],
+        "highlights": [
+          {
+            "title": "林芝墨脱莲花公园亚朵酒店",
+            "category": "高档型",
+            "description": "夜宿墨脱，海拔约 1100 米。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/atour-motuo-1.webp",
+              "alt": "林芝墨脱莲花公园亚朵酒店外观",
+              "width": 1137,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc6o12000rzk4qyi4C68_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6o12000rzk4qyi4C68_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/atour-motuo-1.webp",
+                "alt": "林芝墨脱莲花公园亚朵酒店外观",
+                "width": 1137,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc6o12000rzk4qyi4C68_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6o12000rzk4qyi4C68_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/atour-motuo-2.webp",
+                "alt": "林芝墨脱莲花公园亚朵酒店公区",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc6f12000s1ofa2gFDD6_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6f12000s1ofa2gFDD6_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/atour-motuo-3.webp",
+                "alt": "林芝墨脱莲花公园亚朵酒店客房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5e12000s1o3w171A0B_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5e12000s1o3w171A0B_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/atour-motuo-4.webp",
+                "alt": "林芝墨脱莲花公园亚朵酒店细节",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3t12000rzk4gxrB03D_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3t12000rzk4gxrB03D_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d5",
+      "label": "D5",
+      "title": "墨脱云海 → 岗云杉林 → 波密",
+      "stops": [
+        "墨脱云海",
+        "岗云杉林",
+        "波密"
+      ],
+      "stay": "住宿：全季酒店(林芝米林市政府店)",
+      "chips": [
+        {
+          "text": "墨脱晨雾",
+          "hi": true
+        },
+        {
+          "text": "岗云杉林",
+          "hi": true
+        },
+        {
+          "text": "帕隆藏布"
+        }
+      ],
+      "desc": "清晨在墨脱等云海：雅鲁藏布的湿气在谷底积成雾，天一亮就漫过整条山谷，是全程最柔和的一段画面。出山后拐进岗云杉林——波密境内一片原始云杉，树龄多在数百年，林间步道走半小时，安静得只剩水声。夜宿波密，海拔回到 2750 米。",
+      "overview": {
+        "segment": "墨脱 → 岗云杉林 → 波密",
+        "stay": "全季酒店(林芝米林市政府店)",
+        "altitude": "2750 m",
+        "keyword": "墨脱云海 · 岗云杉林"
+      },
+      "highlights": [
+        {
+          "title": "墨脱云海",
+          "category": "清晨风光",
+          "description": "清晨在墨脱等待云海，山谷湿气凝成雾。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/motuo-cover.webp",
+            "alt": "墨脱云海拼图与峡谷",
+            "width": 1200,
+            "height": 1600,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/motuo-cover.webp",
+              "alt": "墨脱云海拼图与峡谷",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/motuo-yunhai-1.webp",
+              "alt": "墨脱云海与山城",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/motuo-yunhai-2.webp",
+              "alt": "墨脱云海环抱村镇",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/motuo-yunhai-3.webp",
+              "alt": "墨脱云海俯瞰山城",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/motuo-yunhai-4.webp",
+              "alt": "墨脱云海山谷晨雾",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "岗云杉林",
+          "category": "森林漫步",
+          "description": "走进原始云杉林，沿林间步道感受水声与静谧。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：墨脱云海 → 岗云杉林 → 波密"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：2750 m"
+        ],
+        "highlights": [
+          {
+            "title": "全季酒店(林芝米林市政府店)",
+            "category": "高档型",
+            "description": "夜宿林芝米林，海拔约 2750 米。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/quanji-milin-1.webp",
+              "alt": "全季酒店(林芝米林市政府店)外观",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/quanji-milin-1.webp",
+                "alt": "全季酒店(林芝米林市政府店)外观",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1912000qsepnevFE36_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/quanji-milin-2.webp",
+                "alt": "全季酒店(林芝米林市政府店)大堂或公区",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4d12000qse03r30F97_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4d12000qse03r30F97_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/quanji-milin-3.webp",
+                "alt": "全季酒店(林芝米林市政府店)客房",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3612000qsei4c450F6_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3612000qsei4c450F6_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/quanji-milin-4.webp",
+                "alt": "全季酒店(林芝米林市政府店)细节",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc2c12000qsekk7y1837_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2c12000qsekk7y1837_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d6",
+      "label": "D6",
+      "title": "波密 → 通麦 → 易贡藏布大峡谷 → 日卡村 → 八盖 → 边坝",
+      "stops": [
+        "波密",
+        "通麦",
+        "易贡藏布大峡谷",
+        "日卡村",
+        "八盖",
+        "边坝"
+      ],
+      "stay": "住宿：瑞康酒店(县政府店)",
+      "chips": [
+        {
+          "text": "通麦三桥"
+        },
+        {
+          "text": "易贡藏布大峡谷",
+          "hi": true
+        },
+        {
+          "text": "日卡村"
+        },
+        {
+          "text": "八盖"
+        }
+      ],
+      "desc": "过通麦后转入易贡藏布峡谷，公路贴着江走，两岸是原始森林和落差极大的支流沟口。经日卡村、八盖乡一路北上，翻山进入边坝。这是全程风景密度最高、也最长的一天。",
+      "note": {
+        "label": "提示：",
+        "text": "峡谷段弯多路窄、行车时间长、中途补给点少，建议早出发。"
+      },
+      "overview": {
+        "segment": "波密 → 易贡藏布 → 边坝",
+        "stay": "瑞康酒店(县政府店)",
+        "altitude": "3900 m",
+        "keyword": "通麦 · 易贡藏布峡谷 · 日卡村 · 八盖"
+      },
+      "highlights": [
+        {
+          "title": "通麦 · 帕隆藏布",
+          "category": "沿途风光",
+          "description": "过通麦，转入易贡藏布峡谷。配图为通麦东部的帕隆藏布江畔森林。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/bomi-tongmai-forest.webp",
+            "alt": "通麦东部帕隆藏布江畔森林",
+            "width": 480,
+            "height": 320,
+            "author": "Zhangzhugang",
+            "source": "https://commons.wikimedia.org/wiki/File:Parlung_Tsangpo_2014.09.20_09-37-03.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "title": "易贡藏布大峡谷",
+          "category": "峡谷穿行",
+          "description": "公路贴江而行，经日卡村、八盖乡一路北上。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/yigong-valley.webp",
+            "alt": "易贡藏布大峡谷与雪山河谷",
+            "width": 1200,
+            "height": 1600,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/yigong-valley.webp",
+              "alt": "易贡藏布大峡谷与雪山河谷",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/yigong-switchbacks.webp",
+              "alt": "易贡藏布大峡谷盘山公路",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/yigong-village.webp",
+              "alt": "易贡藏布大峡谷山间村落",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/yigong-river-road.webp",
+              "alt": "易贡藏布河谷公路与急流",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/yigong-boulder-river.webp",
+              "alt": "易贡藏布峡谷卵石河床",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：波密 → 通麦 → 易贡藏布大峡谷 → 日卡村 → 八盖 → 边坝"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3900 m"
+        ],
+        "highlights": [
+          {
+            "title": "瑞康酒店(县政府店)",
+            "category": "舒适型",
+            "description": "夜宿边坝，海拔约 3900 米。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/ruikang-bianba-1.webp",
+              "alt": "瑞康酒店(县政府店)外观",
+              "width": 1142,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0205e12000sf9udpw2325_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0205e12000sf9udpw2325_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/ruikang-bianba-1.webp",
+                "alt": "瑞康酒店(县政府店)外观",
+                "width": 1142,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0205e12000sf9udpw2325_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0205e12000sf9udpw2325_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/ruikang-bianba-2.webp",
+                "alt": "瑞康酒店(县政府店)客房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc2712000sg4ydjb25B1_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2712000sg4ydjb25B1_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/ruikang-bianba-3.webp",
+                "alt": "瑞康酒店(县政府店)细节",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5x12000sg4xdso7E94_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5x12000sg4xdso7E94_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d7",
+      "label": "D7",
+      "title": "边坝 → 三色湖 → 祥格拉冰川 → 洛隆",
+      "stops": [
+        "边坝",
+        "三色湖",
+        "祥格拉冰川",
+        "洛隆"
+      ],
+      "stay": "住宿：汇胜大酒店(洛隆店)",
+      "chips": [
+        {
+          "text": "三色湖",
+          "hi": true
+        },
+        {
+          "text": "祥格拉冰川",
+          "hi": true
+        }
+      ],
+      "desc": "三色湖的黑湖、白湖、黄湖一字排开，颜色各异却同处一谷。湖背后的祥格拉冰川属念青唐古拉东段，冰舌几乎贴到路边，是这条线上最“近”的一条冰川。",
+      "overview": {
+        "segment": "边坝 → 洛隆",
+        "stay": "汇胜大酒店(洛隆店)",
+        "altitude": "3600 m",
+        "keyword": "三色湖 · 祥格拉冰川"
+      },
+      "highlights": [
+        {
+          "title": "三色湖",
+          "category": "高原湖泊",
+          "description": "黑湖、白湖、黄湖一字排开，颜色各异却同处一谷。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/sanse-blue.webp",
+            "alt": "边坝三色湖蓝湖",
+            "width": 1600,
+            "height": 948,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/sanse-blue.webp",
+              "alt": "边坝三色湖蓝湖",
+              "width": 1600,
+              "height": 948,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/sanse-red.webp",
+              "alt": "边坝三色湖红湖",
+              "width": 1600,
+              "height": 948,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/sanse-green.webp",
+              "alt": "边坝三色湖绿湖",
+              "width": 1600,
+              "height": 948,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "祥格拉冰川",
+          "category": "冰川观景",
+          "description": "湖后的冰川，冰舌几乎贴到路边。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/xianggela-glacier.webp",
+            "alt": "祥格拉冰川雪峰与冰湖",
+            "width": 1200,
+            "height": 1600,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/xianggela-glacier.webp",
+              "alt": "祥格拉冰川雪峰与冰湖",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/xianggela-ice.webp",
+              "alt": "祥格拉冰川湖面浮冰",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/xianggela-pose.webp",
+              "alt": "祥格拉冰川湖畔留影",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：边坝 → 三色湖 → 祥格拉冰川 → 洛隆"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3600 m"
+        ],
+        "highlights": [
+          {
+            "title": "汇胜大酒店(洛隆店)",
+            "category": "舒适型",
+            "description": "夜宿洛隆，海拔约 3600 m。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/huisheng-luolong-1.webp",
+              "alt": "汇胜大酒店(洛隆店)外观",
+              "width": 1280,
+              "height": 783,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0586b12000snwdjk27E86_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0586b12000snwdjk27E86_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/huisheng-luolong-1.webp",
+                "alt": "汇胜大酒店(洛隆店)外观",
+                "width": 1280,
+                "height": 783,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0586b12000snwdjk27E86_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0586b12000snwdjk27E86_W_1280_853_R5_Q70.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d8",
+      "label": "D8",
+      "title": "洛隆 → 察芒公路 → 香堆公路 → 贡觉",
+      "stops": [
+        "洛隆",
+        "察芒公路",
+        "香堆公路",
+        "贡觉"
+      ],
+      "stay": "住宿：贡觉环宇大酒店",
+      "chips": [
+        {
+          "text": "察芒公路"
+        },
+        {
+          "text": "香堆"
+        },
+        {
+          "text": "澜沧江流域"
+        }
+      ],
+      "desc": "进入藏东峡谷地带，公路贴着澜沧江的支流一路向东，村庄、青稞地、寺院散落在河谷台地上。今天是路程较长的一天，也是从“景区”进入“生活”的一天。",
+      "overview": {
+        "segment": "洛隆 → 贡觉",
+        "stay": "贡觉环宇大酒店",
+        "altitude": "3600 m",
+        "keyword": "察芒公路 · 香堆公路"
+      },
+      "highlights": [
+        {
+          "title": "察芒公路",
+          "category": "景观公路",
+          "description": "进入藏东峡谷，沿澜沧江支流一路向东。",
+          "kind": "sight"
+        },
+        {
+          "title": "香堆公路",
+          "category": "河谷风光",
+          "description": "沿途村庄、青稞地与寺院散落在河谷台地上。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：洛隆 → 察芒公路 → 香堆公路 → 贡觉"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3600 m"
+        ],
+        "highlights": [
+          {
+            "title": "贡觉环宇大酒店",
+            "category": "舒适型",
+            "description": "夜宿贡觉，海拔约 3600 m。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/huanyu-gongjue-1.webp",
+              "alt": "贡觉环宇大酒店外观",
+              "width": 1137,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc0412000tsw7bci23FC_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0412000tsw7bci23FC_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/huanyu-gongjue-1.webp",
+                "alt": "贡觉环宇大酒店外观",
+                "width": 1137,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0412000tsw7bci23FC_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0412000tsw7bci23FC_W_1280_853_R5_Q70.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d9",
+      "label": "D9",
+      "title": "贡觉 → 麦当劳线穿越 → 白玉",
+      "stops": [
+        "贡觉",
+        "麦当劳线穿越",
+        "白玉"
+      ],
+      "stay": "住宿：玉宸酒店(白玉店)",
+      "chips": [
+        {
+          "text": "越野穿越段",
+          "hi": true
+        },
+        {
+          "text": "高海拔垭口"
+        },
+        {
+          "text": "金沙江"
+        }
+      ],
+      "desc": "全程最硬核的一段。非铺装山路翻越高海拔垭口，无信号、无补给、无加油站，靠车队的节奏和经验通过。下山即抵金沙江畔的白玉，从西藏进入四川。",
+      "note": {
+        "label": "提示：",
+        "text": "穿越段路况受天气影响较大，领队有权根据实际情况调整顺序或改道。"
+      },
+      "overview": {
+        "segment": "贡觉 → 白玉",
+        "stay": "玉宸酒店(白玉店)",
+        "altitude": "3000 m",
+        "keyword": "麦当劳线穿越 · 金沙江"
+      },
+      "highlights": [
+        {
+          "title": "麦当劳线穿越",
+          "category": "越野体验",
+          "description": "非铺装山路翻越高海拔垭口，依靠车队节奏与经验通过。",
+          "kind": "activity"
+        },
+        {
+          "title": "金沙江",
+          "category": "江畔风光",
+          "description": "下山抵达金沙江畔的白玉，从西藏进入四川。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：贡觉 → 麦当劳线穿越 → 白玉"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3000 m"
+        ],
+        "highlights": [
+          {
+            "title": "玉宸酒店(白玉店)",
+            "category": "高档型",
+            "description": "夜宿白玉，海拔约 3000 m。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/yuchen-baiyu-1.webp",
+              "alt": "玉宸酒店(白玉店)外观",
+              "width": 1280,
+              "height": 778,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0200z12000thga1ew68B9_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0200z12000thga1ew68B9_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/yuchen-baiyu-1.webp",
+                "alt": "玉宸酒店(白玉店)外观",
+                "width": 1280,
+                "height": 778,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0200z12000thga1ew68B9_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0200z12000thga1ew68B9_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/yuchen-baiyu-2.webp",
+                "alt": "玉宸酒店(白玉店)客房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3g12000tkyih7d629A_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3g12000tkyih7d629A_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/yuchen-baiyu-3.webp",
+                "alt": "玉宸酒店(白玉店)公区",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc2112000tkyizmq34F7_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2112000tkyizmq34F7_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/yuchen-baiyu-4.webp",
+                "alt": "玉宸酒店(白玉店)细节",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1d12000tkyi9y568BF_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1d12000tkyi9y568BF_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d10",
+      "label": "D10",
+      "title": "白玉 → 亚青寺 → 甘白路 → 甘孜",
+      "stops": [
+        "白玉",
+        "亚青寺",
+        "甘白路",
+        "甘孜"
+      ],
+      "stay": "住宿：汉庭酒店(甘孜县317国道店)",
+      "chips": [
+        {
+          "text": "亚青寺 · 觉姆岛",
+          "hi": true
+        },
+        {
+          "text": "昌台草原"
+        },
+        {
+          "text": "甘白路"
+        }
+      ],
+      "desc": "亚青寺建在昌台草原的河湾上，数千间红色小屋围成“觉姆岛”，清晨与黄昏的光线最好。午后沿甘白路南下，草甸、牦牛、雪山一路铺开，开到甘孜。",
+      "note": {
+        "label": "提示：",
+        "text": "寺内拍摄请遵守当地规定，不拍佛像、不打扰修行者。"
+      },
+      "overview": {
+        "segment": "白玉 → 甘孜",
+        "stay": "汉庭酒店(甘孜县317国道店)",
+        "altitude": "3390 m",
+        "keyword": "亚青寺 · 甘白路"
+      },
+      "highlights": [
+        {
+          "title": "亚青寺 · 觉姆岛",
+          "category": "人文风光",
+          "description": "草原河湾中数千间红色小屋围成觉姆岛。",
+          "kind": "sight"
+        },
+        {
+          "title": "昌台草原",
+          "category": "草原风光",
+          "description": "沿甘白路南下，草甸、牦牛与雪山一路铺开。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：白玉 → 亚青寺 → 甘白路 → 甘孜"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3390 m"
+        ],
+        "highlights": [
+          {
+            "title": "汉庭酒店(甘孜县317国道店)",
+            "category": "舒适型",
+            "description": "夜宿甘孜，海拔约 3390 m。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/hanting-ganzi-1.webp",
+              "alt": "汉庭酒店(甘孜县317国道店)外观",
+              "width": 600,
+              "height": 400,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc4i12000exrkxs5E2D9_R_600_400_R5.webp",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4i12000exrkxs5E2D9_R_600_400_R5.webp"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/hanting-ganzi-1.webp",
+                "alt": "汉庭酒店(甘孜县317国道店)外观",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4i12000exrkxs5E2D9_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4i12000exrkxs5E2D9_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/hanting-ganzi-2.webp",
+                "alt": "汉庭酒店(甘孜县317国道店)客房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5m12000exa49bx1DB1_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5m12000exa49bx1DB1_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/hanting-ganzi-3.webp",
+                "alt": "汉庭酒店(甘孜县317国道店)细节",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5i12000exa41a35FC4_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5i12000exa41a35FC4_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d11",
+      "label": "D11",
+      "title": "甘孜 → 丹道秘境 → 丹巴",
+      "stops": [
+        "甘孜",
+        "丹道秘境",
+        "丹巴"
+      ],
+      "stay": "住宿：汉庭酒店(甘孜丹巴县店)",
+      "chips": [
+        {
+          "text": "丹道秘境",
+          "hi": true
+        },
+        {
+          "text": "雅拉雪山方向"
+        },
+        {
+          "text": "甲居藏寨"
+        }
+      ],
+      "desc": "丹道一线是川西被严重低估的一条景观道：峡谷、原始森林、藏寨层层展开，车少景密。傍晚抵达丹巴，甲居藏寨的碉楼在暮色里一栋一栋立着。",
+      "overview": {
+        "segment": "甘孜 → 丹巴",
+        "stay": "汉庭酒店(甘孜丹巴县店)",
+        "altitude": "1800 m",
+        "keyword": "丹道秘境 · 甲居藏寨"
+      },
+      "highlights": [
+        {
+          "title": "丹道秘境",
+          "category": "景观公路",
+          "description": "峡谷、原始森林、藏寨层层展开。",
+          "kind": "sight"
+        },
+        {
+          "title": "甲居藏寨",
+          "category": "藏寨风光",
+          "description": "傍晚抵达丹巴，看碉楼在暮色里一栋栋立起。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/danba-jiaju.webp",
+            "alt": "丹巴甲居藏寨历史实景",
+            "width": 480,
+            "height": 360,
+            "author": "Nyx Ning",
+            "source": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E8%97%8F%E5%AF%A8_-_panoramio.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：甘孜 → 丹道秘境 → 丹巴"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：1800 m"
+        ],
+        "highlights": [
+          {
+            "title": "汉庭酒店(甘孜丹巴县店)",
+            "category": "舒适型",
+            "description": "夜宿丹巴，海拔约 1800 米。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/hanting-danba-1.webp",
+              "alt": "汉庭酒店(甘孜丹巴县店)外观",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc3k12000ec5ti3b3FF6_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3k12000ec5ti3b3FF6_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/hanting-danba-1.webp",
+                "alt": "汉庭酒店(甘孜丹巴县店)外观",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3k12000ec5ti3b3FF6_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3k12000ec5ti3b3FF6_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "/assets/img/stay/hanting-danba-2.webp",
+                "alt": "汉庭酒店(甘孜丹巴县店)客房",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5j12000ecsfty49EB4_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5j12000ecsfty49EB4_W_1280_853_R5_Q70.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d12",
+      "label": "D12",
+      "title": "丹巴 → 小金 → 结斯沟 → 理小路 → 理县 → 成都",
+      "stops": [
+        "丹巴",
+        "小金",
+        "结斯沟",
+        "理小路",
+        "理县",
+        "成都"
+      ],
+      "stay": "当日无住宿",
+      "chips": [
+        {
+          "text": "小金川"
+        },
+        {
+          "text": "理小路"
+        },
+        {
+          "text": "散团"
+        }
+      ],
+      "desc": "最后一天沿小金川北上，走理小路（小金→理县方向）翻山到理县，再上高速回成都。约傍晚抵达成都，行程结束。",
+      "overview": {
+        "segment": "丹巴 → 小金 → 结斯沟 → 理小路 → 理县 → 成都",
+        "stay": "无",
+        "altitude": "500 m",
+        "keyword": "理小路 · 散团"
+      },
+      "highlights": [
+        {
+          "title": "理小路",
+          "category": "返程风光",
+          "description": "沿小金川北上，翻山到理县。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/lixiaolu-valley.webp",
+            "alt": "理小路秋色河谷与雪山",
+            "width": 1199,
+            "height": 1600,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/lixiaolu-valley.webp",
+              "alt": "理小路秋色河谷与雪山",
+              "width": 1199,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/lixiaolu-stream.webp",
+              "alt": "理小路溪流与秋林",
+              "width": 1200,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/lixiaolu-horse.webp",
+              "alt": "理小路河谷与河边马匹",
+              "width": 1201,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "结斯沟",
+          "category": "自然景观",
+          "description": "秋日金黄落叶松与雪山、湖面倒影同框，是返程前难得的高原秋色。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/jiesigou-lake.webp",
+            "alt": "结斯沟秋色湖景与雪山",
+            "width": 1600,
+            "height": 1067,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/jiesigou-lake.webp",
+              "alt": "结斯沟秋色湖景与雪山",
+              "width": 1600,
+              "height": 1067,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/jiesigou-mountain.webp",
+              "alt": "结斯沟秋林与雪峰",
+              "width": 1067,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/jiesigou-shore.webp",
+              "alt": "结斯沟湖畔秋色",
+              "width": 1067,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/jiesigou-path.webp",
+              "alt": "结斯沟秋林山径",
+              "width": 1067,
+              "height": 1600,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "成都散团",
+          "category": "行程结束",
+          "description": "约傍晚抵达成都，结束 12 天的穿越。",
+          "kind": "finish"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：丹巴 → 小金 → 理小路 → 理县 → 成都"
+        ]
+      },
+      "ending": {
+        "kind": "finish",
+        "title": "散团",
+        "lines": [
+          "约傍晚抵达成都，行程结束。"
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "交通",
+      "lines": [
+        "全程车辆使用（3 人 1 车）",
+        "过路费、停车费"
+      ]
+    },
+    {
+      "label": "住宿",
+      "lines": [
+        "11 晚品质住宿"
+      ]
+    },
+    {
+      "label": "餐食",
+      "lines": [
+        "随车零食与饮用水"
+      ]
+    },
+    {
+      "label": "门票",
+      "lines": [
+        "行程内门票",
+        "景区卫生费"
+      ]
+    },
+    {
+      "label": "司导服务",
+      "lines": [
+        "专业领队全程服务",
+        "当地向导费"
+      ]
+    },
+    {
+      "label": "保险",
+      "lines": [
+        "旅游意外保险"
+      ]
+    },
+    {
+      "label": "装备体验",
+      "lines": [
+        "皮划艇体验",
+        "户外座椅",
+        "随车医用氧气",
+        "单反 + 无人机跟拍"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "餐饮",
+      "lines": [
+        "沿途餐饮丰俭由人，领队会推荐当地餐馆，费用自理或同行 AA。"
+      ]
+    },
+    {
+      "label": "个人消费",
+      "lines": [
+        "除上述包含项目外的其他个人消费。"
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "路虎揽胜运动版",
+      "en": "Range Rover Sport",
+      "rows": [
+        [
+          "定位",
+          "公路 + 轻度越野"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "舒适优先"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/rangerover-sport.webp",
+        "alt": "路虎揽胜运动版",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    },
+    {
+      "cn": "路虎揽胜行政版",
+      "en": "Range Rover Vogue",
+      "rows": [
+        [
+          "定位",
+          "长途豪华"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "后排体验"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/rangerover-vogue.webp",
+        "alt": "路虎揽胜行政版",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    },
+    {
+      "cn": "路虎发现 4",
+      "en": "Discovery 4",
+      "rows": [
+        [
+          "定位",
+          "硬派穿越"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "复杂路况"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/discovery-4.webp",
+        "alt": "路虎发现 4",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "高原反应该怎么准备？",
+      "a": "行程从 3650 米的拉萨开始，逐日抬升、有升有降，中间还插了一天 1100 米的墨脱，对适应其实更友好。随车配备医用氧气，领队每天关注队员状态。建议出发前一周作息规律、避免感冒，抵达当天<b>不洗澡、不饮酒、不剧烈运动</b>。有严重心肺疾病、未控制的高血压者不建议参加。"
+    },
+    {
+      "q": "边防证一定要办吗？怎么办？",
+      "a": "墨脱属边境地区，<b>必须持边境通行证</b>才能进入。可在户籍所在地公安出入境部门办理（通常当场可取），也可到拉萨代办，需预留 1—2 个工作日。身份证原件请全程随身携带，沿途检查站较多。"
+    },
+    {
+      "q": "天气不好会取消行程吗？",
+      "a": "不会取消，但可能调整顺序或改道。墨脱公路与 D9 穿越段受降雨影响最大，领队以安全为第一判断标准，必要时绕行或调整住宿点。这类调整属于行程的一部分，也是越野线路的常态。"
+    },
+    {
+      "q": "住宿是什么标准？单房差怎么算？",
+      "a": "全程 11 晚品质住宿：拉萨、波密为当地舒适型酒店，索松村、墨脱、边坝等地为精选客栈（当地条件所限，请以实景为准）。默认<b>双人标间</b>，如需单住需补单房差，具体金额按出发日期核算。D12 成都住宿不含，可代订。"
+    },
+    {
+      "q": "可以带无人机吗？",
+      "a": "可以，但边境地区、寺院、检查站及部分景区禁飞，需遵守当地规定并听从领队安排。行程已含<b>单反 + 无人机跟拍</b>，个人设备使用前请先确认当天是否允许起飞。"
+    }
+  ],
+  "tips": [
+    {
+      "title": "边防证",
+      "text": "进入墨脱需办理边境通行证。建议出发前在户籍所在地办理，或在拉萨代办（需预留 1—2 个工作日）。"
+    },
+    {
+      "title": "高原适应",
+      "text": "行程从 3650 米开始，逐日抬升、有升有降。随车配备医用氧气，领队全程关注队员状态；如有心肺疾病请提前告知。"
+    },
+    {
+      "title": "装备建议",
+      "text": "保暖外套、冲锋衣、徒步鞋、墨镜与高倍防晒、泳衣（皮划艇用）、保温杯。行李以软包为主，便于装车。"
+    },
+    {
+      "title": "路况与调整",
+      "text": "墨脱公路与 D9 穿越段受天气影响较大，领队有权根据实时路况调整顺序或改道，安全优先。"
+    },
+    {
+      "title": "最佳窗口",
+      "text": "4—6 月、9—11 月为最佳季节：雨季结束、雪线清晰、垭口通行率高。"
+    },
+    {
+      "title": "信号与补给",
+      "text": "墨脱、边坝及穿越段信号较弱，建议提前下载离线地图；沿途现金少量备用。"
+    }
+  ],
+  "footer": {
+    "headline": "12 天，把藏东和川西连成一条没有人挤人的线。",
+    "meta": [
+      {
+        "k": "行程天数",
+        "v": "12 天 11 晚"
+      },
+      {
+        "k": "起止城市",
+        "v": "拉萨 → 成都"
+      },
+      {
+        "k": "成行方式",
+        "v": "3 人 1 车"
+      },
+      {
+        "k": "报价",
+        "v": "13880 元 / 人"
+      }
+    ],
+    "fine": "本行程为越野穿越线路，部分路段为非铺装路面，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。报价含项与不含项以本页“费用说明”为准；住宿为双人标间，单房差另计。"
+  },
+  "whyCards": [
+    {
+      "num": "01",
+      "title": "索松村的日落",
+      "desc": "正对南迦巴瓦主峰。7782 米的雪墙在最后一缕光里变成金色，只有住在村里才等得到。"
+    },
+    {
+      "num": "02",
+      "title": "一天下到雨林",
+      "desc": "穿过嘎隆拉隧道，海拔从 3700 米直落 1100 米，从寒带荒漠开进亚热带。"
+    },
+    {
+      "num": "03",
+      "title": "岗云杉林",
+      "desc": "波密城外的一片原始云杉，树龄多在数百年，走进去只剩水声和自己的脚步声。"
+    },
+    {
+      "num": "04",
+      "title": "三色湖与冰川",
+      "desc": "边坝的黑、白、黄三湖一字排开，湖后就是祥格拉冰川，游客极少。"
+    },
+    {
+      "num": "05",
+      "title": "麦当劳线",
+      "desc": "贡觉到白玉的非铺装穿越段，无信号、无补给，全程最硬核的一天。"
+    },
+    {
+      "num": "06",
+      "title": "亚青寺的河湾",
+      "desc": "昌台草原上，数千间红色小屋围成觉姆岛，是川西最震撼的一幕。"
+    }
+  ],
+  "images": [
+    {
+      "src": "/assets/img/itinerary/namcha-barwa.webp",
+      "alt": "南迦巴瓦峰实景",
+      "width": 480,
+      "height": 270,
+      "author": "钉钉",
+      "source": "https://commons.wikimedia.org/wiki/File:Namcha_Barwa,_Tibet.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "src": "/assets/img/itinerary/lulang-forest.webp",
+      "alt": "鲁朗林海历史实景",
+      "width": 480,
+      "height": 683,
+      "author": "卢传雄",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%9E%97%E8%8A%9D-%E9%B2%81%E6%9C%97%E6%9E%97%E6%B5%B7_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "src": "/assets/img/itinerary/medog-town.webp",
+      "alt": "墨脱镇及周围山谷历史实景",
+      "width": 480,
+      "height": 360,
+      "author": "卢传雄",
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E8%97%8F%E6%9E%97%E8%8A%9D-%E5%A2%A8%E8%84%B1_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "src": "/assets/img/itinerary/bomi-tongmai-forest.webp",
+      "alt": "通麦东部帕隆藏布江畔森林",
+      "width": 480,
+      "height": 320,
+      "author": "Zhangzhugang",
+      "source": "https://commons.wikimedia.org/wiki/File:Parlung_Tsangpo_2014.09.20_09-37-03.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "src": "/assets/img/itinerary/danba-jiaju.webp",
+      "alt": "丹巴甲居藏寨历史实景",
+      "width": 480,
+      "height": 360,
+      "author": "Nyx Ning",
+      "source": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E8%97%8F%E5%AF%A8_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "src": "/assets/img/stay/lhasa-atour.webp",
+      "alt": "拉萨西藏大学滨河路亚朵酒店外观夜景",
+      "width": 960,
+      "height": 639,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "/assets/img/itinerary/foyu-dune.webp",
+      "alt": "佛掌沙丘与雅鲁藏布江、雪山同框",
+      "width": 1080,
+      "height": 719,
+      "author": "PANSHU",
+      "source": "",
+      "license": "已授权使用",
+      "licenseUrl": ""
+    },
+    {
+      "author": "PANSHU",
+      "source": "",
+      "license": "已授权使用",
+      "licenseUrl": "",
+      "src": "/assets/img/itinerary/foyu-hand.webp",
+      "alt": "佛掌沙丘佛手雕塑与雪山",
+      "width": 719,
+      "height": 1080
+    },
+    {
+      "author": "PANSHU",
+      "source": "",
+      "license": "已授权使用",
+      "licenseUrl": "",
+      "src": "/assets/img/itinerary/foyu-camel.webp",
+      "alt": "佛掌沙丘骆驼与雪山沙丘",
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "src": "/assets/img/itinerary/baipulong-raft-1.webp",
+      "alt": "白普隆沟皮划艇与雪山峡谷",
+      "width": 1600,
+      "height": 906,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/baipulong-peak.webp",
+      "alt": "白普隆沟雪山峰峦",
+      "width": 1600,
+      "height": 904,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/baipulong-raft-2.webp",
+      "alt": "白普隆沟河面划艇与雪峰",
+      "width": 1600,
+      "height": 905,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/sejila-peak.webp",
+      "alt": "色季拉山日照金山峰峦",
+      "width": 1204,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/sejila-portrait.webp",
+      "alt": "色季拉山观景留影与雪峰",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yigong-valley.webp",
+      "alt": "易贡藏布大峡谷与雪山河谷",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yigong-switchbacks.webp",
+      "alt": "易贡藏布大峡谷盘山公路",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yigong-village.webp",
+      "alt": "易贡藏布大峡谷山间村落",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yigong-river-road.webp",
+      "alt": "易贡藏布河谷公路与急流",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yigong-boulder-river.webp",
+      "alt": "易贡藏布峡谷卵石河床",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/sanse-blue.webp",
+      "alt": "边坝三色湖蓝湖",
+      "width": 1600,
+      "height": 948,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/sanse-red.webp",
+      "alt": "边坝三色湖红湖",
+      "width": 1600,
+      "height": 948,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/sanse-green.webp",
+      "alt": "边坝三色湖绿湖",
+      "width": 1600,
+      "height": 948,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/xianggela-glacier.webp",
+      "alt": "祥格拉冰川雪峰与冰湖",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/xianggela-ice.webp",
+      "alt": "祥格拉冰川湖面浮冰",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/xianggela-pose.webp",
+      "alt": "祥格拉冰川湖畔留影",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/jiesigou-lake.webp",
+      "alt": "结斯沟秋色湖景与雪山",
+      "width": 1600,
+      "height": 1067,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/jiesigou-mountain.webp",
+      "alt": "结斯沟秋林与雪峰",
+      "width": 1067,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/jiesigou-shore.webp",
+      "alt": "结斯沟湖畔秋色",
+      "width": 1067,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/jiesigou-path.webp",
+      "alt": "结斯沟秋林山径",
+      "width": 1067,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/lixiaolu-valley.webp",
+      "alt": "理小路秋色河谷与雪山",
+      "width": 1199,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/lixiaolu-stream.webp",
+      "alt": "理小路溪流与秋林",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/lixiaolu-horse.webp",
+      "alt": "理小路河谷与河边马匹",
+      "width": 1201,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/motuo-cover.webp",
+      "alt": "墨脱云海拼图与峡谷",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/motuo-yunhai-1.webp",
+      "alt": "墨脱云海与山城",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/motuo-yunhai-2.webp",
+      "alt": "墨脱云海环抱村镇",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/motuo-yunhai-3.webp",
+      "alt": "墨脱云海俯瞰山城",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/motuo-yunhai-4.webp",
+      "alt": "墨脱云海山谷晨雾",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/namcha-cover.webp",
+      "alt": "南迦巴瓦日照金山与江面皮划艇",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    }
+  ],
+  "presentation": {
+    "heroBrand": "藏东秘境 · 川藏中线",
+    "navBrand": [
+      "藏东秘境",
+      "川藏中线"
+    ],
+    "heroLine": {
+      "before": "沿着",
+      "emphasis": "雪山的背面",
+      "after": "走一趟"
+    },
+    "routeTitle": "一条线，两个世界",
+    "whyTitle": {
+      "before": "这条线的六个",
+      "emphasis": "非常规",
+      "after": "时刻"
+    },
+    "vehicleSubtitle": "路虎车队",
+    "vehicleIntro": "全程硬派越野车，3 人 1 车，保证后排每人一个独立座位与足够行李空间。车型按车队排期分配。",
+    "costNote": "报价按 3 人 1 车核算；如需 2 人 1 车或单独包车，另行核算。",
+    "costBasis": "3 人 1 车",
+    "footerLine": {
+      "before": "12 天，",
+      "emphasis": "把藏东和川西",
+      "after": "连成一条没有人挤人的线。"
+    }
+  },
+  "routeDiagram": {
+    "nodes": [
+      {
+        "day": "D1",
+        "name": "拉萨",
+        "sub": "集合",
+        "x": 55,
+        "y": 200,
+        "variant": "start",
+        "region": "tibet"
+      },
+      {
+        "day": "D2",
+        "name": "索松村",
+        "sub": "南迦巴瓦",
+        "x": 136,
+        "y": 214,
+        "variant": "normal",
+        "region": "tibet"
+      },
+      {
+        "day": "D3",
+        "name": "波密",
+        "sub": "鲁朗 · 划艇",
+        "x": 217,
+        "y": 196,
+        "variant": "normal",
+        "region": "tibet"
+      },
+      {
+        "day": "D4",
+        "name": "墨脱",
+        "sub": "雨林 · 云海",
+        "x": 298,
+        "y": 212,
+        "variant": "solid",
+        "region": "tibet"
+      },
+      {
+        "day": "D5",
+        "name": "波密",
+        "sub": "岗云杉林",
+        "x": 379,
+        "y": 190,
+        "variant": "normal",
+        "region": "tibet"
+      },
+      {
+        "day": "D6",
+        "name": "边坝",
+        "sub": "易贡藏布",
+        "x": 460,
+        "y": 206,
+        "variant": "normal",
+        "region": "tibet"
+      },
+      {
+        "day": "D7",
+        "name": "洛隆",
+        "sub": "三色湖",
+        "x": 541,
+        "y": 192,
+        "variant": "normal",
+        "region": "tibet"
+      },
+      {
+        "day": "D8",
+        "name": "贡觉",
+        "sub": "察芒公路",
+        "x": 622,
+        "y": 176,
+        "variant": "normal",
+        "region": "tibet"
+      },
+      {
+        "day": "D9",
+        "name": "白玉",
+        "sub": "麦当劳线",
+        "x": 703,
+        "y": 160,
+        "variant": "solid",
+        "region": "sichuan"
+      },
+      {
+        "day": "D10",
+        "name": "甘孜",
+        "sub": "亚青寺",
+        "x": 784,
+        "y": 178,
+        "variant": "normal",
+        "region": "sichuan"
+      },
+      {
+        "day": "D11",
+        "name": "丹巴",
+        "sub": "丹道秘境",
+        "x": 865,
+        "y": 196,
+        "variant": "normal",
+        "region": "sichuan"
+      },
+      {
+        "day": "D12",
+        "name": "成都",
+        "sub": "散团",
+        "x": 946,
+        "y": 210,
+        "variant": "end",
+        "region": "sichuan"
+      }
+    ],
+    "path": "M55,200 C95,200 96,214 136,214 C176,214 177,196 217,196 C257,196 258,212 298,212 C338,212 339,190 379,190 C419,190 420,206 460,206 C500,206 501,192 541,192 C581,192 582,176 622,176 C662,176 663,160 703,160 C743,160 744,178 784,178 C824,178 825,196 865,196 C905,196 906,210 946,210",
+    "regions": [
+      {
+        "id": "tibet",
+        "label": "藏 东 秘 境　D1 — D8",
+        "color": "#ad412c",
+        "x": 0,
+        "endX": 655
+      },
+      {
+        "id": "sichuan",
+        "label": "川 西 天 路　D9 — D12",
+        "color": "#4c6a5b",
+        "x": 668,
+        "endX": 1000
+      }
+    ],
+    "boundaries": [
+      662
+    ]
+  },
+  "elevation": {
+    "points": [
+      {
+        "day": "D1",
+        "altitude": 3650,
+        "x": 70,
+        "y": 96,
+        "region": "tibet"
+      },
+      {
+        "day": "D2",
+        "altitude": 3050,
+        "x": 149,
+        "y": 126,
+        "region": "tibet"
+      },
+      {
+        "day": "D3",
+        "altitude": 2750,
+        "x": 228,
+        "y": 140,
+        "region": "tibet"
+      },
+      {
+        "day": "D4",
+        "altitude": 1100,
+        "x": 307,
+        "y": 221,
+        "lowest": true,
+        "region": "tibet"
+      },
+      {
+        "day": "D5",
+        "altitude": 2750,
+        "x": 386,
+        "y": 140,
+        "region": "tibet"
+      },
+      {
+        "day": "D6",
+        "altitude": 3900,
+        "x": 465,
+        "y": 84,
+        "region": "tibet"
+      },
+      {
+        "day": "D7",
+        "altitude": 3600,
+        "x": 544,
+        "y": 99,
+        "region": "tibet"
+      },
+      {
+        "day": "D8",
+        "altitude": 3600,
+        "x": 623,
+        "y": 99,
+        "region": "tibet"
+      },
+      {
+        "day": "D9",
+        "altitude": 3000,
+        "x": 702,
+        "y": 128,
+        "region": "sichuan"
+      },
+      {
+        "day": "D10",
+        "altitude": 3390,
+        "x": 781,
+        "y": 109,
+        "region": "sichuan"
+      },
+      {
+        "day": "D11",
+        "altitude": 1800,
+        "x": 860,
+        "y": 187,
+        "region": "sichuan"
+      },
+      {
+        "day": "D12",
+        "altitude": 500,
+        "x": 939,
+        "y": 250,
+        "region": "sichuan"
+      }
+    ],
+    "path": "M70,96 L149,126 L228,140 L307,221 L386,140 L465,84 L544,99 L623,99 L702,128 L781,109 L860,187 L939,250",
+    "area": "M70,96 L149,126 L228,140 L307,221 L386,140 L465,84 L544,99 L623,99 L702,128 L781,109 L860,187 L939,250 L939,262 L70,262 Z",
+    "peak": {
+      "x": 188,
+      "y": 52,
+      "endY": 132,
+      "label": "色季拉山口 4728m"
+    },
+    "legend": [
+      {
+        "label": "夜宿海拔",
+        "text": "每天住的地方有多高，单位：米"
+      },
+      {
+        "label": "最高点",
+        "text": "D3 途经色季拉山口 4728m"
+      },
+      {
+        "label": "最低点",
+        "text": "D4 墨脱 1100m，全程唯一的雨林之夜"
+      }
+    ],
+    "note": "海拔为县城 / 驻地参考值，非垭口最高点；实际住宿点可能因排期微调。"
+  }
+}

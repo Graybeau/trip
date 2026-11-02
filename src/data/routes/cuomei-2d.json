@@ -1,0 +1,514 @@
+{
+  "info": {
+    "slug": "cuomei-2d",
+    "title": "藏南措美 · 古如拉措轻越野",
+    "subtitle": "拉萨—措美 2 天 1 晚",
+    "days": 2,
+    "nights": 1,
+    "price": 1680,
+    "start": "拉萨",
+    "end": "拉萨",
+    "headline": [
+      "羊湖以南",
+      "再往里走一段土路"
+    ],
+    "intro": "从拉萨出发，先看羊卓雍措，再去日托寺和哲古草原，晚上住到措美县城。第二天用半天走完古如拉措——海拔 4400 米的心形湖，5 公里缓坡与碎石路，翻过垭口才看得到。当天晚上回到拉萨。",
+    "meta": [
+      {
+        "k": "起 / 止",
+        "v": "拉萨",
+        "v2": "→ 拉萨"
+      },
+      {
+        "k": "行程",
+        "v": "2 天",
+        "v2": "1 晚"
+      },
+      {
+        "k": "用车",
+        "v": "3 人",
+        "v2": "1 车"
+      },
+      {
+        "k": "海拔跨度",
+        "v": "3650",
+        "v2": "— 4400 m"
+      }
+    ],
+    "routeIntro": "两天都在山南境内：第一天沿羊卓雍措南下，经日托寺、哲古草原到措美；第二天从措美进沟徒步古如拉措，下午原路返回拉萨。",
+    "elevationIntro": "从 3650 米的拉萨出发，翻过 4900 米左右的岗巴拉山口，夜宿 4100 米的措美；第二天徒步最高到 4400 米。",
+    "whyIntro": "两天的路不长，但把羊湖、草原和一座需要走进去才看得到的心形湖连在了一起。",
+    "pull": "羊湖是路过，古如拉措才是这趟的目的地，",
+    "pullEm": "要走进去才算到过。",
+    "cover": {
+      "src": "/assets/img/hero-yamdrok-1440.webp",
+      "alt": "羊卓雍措湖面与远处的雪山群",
+      "width": 1440,
+      "height": 810,
+      "author": "Haogang0325",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_and_the_Snow_Mountain.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  "days": [
+    {
+      "id": "d1",
+      "label": "D1",
+      "title": "拉萨 → 羊湖 → 日托寺 → 哲古草原 → 措美",
+      "stops": [
+        "拉萨",
+        "羊湖（喀庆拉观景台）",
+        "日托寺",
+        "哲古草原",
+        "措美"
+      ],
+      "stay": "住宿：维也纳酒店(山南措美店)",
+      "chips": [
+        {
+          "text": "羊卓雍措"
+        },
+        {
+          "text": "日托寺"
+        },
+        {
+          "text": "哲古草原",
+          "hi": true
+        },
+        {
+          "text": "措美 4100m"
+        }
+      ],
+      "desc": "出拉萨沿雅鲁藏布江西行，翻岗巴拉山口，羊卓雍措会先以一条蓝线出现在下方，再一路铺开。喀庆拉观景台是看湖与雪山同框的位置。午后转去日托寺——羊湖西南岸的一座小寺，三面临水。再往南进入哲古草原，草甸、牦牛与远处的雪山一路铺到措美。",
+      "note": {
+        "label": "提示：",
+        "text": "入住后请尽早休息，逐步适应高海拔环境，为次日古如拉措徒步储备体力。建议提前整理好徒步装备（防滑徒步鞋、防风外套、登山杖、饮用水等），轻装出行；睡前避免剧烈活动与过量饮水，保障睡眠质量。"
+      },
+      "overview": {
+        "segment": "拉萨 → 羊湖 → 措美",
+        "stay": "维也纳酒店(山南措美店)",
+        "altitude": "4100 m",
+        "keyword": "羊卓雍措 · 日托寺 · 哲古草原"
+      },
+      "highlights": [
+        {
+          "title": "羊湖 · 喀庆拉观景台",
+          "category": "高原湖泊",
+          "description": "翻过岗巴拉山口，羊卓雍措在脚下铺开。喀庆拉观景台是看湖面、湖岸线与远处雪山同框的位置。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/yamdrok-lake.webp",
+            "alt": "羊卓雍措湖面与远处雪山",
+            "width": 1600,
+            "height": 900,
+            "author": "Haogang0325",
+            "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_-_Lake_of_Tibet.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/yamdrok-lake.webp",
+              "alt": "羊卓雍措湖面与远处雪山",
+              "width": 1600,
+              "height": 900,
+              "author": "Haogang0325",
+              "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_-_Lake_of_Tibet.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "src": "/assets/img/itinerary/yamdrok-deck.webp",
+              "alt": "羊卓雍措观景台俯瞰湖面",
+              "width": 1600,
+              "height": 900,
+              "author": "陈博洋",
+              "source": "https://commons.wikimedia.org/wiki/File:Yamdrok_Lake_in_February_2019_from_the_observation_deck.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            {
+              "src": "/assets/img/itinerary/yamdrok-wide.webp",
+              "alt": "羊卓雍措湖湾、盘山公路与雪山",
+              "width": 1920,
+              "height": 1080,
+              "author": "Haogang0325",
+              "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_and_the_Snow_Mountain.jpg",
+              "license": "CC BY-SA 4.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        },
+        {
+          "title": "日托寺",
+          "category": "湖畔寺院",
+          "description": "羊卓雍措西南岸的一座小寺，三面临水，只有一条路通进去。寺不大，位置极少见——湖、寺、雪山在一个画面里。",
+          "kind": "sight"
+        },
+        {
+          "title": "哲古草原",
+          "category": "高原草原",
+          "description": "措美境内的开阔草甸，牦牛群散在河谷两侧。公路穿过草原，是这段路最舒展的一段。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：拉萨 → 羊湖（喀庆拉观景台）→ 日托寺 → 哲古草原 → 措美"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 4100 m"
+        ],
+        "highlights": [
+          {
+            "title": "维也纳酒店(山南措美店)",
+            "category": "舒适型",
+            "description": "措美县城住宿，海拔约 4100 米。当晚以休息和整理次日徒步装备为主。",
+            "kind": "stay"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "label": "D2",
+      "title": "措美 → 古如拉措轻徒步 → 拉萨",
+      "stops": [
+        "措美",
+        "古如拉措",
+        "拉萨"
+      ],
+      "stay": "当日无住宿",
+      "chips": [
+        {
+          "text": "古如拉措",
+          "hi": true
+        },
+        {
+          "text": "徒步 5 km"
+        },
+        {
+          "text": "最高 4400 m"
+        },
+        {
+          "text": "20:00 拉萨散团"
+        }
+      ],
+      "desc": "从措美县城进沟，开始古如拉措的往返徒步。前段是缓坡碎石路和灌木丛，中间要手脚并用地爬一段陡的碎石坡，翻过垭口之后，被雪山环抱的心形湖面才整个展开。全程约 5 公里、5 小时，累计升降 500 米。下山后返回车上，原路回拉萨，约 20:00 散团。",
+      "note": {
+        "label": "提示：",
+        "text": "徒步段海拔 4000—4400 米，量力而行；有高反症状立即下撤，不要硬撑。当天返程车程较长，建议备一件干爽衣物。"
+      },
+      "overview": {
+        "segment": "措美 → 古如拉措 → 拉萨",
+        "stay": "无",
+        "altitude": "4400 m",
+        "keyword": "古如拉措徒步 · 心形湖 · 拉萨散团"
+      },
+      "highlights": [
+        {
+          "title": "古如拉措",
+          "category": "高山湖泊 · 4400m",
+          "description": "藏在雪山之间的一处心形湖面，翻过垭口才看得到全貌。湖水颜色随光线变化，四周是完整的雪山环抱。",
+          "kind": "sight"
+        },
+        {
+          "title": "哲古草原",
+          "category": "返程沿途",
+          "description": "返程再次穿过哲古草原，午后光线与来时不同，草原和雪山会换一种颜色。",
+          "kind": "sight"
+        },
+        {
+          "title": "古如拉措轻徒步",
+          "category": "徒步 · 往返 5 km",
+          "description": "从沟口出发的往返路线，累计升降 500 米，翻过垭口即抵达湖边。",
+          "kind": "activity",
+          "stats": [
+            {
+              "k": "徒步时间",
+              "v": "300 分钟"
+            },
+            {
+              "k": "徒步距离",
+              "v": "5 公里"
+            },
+            {
+              "k": "最高海拔",
+              "v": "4400 米"
+            },
+            {
+              "k": "累计升降",
+              "v": "500 米"
+            }
+          ],
+          "notes": [
+            "第一段：从起点出发，主要是缓坡碎石路和灌木丛，适合热身。",
+            "第二段：最挑战的部分，需要手脚并用地攀爬一段 70 度左右的陡峭碎石路，非常考验体力。",
+            "第三段：翻过垭口后，就能看到被雪山环抱的完整心形湖面，景色豁然开朗。"
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：措美 → 古如拉措 → 拉萨"
+        ]
+      },
+      "ending": {
+        "kind": "finish",
+        "title": "解散",
+        "lines": [
+          "解散地点：拉萨市",
+          "解散时间：20:00",
+          "期待未来再续缘分，愿下次再见。"
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "交通",
+      "lines": [
+        "全程车辆使用（3 人 1 车）",
+        "过路费、停车费、油费"
+      ]
+    },
+    {
+      "label": "住宿",
+      "lines": [
+        "1 晚措美县城住宿（双人标间）"
+      ]
+    },
+    {
+      "label": "餐食",
+      "lines": [
+        "随车零食与饮用水"
+      ]
+    },
+    {
+      "label": "门票",
+      "lines": [
+        "羊卓雍措景区门票"
+      ]
+    },
+    {
+      "label": "司导服务",
+      "lines": [
+        "专业领队全程服务",
+        "古如拉措徒步带队"
+      ]
+    },
+    {
+      "label": "保险",
+      "lines": [
+        "旅游意外保险"
+      ]
+    },
+    {
+      "label": "装备体验",
+      "lines": [
+        "随车医用氧气",
+        "登山杖（按需借用）"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "餐饮",
+      "lines": [
+        "沿途餐饮丰俭由人，领队会推荐当地餐馆，费用自理或同行 AA。"
+      ]
+    },
+    {
+      "label": "个人消费",
+      "lines": [
+        "除上述包含项目外的其他个人消费。"
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "路虎发现 4",
+      "en": "Discovery 4",
+      "rows": [
+        [
+          "定位",
+          "硬派穿越"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "碎石路与进沟路段"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/discovery-4.webp",
+        "alt": "路虎发现 4",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "这条线海拔高吗？容易高反吗？",
+      "a": "第一天从 3650 米的拉萨出发，翻岗巴拉山口（约 4900 米）后下到羊湖边，夜宿 4100 米的措美；第二天徒步最高到 4400 米。<b>整体是「上—下—再上」的节奏</b>，比连续爬升友好。随车配医用氧气，第一天不洗澡、不饮酒、早睡，是适应高海拔最有效的办法。"
+    },
+    {
+      "q": "古如拉措徒步难不难？没徒步经验可以吗？",
+      "a": "往返约 5 公里、5 小时，累计升降 500 米。前段是缓坡碎石路，<b>中段有一段约 70 度的陡碎石坡需要手脚并用</b>，是全程最考验体力的部分。有基础体能、平时有走路习惯即可参加；膝盖有伤或严重高反史的建议提前说明。"
+    },
+    {
+      "q": "需要办边防证吗？",
+      "a": "这条线在<b>山南市浪卡子县、贡嘎县、措美县</b>境内，不进入边境一线，常规情况下不需要边防证。政策可能调整，出发前领队会再确认一次，身份证请全程随身携带。"
+    },
+    {
+      "q": "住宿是什么标准？可以单住吗？",
+      "a": "措美县城住维也纳酒店(山南措美店)，默认<b>双人标间</b>。当地住宿条件有限，请以实景为准。如需单住需补单房差，具体金额按出发日期核算。"
+    },
+    {
+      "q": "第二天几点能回到拉萨？",
+      "a": "徒步结束后返回车上，原路经哲古草原回拉萨，正常情况<b>约 20:00 抵达拉萨市区</b>散团。如需当天赶飞机或火车，建议把返程票订在次日，避免路上时间波动影响行程。"
+    }
+  ],
+  "tips": [
+    {
+      "title": "高原适应",
+      "text": "第一晚住 4100 米的措美，抵达后不洗澡、不饮酒、不剧烈运动，早睡。随车配备医用氧气，身体不适及时告知领队。"
+    },
+    {
+      "title": "徒步装备",
+      "text": "防滑徒步鞋（碎石坡必需）、防风外套、登山杖、手套、饮用水。轻装出行，背包以 20L 左右为宜。"
+    },
+    {
+      "title": "证件与门票",
+      "text": "身份证全程随身携带。常规不需要边防证；羊卓雍措景区门票已含。"
+    },
+    {
+      "title": "天气与路况",
+      "text": "进沟路段为土路，雨雪后可能湿滑；如遇恶劣天气，领队有权调整徒步安排或改道，安全优先。"
+    },
+    {
+      "title": "最佳窗口",
+      "text": "5—6 月、9—10 月最佳：草甸返青或转黄，雪山清晰，徒步路面相对干爽。冬季湖面结冰，景色不同但气温低。"
+    },
+    {
+      "title": "信号与补给",
+      "text": "措美县城与古如拉措徒步段信号较弱，建议提前下载离线地图；沿途现金少量备用。"
+    }
+  ],
+  "footer": {
+    "headline": "两天，从羊湖走到一座要走进去才看得到的心形湖。",
+    "meta": [
+      {
+        "k": "行程天数",
+        "v": "2 天 1 晚"
+      },
+      {
+        "k": "起止城市",
+        "v": "拉萨 → 拉萨"
+      },
+      {
+        "k": "成行方式",
+        "v": "3 人 1 车"
+      },
+      {
+        "k": "徒步",
+        "v": "往返 5 km · 最高 4400 m"
+      }
+    ],
+    "fine": "本行程含高海拔徒步，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。报价含项与不含项以本页“费用说明”为准；住宿为双人标间，单房差另计。"
+  },
+  "whyCards": [
+    {
+      "num": "01",
+      "title": "羊湖的另一种看法",
+      "desc": "不在观景台拍一张就走，而是绕到湖西南岸，去日托寺看湖、寺、雪山在同一个画面里。"
+    },
+    {
+      "num": "02",
+      "title": "哲古草原",
+      "desc": "措美境内的开阔草甸，牦牛散在河谷两侧，公路穿过去，是这段路最舒展的一段。"
+    },
+    {
+      "num": "03",
+      "title": "要走进去的湖",
+      "desc": "古如拉措没有公路直达。5 公里、500 米升降，翻过垭口，心形湖面才整个展开。"
+    }
+  ],
+  "images": [
+    {
+      "src": "/assets/img/hero-yamdrok-1440.webp",
+      "alt": "羊卓雍措湖面与远处的雪山群",
+      "width": 1440,
+      "height": 810,
+      "author": "Haogang0325",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_and_the_Snow_Mountain.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "src": "/assets/img/itinerary/yamdrok-lake.webp",
+      "alt": "羊卓雍措湖面与远处雪山",
+      "width": 1600,
+      "height": 900,
+      "author": "Haogang0325",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_-_Lake_of_Tibet.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "src": "/assets/img/itinerary/yamdrok-deck.webp",
+      "alt": "羊卓雍措观景台俯瞰湖面",
+      "width": 1600,
+      "height": 900,
+      "author": "陈博洋",
+      "source": "https://commons.wikimedia.org/wiki/File:Yamdrok_Lake_in_February_2019_from_the_observation_deck.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "presentation": {
+    "heroBrand": "藏南措美 · 古如拉措轻越野",
+    "navBrand": [
+      "藏南措美",
+      "古如拉措"
+    ],
+    "heroLine": {
+      "before": "再往里走，",
+      "emphasis": "古如拉措",
+      "after": "在雪山之间"
+    },
+    "routeTitle": "两天的藏南",
+    "whyTitle": {
+      "before": "这条线的三个",
+      "emphasis": "非常规",
+      "after": "时刻"
+    },
+    "vehicleSubtitle": "越野车队",
+    "vehicleIntro": "进沟路段为土路与碎石路，全程硬派越野车，3 人 1 车，保证后排每人一个独立座位与足够行李空间。",
+    "costNote": "报价按 3 人 1 车核算；如需 2 人 1 车或单独包车，另行核算。",
+    "costBasis": "3 人 1 车",
+    "footerLine": {
+      "before": "两天，",
+      "emphasis": "从羊湖走到",
+      "after": "一座要走进去才看得到的湖。"
+    }
+  }
+}
