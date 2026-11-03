@@ -6,6 +6,7 @@ import HeroSection from '@/components/home/HeroSection.vue'
 import HomeHeader from '@/components/home/HomeHeader.vue'
 import TripCard from '@/components/home/TripCard.vue'
 import { useScrolledPast } from '@/composables/useScroll'
+import { t } from '@/i18n'
 
 const hero = ref<InstanceType<typeof HeroSection> | null>(null)
 const heroEnd = ref<HTMLElement | null>(null)
@@ -15,7 +16,7 @@ const stuck = useScrolledPast(heroEnd)
 
 <template>
   <div class="home-page">
-    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <a class="skip-link" href="#main-content">{{ t('common.skipToMainHome') }}</a>
     <div class="home-shell">
       <HomeHeader :stuck="stuck" @select="hero?.selectScene($event)" @overlay="hero?.setPaused('dialog', $event)" />
       <main id="main-content" tabindex="-1">

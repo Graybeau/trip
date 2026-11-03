@@ -2,6 +2,7 @@
 import { reactive } from 'vue'
 import CollapseTransition from '@/components/trip/CollapseTransition.vue'
 import { useTripData } from '@/composables/useTripData'
+import { t } from '@/i18n'
 
 const { faqs } = useTripData()
 
@@ -16,7 +17,7 @@ function toggle(index: number) {
   <section id="faq">
     <div class="wrap">
       <div v-reveal class="eyebrow">FAQ</div>
-      <h2 v-reveal="60">出发前最常被问到的</h2>
+      <h2 v-reveal="60">{{ t('faq.title') }}</h2>
 
       <div class="trip-faq">
         <div

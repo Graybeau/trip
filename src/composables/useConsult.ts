@@ -1,5 +1,7 @@
 import { computed, reactive } from 'vue'
+import { t } from '@/i18n'
 import { scrollToId } from './useScroll'
+import { usePromotion } from './usePromotion'
 import { useTripData } from './useTripData'
 
 /** 费用区咨询按钮的锚点；Hero 主按钮、吸顶栏、底栏与页脚的咨询入口都会落到这里。 */
@@ -15,17 +17,22 @@ export function normalizeConsultHref(href?: string | null) {
 
 /** 首页入口（HomeHeader / Hero 次按钮 / 路线卡） */
 export function consultEntryLabel(href?: string | null) {
-  return normalizeConsultHref(href) ? '预约咨询' : '咨询行程'
+  return normalizeConsultHref(href) ? t('consult.entryBook') : t('consult.entryAsk')
 }
 
 /** 详情页转化入口（Hero 主按钮 / 页脚 / 底栏进入费用区后）；long 用于费用汇总卡 */
 export function consultActionLabel(href?: string | null, long = false) {
-  if (!normalizeConsultHref(href)) return '复制咨询信息'
-  return long ? '立即咨询 / 预约名额' : '咨询 / 预约名额'
+  if (!normalizeConsultHref(href)) return t('consult.actionCopy')
+  return long ? t('consult.actionBookLong') : t('consult.actionBook')
 }
 
-export const CONSULT_COPIED_TEXT = '已复制，粘贴发给旅行顾问即可确认日期与名额。'
-export const CONSULT_MANUAL_TEXT = '请复制下面这段话发给你的旅行顾问：'
+/** 复制结果提示（随语言切换），由费用区汇总卡展示 */
+export function consultCopiedText() {
+  return t('consult.copied')
+}
+export function consultManualText() {
+  return t('consult.manual')
+}
 
 export interface ConsultSubject {
   title: string
@@ -35,18 +42,23 @@ export interface ConsultSubject {
   end: string
   price: number
   basis?: string
+  /** 有效期内的活动：咨询文案写明活动价与原价 */
+  promo?: { label: string; price: number }
 }
 
 /** 咨询文案：无真实渠道时复制给用户，便于粘贴给顾问。 */
 export function buildConsultMessage(subject: ConsultSubject) {
-  const basis = subject.basis ? `，${subject.basis}` : ''
-  const priceText = subject.price > 0 ? `${formatPrice(subject.price)} 元 / 人` : '价格待定'
-  return `你好，我想咨询「${subject.title}」${subject.days} 天 ${subject.nights} 晚（${subject.start} → ${subject.end}，${priceText}${basis}），请告知可出发的日期与剩余名额。`
+  // 路线标题 / 起止 / 成行方式来自路线数据（一期不翻译），句式随界面语言
+  const basis = subject.basis ? t('consult.messageBasis', { basis: subject.basis }) : ''
+  const price = subject.promo && subject.price > 0
+    ? t('promo.messagePrice', { label: subject.promo.label, price: formatPrice(subject.promo.price), original: formatPrice(subject.price) })
+    : subject.price > 0 ? t('consult.messagePrice', { price: formatPrice(subject.price) }) : t('price.pending')
+  return t('consult.message', { title: subject.title, days: subject.days, nights: subject.nights, start: subject.start, end: subject.end, price, basis })
 }
 
 export type ConsultStatus = 'idle' | 'copied' | 'manual'
 
-/** 跨组件 / 跨页面共享的复制状态：首页或 Hero 点击时复制，费用区汇总卡展示结果。 */
+/** 跨组件 / 跨页面共享的复制状态：首页入口或详情页吸顶栏 / 底栏点击时复制，费用区汇总卡展示结果。 */
 const consultState = reactive({ slug: '', status: 'idle' as ConsultStatus, message: '', seq: 0 })
 
 /**
@@ -81,6 +93,7 @@ export function scrollToConsult() {
 export function useTripConsult() {
   const { trip, presentation } = useTripData()
   const href = computed(() => normalizeConsultHref(presentation.value.consultHref))
+  const { active: activePromo, basis: promoBasis } = usePromotion()
   const message = computed(() => buildConsultMessage({
     title: trip.value.title,
     days: trip.value.days,
@@ -88,7 +101,8 @@ export function useTripConsult() {
     start: trip.value.start,
     end: trip.value.end,
     price: trip.value.price,
-    basis: presentation.value.costBasis,
+    basis: promoBasis.value,
+    promo: activePromo.value ? { label: activePromo.value.label, price: activePromo.value.price } : undefined,
   }))
   const status = computed<ConsultStatus>(() => (!href.value && consultState.slug === trip.value.slug ? consultState.status : 'idle'))
   const shownMessage = computed(() => (consultState.slug === trip.value.slug && consultState.message) || message.value)
@@ -115,5 +129,5 @@ export function useTripConsult() {
 /** 价格为 0 表示尚未定价，界面统一显示「待定」，不虚构报价。 */
 export function formatPrice(price: number) {
   // P1-1：price === 0 的价格位统一为「价格待定」，副文案「咨询获取报价」由各组件放在单位位
-  return price > 0 ? price.toLocaleString('zh-CN') : '价格待定'
+  return price > 0 ? price.toLocaleString('zh-CN') : t('price.pending')
 }

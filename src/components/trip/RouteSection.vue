@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useTripData } from '@/composables/useTripData'
 import RouteMap from './RouteMap.vue'
+import { t } from '@/i18n'
 
 const { trip, presentation, routeDiagram } = useTripData()
 </script>
@@ -14,7 +15,7 @@ const { trip, presentation, routeDiagram } = useTripData()
       <div v-if="routeDiagram" class="route-scroll">
         <RouteMap />
       </div>
-      <div v-if="routeDiagram" class="hint">← 左右滑动查看完整动线 →</div>
+      <div v-if="routeDiagram" class="hint">{{ t('overview.swipeLine') }}</div>
     </div>
   </section>
 </template>

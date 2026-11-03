@@ -142,7 +142,8 @@ export interface TripInfo {
   end: string
   headline: string[]
   intro: string
-  meta: { k: string; v: string; v2?: string }[]
+  /** role: 'vehicle' 标记「用车」条目，特价团期带 seatsPerCar 时 Hero 按特价口径改写 */
+  meta: { k: string; v: string; v2?: string; role?: 'vehicle' }[]
   routeIntro: string
   elevationIntro: string
   whyIntro: string
@@ -183,6 +184,35 @@ export interface RouteElevation {
   note: string
 }
 
+/**
+ * 特价团期（如限时特价）。departureStart / departureEnd 是**出发日期（团期）**窗口，不是下单时间。
+ * 时间一律写带时区偏移的 ISO 8601（如 `2026-11-04T00:00:00+08:00`），团期区间为 [departureStart, departureEnd)：
+ * departureEnd 是最后一个出发日次日 00:00（不含）。
+ * 特价从 publishAt（缺省 = 即日起）展示到团期结束，期间替换展示价；`info.price` 始终是原价，不随活动改动。
+ */
+export interface TripPromotion {
+  /** 活动标识（kebab-case），用于 key 与锚点 */
+  id: string
+  /** 角标，如「限时特价」 */
+  label: string
+  title: string
+  desc: string
+  /** 特价（元 / 人），必须小于 info.price */
+  price: number
+  /** 团期首个出发日（含），带时区偏移的 ISO 8601 */
+  departureStart: string
+  /** 团期结束：最后一个出发日次日 00:00（不含），带时区偏移的 ISO 8601；此刻起恢复原价、活动卡隐藏 */
+  departureEnd: string
+  /** 可选：开始公开展示特价的时刻（含）；缺省即日起展示，直到团期结束 */
+  publishAt?: string
+  /** 展示团期日期用的 IANA 时区，如 Asia/Shanghai */
+  timeZone: string
+  /** 团期规则，逐条渲染 */
+  terms?: string[]
+  /** 可选：特价按几人 1 车核算（与原价口径不同时填写）；生效期内首页卡 / Hero / 费用区 / 咨询文案改用此口径 */
+  seatsPerCar?: number
+}
+
 /** 一条完整路线：内容来自 `routes/<slug>.json`。 */
 export interface TripDetail {
   info: TripInfo
@@ -202,4 +232,6 @@ export interface TripDetail {
   presentation: TripPresentation
   routeDiagram?: RouteDiagram
   elevation?: RouteElevation
+  /** 特价团期；团期结束后自动隐藏，不影响 info.price */
+  promotions?: TripPromotion[]
 }

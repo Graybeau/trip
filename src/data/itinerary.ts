@@ -1,14 +1,28 @@
+import { t } from '@/i18n'
 import type { DayPlan, TimelineEvent } from './types'
 
 export type { DayHighlight, ItineraryImage, TimelineEvent, TimelineKind } from './types'
 
+/** 逐日行程 UI 文案：getter 每次按当前语言取词，在 render / computed 里自动响应切换 */
 export const itineraryCopy = {
-  eyebrow: 'Day By Day', title: '每日行程', expand: '展开', collapse: '收起',
-  instruction: '点击展开，查看当日安排', previewLabel: '当日亮点', timelineLabel: '当日行程时间线',
-  gather: '集合', car: '用车', sight: '景点', activity: '体验', info: '当日安排',
-  stay: '住宿', finish: '散团', note: '出行提示',
-  credits: '图片来源与许可', creditsNote: '照片为历史实景，仅作景观参考，不代表出行当日外观。已缩小并转为 WebP；卡片内以固定比例展示。',
-  source: '原作品',
+  eyebrow: 'Day By Day',
+  get title() { return t('itinerary.title') },
+  get expand() { return t('itinerary.expand') },
+  get collapse() { return t('itinerary.collapse') },
+  get instruction() { return t('itinerary.instruction') },
+  get previewLabel() { return t('itinerary.previewLabel') },
+  get timelineLabel() { return t('itinerary.timelineLabel') },
+  get gather() { return t('itinerary.gather') },
+  get car() { return t('itinerary.car') },
+  get sight() { return t('itinerary.sight') },
+  get activity() { return t('itinerary.activity') },
+  get info() { return t('itinerary.info') },
+  get stay() { return t('itinerary.stay') },
+  get finish() { return t('itinerary.finish') },
+  get note() { return t('itinerary.note') },
+  get credits() { return t('itinerary.credits') },
+  get creditsNote() { return t('itinerary.creditsNote') },
+  get source() { return t('itinerary.source') },
 }
 
 export function buildTimeline(day: DayPlan): TimelineEvent[] {

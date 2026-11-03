@@ -81,6 +81,20 @@ src/data/trips.ts                   # slug → JSON 的加载、校验与摘要�
 
 ## 部署
 
+线上域名：<https://trip.aboutmeking.cn>
+
+站点源按 Vite mode 读环境文件里的 `VITE_SITE_ORIGIN`（不带结尾斜杠）：
+
+| mode | 命令 | 环境文件 | `VITE_SITE_ORIGIN` | 分享链接 / 二维码 / 海报 |
+| --- | --- | --- | --- | --- |
+| development | `npm run dev` | `.env.development` | 空 | 当前 `window.location.origin`；localhost 下提示手机扫不开，用局域网 IP 访问可在手机测 |
+| staging | `npm run build:staging`（`vite build --mode staging`） | `.env.staging` | 占位，预发域名确定后填 | 填了用预发域名；留空回退部署后的当前 origin |
+| production | `npm run build` | `.env.production` | `https://trip.aboutmeking.cn` | 固定线上域名（本机 `npm run preview` 也指向线上） |
+
+- 详情页「复制链接」、二维码、分享海报统一由 `src/composables/shareUrl.ts` 生成 `VITE_SITE_ORIGIN + pathname`（不带 hash / query）。
+- 配置了 `VITE_SITE_ORIGIN` 的构建会在 `index.html` 注入 `canonical` / `og:url` / `og:image` 绝对地址；路由切换后 canonical / og:url 跟着更新。
+- 本机临时覆盖写在 `.env.<mode>.local`（已被 git 忽略），或构建时 `VITE_SITE_ORIGIN=https://… npm run build`。不要把生产域名写进开发默认。
+
 ```bash
 rm -rf dist && npm run build
 scp -r ./dist/. root@你的服务器IP:/opt/nginx-static/site/

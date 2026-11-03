@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { dayTarget, hasRoutes, notes } from '@/data/home'
 import { useFeaturedTrip } from '@/composables/useFeaturedTrip'
+import { t } from '@/i18n'
 
 /** H-P1-13：三张带图卡片，标题与正文来自路线 JSON whyCards，按日链接到详情页。 */
 const { detail, failed } = useFeaturedTrip()
@@ -33,14 +34,14 @@ const cards = computed(() => {
           <img v-img-skeleton :src="card.src" :srcset="card.srcset" sizes="(max-width: 760px) calc(100vw - 40px), 380px" :width="card.width" :height="card.height" :alt="card.alt" :style="{ objectPosition: card.position }" loading="lazy" decoding="async" />
           <!-- P1-2：NOTE = 段序（展示顺序），D* = 行程日；读屏分别读作「第 N 段」「行程第 N 天」，不读 whyCards 原编号 -->
           <span class="note-card-badges">
-            <span class="note-card-index"><span aria-hidden="true">NOTE {{ card.order }}</span><span class="sr-only">第 {{ index + 1 }} 段</span></span>
-            <span class="note-card-day"><span aria-hidden="true">{{ card.day.label }}</span><span class="sr-only">行程第 {{ card.dayNumber }} 天</span></span>
+            <span class="note-card-index"><span aria-hidden="true">NOTE {{ card.order }}</span><span class="sr-only">{{ t('home.noteIndexSr', { index: index + 1 }) }}</span></span>
+            <span class="note-card-day"><span aria-hidden="true">{{ card.day.label }}</span><span class="sr-only">{{ t('home.noteDaySr', { day: card.dayNumber }) }}</span></span>
           </span>
         </div>
         <div class="note-card-copy">
           <h3 :id="`note-${card.order}`"><RouterLink class="note-card-link" :to="dayTarget(card.dayId)">{{ card.why.title }}</RouterLink></h3>
           <p>{{ card.why.desc }}</p>
-          <span class="note-card-more" aria-hidden="true">看 {{ card.day.label }} 安排 <span class="note-card-arrow">→</span></span>
+          <span class="note-card-more" aria-hidden="true">{{ t('home.seeDay', { day: card.day.label }) }} <span class="note-card-arrow">→</span></span>
         </div>
       </article>
       <template v-if="!cards.length">

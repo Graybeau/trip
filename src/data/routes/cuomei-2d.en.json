@@ -1,0 +1,527 @@
+{
+  "info": {
+    "title": "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+    "subtitle": "Lhasa to Tsome, 2 Days 1 Night",
+    "start": "Lhasa",
+    "end": "Lhasa",
+    "headline": [
+      "South of Yamdrok Tso,",
+      "then a little further down a dirt road"
+    ],
+    "intro": "From Lhasa we first see Yamdrok Tso, then visit Rito Monastery and the Zhegu Grassland, spending the night in Tsome town. On day two we spend half a day on Gurula Tso — a heart-shaped lake at 4,400 m, reached by 5 km of gentle slopes and scree, visible only once you cross the pass. Back in Lhasa the same evening.",
+    "meta": [
+      {
+        "k": "Start / End",
+        "v": "Lhasa",
+        "v2": "→ Lhasa"
+      },
+      {
+        "k": "Duration",
+        "v": "2 days",
+        "v2": "1 night"
+      },
+      {
+        "k": "Vehicle",
+        "v": "3 guests",
+        "v2": "1 car"
+      },
+      {
+        "k": "Altitude range"
+      }
+    ],
+    "routeIntro": "Both days are within Shannan: on day one we head south past Yamdrok Tso via Rito Monastery and the Zhegu Grassland to Tsome; on day two we hike into the valley to Gurula Tso and return to Lhasa the same way in the afternoon.",
+    "elevationIntro": "We start in Lhasa at 3,650 m, cross Kamba La at about 4,900 m and spend the night in Tsome at 4,100 m; on day two the hike tops out at 4,400 m.",
+    "whyIntro": "Two short days on the road that link Yamdrok Tso, the grasslands and a heart-shaped lake you have to walk in to see.",
+    "pull": "Yamdrok Tso is on the way; Gurula Tso is the destination —",
+    "pullEm": "you have only been there if you walk in.",
+    "cover": {
+      "alt": "Yamdrok Tso with a range of snow peaks in the distance"
+    }
+  },
+  "days": [
+    {
+      "title": "Lhasa → Yamdrok Tso → Rito Monastery → Zhegu Grassland → Tsome",
+      "stops": [
+        "Lhasa",
+        "Yamdrok Tso (Kaqingla viewpoint)",
+        "Rito Monastery",
+        "Zhegu Grassland",
+        "Tsome"
+      ],
+      "stay": "Stay: Vienna Hotel (Tsome, Shannan)",
+      "chips": [
+        {
+          "text": "Yamdrok Tso"
+        },
+        {
+          "text": "Rito Monastery"
+        },
+        {
+          "text": "Zhegu Grassland"
+        },
+        {
+          "text": "Tsome 4100m"
+        }
+      ],
+      "desc": "Leaving Lhasa we head west along the Yarlung Tsangpo and over Kamba La, where Yamdrok Tso first appears below as a blue line before spreading out. The Kaqingla viewpoint frames the lake and snow peaks together. After lunch we detour to Rito Monastery, a small monastery on the southwest shore surrounded by water on three sides. Further south lies the Zhegu Grassland, where meadows, yaks and distant snow peaks stretch all the way to Tsome.",
+      "note": {
+        "label": "Tip:",
+        "text": "Rest early after check-in to adjust gradually to the altitude and save energy for tomorrow's Gurula Tso hike. Pack your hiking gear in advance (non-slip hiking shoes, windproof jacket, trekking poles, drinking water) and travel light; avoid strenuous activity and drinking too much water before bed so you sleep well."
+      },
+      "overview": {
+        "segment": "Lhasa → Yamdrok Tso → Tsome",
+        "stay": "Vienna Hotel (Tsome, Shannan)",
+        "keyword": "Yamdrok Tso · Rito Monastery · Zhegu Grassland"
+      },
+      "highlights": [
+        {
+          "title": "Yamdrok Tso · Kaqingla viewpoint",
+          "category": "Plateau lakes",
+          "description": "Over Kamba La, Yamdrok Tso spreads out below. The Kaqingla viewpoint frames the lake, its shoreline and the distant snow peaks together.",
+          "image": {
+            "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+          },
+          "gallery": [
+            {
+              "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+            },
+            {
+              "alt": "Distant view over Yamdrok Tso from the Kaqingla viewpoint"
+            },
+            {
+              "alt": "Yamdrok Tso shoreline below the Kaqingla viewpoint"
+            }
+          ]
+        },
+        {
+          "title": "Rito Monastery",
+          "category": "Lakeside monastery",
+          "description": "A small monastery on the southwest shore of Yamdrok Tso, surrounded by water on three sides with a single road in. Small, but in a rare spot — lake, monastery and snow peaks in one frame.",
+          "image": {
+            "alt": "Rito Monastery standing on the shore of Yamdrok Tso"
+          },
+          "gallery": [
+            {
+              "alt": "Rito Monastery standing on the shore of Yamdrok Tso"
+            },
+            {
+              "alt": "Rito Monastery with the surrounding lake and mountains"
+            }
+          ]
+        },
+        {
+          "title": "Zhegu Grassland",
+          "category": "Plateau grassland",
+          "description": "Open meadows in Tsome, with herds of yaks scattered across both sides of the valley. The road runs through the grassland — the most expansive stretch of the drive."
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle: 4×4 (3 guests per car)",
+          "Today's route: Lhasa → Yamdrok Tso (Kaqingla viewpoint) → Rito Monastery → Zhegu Grassland → Tsome"
+        ]
+      },
+      "ending": {
+        "title": "Stay",
+        "lines": [
+          "Overnight altitude: about 4100 m"
+        ],
+        "highlights": [
+          {
+            "title": "Vienna Hotel (Tsome, Shannan)",
+            "category": "Comfort",
+            "description": "Overnight in Tsome town, about 4,100 m. The evening is for resting and preparing gear for tomorrow's hike.",
+            "image": {
+              "alt": "Vienna Hotel (Tsome, Shannan) — twin room"
+            },
+            "gallery": [
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — twin room"
+              },
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — double room"
+              },
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — double room window view"
+              },
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — twin room with window seat"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tsome → Gurula Tso light hike → Lhasa",
+      "stops": [
+        "Tsome",
+        "Gurula Tso",
+        "Lhasa"
+      ],
+      "stay": "No accommodation today",
+      "chips": [
+        {
+          "text": "Gurula Tso"
+        },
+        {
+          "text": "Hike 5 km"
+        },
+        {
+          "text": "Max 4400 m"
+        },
+        {
+          "text": "20:00 trip ends in Lhasa"
+        }
+      ],
+      "desc": "From Tsome town we drive into the valley and start the out-and-back hike to Gurula Tso. The first part is gentle scree slopes and scrub; in the middle there is a steep scree slope to scramble up on hands and feet, and only after the pass does the heart-shaped lake, ringed by snow peaks, open up in full. About 5 km and 5 hours in total, with 500 m of cumulative ascent and descent. Back to the car afterwards and the same road to Lhasa; the trip ends at about 20:00.",
+      "note": {
+        "label": "Tip:",
+        "text": "The hike is at 4,000–4,400 m — go at your own pace. If you have altitude symptoms, descend immediately; don't push on. The drive back is long, so bring a set of dry clothes."
+      },
+      "overview": {
+        "segment": "Tsome → Gurula Tso → Lhasa",
+        "stay": "None",
+        "keyword": "Gurula Tso hike · Heart-shaped lake · Trip ends in Lhasa"
+      },
+      "highlights": [
+        {
+          "title": "Gurula Tso",
+          "category": "Alpine lake · 4400m",
+          "description": "A heart-shaped lake hidden among snow peaks, seen whole only once you cross the pass. Its colour shifts with the light, and it is completely ringed by snow peaks.",
+          "image": {
+            "alt": "The heart-shaped Gurula Tso ringed by snow peaks"
+          },
+          "gallery": [
+            {
+              "alt": "The heart-shaped Gurula Tso ringed by snow peaks"
+            }
+          ]
+        },
+        {
+          "title": "Zhegu Grassland",
+          "category": "On the way back",
+          "description": "We cross the Zhegu Grassland again on the way back; the afternoon light is different, and the grassland and snow peaks take on new colours."
+        },
+        {
+          "title": "Gurula Tso light hike",
+          "category": "Hike · 5 km round trip",
+          "description": "An out-and-back route from the valley mouth with 500 m of cumulative ascent and descent; over the pass you reach the lakeshore.",
+          "stats": [
+            {
+              "k": "Hiking time",
+              "v": "300 min"
+            },
+            {
+              "k": "Hiking distance",
+              "v": "5 km"
+            },
+            {
+              "k": "Max altitude",
+              "v": "4400 m"
+            },
+            {
+              "k": "Total ascent / descent",
+              "v": "500 m"
+            }
+          ],
+          "notes": [
+            "Stage 1: from the trailhead, mainly gentle scree slopes and scrub — a good warm-up.",
+            "Stage 2: the most challenging part — a scramble on hands and feet up a steep scree slope of about 70 degrees, a real test of stamina.",
+            "Stage 3: over the pass, the whole heart-shaped lake ringed by snow peaks comes into view and the landscape opens up."
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle: 4×4 (3 guests per car)",
+          "Today's route: Tsome → Gurula Tso → Lhasa"
+        ]
+      },
+      "ending": {
+        "title": "Farewell",
+        "lines": [
+          "Drop-off: Lhasa",
+          "Drop-off time: 20:00",
+          "Until our paths cross again — see you next time."
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "Transport",
+      "lines": [
+        "Vehicle for the whole trip (3 guests per car)",
+        "Tolls, parking and fuel"
+      ]
+    },
+    {
+      "label": "Stay",
+      "lines": [
+        "1 night in Tsome town (twin room)"
+      ]
+    },
+    {
+      "label": "Meals",
+      "lines": [
+        "Snacks and drinking water in the car"
+      ]
+    },
+    {
+      "label": "Tickets",
+      "lines": [
+        "Yamdrok Tso scenic-area ticket"
+      ]
+    },
+    {
+      "label": "Driver-guide service",
+      "lines": [
+        "Professional trip leader throughout",
+        "Guided Gurula Tso hike"
+      ]
+    },
+    {
+      "label": "Insurance",
+      "lines": [
+        "Travel accident insurance"
+      ]
+    },
+    {
+      "label": "Gear & experiences",
+      "lines": [
+        "Medical oxygen in the car",
+        "Trekking poles (on loan as needed)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "Food & drink",
+      "lines": [
+        "Meals along the way are as simple or lavish as you like; the leader recommends local restaurants. Pay your own way or split the bill with the group."
+      ]
+    },
+    {
+      "label": "Personal expenses",
+      "lines": [
+        "Any personal expenses not listed as included above."
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "Land Rover Discovery 4",
+      "rows": [
+        [
+          "Role",
+          "Hard-core crossings"
+        ],
+        [
+          "Seats",
+          "3 guests / car"
+        ],
+        [
+          "Best for",
+          "Scree roads and valley tracks"
+        ]
+      ],
+      "image": {
+        "alt": "Land Rover Discovery 4"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is this route at high altitude? Will I get altitude sickness?",
+      "a": "Day one starts in Lhasa at 3,650 m, crosses Kamba La (about 4,900 m), drops to Yamdrok Tso and spends the night in Tsome at 4,100 m; on day two the hike tops out at 4,400 m. <b>The overall rhythm is up, down, then up again</b>, which is easier than a steady climb. Medical oxygen is carried in the car; on the first day, no shower, no alcohol and an early night are the most effective ways to adjust to altitude."
+    },
+    {
+      "q": "Is the Gurula Tso hike hard? Can I join without hiking experience?",
+      "a": "About 5 km and 5 hours round trip, with 500 m of cumulative ascent and descent. The first part is gentle scree, but <b>the middle section has a steep scree slope of about 70 degrees that needs hands and feet</b> — the most physically demanding part. Basic fitness and a habit of regular walking are enough; if you have a knee injury or a history of serious altitude sickness, please tell us in advance."
+    },
+    {
+      "q": "Do I need a border permit?",
+      "a": "This route lies within <b>Nagarze, Gonggar and Tsome counties in Shannan</b> and does not enter the border zone, so a border permit is normally not required. Policies can change, so the leader will confirm again before departure. Carry your ID card at all times."
+    },
+    {
+      "q": "What standard is the accommodation? Can I have a single room?",
+      "a": "In Tsome town we stay at the Vienna Hotel (Tsome, Shannan), by default in a <b>twin room shared by two</b>. Local accommodation is limited — the photos show what to expect. A single room requires a single supplement, calculated by departure date."
+    },
+    {
+      "q": "What time do we get back to Lhasa on day two?",
+      "a": "After the hike we return to the car and drive back to Lhasa the same way via the Zhegu Grassland, normally <b>reaching central Lhasa around 20:00</b>, where the trip ends. If you need to catch a flight or train, book your onward ticket for the next day so road delays don't affect your plans."
+    }
+  ],
+  "tips": [
+    {
+      "title": "Acclimatisation",
+      "text": "The first night is in Tsome at 4,100 m: on arrival, no shower, no alcohol, no strenuous exercise, and an early night. Medical oxygen is carried in the car — tell the leader promptly if you feel unwell."
+    },
+    {
+      "title": "Hiking gear",
+      "text": "Non-slip hiking shoes (essential on the scree), windproof jacket, trekking poles, gloves and drinking water. Travel light — a pack of around 20 L is ideal."
+    },
+    {
+      "title": "ID & tickets",
+      "text": "Carry your ID card throughout. A border permit is normally not needed; the Yamdrok Tso ticket is included."
+    },
+    {
+      "title": "Weather & roads",
+      "text": "The valley road is dirt and can be slippery after rain or snow; in bad weather the leader may change the hike plan or reroute — safety first."
+    },
+    {
+      "title": "Best window",
+      "text": "May–June and September–October are best: the meadows turn green or gold, the snow peaks are clear and the trail is relatively dry. In winter the lake freezes — a different view, but cold."
+    },
+    {
+      "title": "Signal & supplies",
+      "text": "Signal is weak in Tsome town and on the Gurula Tso trail — download offline maps in advance and carry a little cash."
+    }
+  ],
+  "footer": {
+    "headline": "Two days, from Yamdrok Tso to a heart-shaped lake you have to walk in to see.",
+    "meta": [
+      {
+        "k": "Duration",
+        "v": "2 days, 1 night"
+      },
+      {
+        "k": "Start / end cities",
+        "v": "Lhasa → Lhasa"
+      },
+      {
+        "k": "Group format",
+        "v": "3 guests per car"
+      },
+      {
+        "k": "Hike",
+        "v": "5 km round trip · max 4400 m"
+      }
+    ],
+    "fine": "This trip includes a high-altitude hike. The actual itinerary may change due to weather, road conditions, policy and other factors; the leader's pre-departure notice prevails. What is and isn't included is as set out in \"Cost details\" on this page; accommodation is in twin rooms, with the single supplement charged separately."
+  },
+  "whyCards": [
+    {
+      "title": "Another way to see Yamdrok Tso",
+      "desc": "Rather than one photo at the viewpoint, we circle round to the southwest shore and Rito Monastery to see lake, monastery and snow peaks in a single frame."
+    },
+    {
+      "title": "Zhegu Grassland",
+      "desc": "Open meadows in Tsome, with yaks scattered across the valley and the road running through — the most expansive stretch of the drive."
+    },
+    {
+      "title": "A lake you have to walk to",
+      "desc": "No road reaches Gurula Tso. 5 km and 500 m of ascent and descent; only over the pass does the heart-shaped lake open up in full."
+    }
+  ],
+  "images": [
+    {
+      "alt": "Yamdrok Tso with a range of snow peaks in the distance"
+    },
+    {
+      "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+    },
+    {
+      "alt": "Distant view over Yamdrok Tso from the Kaqingla viewpoint"
+    },
+    {
+      "alt": "Yamdrok Tso shoreline below the Kaqingla viewpoint"
+    },
+    {
+      "alt": "Rito Monastery standing on the shore of Yamdrok Tso"
+    },
+    {
+      "alt": "Rito Monastery with the surrounding lake and mountains"
+    },
+    {
+      "alt": "The heart-shaped Gurula Tso ringed by snow peaks"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — twin room"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — double room"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — double room window view"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — twin room with window seat"
+    }
+  ],
+  "presentation": {
+    "heroBrand": "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+    "navBrand": [
+      "Tsome, Southern Tibet",
+      "Gurula Tso"
+    ],
+    "heroLine": {
+      "before": "Go further in — ",
+      "emphasis": "Gurula Tso",
+      "after": ", among the snow peaks"
+    },
+    "routeTitle": "Two days in Southern Tibet",
+    "whyTitle": {
+      "before": "Three ",
+      "emphasis": "unconventional",
+      "after": " moments on this route"
+    },
+    "vehicleSubtitle": "Off-road convoy",
+    "vehicleIntro": "The valley sections are dirt and scree, so we use proper 4×4s throughout, 3 guests per car, with everyone in the back getting their own seat and plenty of luggage space.",
+    "costNote": "Prices assume 3 guests per car; 2 guests per car or a private charter is quoted separately.",
+    "costBasis": "3 guests per car",
+    "footerLine": {
+      "before": "Two days, ",
+      "emphasis": "from Yamdrok Tso",
+      "after": " to a lake you have to walk in to see."
+    }
+  },
+  "routeDiagram": {
+    "nodes": [
+      {
+        "name": "Tsome",
+        "sub": "Yamdrok Tso · Zhegu Grassland"
+      },
+      {
+        "name": "Lhasa",
+        "sub": "Meet-up"
+      },
+      {
+        "name": "Gurula Tso",
+        "sub": "Heart-shaped lake hike"
+      },
+      {
+        "name": "Lhasa",
+        "sub": "Trip ends"
+      }
+    ],
+    "regions": [
+      {
+        "label": "TSOME, SOUTHERN TIBET　D1 — D2"
+      }
+    ]
+  },
+  "elevation": {
+    "peak": {
+      "label": "Kamba La ~4900m"
+    },
+    "legend": [
+      {
+        "label": "Overnight altitude",
+        "text": "How high each night's stay is, in metres"
+      },
+      {
+        "label": "Highest point",
+        "text": "D1 via Kamba La about 4900m"
+      },
+      {
+        "label": "Hike high point",
+        "text": "D2 Gurula Tso about 4400m; back to Lhasa 3650m that evening, where the trip ends"
+      }
+    ],
+    "note": "Altitudes are reference values for the county town / base: from Lhasa at 3650m, D1 overnight in Tsome at about 4100m; no overnight on D2, counted as back in Lhasa. Kamba La and Gurula Tso are waypoints, not overnight stops."
+  }
+}

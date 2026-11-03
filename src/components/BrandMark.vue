@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { t } from '@/i18n'
 
 /**
  * H-P2-18：全站唯一品牌标识——线框地球 + TRIP 字标，始终链接回首页。
@@ -9,7 +10,7 @@ import { RouterLink } from 'vue-router'
  */
 const props = withDefaults(defineProps<{ route?: string; size?: 'md' | 'sm' }>(), { size: 'md' })
 
-const label = computed(() => (props.route ? `TRIP 首页 · ${props.route}` : 'TRIP 首页'))
+const label = computed(() => (props.route ? `${t('common.brandHome')} · ${props.route}` : t('common.brandHome')))
 </script>
 
 <template>

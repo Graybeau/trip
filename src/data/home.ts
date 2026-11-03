@@ -1,5 +1,14 @@
 /** 首页文案与结构数据 */
 import { buildConsultMessage, consultEntryLabel, copyConsultMessage } from '@/composables/useConsult'
+import { promotionBasis, routePricingNow } from '@/composables/usePromotion'
+import { reactive, watch } from 'vue'
+import { currentLocale, t, type AppLocale } from '@/i18n'
+import { assignDeep, cloneContent, mergeOverlay } from '@/i18n/content'
+import homeEn from './i18n/home.en.json'
+import homeZhTW from './i18n/home.zh-TW.json'
+import routePromotionSource from 'virtual:route-promotions'
+import { validatePromotions } from './promotion'
+import type { TripPromotion } from './types'
 /** 路线主张的单一文案源：heroClaim（首屏）与 tripCard.hero（路线卡封面）共用。
  *  H-P2-19：旧版首屏的 hero.ui / primaryAction / secondaryAction / facts / image.note 已无组件读取，已移除。 */
 const routeCopy = {
@@ -65,6 +74,11 @@ export type RouteStatus = typeof ROUTE_STATUS[keyof typeof ROUTE_STATUS]
 export const READY_ONLY_STATUS_WORDS = ['可直接出发', '即刻成行'] as const
 export const PRICE_PENDING = { label: '价格待定', hint: '咨询获取报价' } as const
 
+/** 状态值保持中文（数据 / 校验脚本依赖），界面显示统一走 i18n */
+export function routeStatusLabel(status: RouteStatus): string {
+  return status === ROUTE_STATUS.ready ? t('status.ready') : t('status.inquiry')
+}
+
 export function routeStatusFor(price: number): RouteStatus {
   return price > 0 ? ROUTE_STATUS.ready : ROUTE_STATUS.inquiry
 }
@@ -84,13 +98,22 @@ export function assertShortLabel(card: Pick<TripSummary, 'slug' | 'shortLabel'>)
   if (length > SHORT_LABEL_MAX) throw new Error(`路线 ${card.slug}：shortLabel「${card.shortLabel}」超过 ${SHORT_LABEL_MAX} 字`)
 }
 
-/** 摘要只写价格，状态统一按矩阵派生。 */
+/**
+ * 特价团期唯一来源是路线 JSON 的 `promotions`（详情页同一份）；首页经虚拟模块只拿到这一个字段，不另写特价。
+ * 摘要里的 price 始终是原价（= info.price），展示价由 promotionPricing(price, routePromotions(slug), now) 派生。
+ */
+export function routePromotions(slug: string): readonly TripPromotion[] | undefined {
+  return Object.hasOwn(routePromotionSource, slug) ? routePromotionSource[slug] : undefined
+}
+
+/** 摘要只写价格，状态统一按矩阵派生；特价团期与原价的约束在这里随首页一起校验。 */
 function defineRoute(input: Omit<TripSummary, 'status'>): TripSummary {
   assertShortLabel(input)
+  validatePromotions(routePromotions(input.slug), input.price, (message: string): never => { throw new Error(`路线 ${input.slug}：${message}`) })
   return { ...input, status: routeStatusFor(input.price) }
 }
 
-export const tripCard: TripSummary = defineRoute({
+const tripCardSource: TripSummary = defineRoute({
   slug: 'cangdong-12d',
   days: 12,
   nights: 11,
@@ -126,10 +149,9 @@ export const tripCard: TripSummary = defineRoute({
   },
 })
 
-export const featuredTrip = tripCard
 
 /** 第二条真实路线：藏南措美 2 天，与藏东 12 天各自独立的数据文件。 */
-export const cuomeiTrip: TripSummary = defineRoute({
+const cuomeiTripSource: TripSummary = defineRoute({
   slug: 'cuomei-2d',
   days: 2,
   nights: 1,
@@ -165,8 +187,84 @@ export const cuomeiTrip: TripSummary = defineRoute({
   },
 })
 
-/** 每条路线一个独立摘要和 slug，不复制默认路线来制造其它路线。 */
-export const routeCards: TripSummary[] = [tripCard, cuomeiTrip]
+
+/** 第三条真实路线：藏南库拉岗日 6 天，独立数据文件。 */
+const zangnanTripSource: TripSummary = defineRoute({
+  slug: 'zangnan-6d',
+  days: 6,
+  nights: 5,
+  price: 6880,
+  start: '拉萨',
+  end: '拉萨',
+  vehicleLabel: '越野车队 · 小团出发',
+  priceBasis: '3 人 1 车',
+  maxAltitude: 5000,
+  title: '藏南措美 · 库拉岗日轻越野',
+  shortLabel: '藏南',
+  desc: '经羊湖喀庆拉、日托寺与哲古草原入措美，走古如拉措到拉康；贡嘎措皮划艇后住措玉，看库拉岗日日照金山与白马林措，经桑耶、雍布拉康回拉萨。',
+  hero: {
+    titleLines: ['羊湖以南', '库拉岗日'],
+    region: '西藏 · 山南',
+    lede: '六天，从羊卓雍措一路往南，走到库拉岗日脚下的措玉村。',
+    facts: ['6 天 5 晚', '约 1,200 km', '最高 ~5,000 m'],
+    cover: {
+      src: '/assets/img/hero-gonggacuo-1440.webp',
+      srcset: [720, 1080, 1440, 1920].map(width => `/assets/img/hero-gonggacuo-${width}.webp ${width}w`).join(', '),
+      width: 1920,
+      height: 1080,
+      alt: '贡嘎措湖面金色反光中的两艘皮划艇',
+      caption: '贡嘎措 · 西藏山南',
+      position: 'center 50%',
+      credit: {
+        author: '用户提供',
+        sourceUrl: '',
+        license: '项目素材',
+        licenseUrl: '',
+      },
+    },
+  },
+})
+
+/** 简体中文源摘要（只读）：loadTrip 用它与路线 JSON 源数据比对，不受界面语言影响。 */
+export const routeCardSources: readonly TripSummary[] = [tripCardSource, cuomeiTripSource, zangnanTripSource]
+
+/** 首页其它可翻译文案的简中源（i18n overlay 与 verify-i18n 以它为骨架） */
+const homeCopySource = {
+  heroClaimEyebrow: 'ROUTE 01 · 西藏 → 四川',
+  notesCards: [
+    { num: '01', dayId: 'd2', src: '/assets/img/itinerary/namcha-cover-720.webp', srcset: '/assets/img/itinerary/namcha-cover-720.webp 720w, /assets/img/itinerary/namcha-cover.webp 1920w', width: 720, height: 405, alt: '南迦巴瓦日照金山与江面皮划艇', position: 'center 40%' },
+    // 02 不再复用首屏轮播的墨脱航拍（medog-wide），改用路线 JSON 已收录的墨脱云海项目素材（D5 图集），避免同页重复。
+    { num: '02', dayId: 'd4', src: '/assets/img/itinerary/motuo-yunhai-4.webp', srcset: '/assets/img/itinerary/motuo-yunhai-4.webp 1200w', width: 1200, height: 1600, alt: '墨脱云海山谷晨雾', position: 'center 42%' },
+    { num: '04', dayId: 'd7', src: '/assets/img/itinerary/sanse-blue-720.webp', srcset: '/assets/img/itinerary/sanse-blue-720.webp 720w, /assets/img/itinerary/sanse-blue.webp 1600w', width: 720, height: 427, alt: '边坝三色湖', position: 'center 55%' },
+  ],
+  footerLine: { before: '12 天，', emphasis: '把藏东和川西', after: '连成一条没有人挤人的线。' },
+}
+
+/**
+ * i18n 二期：首页内容 overlay 的骨架。routes 按 slug 分键，overlay 文件为 `i18n/home.<locale>.json`。
+ * 导出给 scripts/verify-i18n.mjs / gen-zh-tw.mjs 使用。
+ */
+export const homeContentSource = {
+  routes: Object.fromEntries(routeCardSources.map(card => [card.slug, card])) as Record<string, TripSummary>,
+  copy: homeCopySource,
+}
+
+const HOME_OVERLAYS: Partial<Record<AppLocale, unknown>> = { en: homeEn, 'zh-TW': homeZhTW }
+
+/** 当前语言的首页内容：同一个 reactive 对象，切换语言时原地改写文字字段，组件引用保持不变 */
+const homeState = reactive(cloneContent(homeContentSource))
+export function localizeHomeContent(locale: AppLocale) {
+  return mergeOverlay(homeContentSource, HOME_OVERLAYS[locale])
+}
+watch(currentLocale, locale => assignDeep(homeState, localizeHomeContent(locale)), { immediate: true, flush: 'sync' })
+
+export const tripCard: TripSummary = homeState.routes[tripCardSource.slug]!
+export const featuredTrip = tripCard
+export const cuomeiTrip: TripSummary = homeState.routes[cuomeiTripSource.slug]!
+export const zangnanTrip: TripSummary = homeState.routes[zangnanTripSource.slug]!
+
+/** 每条路线一个独立摘要和 slug，不复制默认路线来制造其它路线。（随界面语言切换文字） */
+export const routeCards: TripSummary[] = routeCardSources.map(card => homeState.routes[card.slug]!)
 /** H-P1-16：路线列表为空时，首页只显示「新路线筹备中」，并隐藏指向不存在路线的咨询 / 行程入口。 */
 export const hasRoutes = routeCards.length > 0
 /** P2-3：只有一条路线时不需要归属提示，芯片全部隐藏 */
@@ -180,31 +278,35 @@ export function dayTarget(dayId: string, slug: string = featuredTrip.slug) {
 /** H-P1-13：三张带图的「为什么走这条线」，文字取自路线 JSON 的 whyCards（按 num 对应），图片为对应日行程素材。 */
 export const notes = {
   eyebrow: 'FIELD NOTES',
-  /** 标题直接点名路线，不再用含糊的「这条线」（首页有两条路线）。 */
-  titleLines: [`${tripCard.title}，`, '值得被慢慢走完的三段风景。'] as [string, string],
-  /** 图片：项目素材或已在页脚「图片来源」列出的 Wikimedia 实景；srcset 让卡片只拉 720 / 640 宽小图。 */
-  cards: [
-    { num: '01', dayId: 'd2', src: '/assets/img/itinerary/namcha-cover-720.webp', srcset: '/assets/img/itinerary/namcha-cover-720.webp 720w, /assets/img/itinerary/namcha-cover.webp 1920w', width: 720, height: 405, alt: '南迦巴瓦日照金山与江面皮划艇', position: 'center 40%' },
-    // 02 不再复用首屏轮播的墨脱航拍（medog-wide），改用路线 JSON 已收录的墨脱云海项目素材（D5 图集），避免同页重复。
-    { num: '02', dayId: 'd4', src: '/assets/img/itinerary/motuo-yunhai-4.webp', srcset: '/assets/img/itinerary/motuo-yunhai-4.webp 1200w', width: 1200, height: 1600, alt: '墨脱云海山谷晨雾', position: 'center 42%' },
-    { num: '04', dayId: 'd7', src: '/assets/img/itinerary/sanse-blue-720.webp', srcset: '/assets/img/itinerary/sanse-blue-720.webp 720w, /assets/img/itinerary/sanse-blue.webp 1600w', width: 720, height: 427, alt: '边坝三色湖', position: 'center 55%' },
-  ],
+  /** 标题直接点名路线，不再用含糊的「这条线」（首页有两条路线）；路线名随内容语言切换 */
+  get titleLines(): [string, string] {
+    return [t('home.notesTitleLine1', { title: tripCard.title }), t('home.notesTitleLine2')]
+  },
+  /** 图片：项目素材或已在页脚「图片来源」列出的 Wikimedia 实景；srcset 让卡片只拉 720 / 640 宽小图。alt 随语言切换。 */
+  cards: homeState.copy.notesCards,
 }
 
 /** 首页 Hero 固定路线主张：与轮播风景分层，风景切换时不改变。 */
 export const heroClaim = {
-  eyebrow: 'ROUTE 01 · 西藏 → 四川',
-  titleLines: [routeCopy.title, routeCopy.titleEm] as [string, string],
-  lede: routeCopy.lede,
-  facts: [
-    `${tripCard.days} 天 ${tripCard.nights} 晚`,
-    `${tripCard.start} → ${tripCard.end}`,
-    `最高 ${tripCard.maxAltitude?.toLocaleString('zh-CN')} m`,
-    `¥${tripCard.price.toLocaleString('zh-CN')} / 人`,
-  ],
-  primary: `看完整 ${tripCard.days} 天行程`,
+  get eyebrow() { return homeState.copy.heroClaimEyebrow },
+  get titleLines(): [string, string] { return tripCard.hero?.titleLines ?? [routeCopy.title, routeCopy.titleEm] },
+  get lede() { return tripCard.hero?.lede ?? routeCopy.lede },
+  /** UI 文案用 getter，随界面语言重算 */
+  get facts() {
+    return [
+      t('common.daysNights', { days: tripCard.days, nights: tripCard.nights }),
+      `${tripCard.start} → ${tripCard.end}`,
+      t('common.maxAltitude', { altitude: tripCard.maxAltitude?.toLocaleString('zh-CN') ?? '' }),
+      t('price.yuanPerPerson', { price: tripCard.price.toLocaleString('zh-CN') }),
+    ]
+  },
+  get primary() {
+    return t('home.seeFullDays', { days: tripCard.days })
+  },
   /** P0-1：有 consultHref 才是「预约咨询」，否则「咨询行程」；HeroSection 按当前路线重新计算 */
-  secondary: consultEntryLabel(tripCard.consultHref),
+  get secondary() {
+    return consultEntryLabel(tripCard.consultHref)
+  },
 }
 
 /** 咨询入口：暂无真实联系渠道时，统一落到详情页费用区（#cost）的咨询按钮，不虚构联系方式。 */
@@ -218,17 +320,23 @@ export function consultTarget(slug: string = featuredTrip.slug) {
  */
 export function startHomeConsult(card: TripSummary = featuredTrip) {
   if (card.consultHref?.trim()) return
-  void copyConsultMessage(card.slug, buildConsultMessage({ ...card, basis: card.priceBasis }))
+  // 与详情页费用区同口径：特价团期有效时写明特价与原价
+  const { active } = routePricingNow(card)
+  void copyConsultMessage(card.slug, buildConsultMessage({ ...card, basis: promotionBasis(active, card.priceBasis), promo: active ? { label: active.label, price: active.price } : undefined }))
 }
 
 /** 深色页脚文案，取自路线 JSON 的 footerLine / footer.meta / footer.fine。 */
 export const homeFooter = {
-  line: { before: '12 天，', emphasis: '把藏东和川西', after: '连成一条没有人挤人的线。' },
-  meta: [
-    { k: '行程天数', v: `${tripCard.days} 天 ${tripCard.nights} 晚` },
-    { k: '起止城市', v: `${tripCard.start} → ${tripCard.end}` },
-    { k: '成行方式', v: tripCard.priceBasis ?? '' },
-    { k: '报价', v: `${tripCard.price.toLocaleString('zh-CN')} 元 / 人` },
-  ],
-  fine: '本行程为越野穿越线路，部分路段为非铺装路面，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。',
+  get line() { return homeState.copy.footerLine },
+  get meta() {
+    return [
+      { k: t('cost.days'), v: t('common.daysNights', { days: tripCard.days, nights: tripCard.nights }) },
+      { k: t('cost.cities'), v: `${tripCard.start} → ${tripCard.end}` },
+      { k: t('cost.basis'), v: tripCard.priceBasis ?? '' },
+      { k: t('cost.perPerson'), v: t('price.yuanPerPerson', { price: tripCard.price.toLocaleString('zh-CN') }) },
+    ]
+  },
+  get fine() {
+    return t('home.footerFine')
+  },
 }

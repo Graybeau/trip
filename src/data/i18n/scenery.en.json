@@ -1,0 +1,94 @@
+{
+  "slides": {
+    "namcha-barwa": {
+      "presentation": {
+        "titleLines": [
+          "Namcha Barwa",
+          "The far side of the snow peaks"
+        ],
+        "region": "Tibet · Nyingchi",
+        "lede": "Follow the Yarlung Tsangpo into the canyon and wait in Suosong Village for the last light on the snow peak. The journey opens with Namcha Barwa.",
+        "facts": [
+          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
+          "D2 Snow-peak views"
+        ],
+        "cover": {
+          "alt": "Namcha Barwa and the surrounding valleys, real view",
+          "caption": "Namcha Barwa · Nyingchi, Tibet"
+        }
+      }
+    },
+    "lulang": {
+      "presentation": {
+        "titleLines": [
+          "Lulang Valley",
+          "Through the forest"
+        ],
+        "region": "Tibet · Lulang",
+        "lede": "Over Sejila Pass, let the plateau wind blow into the forest. Snow peaks, meadows and villages spread out into another landscape in Lulang.",
+        "facts": [
+          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
+          "D3 Forest scenery"
+        ],
+        "cover": {
+          "alt": "Lulang town and the surrounding valley, real view",
+          "caption": "Lulang town · photographed 2024"
+        }
+      }
+    },
+    "medog": {
+      "presentation": {
+        "titleLines": [
+          "Hidden Medog",
+          "In the rainforest"
+        ],
+        "region": "Tibet · Medog",
+        "lede": "From the snow peaks down to humid valleys, through the Galongla Tunnel, climate and scenery turn the page together. Today belongs to Medog.",
+        "facts": [
+          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
+          "D4 Rainforest town"
+        ],
+        "cover": {
+          "alt": "Medog town and the surrounding valley, archival photo",
+          "caption": "Medog town · archival photo, not the town's current appearance"
+        }
+      }
+    },
+    "parlung": {
+      "presentation": {
+        "titleLines": [
+          "Parlung Tsangpo",
+          "Between the canyons"
+        ],
+        "region": "Tibet · Tongmai",
+        "lede": "The river runs through old-growth forest and the road follows the canyon. Past Tongmai and into the Yigong Tsangpo, the scenery unfolds along a real road.",
+        "facts": [
+          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
+          "D6 Through the canyon"
+        ],
+        "cover": {
+          "alt": "Forest on the Parlung Tsangpo east of Tongmai, real view",
+          "caption": "East of Tongmai · forest on the Parlung Tsangpo"
+        }
+      }
+    },
+    "jiaju": {
+      "presentation": {
+        "titleLines": [
+          "Danba Tibetan villages",
+          "Homes in the mountains"
+        ],
+        "region": "Sichuan · Danba",
+        "lede": "Through the canyons and forests of the Danba–Dawu road to Jiaju Tibetan Village. Watchtowers and villages on the hillside give this crossing a gentle ending.",
+        "facts": [
+          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
+          "D11 Tibetan villages"
+        ],
+        "cover": {
+          "alt": "Jiaju Tibetan Village, Danba, Sichuan — archival photo",
+          "caption": "Jiaju Tibetan Village · archival photo, not the current buildings"
+        }
+      }
+    }
+  }
+}

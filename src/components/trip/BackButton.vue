@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { t } from '@/i18n'
 
 withDefaults(
   defineProps<{
@@ -26,7 +27,7 @@ function goBack() {
     class="back-btn"
     :class="`back-btn--${variant}`"
     type="button"
-    aria-label="返回上一页"
+    :aria-label="t('common.back')"
     @click="goBack"
   >
     <span class="ring" aria-hidden="true">

@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BackButton from '@/components/trip/BackButton.vue'
-import { consultActionLabel, formatPrice, useTripConsult } from '@/composables/useConsult'
-import { scrollToId } from '@/composables/useScroll'
+import { formatPrice } from '@/composables/useConsult'
+import { usePromotion } from '@/composables/usePromotion'
 import { useTripData } from '@/composables/useTripData'
+import { hasPublicCredit, creditText } from '@/data/credit'
+import { t } from '@/i18n'
 
 const { trip, presentation } = useTripData()
-/** P0-1：有 consultHref 才出现「预约」并直接打开外链；没有则「复制咨询信息」，复制后滚到费用区展示结果 */
-const { href: consultHref, goConsult } = useTripConsult()
+/** 有效期内与底栏同步显示活动价 + 原价划线 */
+const { price, originalPrice, active: activePromo, basis } = usePromotion()
 
 /** 「1100」+「— 4728 m」这类区间拆成同字号数字 + 小单位，避免后半段被 small 弱化 */
 const metaItems = computed(() => trip.value.meta.map(item => {
+  // 「用车」条目随特价口径切换（如特价 4 人 1 车），团期结束恢复路线原值
+  const seats = activePromo.value?.seatsPerCar
+  if (item.role === 'vehicle' && seats) return { k: item.k, v: t('promo.metaSeats', { n: seats }), small: t('promo.metaCar') }
   const range = item.v2?.match(/^[—–-]\s*(.+?)\s*([a-zA-Z]+)?$/)
   if (!range) return { k: item.k, v: item.v, small: item.v2 ?? '' }
   return { k: item.k, v: `${item.v} – ${range[1]}`, small: range[2] ?? '' }
@@ -34,12 +39,6 @@ const heroImage = computed(() => {
     height: cover.height,
   }
 })
-
-function onItinerary(event: MouseEvent) {
-  event.preventDefault()
-  history.replaceState(null, '', '#days')
-  scrollToId('days')
-}
 </script>
 
 <template>
@@ -58,17 +57,13 @@ function onItinerary(event: MouseEvent) {
           <h1 id="trip-title">{{ trip.headline[0] }}<br>{{ presentation.heroLine.before }}<em>{{ presentation.heroLine.emphasis }}</em>{{ presentation.heroLine.after }}</h1>
           <p id="trip-intro" class="sub">{{ trip.intro }}</p>
 
-          <div class="hero-price" aria-label="价格">
-            <span class="hero-price__num">{{ formatPrice(trip.price) }}</span>
-            <span v-if="trip.price > 0" class="hero-price__unit">元 / 人</span>
-            <span v-else class="hero-price__unit">咨询获取报价</span>
-            <span class="hero-price__meta">{{ trip.days }} 天 {{ trip.nights }} 晚<template v-if="presentation.costBasis"> · {{ presentation.costBasis }}</template></span>
-          </div>
-
-          <div class="hero-actions">
-            <a v-if="consultHref" class="btn btn--primary" :href="consultHref" target="_blank" rel="noopener noreferrer">{{ consultActionLabel(consultHref) }}</a>
-            <a v-else class="btn btn--primary" href="#cost" @click="goConsult">{{ consultActionLabel(consultHref) }}</a>
-            <a class="btn btn--ghost" href="#days" @click="onItinerary">看 {{ trip.days }} 天行程 ↓</a>
+          <div class="hero-price" :aria-label="t('trip.priceAria')">
+            <span v-if="activePromo" class="hero-price__tag">{{ activePromo.label }}</span>
+            <span class="hero-price__num">{{ formatPrice(price) }}</span>
+            <span v-if="price > 0" class="hero-price__unit">{{ t('common.perPerson') }}</span>
+            <span v-else class="hero-price__unit">{{ t('price.hint') }}</span>
+            <s v-if="originalPrice" class="hero-price__was" :aria-label="t('promo.originalAria', { price: formatPrice(originalPrice) })">{{ formatPrice(originalPrice) }}</s>
+            <span class="hero-price__meta">{{ t('common.daysNights', { days: trip.days, nights: trip.nights }) }}<template v-if="basis"> · {{ basis }}</template></span>
           </div>
 
           <div class="hero-meta">
@@ -93,7 +88,10 @@ function onItinerary(event: MouseEvent) {
           <figcaption>
             <span>{{ heroImage.caption }}</span>
             <!-- 署名随路线数据自带，与首页封面一致 -->
-            <a :href="heroImage.sourceUrl" target="_blank" rel="noopener noreferrer">{{ heroImage.author }} · {{ heroImage.license }}</a>
+            <template v-if="hasPublicCredit(heroImage)">
+              <a v-if="heroImage.sourceUrl" :href="heroImage.sourceUrl" target="_blank" rel="noopener noreferrer">{{ creditText(heroImage.author) }} · {{ creditText(heroImage.license) }}</a>
+              <span v-else>{{ creditText(heroImage.author) }} · {{ creditText(heroImage.license) }}</span>
+            </template>
           </figcaption>
         </figure>
       </div>

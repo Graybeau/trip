@@ -2,6 +2,8 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import type { ItineraryImage } from '@/data/types'
 import { prefersReducedMotion } from '@/composables/useScroll'
+import { hasPublicCredit, creditText } from '@/data/credit'
+import { t } from '@/i18n'
 
 const props = defineProps<{ images: ItineraryImage[]; title: string; eyebrow?: string }>()
 
@@ -98,7 +100,7 @@ defineExpose({ open })
     ref="dialog"
     class="highlight-gallery"
     :class="{ 'is-open': shown }"
-    :aria-label="`${title} 图片素材`"
+    :aria-label="t('gallery.aria', { title })"
     @keydown="onKeydown"
     @click="onBackdrop"
     @cancel="onCancel"
@@ -114,15 +116,15 @@ defineExpose({ open })
           <strong>{{ String(active + 1).padStart(2, '0') }}</strong>
           <span>/ {{ String(images.length).padStart(2, '0') }}</span>
         </p>
-        <button class="gallery-close" type="button" aria-label="关闭图片" @click="close">×</button>
+        <button class="gallery-close" type="button" :aria-label="t('common.closeImage')" @click="close">×</button>
       </header>
 
       <div class="gallery-stage" @touchstart.passive="onTouchStart" @touchend="onTouchEnd">
-        <button v-if="images.length > 1" class="gallery-nav gallery-nav--prev" type="button" aria-label="上一张" @click="step(-1)">‹</button>
+        <button v-if="images.length > 1" class="gallery-nav gallery-nav--prev" type="button" :aria-label="t('gallery.previous')" @click="step(-1)">‹</button>
         <Transition name="gallery-fade">
           <img :key="current.src" class="gallery-image" :src="current.src" :alt="current.alt" :width="current.width" :height="current.height">
         </Transition>
-        <button v-if="images.length > 1" class="gallery-nav gallery-nav--next" type="button" aria-label="下一张" @click="step(1)">›</button>
+        <button v-if="images.length > 1" class="gallery-nav gallery-nav--next" type="button" :aria-label="t('gallery.next')" @click="step(1)">›</button>
       </div>
 
       <div class="gallery-foot">
@@ -132,14 +134,14 @@ defineExpose({ open })
             :key="image.src"
             type="button"
             :class="{ active: index === active }"
-            :aria-label="`查看第 ${index + 1} 张：${image.alt}`"
+            :aria-label="t('gallery.thumb', { index: index + 1, alt: image.alt })"
             :aria-current="index === active"
             @click="active = index"
           >
             <img :src="image.src" alt="" width="96" height="72" loading="lazy">
           </button>
         </div>
-        <p class="gallery-credit">{{ current.author }}<template v-if="current.license"> · {{ current.license }}</template></p>
+        <p v-if="hasPublicCredit(current)" class="gallery-credit">{{ creditText(current.author) }}<template v-if="current.license"> · {{ creditText(current.license) }}</template></p>
       </div>
     </div>
   </dialog>

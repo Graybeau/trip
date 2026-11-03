@@ -1,0 +1,101 @@
+{
+  "routes": {
+    "cangdong-12d": {
+      "start": "Lhasa",
+      "end": "Chengdu",
+      "vehicleLabel": "Land Rover convoy · Small groups",
+      "priceBasis": "3 guests per car",
+      "title": "Hidden Eastern Tibet · Sichuan–Tibet Central Route, 12 Days",
+      "shortLabel": "E. Tibet",
+      "desc": "From beneath the snow wall of Namcha Barwa to the rainforest and sea of clouds of Medog, over the Jinsha River, and finally along the Xiaojin River back to Chengdu.",
+      "hero": {
+        "titleLines": [
+          "Hidden Eastern Tibet",
+          "Sichuan–Tibet Central"
+        ],
+        "region": "Tibet · Sichuan",
+        "lede": "Set out from the far side of the snow peaks, through rainforest, canyons and wilderness, along a real road back to Chengdu.",
+        "facts": [
+          "12 days, 11 nights",
+          null,
+          "Max 4,728 m"
+        ],
+        "cover": {
+          "alt": "Namcha Barwa, real view — snow peak and surrounding valleys",
+          "caption": "Namcha Barwa · Nyingchi, Tibet"
+        }
+      }
+    },
+    "cuomei-2d": {
+      "start": "Lhasa",
+      "end": "Lhasa",
+      "vehicleLabel": "Off-road convoy · Small groups",
+      "priceBasis": "3 guests per car",
+      "title": "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+      "shortLabel": "Tsome",
+      "desc": "Cross Kamba La to see Yamdrok Tso, detour to Rito Monastery and cross the Zhegu Grassland to stay in Tsome; on day two, walk 5 km into the valley to a heart-shaped lake embraced by snow peaks.",
+      "hero": {
+        "titleLines": [
+          "South of Yamdrok Tso,",
+          "Gurula Tso"
+        ],
+        "region": "Tibet · Shannan",
+        "lede": "Two days, south from Yamdrok Tso to a heart-shaped lake no road can reach.",
+        "facts": [
+          "2 days, 1 night",
+          "About 650 km",
+          "Max 4,400 m"
+        ],
+        "cover": {
+          "alt": "Yamdrok Tso — the lake, its bays and distant snow peaks",
+          "caption": "Yamdrok Tso · Shannan, Tibet"
+        }
+      }
+    },
+    "zangnan-6d": {
+      "start": "Lhasa",
+      "end": "Lhasa",
+      "vehicleLabel": "Off-road convoy · Small groups",
+      "priceBasis": "3 guests per car",
+      "title": "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+      "shortLabel": "S. Tibet",
+      "desc": "Via Kaqingla above Yamdrok Tso, Rito Monastery and the Zhegu Grassland into Tsome, then Gurula Tso to Lhakang; after kayaking on Gongga Tso, stay in Cuoyu for golden sunrise on Kula Kangri and Pema Ling Tso, returning to Lhasa via Samye and Yumbulagang.",
+      "hero": {
+        "titleLines": [
+          "South of Yamdrok Tso,",
+          "Kula Kangri"
+        ],
+        "region": "Tibet · Shannan",
+        "lede": "Six days, south from Yamdrok Tso to Cuoyu Village at the foot of Kula Kangri.",
+        "facts": [
+          "6 days, 5 nights",
+          "About 1,200 km",
+          "Max ~5,000 m"
+        ],
+        "cover": {
+          "alt": "Two kayaks on the golden reflections of Gongga Tso",
+          "caption": "Gongga Tso · Shannan, Tibet"
+        }
+      }
+    }
+  },
+  "copy": {
+    "heroClaimEyebrow": "ROUTE 01 · TIBET → SICHUAN",
+    "notesCards": [
+      {
+        "alt": "Golden sunlit Namcha Barwa with kayaks on the river"
+      },
+      {
+        "alt": "Morning fog in a Medog valley"
+      },
+      {
+        "alt": "Banbar Three-Color Lakes"
+      }
+    ],
+    "footerLine": {
+      "before": "12 days, ",
+      "emphasis": "linking eastern Tibet and western Sichuan",
+      "after": " into one uncrowded line."
+    }
+  }
+}

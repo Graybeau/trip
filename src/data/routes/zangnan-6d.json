@@ -1,0 +1,1754 @@
+{
+  "info": {
+    "slug": "zangnan-6d",
+    "title": "藏南措美 · 库拉岗日轻越野",
+    "subtitle": "拉萨—库拉岗日 6 天 5 晚",
+    "days": 6,
+    "nights": 5,
+    "price": 6880,
+    "start": "拉萨",
+    "end": "拉萨",
+    "headline": [
+      "羊湖以南",
+      "走到库拉岗日"
+    ],
+    "intro": "从拉萨出发，经羊湖喀庆拉、日托寺与哲古草原进入措美，再走古如拉措与卡久寺到拉康；贡嘎措皮划艇、赛卡古托寺之后住进措玉村，用一天看库拉岗日日照金山与白马林措轻徒步，末日经桑耶寺、雍布拉康回到拉萨。",
+    "meta": [
+      {
+        "k": "起 / 止",
+        "v": "拉萨",
+        "v2": "→ 拉萨"
+      },
+      {
+        "k": "行程",
+        "v": "6 天",
+        "v2": "5 晚"
+      },
+      {
+        "k": "用车",
+        "v": "3 人",
+        "v2": "1 车"
+      },
+      {
+        "k": "海拔跨度",
+        "v": "3650",
+        "v2": "— ~5000 m"
+      }
+    ],
+    "routeIntro": "六天都在山南境内：羊湖南下入措美，转拉康与贡嘎措，落脚措玉村看库拉岗日，最后经桑耶、雍布拉康回拉萨。",
+    "elevationIntro": "从 3650 米的拉萨出发，翻岗巴拉山口约 4900 米，夜宿措美约 4100 米；中段拉康、措玉一带约 4000—4800 米；库拉岗日观景与白马林措徒步段参考最高约 5000 米（近似值，见海拔图 note）。",
+    "whyIntro": "不是两天打卡古如拉措就回，而是一路往南，把羊湖、心形湖、贡嘎措和库拉岗日连成一条轻越野线。",
+    "pull": "库拉岗日不在路边，",
+    "pullEm": "要走到措玉才算靠近。",
+    "cover": {
+      "src": "/assets/img/hero-gonggacuo-1440.webp",
+      "srcset": "/assets/img/hero-gonggacuo-720.webp 720w, /assets/img/hero-gonggacuo-1080.webp 1080w, /assets/img/hero-gonggacuo-1440.webp 1440w, /assets/img/hero-gonggacuo-1920.webp 1920w",
+      "alt": "贡嘎措湖面金色反光中的两艘皮划艇",
+      "caption": "贡嘎措 · 西藏山南",
+      "width": 1440,
+      "height": 810,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    }
+  },
+  "days": [
+    {
+      "id": "d1",
+      "label": "D1",
+      "title": "拉萨 · 集合日",
+      "stops": [
+        "拉萨"
+      ],
+      "suffix": " · 集合日",
+      "stay": "住宿：拉萨西藏大学滨河路亚朵酒店（3650m）",
+      "chips": [
+        {
+          "text": "接机 / 接站"
+        },
+        {
+          "text": "装备核对"
+        },
+        {
+          "text": "适应海拔"
+        }
+      ],
+      "desc": "全天接机接站，入住拉萨西藏大学滨河路亚朵酒店。傍晚开行前会：领队讲清 6 天路书、车辆与座位、证件与装备。第一天不安排远途，只做一件事——让身体适应 3650 米。",
+      "note": {
+        "label": "提示：",
+        "text": "当晚不洗澡、不饮酒、不剧烈运动，早睡。高原第一晚以休息为主。"
+      },
+      "overview": {
+        "segment": "拉萨集合",
+        "stay": "拉萨西藏大学滨河路亚朵酒店",
+        "altitude": "3650 m",
+        "keyword": "接机 · 行前会 · 装备核对"
+      },
+      "highlights": [
+        {
+          "title": "接机 / 接站",
+          "category": "抵达拉萨",
+          "description": "全天接机接站，入住拉萨西藏大学滨河路亚朵酒店，适应海拔。",
+          "kind": "gather"
+        }
+      ],
+      "opening": {
+        "kind": "gather",
+        "title": "集合",
+        "lines": [
+          "集合城市：拉萨",
+          "接机 / 接站，入住拉萨西藏大学滨河路亚朵酒店"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：3650 m"
+        ],
+        "highlights": [
+          {
+            "title": "拉萨西藏大学滨河路亚朵酒店",
+            "category": "高档型",
+            "description": "第一晚入住拉萨西藏大学滨河路亚朵酒店，海拔约 3650 米。以休息与行前准备为主。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/lhasa-atour.webp",
+              "alt": "拉萨西藏大学滨河路亚朵酒店外观夜景",
+              "width": 960,
+              "height": 639,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/lhasa-atour.webp",
+                "alt": "拉萨西藏大学滨河路亚朵酒店外观夜景",
+                "width": 960,
+                "height": 639,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "label": "D2",
+      "title": "拉萨 → 喀庆拉观景台 → 日托寺 → 哲古草原 → 措美县",
+      "stops": [
+        "拉萨",
+        "喀庆拉观景台",
+        "日托寺",
+        "哲古草原",
+        "措美县"
+      ],
+      "stay": "住宿：维也纳酒店(山南措美店)",
+      "chips": [
+        {
+          "text": "喀庆拉"
+        },
+        {
+          "text": "日托寺"
+        },
+        {
+          "text": "哲古草原",
+          "hi": true
+        },
+        {
+          "text": "措美 4100m"
+        }
+      ],
+      "desc": "出拉萨沿雅鲁藏布江西行，翻岗巴拉山口，羊卓雍措先以一条蓝线出现在下方。喀庆拉观景台是看湖与雪山同框的位置。午后转去日托寺——羊湖西南岸的一座小寺，三面临水。再往南进入哲古草原，草甸、牦牛与远处雪山一路铺到措美县城。",
+      "note": {
+        "label": "提示：",
+        "text": "入住后尽早休息，逐步适应高海拔。次日有古如拉措徒步与继续南下，建议提前整理防风外套、徒步鞋与饮用水。"
+      },
+      "overview": {
+        "segment": "拉萨 → 喀庆拉 → 措美",
+        "stay": "维也纳酒店(山南措美店)",
+        "altitude": "4100 m",
+        "keyword": "喀庆拉 · 日托寺 · 哲古草原"
+      },
+      "highlights": [
+        {
+          "title": "喀庆拉观景台",
+          "category": "高原湖泊",
+          "description": "翻过岗巴拉山口，羊卓雍措在脚下铺开。喀庆拉观景台是看湖面、湖岸线与远处雪山同框的位置。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/kaqingla-1.webp",
+            "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+            "width": 1455,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/kaqingla-1.webp",
+              "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+              "width": 1455,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kaqingla-2.webp",
+              "alt": "喀庆拉观景台远眺羊卓雍措湖面",
+              "width": 1920,
+              "height": 1080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kaqingla-3.webp",
+              "alt": "喀庆拉观景台下的羊卓雍措湖岸线",
+              "width": 1079,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "日托寺",
+          "category": "湖畔寺院",
+          "description": "羊卓雍措西南岸的一座小寺，三面临水，只有一条路通进去。寺不大，位置极少见——湖、寺、雪山在一个画面里。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/rituo-temple-1.webp",
+            "alt": "日托寺伫立在羊卓雍措湖畔",
+            "width": 1079,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/rituo-temple-1.webp",
+              "alt": "日托寺伫立在羊卓雍措湖畔",
+              "width": 1079,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/rituo-temple-2.webp",
+              "alt": "日托寺与周围的湖水和山峦",
+              "width": 1079,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "哲古草原",
+          "category": "高原草原",
+          "description": "措美境内的开阔草甸，牦牛群散在河谷两侧。公路穿过草原，是这段路最舒展的一段。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：拉萨 → 喀庆拉观景台 → 日托寺 → 哲古草原 → 措美县"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 4100 m"
+        ],
+        "highlights": [
+          {
+            "title": "维也纳酒店(山南措美店)",
+            "category": "舒适型",
+            "description": "措美县城住宿，海拔约 4100 米。当晚以休息为主。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/vienna-cuomei-1.webp",
+              "alt": "维也纳酒店(山南措美店)双床房",
+              "width": 1080,
+              "height": 808,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/vienna-cuomei-1.webp",
+                "alt": "维也纳酒店(山南措美店)双床房",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              },
+              {
+                "src": "/assets/img/stay/vienna-cuomei-2.webp",
+                "alt": "维也纳酒店(山南措美店)大床房",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              },
+              {
+                "src": "/assets/img/stay/vienna-cuomei-3.webp",
+                "alt": "维也纳酒店(山南措美店)大床房窗景",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              },
+              {
+                "src": "/assets/img/stay/vienna-cuomei-4.webp",
+                "alt": "维也纳酒店(山南措美店)双床房与窗边座椅",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3",
+      "label": "D3",
+      "title": "措美县 → 古如拉措 → 卡久寺 → 拉康",
+      "stops": [
+        "措美县",
+        "古如拉措",
+        "卡久寺",
+        "拉康"
+      ],
+      "stay": "住宿：拉康当地客栈 / 民宿",
+      "chips": [
+        {
+          "text": "古如拉措",
+          "hi": true
+        },
+        {
+          "text": "徒步约 5 km"
+        },
+        {
+          "text": "卡久寺"
+        },
+        {
+          "text": "拉康"
+        }
+      ],
+      "desc": "从措美县城进沟，完成古如拉措往返轻徒步：缓坡碎石与灌木之后，翻过垭口，雪山环抱的心形湖面才整个展开。下山后继续南行，经卡久寺一带转入拉康方向，夜宿拉康。",
+      "note": {
+        "label": "提示：",
+        "text": "古如拉措徒步段海拔约 4000—4400 米，量力而行；有高反症状立即下撤。下山后仍有车程，备一件干爽衣物。"
+      },
+      "overview": {
+        "segment": "措美 → 古如拉措 → 拉康",
+        "stay": "拉康当地客栈 / 民宿",
+        "altitude": "~4000 m",
+        "keyword": "古如拉措 · 卡久寺 · 拉康"
+      },
+      "highlights": [
+        {
+          "title": "古如拉措",
+          "category": "高山湖泊 · 4400m",
+          "description": "藏在雪山之间的一处心形湖面，翻过垭口才看得到全貌。湖水颜色随光线变化，四周是完整的雪山环抱。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/gurulacuo-1.webp",
+            "alt": "雪山环抱中的古如拉措心形湖面",
+            "width": 1280,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/gurulacuo-1.webp",
+              "alt": "雪山环抱中的古如拉措心形湖面",
+              "width": 1280,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "古如拉措轻徒步",
+          "category": "徒步 · 往返约 5 km",
+          "description": "从沟口出发的往返路线，累计升降约 500 米，翻过垭口即抵达湖边。",
+          "kind": "activity",
+          "stats": [
+            {
+              "k": "徒步时间",
+              "v": "约 5 小时"
+            },
+            {
+              "k": "徒步距离",
+              "v": "约 5 公里"
+            },
+            {
+              "k": "最高海拔",
+              "v": "约 4400 米"
+            },
+            {
+              "k": "累计升降",
+              "v": "约 500 米"
+            }
+          ],
+          "notes": [
+            "前段：缓坡碎石路与灌木丛，适合热身。",
+            "中段：较陡的碎石坡需手脚并用，是全程最考验体力的部分。",
+            "后段：翻过垭口后，雪山环抱的心形湖面豁然开朗。"
+          ]
+        },
+        {
+          "title": "卡久寺",
+          "category": "寺院",
+          "description": "措美南下途中的寺院节点，停靠礼佛、短暂停留后继续前往拉康。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/kajiu-temple-1.webp",
+            "alt": "卡久寺金顶小殿立于崖边，背倚密林与峭壁",
+            "width": 1280,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/kajiu-temple-1.webp",
+              "alt": "卡久寺金顶小殿立于崖边，背倚密林与峭壁",
+              "width": 1280,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kajiu-temple-2.webp",
+              "alt": "云雾中若隐若现的卡久寺小殿与山林",
+              "width": 1280,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kajiu-wildlife-1.webp",
+              "alt": "卡久寺一带草坡上的棕尾虹雉",
+              "width": 1320,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kajiu-wildlife-2.webp",
+              "alt": "卡久寺附近岩石旁的斑羚",
+              "width": 1027,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kajiu-wildlife-3.webp",
+              "alt": "卡久寺山林间攀树的黑熊幼崽",
+              "width": 1083,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kajiu-wildlife-4.webp",
+              "alt": "卡久寺一带林缘草地上的黑熊",
+              "width": 1144,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：措美县 → 古如拉措 → 卡久寺 → 拉康"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿：拉康当地客栈 / 民宿（条件以实景为准）"
+        ],
+        "highlights": [
+          {
+            "title": "拉康当地客栈 / 民宿",
+            "category": "当地住宿",
+            "description": "拉康一带住宿条件有限，多为当地客栈或民宿，双人标间为主，以实景为准。",
+            "kind": "stay"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d4",
+      "label": "D4",
+      "title": "拉康 → 贡嘎措皮划艇 → 赛卡古托寺 → 措玉村",
+      "stops": [
+        "拉康",
+        "贡嘎措皮划艇",
+        "赛卡古托寺",
+        "措玉村"
+      ],
+      "stay": "住宿：措玉酒店（洛扎色乡店）",
+      "chips": [
+        {
+          "text": "贡嘎措",
+          "hi": true
+        },
+        {
+          "text": "皮划艇"
+        },
+        {
+          "text": "赛卡古托寺"
+        },
+        {
+          "text": "措玉村"
+        }
+      ],
+      "desc": "离开拉康前往贡嘎措，在湖面安排轻量皮划艇体验（视天气与水位而定）。随后经赛卡古托寺一带，转入措玉村方向，夜宿村内，为次日库拉岗日观景与白马林措徒步预留体力。",
+      "note": {
+        "label": "提示：",
+        "text": "皮划艇以安全与天气为前提，风大或水位不宜时改为湖岸停留。高原水域注意防晒与防风。"
+      },
+      "overview": {
+        "segment": "拉康 → 贡嘎措 → 措玉",
+        "stay": "措玉酒店（洛扎色乡店）",
+        "altitude": "~4500 m",
+        "keyword": "贡嘎措 · 赛卡古托寺 · 措玉村"
+      },
+      "highlights": [
+        {
+          "title": "贡嘎措",
+          "category": "高山湖泊",
+          "description": "拉康前往措玉途中的高山湖泊，湖面开阔、光线变化明显，是当日皮划艇体验与湖岸停留的核心节点。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/gonggacuo-1.webp",
+            "alt": "贡嘎措湖岸，身着橙色外套的旅人眺望雪山与湖面",
+            "width": 1920,
+            "height": 1080,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/gonggacuo-1.webp",
+              "alt": "贡嘎措湖岸，身着橙色外套的旅人眺望雪山与湖面",
+              "width": 1920,
+              "height": 1080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/gonggacuo-2.webp",
+              "alt": "高处俯瞰贡嘎措与环湖雪峰",
+              "width": 1920,
+              "height": 1080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/gonggacuo-3.webp",
+              "alt": "贡嘎措湖面与对岸金字塔形雪峰",
+              "width": 1920,
+              "height": 1080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "贡嘎措皮划艇",
+          "category": "湖泊体验",
+          "description": "在贡嘎措湖面做轻量皮划艇体验。具体是否成行视当日天气、风力与水位，由领队现场决定。",
+          "kind": "activity",
+          "stats": [
+            {
+              "k": "体验形式",
+              "v": "轻量皮划艇"
+            },
+            {
+              "k": "前提",
+              "v": "天气与水位允许"
+            }
+          ],
+          "notes": [
+            "穿着防风外套，注意防晒。",
+            "不会游泳也可参加基础体验，听从现场指导。",
+            "条件不宜时改为湖岸观景，不勉强下水。"
+          ],
+          "image": {
+            "src": "/assets/img/itinerary/gonggacuo-kayak.webp",
+            "alt": "贡嘎措湖面金色反光中的两艘皮划艇",
+            "width": 1920,
+            "height": 1080,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/gonggacuo-kayak.webp",
+              "alt": "贡嘎措湖面金色反光中的两艘皮划艇",
+              "width": 1920,
+              "height": 1080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "赛卡古托寺",
+          "category": "寺院",
+          "description": "途经的寺院节点，短暂停留后继续前往措玉村。",
+          "kind": "sight"
+        },
+        {
+          "title": "措玉村",
+          "category": "村落驻地",
+          "description": "靠近库拉岗日一侧的村落驻地，夜宿于此，次日观日照金山与白马林措轻徒步。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：拉康 → 贡嘎措皮划艇 → 赛卡古托寺 → 措玉村"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿：措玉酒店（洛扎色乡店）"
+        ],
+        "highlights": [
+          {
+            "title": "措玉酒店（洛扎色乡店）",
+            "category": "酒店",
+            "description": "夜宿措玉村，靠近库拉岗日一侧。当晚早睡，为次日观日照金山与白马林措徒步留体力。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/cuoyu-hotel-1.webp",
+              "alt": "措玉酒店（洛扎色乡店）外观夜景",
+              "width": 600,
+              "height": 400,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-1.webp",
+                "alt": "措玉酒店（洛扎色乡店）外观夜景",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-2.webp",
+                "alt": "措玉酒店（洛扎色乡店）双床房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0412000sz3ren05874_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0412000sz3ren05874_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-3.webp",
+                "alt": "措玉酒店（洛扎色乡店）露台水景与雪山",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0c12000u341b2l5E59_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0c12000u341b2l5E59_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-4.webp",
+                "alt": "措玉酒店（洛扎色乡店）俯瞰外观与村落雪山",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1w12000u34123820C3_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1w12000u34123820C3_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-5.webp",
+                "alt": "措玉酒店（洛扎色乡店）自助洗衣房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc6s12000u38tcmv0728_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6s12000u38tcmv0728_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-6.webp",
+                "alt": "措玉酒店（洛扎色乡店）客房窗景与雪山",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4l12000u38uwr69E58_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4l12000u38uwr69E58_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d5",
+      "label": "D5",
+      "title": "措玉村 → 库拉岗日日照金山 → 白马林措轻徒步 → 措玉村",
+      "stops": [
+        "措玉村",
+        "库拉岗日日照金山",
+        "白马林措轻徒步",
+        "措玉村"
+      ],
+      "stay": "住宿：措玉酒店（洛扎色乡店）",
+      "chips": [
+        {
+          "text": "库拉岗日",
+          "hi": true
+        },
+        {
+          "text": "日照金山"
+        },
+        {
+          "text": "白马林措"
+        },
+        {
+          "text": "轻徒步"
+        }
+      ],
+      "desc": "清晨视天气前往库拉岗日观景点，等待日照金山——雪峰被第一缕阳光点亮的时刻。随后安排白马林措轻徒步（缓坡与碎石为主，量力而行），午后返回措玉村休息。",
+      "note": {
+        "label": "提示：",
+        "text": "日照金山依赖天气与云层，不能保证每天可见；白马林措徒步段海拔较高，出现高反应立即下撤。防风、防晒、徒步鞋必备。"
+      },
+      "overview": {
+        "segment": "措玉 → 库拉岗日 / 白马林措 → 措玉",
+        "stay": "措玉酒店（洛扎色乡店）",
+        "altitude": "~5000 m",
+        "keyword": "库拉岗日 · 日照金山 · 白马林措"
+      },
+      "highlights": [
+        {
+          "title": "库拉岗日日照金山",
+          "category": "雪山观景",
+          "description": "在合适的观景点等待日出光线爬上库拉岗日雪面。是否出现日照金山取决于当日天气，领队会据云层灵活调整出发时间。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/kulagangri-3.webp",
+            "alt": "库拉岗日金字塔形雪峰前的拍摄者剪影",
+            "width": 1440,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/kulagangri-3.webp",
+              "alt": "库拉岗日金字塔形雪峰前的拍摄者剪影",
+              "width": 1440,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kulagangri-2.webp",
+              "alt": "库拉岗日金字塔形雪峰下的徒步者",
+              "width": 1440,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "白马林措轻徒步",
+          "category": "徒步 · 轻量",
+          "description": "围绕白马林措一带的轻徒步，以缓坡与碎石路为主，强度低于古如拉措中段陡坡，但仍处高海拔。",
+          "kind": "activity",
+          "stats": [
+            {
+              "k": "强度",
+              "v": "轻量"
+            },
+            {
+              "k": "路面",
+              "v": "缓坡 / 碎石"
+            },
+            {
+              "k": "海拔",
+              "v": "参考约 4800—5000 m（近似）"
+            }
+          ],
+          "notes": [
+            "量力而行，不追求走完全程。",
+            "备足饮用水与防风外套。",
+            "有高反或不适立即告知领队并下撤。"
+          ],
+          "image": {
+            "src": "/assets/img/itinerary/kulagangri-4.webp",
+            "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+            "width": 1440,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/kulagangri-4.webp",
+              "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+              "width": 1440,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kulagangri-1.webp",
+              "alt": "日落时分冰封湖面旁岩柱上的观景者剪影",
+              "width": 1441,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：措玉村 → 库拉岗日观景点 → 白马林措 → 措玉村"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿：措玉酒店（洛扎色乡店）"
+        ],
+        "highlights": [
+          {
+            "title": "措玉酒店（洛扎色乡店）",
+            "category": "酒店",
+            "description": "第二晚仍住措玉酒店（洛扎色乡店），整理行李，为次日返程拉萨做准备。",
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/cuoyu-hotel-1.webp",
+              "alt": "措玉酒店（洛扎色乡店）外观夜景",
+              "width": 600,
+              "height": 400,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp"
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-1.webp",
+                "alt": "措玉酒店（洛扎色乡店）外观夜景",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-2.webp",
+                "alt": "措玉酒店（洛扎色乡店）双床房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0412000sz3ren05874_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0412000sz3ren05874_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-3.webp",
+                "alt": "措玉酒店（洛扎色乡店）露台水景与雪山",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0c12000u341b2l5E59_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0c12000u341b2l5E59_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-4.webp",
+                "alt": "措玉酒店（洛扎色乡店）俯瞰外观与村落雪山",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1w12000u34123820C3_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1w12000u34123820C3_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-5.webp",
+                "alt": "措玉酒店（洛扎色乡店）自助洗衣房",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc6s12000u38tcmv0728_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6s12000u38tcmv0728_R_600_400_R5.webp"
+              },
+              {
+                "src": "/assets/img/stay/cuoyu-hotel-6.webp",
+                "alt": "措玉酒店（洛扎色乡店）客房窗景与雪山",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4l12000u38uwr69E58_R_600_400_R5.webp",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4l12000u38uwr69E58_R_600_400_R5.webp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d6",
+      "label": "D6",
+      "title": "措玉村 → 桑耶寺 → 雍布拉康 → 拉萨",
+      "stops": [
+        "措玉村",
+        "桑耶寺",
+        "雍布拉康",
+        "拉萨"
+      ],
+      "stay": "当日无住宿",
+      "chips": [
+        {
+          "text": "桑耶寺"
+        },
+        {
+          "text": "雍布拉康",
+          "hi": true
+        },
+        {
+          "text": "拉萨散团"
+        }
+      ],
+      "desc": "离开措玉村北返，途经桑耶寺——西藏历史上重要的寺院之一；再上雍布拉康，俯瞰雅砻河谷。随后回到拉萨市区散团。",
+      "note": {
+        "label": "提示：",
+        "text": "返程车程较长，寺院参观遵守当地规定。如需当天赶飞机或火车，建议把票订得宽松一些，避免路上时间波动。"
+      },
+      "overview": {
+        "segment": "措玉 → 桑耶寺 → 雍布拉康 → 拉萨",
+        "stay": "无",
+        "altitude": "3650 m",
+        "keyword": "桑耶寺 · 雍布拉康 · 拉萨散团"
+      },
+      "highlights": [
+        {
+          "title": "桑耶寺",
+          "category": "寺院",
+          "description": "山南境内重要的寺院，建筑格局独特。作途经参观，时长视路况与团队节奏而定。",
+          "kind": "sight"
+        },
+        {
+          "title": "雍布拉康",
+          "category": "古堡 / 寺院",
+          "description": "矗立在山头的雍布拉康，可俯瞰雅砻河谷。山路与台阶需量力而行。",
+          "kind": "sight"
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：措玉村 → 桑耶寺 → 雍布拉康 → 拉萨"
+        ]
+      },
+      "ending": {
+        "kind": "finish",
+        "title": "解散",
+        "lines": [
+          "解散地点：拉萨市",
+          "期待未来再续缘分，愿下次再见。"
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "交通",
+      "lines": [
+        "全程车辆使用（3 人 1 车）",
+        "过路费、停车费、油费"
+      ]
+    },
+    {
+      "label": "住宿",
+      "lines": [
+        "5 晚住宿（拉萨 1 晚、措美 1 晚、拉康 1 晚、措玉 2 晚住措玉酒店（洛扎色乡店）；双人标间为主，拉康段以当地客栈 / 民宿为准）"
+      ]
+    },
+    {
+      "label": "餐食",
+      "lines": [
+        "随车零食与饮用水"
+      ]
+    },
+    {
+      "label": "门票 / 体验",
+      "lines": [
+        "羊卓雍措景区门票",
+        "贡嘎措皮划艇体验（天气允许时）"
+      ]
+    },
+    {
+      "label": "司导服务",
+      "lines": [
+        "专业领队全程服务",
+        "古如拉措 / 白马林措徒步带队"
+      ]
+    },
+    {
+      "label": "保险",
+      "lines": [
+        "旅游意外保险"
+      ]
+    },
+    {
+      "label": "装备体验",
+      "lines": [
+        "随车医用氧气",
+        "登山杖（按需借用）"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "餐饮",
+      "lines": [
+        "沿途餐饮丰俭由人，领队会推荐当地餐馆，费用自理或同行 AA。"
+      ]
+    },
+    {
+      "label": "个人消费",
+      "lines": [
+        "除上述包含项目外的其他个人消费。"
+      ]
+    },
+    {
+      "label": "单房差",
+      "lines": [
+        "默认双人标间；如需单住需补单房差，具体按出发日期核算。"
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "路虎发现 4",
+      "en": "Discovery 4",
+      "rows": [
+        [
+          "定位",
+          "硬派穿越"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "碎石路、进沟与村道"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/discovery-4.webp",
+        "alt": "路虎发现 4",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "这条线海拔高吗？容易高反吗？",
+      "a": "从 3650 米的拉萨出发，途经岗巴拉山口（约 4900 米），夜宿措美约 4100 米；中后段拉康、措玉与白马林措徒步段参考海拔约 4000—5000 米。<b>整体是逐步南下、再北返的节奏</b>。随车配医用氧气；第一晚不洗澡、不饮酒、早睡，是适应高海拔最有效的办法。"
+    },
+    {
+      "q": "古如拉措和白马林措徒步难不难？",
+      "a": "古如拉措往返约 5 公里，中段有较陡碎石坡，是全程相对难的一段；白马林措为轻徒步，强度更低，但仍在高海拔。<b>有基础体能、平时有走路习惯即可</b>；膝盖有伤或严重高反史请提前说明。"
+    },
+    {
+      "q": "需要办边防证吗？",
+      "a": "本行程主要在山南市境内活动，常规情况下不进入需单独办理边防证的边境一线。政策可能调整，出发前领队会再确认；身份证请全程随身携带。"
+    },
+    {
+      "q": "住宿是什么标准？可以单住吗？",
+      "a": "拉萨、措美为连锁或标准酒店，措玉住措玉酒店（洛扎色乡店）；拉康多为当地客栈 / 民宿，条件有限，请以实景为准。默认<b>双人标间</b>，单住需补单房差。"
+    },
+    {
+      "q": "库拉岗日日照金山一定看得到吗？贡嘎措一定能划艇吗？",
+      "a": "二者都依赖天气。<b>日照金山</b>受云层影响大；<b>皮划艇</b>受风力与水位限制。不能保证每天成行，领队会现场调整，安全优先。"
+    }
+  ],
+  "tips": [
+    {
+      "title": "高原适应",
+      "text": "第一晚住拉萨 3650 米，抵达后不洗澡、不饮酒、不剧烈运动，早睡。随后几天海拔逐步升高，不适及时告知领队。"
+    },
+    {
+      "title": "徒步装备",
+      "text": "防滑徒步鞋、防风外套、登山杖、手套、防晒、饮用水。古如拉措与白马林措日轻装出行。"
+    },
+    {
+      "title": "证件与门票",
+      "text": "身份证全程随身携带。常规不强制边防证；羊卓雍措门票已含。"
+    },
+    {
+      "title": "天气与路况",
+      "text": "进沟与村道路段可能为土路，雨雪后湿滑；恶劣天气时领队有权调整徒步、皮划艇或观景安排。"
+    },
+    {
+      "title": "最佳窗口",
+      "text": "5—6 月、9—10 月较佳：草甸与能见度相对友好。冬季景色不同但气温低、路面可能结冰。"
+    },
+    {
+      "title": "信号与补给",
+      "text": "措美之后部分路段与村落信号较弱，建议下载离线地图；沿途现金少量备用。"
+    }
+  ],
+  "footer": {
+    "headline": "六天，从羊湖走到库拉岗日脚下。",
+    "meta": [
+      {
+        "k": "行程天数",
+        "v": "6 天 5 晚"
+      },
+      {
+        "k": "起止城市",
+        "v": "拉萨 → 拉萨"
+      },
+      {
+        "k": "成行方式",
+        "v": "3 人 1 车"
+      },
+      {
+        "k": "核心体验",
+        "v": "古如拉措 · 贡嘎措 · 库拉岗日"
+      }
+    ],
+    "fine": "本行程含高海拔路段与轻徒步，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。报价含项与不含项以本页“费用说明”为准；住宿为双人标间，单房差另计。"
+  },
+  "whyCards": [
+    {
+      "num": "01",
+      "title": "羊湖以南继续往里走",
+      "desc": "不止在喀庆拉看一眼羊湖，还绕到日托寺，穿过哲古草原，把措美当作真正的南下入口。"
+    },
+    {
+      "num": "02",
+      "title": "心形湖不是终点",
+      "desc": "古如拉措之后继续到拉康、贡嘎措，皮划艇与寺院把「两天打卡」拉成一条完整的藏南线。"
+    },
+    {
+      "num": "03",
+      "title": "库拉岗日要住到措玉",
+      "desc": "在措玉村过夜，才有机会等日照金山，再走一段白马林措轻徒步。"
+    }
+  ],
+  "images": [
+    {
+      "src": "/assets/img/hero-gonggacuo-1440.webp",
+      "alt": "贡嘎措湖面金色反光中的两艘皮划艇",
+      "width": 1440,
+      "height": 810,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kaqingla-1.webp",
+      "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+      "width": 1455,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kaqingla-2.webp",
+      "alt": "喀庆拉观景台远眺羊卓雍措湖面",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kaqingla-3.webp",
+      "alt": "喀庆拉观景台下的羊卓雍措湖岸线",
+      "width": 1079,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/rituo-temple-1.webp",
+      "alt": "日托寺伫立在羊卓雍措湖畔",
+      "width": 1079,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/rituo-temple-2.webp",
+      "alt": "日托寺与周围的湖水和山峦",
+      "width": 1079,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/gurulacuo-1.webp",
+      "alt": "雪山环抱中的古如拉措心形湖面",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kajiu-temple-1.webp",
+      "alt": "卡久寺金顶小殿立于崖边，背倚密林与峭壁",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kajiu-temple-2.webp",
+      "alt": "云雾中若隐若现的卡久寺小殿与山林",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kajiu-wildlife-1.webp",
+      "alt": "卡久寺一带草坡上的棕尾虹雉",
+      "width": 1320,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kajiu-wildlife-2.webp",
+      "alt": "卡久寺附近岩石旁的斑羚",
+      "width": 1027,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kajiu-wildlife-3.webp",
+      "alt": "卡久寺山林间攀树的黑熊幼崽",
+      "width": 1083,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kajiu-wildlife-4.webp",
+      "alt": "卡久寺一带林缘草地上的黑熊",
+      "width": 1144,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-1.webp",
+      "alt": "维也纳酒店(山南措美店)双床房",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-2.webp",
+      "alt": "维也纳酒店(山南措美店)大床房",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-3.webp",
+      "alt": "维也纳酒店(山南措美店)大床房窗景",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-4.webp",
+      "alt": "维也纳酒店(山南措美店)双床房与窗边座椅",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/lhasa-atour.webp",
+      "alt": "拉萨西藏大学滨河路亚朵酒店外观夜景",
+      "width": 960,
+      "height": 639,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0201n12000fl9f9rnB4CD_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "/assets/img/itinerary/gonggacuo-1.webp",
+      "alt": "贡嘎措湖岸，身着橙色外套的旅人眺望雪山与湖面",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/gonggacuo-2.webp",
+      "alt": "高处俯瞰贡嘎措与环湖雪峰",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/gonggacuo-3.webp",
+      "alt": "贡嘎措湖面与对岸金字塔形雪峰",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/gonggacuo-kayak.webp",
+      "alt": "贡嘎措湖面金色反光中的两艘皮划艇",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/cuoyu-hotel-1.webp",
+      "alt": "措玉酒店（洛扎色乡店）外观夜景",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_R_600_400_R5.webp"
+    },
+    {
+      "src": "/assets/img/stay/cuoyu-hotel-2.webp",
+      "alt": "措玉酒店（洛扎色乡店）双床房",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc0412000sz3ren05874_R_600_400_R5.webp",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0412000sz3ren05874_R_600_400_R5.webp"
+    },
+    {
+      "src": "/assets/img/stay/cuoyu-hotel-3.webp",
+      "alt": "措玉酒店（洛扎色乡店）露台水景与雪山",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc0c12000u341b2l5E59_R_600_400_R5.webp",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0c12000u341b2l5E59_R_600_400_R5.webp"
+    },
+    {
+      "src": "/assets/img/stay/cuoyu-hotel-4.webp",
+      "alt": "措玉酒店（洛扎色乡店）俯瞰外观与村落雪山",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1w12000u34123820C3_R_600_400_R5.webp",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1w12000u34123820C3_R_600_400_R5.webp"
+    },
+    {
+      "src": "/assets/img/stay/cuoyu-hotel-5.webp",
+      "alt": "措玉酒店（洛扎色乡店）自助洗衣房",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc6s12000u38tcmv0728_R_600_400_R5.webp",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6s12000u38tcmv0728_R_600_400_R5.webp"
+    },
+    {
+      "src": "/assets/img/stay/cuoyu-hotel-6.webp",
+      "alt": "措玉酒店（洛扎色乡店）客房窗景与雪山",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4l12000u38uwr69E58_R_600_400_R5.webp",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4l12000u38uwr69E58_R_600_400_R5.webp"
+    },
+    {
+      "src": "/assets/img/itinerary/kulagangri-3.webp",
+      "alt": "库拉岗日金字塔形雪峰前的拍摄者剪影",
+      "width": 1440,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kulagangri-2.webp",
+      "alt": "库拉岗日金字塔形雪峰下的徒步者",
+      "width": 1440,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kulagangri-4.webp",
+      "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+      "width": 1440,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kulagangri-1.webp",
+      "alt": "日落时分冰封湖面旁岩柱上的观景者剪影",
+      "width": 1441,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    }
+  ],
+  "presentation": {
+    "heroBrand": "藏南措美 · 库拉岗日轻越野",
+    "navBrand": [
+      "藏南措美",
+      "库拉岗日"
+    ],
+    "heroLine": {
+      "before": "再往南走，",
+      "emphasis": "库拉岗日",
+      "after": "在措玉村外"
+    },
+    "routeTitle": "六天的藏南",
+    "whyTitle": {
+      "before": "这条线的三个",
+      "emphasis": "非常规",
+      "after": "时刻"
+    },
+    "vehicleSubtitle": "越野车队",
+    "vehicleIntro": "进沟、村道与碎石路段全程硬派越野车，3 人 1 车，保证后排每人一个独立座位与足够行李空间。",
+    "costNote": "报价按 3 人 1 车核算；如需 2 人 1 车或单独包车，另行核算。",
+    "costBasis": "3 人 1 车",
+    "footerLine": {
+      "before": "六天，",
+      "emphasis": "从羊湖走到",
+      "after": "库拉岗日脚下。"
+    }
+  },
+  "routeDiagram": {
+    "nodes": [
+      {
+        "day": "D1",
+        "name": "拉萨",
+        "sub": "集合",
+        "x": 70,
+        "y": 200,
+        "variant": "start",
+        "region": "zangnan"
+      },
+      {
+        "day": "D2",
+        "name": "措美",
+        "sub": "羊湖 · 哲古",
+        "x": 240,
+        "y": 214,
+        "variant": "normal",
+        "region": "zangnan"
+      },
+      {
+        "day": "D3",
+        "name": "拉康",
+        "sub": "古如拉措",
+        "x": 410,
+        "y": 190,
+        "variant": "normal",
+        "region": "zangnan"
+      },
+      {
+        "day": "D4",
+        "name": "措玉",
+        "sub": "贡嘎措",
+        "x": 580,
+        "y": 210,
+        "variant": "normal",
+        "region": "zangnan"
+      },
+      {
+        "day": "D5",
+        "name": "库拉岗日",
+        "sub": "日照金山",
+        "x": 750,
+        "y": 175,
+        "variant": "solid",
+        "region": "zangnan"
+      },
+      {
+        "day": "D6",
+        "name": "拉萨",
+        "sub": "散团",
+        "x": 930,
+        "y": 200,
+        "variant": "end",
+        "region": "zangnan"
+      }
+    ],
+    "path": "M70,200 C155,200 155,214 240,214 C325,214 325,190 410,190 C495,190 495,210 580,210 C665,210 665,175 750,175 C840,175 840,200 930,200",
+    "regions": [
+      {
+        "id": "zangnan",
+        "label": "藏 南　D1 — D6",
+        "color": "#ad412c",
+        "x": 0,
+        "endX": 1000
+      }
+    ],
+    "boundaries": []
+  },
+  "elevation": {
+    "points": [
+      {
+        "day": "D1",
+        "altitude": 3650,
+        "x": 100,
+        "y": 96,
+        "region": "zangnan"
+      },
+      {
+        "day": "D2",
+        "altitude": 4100,
+        "x": 260,
+        "y": 72,
+        "region": "zangnan"
+      },
+      {
+        "day": "D3",
+        "altitude": 4000,
+        "x": 420,
+        "y": 78,
+        "region": "zangnan"
+      },
+      {
+        "day": "D4",
+        "altitude": 4500,
+        "x": 580,
+        "y": 55,
+        "region": "zangnan"
+      },
+      {
+        "day": "D5",
+        "altitude": 4800,
+        "x": 740,
+        "y": 42,
+        "region": "zangnan"
+      },
+      {
+        "day": "D6",
+        "altitude": 3650,
+        "x": 900,
+        "y": 96,
+        "region": "zangnan"
+      }
+    ],
+    "path": "M100,96 L260,72 L420,78 L580,55 L740,42 L900,96",
+    "area": "M100,96 L260,72 L420,78 L580,55 L740,42 L900,96 L900,262 L100,262 Z",
+    "peak": {
+      "x": 200,
+      "y": 48,
+      "endY": 84,
+      "label": "岗巴拉山口 ~4900m"
+    },
+    "legend": [
+      {
+        "label": "夜宿海拔",
+        "text": "每晚住的地方有多高，单位：米（近似）"
+      },
+      {
+        "label": "最高点",
+        "text": "D2 途经岗巴拉山口约 4900m；D5 观景 / 徒步参考约 5000m"
+      },
+      {
+        "label": "回落",
+        "text": "D6 经桑耶、雍布拉康回到拉萨 3650m 散团"
+      }
+    ],
+    "note": "海拔为县城 / 村落 / 驻地参考近似值，非实测 GPS：拉萨 3650m，措美约 4100m，拉康约 4000m，措玉约 4500—4800m；岗巴拉山口与白马林措 / 库拉岗日观景点为途经点。精确海拔以实地为准。"
+  }
+}

@@ -97,45 +97,45 @@
           "description": "翻过岗巴拉山口，羊卓雍措在脚下铺开。喀庆拉观景台是看湖面、湖岸线与远处雪山同框的位置。",
           "kind": "sight",
           "image": {
-            "src": "/assets/img/itinerary/yamdrok-lake.webp",
-            "alt": "羊卓雍措湖面与远处雪山",
-            "width": 1600,
-            "height": 900,
-            "author": "Haogang0325",
-            "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_-_Lake_of_Tibet.jpg",
-            "license": "CC BY-SA 4.0",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            "src": "/assets/img/itinerary/kaqingla-1.webp",
+            "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+            "width": 1455,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
           },
           "gallery": [
             {
-              "src": "/assets/img/itinerary/yamdrok-lake.webp",
-              "alt": "羊卓雍措湖面与远处雪山",
-              "width": 1600,
-              "height": 900,
-              "author": "Haogang0325",
-              "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_-_Lake_of_Tibet.jpg",
-              "license": "CC BY-SA 4.0",
-              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              "src": "/assets/img/itinerary/kaqingla-1.webp",
+              "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+              "width": 1455,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
             },
             {
-              "src": "/assets/img/itinerary/yamdrok-deck.webp",
-              "alt": "羊卓雍措观景台俯瞰湖面",
-              "width": 1600,
-              "height": 900,
-              "author": "陈博洋",
-              "source": "https://commons.wikimedia.org/wiki/File:Yamdrok_Lake_in_February_2019_from_the_observation_deck.jpg",
-              "license": "CC BY-SA 4.0",
-              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-            },
-            {
-              "src": "/assets/img/itinerary/yamdrok-wide.webp",
-              "alt": "羊卓雍措湖湾、盘山公路与雪山",
+              "src": "/assets/img/itinerary/kaqingla-2.webp",
+              "alt": "喀庆拉观景台远眺羊卓雍措湖面",
               "width": 1920,
               "height": 1080,
-              "author": "Haogang0325",
-              "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_and_the_Snow_Mountain.jpg",
-              "license": "CC BY-SA 4.0",
-              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kaqingla-3.webp",
+              "alt": "喀庆拉观景台下的羊卓雍措湖岸线",
+              "width": 1079,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
             }
           ]
         },
@@ -143,7 +143,39 @@
           "title": "日托寺",
           "category": "湖畔寺院",
           "description": "羊卓雍措西南岸的一座小寺，三面临水，只有一条路通进去。寺不大，位置极少见——湖、寺、雪山在一个画面里。",
-          "kind": "sight"
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/rituo-temple-1.webp",
+            "alt": "日托寺伫立在羊卓雍措湖畔",
+            "width": 1079,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/rituo-temple-1.webp",
+              "alt": "日托寺伫立在羊卓雍措湖畔",
+              "width": 1079,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/rituo-temple-2.webp",
+              "alt": "日托寺与周围的湖水和山峦",
+              "width": 1079,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
         },
         {
           "title": "哲古草原",
@@ -171,7 +203,59 @@
             "title": "维也纳酒店(山南措美店)",
             "category": "舒适型",
             "description": "措美县城住宿，海拔约 4100 米。当晚以休息和整理次日徒步装备为主。",
-            "kind": "stay"
+            "kind": "stay",
+            "image": {
+              "src": "/assets/img/stay/vienna-cuomei-1.webp",
+              "alt": "维也纳酒店(山南措美店)双床房",
+              "width": 1080,
+              "height": 808,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            "gallery": [
+              {
+                "src": "/assets/img/stay/vienna-cuomei-1.webp",
+                "alt": "维也纳酒店(山南措美店)双床房",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              },
+              {
+                "src": "/assets/img/stay/vienna-cuomei-2.webp",
+                "alt": "维也纳酒店(山南措美店)大床房",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              },
+              {
+                "src": "/assets/img/stay/vienna-cuomei-3.webp",
+                "alt": "维也纳酒店(山南措美店)大床房窗景",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              },
+              {
+                "src": "/assets/img/stay/vienna-cuomei-4.webp",
+                "alt": "维也纳酒店(山南措美店)双床房与窗边座椅",
+                "width": 1080,
+                "height": 808,
+                "author": "用户提供",
+                "source": "",
+                "license": "项目素材",
+                "licenseUrl": ""
+              }
+            ]
           }
         ]
       }
@@ -217,7 +301,29 @@
           "title": "古如拉措",
           "category": "高山湖泊 · 4400m",
           "description": "藏在雪山之间的一处心形湖面，翻过垭口才看得到全貌。湖水颜色随光线变化，四周是完整的雪山环抱。",
-          "kind": "sight"
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/gurulacuo-1.webp",
+            "alt": "雪山环抱中的古如拉措心形湖面",
+            "width": 1280,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/gurulacuo-1.webp",
+              "alt": "雪山环抱中的古如拉措心形湖面",
+              "width": 1280,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
         },
         {
           "title": "哲古草原",
@@ -464,24 +570,104 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
-      "src": "/assets/img/itinerary/yamdrok-lake.webp",
-      "alt": "羊卓雍措湖面与远处雪山",
-      "width": 1600,
-      "height": 900,
-      "author": "Haogang0325",
-      "source": "https://commons.wikimedia.org/wiki/File:Yamzho_Yumco_-_Lake_of_Tibet.jpg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "src": "/assets/img/itinerary/kaqingla-1.webp",
+      "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+      "width": 1455,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
     },
     {
-      "src": "/assets/img/itinerary/yamdrok-deck.webp",
-      "alt": "羊卓雍措观景台俯瞰湖面",
-      "width": 1600,
-      "height": 900,
-      "author": "陈博洋",
-      "source": "https://commons.wikimedia.org/wiki/File:Yamdrok_Lake_in_February_2019_from_the_observation_deck.jpg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      "src": "/assets/img/itinerary/kaqingla-2.webp",
+      "alt": "喀庆拉观景台远眺羊卓雍措湖面",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kaqingla-3.webp",
+      "alt": "喀庆拉观景台下的羊卓雍措湖岸线",
+      "width": 1079,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/rituo-temple-1.webp",
+      "alt": "日托寺伫立在羊卓雍措湖畔",
+      "width": 1079,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/rituo-temple-2.webp",
+      "alt": "日托寺与周围的湖水和山峦",
+      "width": 1079,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/gurulacuo-1.webp",
+      "alt": "雪山环抱中的古如拉措心形湖面",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-1.webp",
+      "alt": "维也纳酒店(山南措美店)双床房",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-2.webp",
+      "alt": "维也纳酒店(山南措美店)大床房",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-3.webp",
+      "alt": "维也纳酒店(山南措美店)大床房窗景",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/stay/vienna-cuomei-4.webp",
+      "alt": "维也纳酒店(山南措美店)双床房与窗边座椅",
+      "width": 1080,
+      "height": 808,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
     }
   ],
   "presentation": {
@@ -510,5 +696,97 @@
       "emphasis": "从羊湖走到",
       "after": "一座要走进去才看得到的湖。"
     }
+  },
+  "routeDiagram": {
+    "nodes": [
+      {
+        "day": "D1",
+        "name": "措美",
+        "sub": "羊湖 · 哲古草原",
+        "x": 400,
+        "y": 214,
+        "variant": "normal",
+        "region": "zangnan"
+      },
+      {
+        "day": "D1",
+        "name": "拉萨",
+        "sub": "集合",
+        "x": 90,
+        "y": 200,
+        "variant": "start",
+        "region": "zangnan"
+      },
+      {
+        "day": "D2",
+        "name": "古如拉措",
+        "sub": "心形湖徒步",
+        "x": 640,
+        "y": 186,
+        "variant": "solid",
+        "region": "zangnan"
+      },
+      {
+        "day": "D2",
+        "name": "拉萨",
+        "sub": "散团",
+        "x": 910,
+        "y": 204,
+        "variant": "end",
+        "region": "zangnan"
+      }
+    ],
+    "path": "M90,200 C245,200 245,214 400,214 C520,214 520,186 640,186 C775,186 775,204 910,204",
+    "regions": [
+      {
+        "id": "zangnan",
+        "label": "藏 南 措 美　D1 — D2",
+        "color": "#ad412c",
+        "x": 0,
+        "endX": 1000
+      }
+    ],
+    "boundaries": []
+  },
+  "elevation": {
+    "points": [
+      {
+        "day": "D1",
+        "altitude": 4100,
+        "x": 400,
+        "y": 69,
+        "region": "zangnan"
+      },
+      {
+        "day": "D2",
+        "altitude": 3650,
+        "x": 860,
+        "y": 96,
+        "region": "zangnan"
+      }
+    ],
+    "path": "M100,96 L400,69 L860,96",
+    "area": "M100,96 L400,69 L860,96 L860,262 L100,262 Z",
+    "peak": {
+      "x": 230,
+      "y": 50,
+      "endY": 84,
+      "label": "岗巴拉山口 ~4900m"
+    },
+    "legend": [
+      {
+        "label": "夜宿海拔",
+        "text": "每晚住的地方有多高，单位：米"
+      },
+      {
+        "label": "最高点",
+        "text": "D1 途经岗巴拉山口约 4900m"
+      },
+      {
+        "label": "徒步最高",
+        "text": "D2 古如拉措约 4400m，当晚回拉萨 3650m 散团"
+      }
+    ],
+    "note": "海拔为县城 / 驻地参考值：从拉萨 3650m 出发，D1 夜宿措美约 4100m；D2 当日无住宿，以回拉萨计。岗巴拉山口与古如拉措为途经点，不作夜宿。"
   }
 }

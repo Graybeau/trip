@@ -1,3 +1,8 @@
+import { currentLocale, type AppLocale } from '@/i18n'
+import { mergeOverlay } from '@/i18n/content'
+import longformEn from './i18n/longform.en.json'
+import longformZhTW from './i18n/longform.zh-TW.json'
+
 /**
  * 手帐长图：按路线 slug 挂营销资源。
  * RouteStorySection 渲染长图，TripNav 据此决定是否显示「手帐」导航项。
@@ -35,6 +40,18 @@ const LONGFORMS: Record<string, Longform> = {
   },
 }
 
-export function getLongform(slug: string): Longform | null {
-  return LONGFORMS[slug] ?? null
+/** i18n 二期：简中源骨架（按 slug 分键）；overlay 为 `i18n/longform.<locale>.json`，只含 title / stops / alt */
+export const longformContentSource: Readonly<Record<string, Longform>> = LONGFORMS
+const LONGFORM_OVERLAYS: Partial<Record<AppLocale, unknown>> = { en: longformEn, 'zh-TW': longformZhTW }
+const cache = new Map<AppLocale, Record<string, Longform>>()
+
+/** 按当前（或指定）语言返回长图文案；在 computed 里调用会随语言切换重算。长图本身是中文手写图，只翻译标题与 alt。 */
+export function getLongform(slug: string, locale: AppLocale = currentLocale.value): Longform | null {
+  if (!Object.hasOwn(LONGFORMS, slug)) return null
+  let localized = cache.get(locale)
+  if (!localized) {
+    localized = mergeOverlay(LONGFORMS, LONGFORM_OVERLAYS[locale])
+    cache.set(locale, localized)
+  }
+  return localized[slug] ?? null
 }

@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { useTripData } from '@/composables/useTripData'
+import { t } from '@/i18n'
 
 const { tips } = useTripData()
 
 type TipIcon = 'permit' | 'oxygen' | 'pack' | 'road' | 'calendar' | 'signal'
 
-/** P2-17：每条提示一个图标（证件 / 氧气 / 背包 / 路况 / 日历 / 信号），按标题关键词匹配 */
+/** P2-17：每条提示一个图标（证件 / 氧气 / 背包 / 路况 / 日历 / 信号），按标题关键词匹配；含繁体与英文标题（i18n 二期） */
 const ICON_RULES: Array<[RegExp, TipIcon]> = [
-  [/边防|证件|证/, 'permit'],
-  [/高原|海拔|氧/, 'oxygen'],
-  [/装备|行李|背包/, 'pack'],
-  [/路况|道路|调整/, 'road'],
-  [/窗口|季节|时间|日期/, 'calendar'],
-  [/信号|补给|网络/, 'signal'],
+  [/边防|证件|证|邊防|證|permit|\bID\b/i, 'permit'],
+  [/高原|海拔|氧|acclimati|altitude|oxygen/i, 'oxygen'],
+  [/装备|行李|背包|裝備|gear|pack|luggage/i, 'pack'],
+  [/路况|道路|调整|路況|調整|road/i, 'road'],
+  [/窗口|季节|时间|日期|季節|時間|window|season/i, 'calendar'],
+  [/信号|补给|网络|信號|補給|網路|signal|suppl/i, 'signal'],
 ]
 const FALLBACK: TipIcon[] = ['permit', 'oxygen', 'pack', 'road', 'calendar', 'signal']
 
@@ -22,7 +23,7 @@ function iconFor(title: string, index: number): TipIcon {
 
 /** 边防证与高原适应是出发前必须处理的两项，用陶土色左边框强调 */
 function isKey(title: string) {
-  return /边防证|高原适应/.test(title)
+  return /边防证|高原适应|邊防證|高原適應|border permit|acclimati/i.test(title)
 }
 </script>
 
@@ -30,7 +31,7 @@ function isKey(title: string) {
   <section id="tips" class="tips">
     <div class="wrap">
       <div v-reveal class="eyebrow">Before You Go</div>
-      <h2 v-reveal="60">出行提示</h2>
+      <h2 v-reveal="60">{{ t('tips.title') }}</h2>
 
       <div class="tip-grid">
         <div
@@ -69,7 +70,7 @@ function isKey(title: string) {
             </svg>
           </span>
           <div class="tip-body">
-            <h4><i>{{ String(index + 1).padStart(2, '0') }}</i>{{ tip.title }}<span v-if="isKey(tip.title)" class="tip-flag">重点</span></h4>
+            <h4><i>{{ String(index + 1).padStart(2, '0') }}</i>{{ tip.title }}<span v-if="isKey(tip.title)" class="tip-flag">{{ t('tips.key') }}</span></h4>
             <p>{{ tip.text }}</p>
           </div>
         </div>

@@ -7,6 +7,7 @@ import BottomNavbar from '@/components/trip/BottomNavbar.vue'
 import CostSection from '@/components/trip/CostSection.vue'
 import DaySection from '@/components/trip/DaySection.vue'
 import RouteStorySection from '@/components/trip/RouteStorySection.vue'
+import PromotionSection from '@/components/trip/PromotionSection.vue'
 import FaqSection from '@/components/trip/FaqSection.vue'
 import TipsSection from '@/components/trip/TipsSection.vue'
 import TripFooter from '@/components/trip/TripFooter.vue'
@@ -17,6 +18,7 @@ import VehicleSection from '@/components/trip/VehicleSection.vue'
 
 // 详情页样式随路由按需加载，首页不会下载这 25KB
 import '@/styles/trip.css'
+import { t } from '@/i18n'
 
 const props = defineProps<{ detail: TripDetail | null }>()
 provide(tripDataKey, computed(() => props.detail))
@@ -36,11 +38,13 @@ watch(() => props.detail?.info.slug, (slug, previousSlug) => {
 <template>
   <!-- 换路线时重建子组件，清空上一条路线的展开状态。 -->
   <div v-if="detail" :key="detail.info.slug" class="trip-page">
-    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <a class="skip-link" href="#main-content">{{ t('common.skipToMain') }}</a>
 
     <main ref="mainContent" id="main-content" tabindex="-1" aria-labelledby="trip-title" aria-describedby="trip-intro">
       <TripHero />
       <TripNav />
+      <!-- 限时活动卡紧跟首屏；全部过期时组件自身不渲染 -->
+      <PromotionSection v-if="detail.promotions?.length" />
       <TripOverview />
       <DaySection />
       <RouteStorySection />
@@ -56,13 +60,13 @@ watch(() => props.detail?.info.slug, (slug, previousSlug) => {
     <BackToTop />
   </div>
   <div v-else class="trip-page missing-trip">
-    <a class="skip-link" href="#main-content">跳转到主要内容</a>
+    <a class="skip-link" href="#main-content">{{ t('common.skipToMain') }}</a>
     <main ref="mainContent" id="main-content" tabindex="-1" aria-labelledby="missing-trip-title">
     <div class="wrap">
       <div class="eyebrow">TRIP</div>
-      <h1 id="missing-trip-title">路线不存在或尚未录入</h1>
-      <p class="lede">请返回首页选择已录入的路线。</p>
-      <RouterLink class="missing-trip-link" :to="{ name: 'home' }">返回路线首页 →</RouterLink>
+      <h1 id="missing-trip-title">{{ t('trip.missingTitle') }}</h1>
+      <p class="lede">{{ t('trip.missingLede') }}</p>
+      <RouterLink class="missing-trip-link" :to="{ name: 'home' }">{{ t('trip.missingBack') }}</RouterLink>
     </div>
     </main>
   </div>

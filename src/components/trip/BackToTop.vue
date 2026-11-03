@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { scrollToTop, useScrollFrame, useScrollTrigger } from '@/composables/useScroll'
+import { t } from '@/i18n'
 
 const visible = useScrollTrigger(800)
 
@@ -38,7 +39,7 @@ useScrollFrame(paint)
     class="backtop"
     :class="{ on: visible }"
     type="button"
-    aria-label="回到顶部"
+    :aria-label="t('common.backToTop')"
     :tabindex="visible ? undefined : -1"
     @click="scrollToTop"
   >

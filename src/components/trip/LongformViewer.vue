@@ -2,6 +2,7 @@
 import { nextTick, ref } from 'vue'
 import type { Longform } from '@/data/longform'
 import { prefersReducedMotion } from '@/composables/useScroll'
+import { t } from '@/i18n'
 
 const props = defineProps<{ longform: Longform }>()
 
@@ -75,7 +76,7 @@ defineExpose({ open })
     ref="dialog"
     class="highlight-gallery longform-viewer"
     :class="{ 'is-open': shown, 'is-zoomed': zoomed }"
-    :aria-label="`${props.longform.title} 手帐长图全屏查看`"
+    :aria-label="t('story.viewerAria', { title: props.longform.title })"
     @click="onBackdrop"
     @cancel="onCancel"
     @close="onClosed"
@@ -84,21 +85,21 @@ defineExpose({ open })
       <header class="gallery-head">
         <div>
           <p class="gallery-eyebrow">ROUTE JOURNAL</p>
-          <h2>{{ props.longform.title }} · 手帐长图</h2>
+          <h2>{{ t('story.viewerTitle', { title: props.longform.title }) }}</h2>
         </div>
         <button
           class="longform-zoom"
           type="button"
           :aria-pressed="zoomed"
           @click="toggleZoom"
-        >{{ zoomed ? '适应宽度' : '放大查看' }}</button>
-        <button class="gallery-close" type="button" aria-label="关闭图片" @click="close">×</button>
+        >{{ zoomed ? t('story.fitWidth') : t('story.zoomIn') }}</button>
+        <button class="gallery-close" type="button" :aria-label="t('common.closeImage')" @click="close">×</button>
       </header>
       <div
         ref="stage"
         class="longform-stage"
         tabindex="0"
-        aria-label="手帐长图，可上下滚动浏览"
+        :aria-label="t('story.scrollAria')"
       >
         <picture v-if="mounted">
           <source :srcset="props.longform.webp2x" type="image/webp" />

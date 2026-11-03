@@ -4,6 +4,7 @@ import type { DayHighlight } from '@/data/itinerary'
 import type { ItineraryImage } from '@/data/types'
 import HighlightGallery from './HighlightGallery.vue'
 import TimelineIcon from './TimelineIcon.vue'
+import { t } from '@/i18n'
 
 const props = defineProps<{ highlight: DayHighlight; compact?: boolean }>()
 const imageFailed = ref(false)
@@ -12,7 +13,7 @@ const placeholderSrc = '/assets/img/itinerary/trip-scenic-placeholder.webp'
 const usesScenicPlaceholder = computed(() => props.highlight.kind === 'sight')
 const showImage = computed(() => usesScenicPlaceholder.value || Boolean(props.highlight.image && !imageFailed.value))
 const imageSrc = computed(() => imageFailed.value ? placeholderSrc : (props.highlight.image?.src ?? placeholderSrc))
-const imageAlt = computed(() => props.highlight.image?.alt ?? `${props.highlight.title}默认图片`)
+const imageAlt = computed(() => props.highlight.image?.alt ?? t('itinerary.highlightDefaultAlt', { title: props.highlight.title }))
 const isPlaceholder = computed(() => usesScenicPlaceholder.value && (!props.highlight.image || imageFailed.value))
 const hasPhoto = computed(() => usesScenicPlaceholder.value || Boolean(props.highlight.image && !imageFailed.value))
 const gallery = computed<ItineraryImage[]>(() => {
@@ -31,7 +32,7 @@ function openGallery() {
   :class="{ 'is-compact': compact, 'has-photo': hasPhoto && !isPlaceholder, 'is-placeholder': isPlaceholder, 'is-clickable': gallery.length }"
   :role="gallery.length ? 'button' : undefined"
   :tabindex="gallery.length ? 0 : undefined"
-  :aria-label="gallery.length ? `查看${highlight.title}的${gallery.length}张图片` : undefined"
+  :aria-label="gallery.length ? t('itinerary.highlightGallery', { title: highlight.title, count: gallery.length }) : undefined"
   @click="openGallery"
   @keydown.enter.prevent="openGallery"
   @keydown.space.prevent="openGallery"

@@ -1,0 +1,1022 @@
+{
+  "info": {
+    "title": "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+    "subtitle": "Lhasa to Kula Kangri, 6 Days 5 Nights",
+    "start": "Lhasa",
+    "end": "Lhasa",
+    "headline": [
+      "South of Yamdrok Tso,",
+      "all the way to Kula Kangri"
+    ],
+    "intro": "From Lhasa via the Kaqingla viewpoint over Yamdrok Tso, Rito Monastery and the Zhegu Grassland into Tsome, then on past Gurula Tso and Kajiu Monastery to Lhakang. After kayaking on Gongga Tso and visiting Sekhar Guthog Monastery we stay in Cuoyu Village, spending a day on golden sunrise views of Kula Kangri and a light hike to Pema Ling Tso; the last day returns to Lhasa via Samye Monastery and Yumbulagang.",
+    "meta": [
+      {
+        "k": "Start / End",
+        "v": "Lhasa",
+        "v2": "→ Lhasa"
+      },
+      {
+        "k": "Duration",
+        "v": "6 days",
+        "v2": "5 nights"
+      },
+      {
+        "k": "Vehicle",
+        "v": "3 guests",
+        "v2": "1 car"
+      },
+      {
+        "k": "Altitude range"
+      }
+    ],
+    "routeIntro": "All six days are within Shannan: south from Yamdrok Tso into Tsome, on to Lhakang and Gongga Tso, a base in Cuoyu Village for Kula Kangri, and back to Lhasa via Samye and Yumbulagang.",
+    "elevationIntro": "We start in Lhasa at 3,650 m, cross Kamba La at about 4,900 m and spend the night in Tsome at about 4,100 m; the middle section around Lhakang and Cuoyu is roughly 4,000–4,800 m, and the Kula Kangri viewpoint and Pema Ling Tso hike reach about 5,000 m at the highest (approximate; see the elevation chart note).",
+    "whyIntro": "Not a two-day dash to Gurula Tso and back, but all the way south, linking Yamdrok Tso, the heart-shaped lake, Gongga Tso and Kula Kangri into one light off-road route.",
+    "pull": "Kula Kangri isn't by the roadside —",
+    "pullEm": "you only get close once you reach Cuoyu.",
+    "cover": {
+      "alt": "Two kayaks on the golden reflections of Gongga Tso",
+      "caption": "Gongga Tso · Shannan, Tibet"
+    }
+  },
+  "days": [
+    {
+      "title": "Lhasa · Arrival Day",
+      "stops": [
+        "Lhasa"
+      ],
+      "suffix": " · Arrival Day",
+      "stay": "Stay: Atour Hotel, Binhe Road, Tibet University, Lhasa (3,650 m)",
+      "chips": [
+        {
+          "text": "Airport / station pickup"
+        },
+        {
+          "text": "Gear check"
+        },
+        {
+          "text": "Acclimatise"
+        }
+      ],
+      "desc": "Airport and station pickups all day, then check in to the Atour Hotel, Binhe Road, Tibet University, Lhasa. Evening pre-trip briefing: the leader walks through the 6-day road book, vehicles and seating, permits and gear. No long drives on day one — the only job is letting your body adjust to 3,650 m.",
+      "note": {
+        "label": "Tip:",
+        "text": "No shower, no alcohol and no strenuous exercise tonight; go to bed early. The first night on the plateau is for rest."
+      },
+      "overview": {
+        "segment": "Meet in Lhasa",
+        "stay": "Atour Hotel, Binhe Road, Tibet University, Lhasa",
+        "keyword": "Pickup · Briefing · Gear check"
+      },
+      "highlights": [
+        {
+          "title": "Airport / station pickup",
+          "category": "Arrive in Lhasa",
+          "description": "Airport and station pickups all day; check in to the Atour Hotel, Binhe Road, Tibet University, Lhasa, and acclimatise."
+        }
+      ],
+      "opening": {
+        "title": "Meet-up",
+        "lines": [
+          "Meeting city: Lhasa",
+          "Airport / station pickup, check in to the Atour Hotel, Binhe Road, Tibet University, Lhasa"
+        ]
+      },
+      "ending": {
+        "title": "Stay",
+        "lines": [
+          "Overnight altitude: 3650 m"
+        ],
+        "highlights": [
+          {
+            "title": "Atour Hotel, Binhe Road, Tibet University, Lhasa",
+            "category": "Upscale",
+            "description": "First night at the Atour Hotel, Binhe Road, Tibet University, Lhasa, about 3,650 m. Mainly rest and trip preparation.",
+            "image": {
+              "alt": "Atour Hotel, Binhe Road, Tibet University, Lhasa — exterior at night"
+            },
+            "gallery": [
+              {
+                "alt": "Atour Hotel, Binhe Road, Tibet University, Lhasa — exterior at night"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lhasa → Kaqingla viewpoint → Rito Monastery → Zhegu Grassland → Tsome County",
+      "stops": [
+        "Lhasa",
+        "Kaqingla viewpoint",
+        "Rito Monastery",
+        "Zhegu Grassland",
+        "Tsome County"
+      ],
+      "stay": "Stay: Vienna Hotel (Tsome, Shannan)",
+      "chips": [
+        {
+          "text": "Kaqingla"
+        },
+        {
+          "text": "Rito Monastery"
+        },
+        {
+          "text": "Zhegu Grassland"
+        },
+        {
+          "text": "Tsome 4100m"
+        }
+      ],
+      "desc": "Leaving Lhasa we head west along the Yarlung Tsangpo and over Kamba La, where Yamdrok Tso first appears below as a blue line. The Kaqingla viewpoint frames the lake and snow peaks together. After lunch we detour to Rito Monastery, a small monastery on the southwest shore surrounded by water on three sides. Further south lies the Zhegu Grassland, where meadows, yaks and distant snow peaks stretch all the way to Tsome town.",
+      "note": {
+        "label": "Tip:",
+        "text": "Rest early after check-in to adjust gradually to the altitude. Tomorrow brings the Gurula Tso hike and more driving south, so get your windproof jacket, hiking shoes and drinking water ready."
+      },
+      "overview": {
+        "segment": "Lhasa → Kaqingla → Tsome",
+        "stay": "Vienna Hotel (Tsome, Shannan)",
+        "keyword": "Kaqingla · Rito Monastery · Zhegu Grassland"
+      },
+      "highlights": [
+        {
+          "title": "Kaqingla viewpoint",
+          "category": "Plateau lakes",
+          "description": "Over Kamba La, Yamdrok Tso spreads out below. The Kaqingla viewpoint frames the lake, its shoreline and the distant snow peaks together.",
+          "image": {
+            "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+          },
+          "gallery": [
+            {
+              "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+            },
+            {
+              "alt": "Distant view over Yamdrok Tso from the Kaqingla viewpoint"
+            },
+            {
+              "alt": "Yamdrok Tso shoreline below the Kaqingla viewpoint"
+            }
+          ]
+        },
+        {
+          "title": "Rito Monastery",
+          "category": "Lakeside monastery",
+          "description": "A small monastery on the southwest shore of Yamdrok Tso, surrounded by water on three sides with a single road in. Small, but in a rare spot — lake, monastery and snow peaks in one frame.",
+          "image": {
+            "alt": "Rito Monastery standing on the shore of Yamdrok Tso"
+          },
+          "gallery": [
+            {
+              "alt": "Rito Monastery standing on the shore of Yamdrok Tso"
+            },
+            {
+              "alt": "Rito Monastery with the surrounding lake and mountains"
+            }
+          ]
+        },
+        {
+          "title": "Zhegu Grassland",
+          "category": "Plateau grassland",
+          "description": "Open meadows in Tsome, with herds of yaks scattered across both sides of the valley. The road runs through the grassland — the most expansive stretch of the drive."
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle: 4×4 (3 guests per car)",
+          "Today's route: Lhasa → Kaqingla viewpoint → Rito Monastery → Zhegu Grassland → Tsome County"
+        ]
+      },
+      "ending": {
+        "title": "Stay",
+        "lines": [
+          "Overnight altitude: about 4100 m"
+        ],
+        "highlights": [
+          {
+            "title": "Vienna Hotel (Tsome, Shannan)",
+            "category": "Comfort",
+            "description": "Overnight in Tsome town, about 4,100 m. The evening is mainly for rest.",
+            "image": {
+              "alt": "Vienna Hotel (Tsome, Shannan) — twin room"
+            },
+            "gallery": [
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — twin room"
+              },
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — double room"
+              },
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — double room window view"
+              },
+              {
+                "alt": "Vienna Hotel (Tsome, Shannan) — twin room with window seat"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tsome County → Gurula Tso → Kajiu Monastery → Lhakang",
+      "stops": [
+        "Tsome County",
+        "Gurula Tso",
+        "Kajiu Monastery",
+        "Lhakang"
+      ],
+      "stay": "Stay: local guesthouse / homestay in Lhakang",
+      "chips": [
+        {
+          "text": "Gurula Tso"
+        },
+        {
+          "text": "Hike about 5 km"
+        },
+        {
+          "text": "Kajiu Monastery"
+        },
+        {
+          "text": "Lhakang"
+        }
+      ],
+      "desc": "From Tsome town we drive into the valley for the out-and-back light hike to Gurula Tso: after gentle scree and scrub we cross the pass, and the heart-shaped lake ringed by snow peaks opens up in full. After the hike we continue south past Kajiu Monastery towards Lhakang and spend the night there.",
+      "note": {
+        "label": "Tip:",
+        "text": "The Gurula Tso hike is at about 4,000–4,400 m — go at your own pace and descend immediately if you have altitude symptoms. There is more driving after the hike, so bring a set of dry clothes."
+      },
+      "overview": {
+        "segment": "Tsome → Gurula Tso → Lhakang",
+        "stay": "Local guesthouse / homestay in Lhakang",
+        "keyword": "Gurula Tso · Kajiu Monastery · Lhakang"
+      },
+      "highlights": [
+        {
+          "title": "Gurula Tso",
+          "category": "Alpine lake · 4400m",
+          "description": "A heart-shaped lake hidden among snow peaks, seen whole only once you cross the pass. Its colour shifts with the light, and it is completely ringed by snow peaks.",
+          "image": {
+            "alt": "The heart-shaped Gurula Tso ringed by snow peaks"
+          },
+          "gallery": [
+            {
+              "alt": "The heart-shaped Gurula Tso ringed by snow peaks"
+            }
+          ]
+        },
+        {
+          "title": "Gurula Tso light hike",
+          "category": "Hike · about 5 km round trip",
+          "description": "An out-and-back route from the valley mouth with about 500 m of cumulative ascent and descent; over the pass you reach the lakeshore.",
+          "stats": [
+            {
+              "k": "Hiking time",
+              "v": "About 5 hours"
+            },
+            {
+              "k": "Hiking distance",
+              "v": "About 5 km"
+            },
+            {
+              "k": "Max altitude",
+              "v": "About 4400 m"
+            },
+            {
+              "k": "Total ascent / descent",
+              "v": "About 500 m"
+            }
+          ],
+          "notes": [
+            "First part: gentle scree and scrub — a good warm-up.",
+            "Middle part: a steep scree slope that needs hands and feet — the most physically demanding part.",
+            "Last part: over the pass, the heart-shaped lake ringed by snow peaks suddenly opens up."
+          ]
+        },
+        {
+          "title": "Kajiu Monastery",
+          "category": "Monastery",
+          "description": "A monastery stop on the way south from Tsome — a short visit to pay respects before continuing to Lhakang.",
+          "image": {
+            "alt": "Kajiu Monastery's small gold-roofed hall on a cliff edge, backed by dense forest and rock walls"
+          },
+          "gallery": [
+            {
+              "alt": "Kajiu Monastery's small gold-roofed hall on a cliff edge, backed by dense forest and rock walls"
+            },
+            {
+              "alt": "Kajiu Monastery's small hall and forest half-hidden in mist"
+            },
+            {
+              "alt": "A Himalayan monal on a grassy slope near Kajiu Monastery"
+            },
+            {
+              "alt": "A goral beside rocks near Kajiu Monastery"
+            },
+            {
+              "alt": "A black bear cub climbing a tree in the forest near Kajiu Monastery"
+            },
+            {
+              "alt": "A black bear on a meadow at the forest edge near Kajiu Monastery"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle: 4×4 (3 guests per car)",
+          "Today's route: Tsome County → Gurula Tso → Kajiu Monastery → Lhakang"
+        ]
+      },
+      "ending": {
+        "title": "Stay",
+        "lines": [
+          "Overnight: local guesthouse / homestay in Lhakang (conditions as pictured)"
+        ],
+        "highlights": [
+          {
+            "title": "Local guesthouse / homestay in Lhakang",
+            "category": "Local stay",
+            "description": "Accommodation around Lhakang is limited — mostly local guesthouses or homestays, usually twin rooms; the photos show what to expect."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lhakang → Gongga Tso kayaking → Sekhar Guthog Monastery → Cuoyu Village",
+      "stops": [
+        "Lhakang",
+        "Gongga Tso kayaking",
+        "Sekhar Guthog Monastery",
+        "Cuoyu Village"
+      ],
+      "stay": "Stay: Cuoyu Hotel (Sela Township, Lhozhag)",
+      "chips": [
+        {
+          "text": "Gongga Tso"
+        },
+        {
+          "text": "Kayaking"
+        },
+        {
+          "text": "Sekhar Guthog Monastery"
+        },
+        {
+          "text": "Cuoyu Village"
+        }
+      ],
+      "desc": "Leaving Lhakang for Gongga Tso, we have a light kayaking session on the lake (depending on weather and water level). Then via Sekhar Guthog Monastery we turn towards Cuoyu Village and spend the night there, saving energy for tomorrow's Kula Kangri views and Pema Ling Tso hike.",
+      "note": {
+        "label": "Tip:",
+        "text": "Kayaking depends on safety and weather; if it is too windy or the water level is unsuitable, we stay on the shore instead. Protect yourself from sun and wind on high-altitude water."
+      },
+      "overview": {
+        "segment": "Lhakang → Gongga Tso → Cuoyu",
+        "stay": "Cuoyu Hotel (Sela Township, Lhozhag)",
+        "keyword": "Gongga Tso · Sekhar Guthog Monastery · Cuoyu Village"
+      },
+      "highlights": [
+        {
+          "title": "Gongga Tso",
+          "category": "Alpine lake",
+          "description": "An alpine lake on the way from Lhakang to Cuoyu, wide open with dramatic shifts of light — the centrepiece of the day's kayaking and lakeside stop.",
+          "image": {
+            "alt": "On the shore of Gongga Tso, a traveller in an orange jacket gazes at the snow peaks and lake"
+          },
+          "gallery": [
+            {
+              "alt": "On the shore of Gongga Tso, a traveller in an orange jacket gazes at the snow peaks and lake"
+            },
+            {
+              "alt": "Looking down on Gongga Tso and the surrounding snow peaks"
+            },
+            {
+              "alt": "Gongga Tso with a pyramid-shaped snow peak on the far shore"
+            }
+          ]
+        },
+        {
+          "title": "Gongga Tso kayaking",
+          "category": "On the lake",
+          "description": "A light kayaking session on Gongga Tso. Whether it goes ahead depends on the day's weather, wind and water level, and is decided on the spot by the leader.",
+          "stats": [
+            {
+              "k": "Format",
+              "v": "Light kayaking"
+            },
+            {
+              "k": "Condition",
+              "v": "Weather and water level permitting"
+            }
+          ],
+          "notes": [
+            "Wear a windproof jacket and protect yourself from the sun.",
+            "Non-swimmers can join the basic session — follow the on-site instructions.",
+            "If conditions aren't right, we enjoy the lake from the shore instead; no one is pushed onto the water."
+          ],
+          "image": {
+            "alt": "Two kayaks on the golden reflections of Gongga Tso"
+          },
+          "gallery": [
+            {
+              "alt": "Two kayaks on the golden reflections of Gongga Tso"
+            }
+          ]
+        },
+        {
+          "title": "Sekhar Guthog Monastery",
+          "category": "Monastery",
+          "description": "A monastery stop on the way — a short visit before continuing to Cuoyu Village."
+        },
+        {
+          "title": "Cuoyu Village",
+          "category": "Village base",
+          "description": "A village base on the Kula Kangri side, where we spend the night; the next day brings golden sunrise views and a light hike to Pema Ling Tso."
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle: 4×4 (3 guests per car)",
+          "Today's route: Lhakang → Gongga Tso kayaking → Sekhar Guthog Monastery → Cuoyu Village"
+        ]
+      },
+      "ending": {
+        "title": "Stay",
+        "lines": [
+          "Overnight: Cuoyu Hotel (Sela Township, Lhozhag)"
+        ],
+        "highlights": [
+          {
+            "title": "Cuoyu Hotel (Sela Township, Lhozhag)",
+            "category": "Hotel",
+            "description": "Overnight in Cuoyu Village on the Kula Kangri side. An early night to save energy for tomorrow's golden sunrise and Pema Ling Tso hike.",
+            "image": {
+              "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — exterior at night"
+            },
+            "gallery": [
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — exterior at night"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — twin room"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — terrace water feature and snow peaks"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — aerial view with village and snow peaks"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — self-service laundry"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — room window view of snow peaks"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cuoyu Village → Kula Kangri golden sunrise → Pema Ling Tso light hike → Cuoyu Village",
+      "stops": [
+        "Cuoyu Village",
+        "Kula Kangri golden sunrise",
+        "Pema Ling Tso light hike",
+        "Cuoyu Village"
+      ],
+      "stay": "Stay: Cuoyu Hotel (Sela Township, Lhozhag)",
+      "chips": [
+        {
+          "text": "Kula Kangri"
+        },
+        {
+          "text": "Golden sunrise"
+        },
+        {
+          "text": "Pema Ling Tso"
+        },
+        {
+          "text": "Light hike"
+        }
+      ],
+      "desc": "Weather permitting, we head to the Kula Kangri viewpoint at dawn to wait for the golden sunrise — the moment the first rays light up the snow peak. Then a light hike to Pema Ling Tso (mostly gentle slopes and scree; go at your own pace), returning to Cuoyu Village in the afternoon to rest.",
+      "note": {
+        "label": "Tip:",
+        "text": "The golden sunrise depends on weather and cloud and can't be guaranteed every day. The Pema Ling Tso hike is at high altitude — descend immediately if you feel altitude sickness. Windproof layers, sun protection and hiking shoes are essential."
+      },
+      "overview": {
+        "segment": "Cuoyu → Kula Kangri / Pema Ling Tso → Cuoyu",
+        "stay": "Cuoyu Hotel (Sela Township, Lhozhag)",
+        "keyword": "Kula Kangri · Golden sunrise · Pema Ling Tso"
+      },
+      "highlights": [
+        {
+          "title": "Kula Kangri golden sunrise",
+          "category": "Snow-peak views",
+          "description": "We wait at a good viewpoint for the sunrise to climb the snow face of Kula Kangri. Whether the golden sunrise appears depends on the weather; the leader adjusts the departure time to the clouds.",
+          "image": {
+            "alt": "Silhouette of a photographer before the pyramid-shaped peak of Kula Kangri"
+          },
+          "gallery": [
+            {
+              "alt": "Silhouette of a photographer before the pyramid-shaped peak of Kula Kangri"
+            },
+            {
+              "alt": "Hikers below the pyramid-shaped peak of Kula Kangri"
+            }
+          ]
+        },
+        {
+          "title": "Pema Ling Tso light hike",
+          "category": "Hike · Light",
+          "description": "A light hike around Pema Ling Tso, mostly gentle slopes and scree — easier than the steep middle section of Gurula Tso, but still at high altitude.",
+          "stats": [
+            {
+              "k": "Difficulty",
+              "v": "Light"
+            },
+            {
+              "k": "Terrain",
+              "v": "Gentle slopes / scree"
+            },
+            {
+              "k": "Altitude",
+              "v": "About 4800–5000 m (approx.)"
+            }
+          ],
+          "notes": [
+            "Go at your own pace — there's no need to finish the whole route.",
+            "Bring plenty of drinking water and a windproof jacket.",
+            "If you feel altitude sickness or unwell, tell the leader at once and descend."
+          ],
+          "image": {
+            "alt": "The Pema Ling Tso valley below glaciated snow peaks, a hiker sitting on a rock gazing out"
+          },
+          "gallery": [
+            {
+              "alt": "The Pema Ling Tso valley below glaciated snow peaks, a hiker sitting on a rock gazing out"
+            },
+            {
+              "alt": "Silhouette of a viewer on a rock pillar beside a frozen lake at sunset"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle: 4×4 (3 guests per car)",
+          "Today's route: Cuoyu Village → Kula Kangri viewpoint → Pema Ling Tso → Cuoyu Village"
+        ]
+      },
+      "ending": {
+        "title": "Stay",
+        "lines": [
+          "Overnight: Cuoyu Hotel (Sela Township, Lhozhag)"
+        ],
+        "highlights": [
+          {
+            "title": "Cuoyu Hotel (Sela Township, Lhozhag)",
+            "category": "Hotel",
+            "description": "A second night at the Cuoyu Hotel (Sela Township, Lhozhag); pack up and prepare for tomorrow's return to Lhasa.",
+            "image": {
+              "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — exterior at night"
+            },
+            "gallery": [
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — exterior at night"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — twin room"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — terrace water feature and snow peaks"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — aerial view with village and snow peaks"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — self-service laundry"
+              },
+              {
+                "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — room window view of snow peaks"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cuoyu Village → Samye Monastery → Yumbulagang → Lhasa",
+      "stops": [
+        "Cuoyu Village",
+        "Samye Monastery",
+        "Yumbulagang",
+        "Lhasa"
+      ],
+      "stay": "No accommodation today",
+      "chips": [
+        {
+          "text": "Samye Monastery"
+        },
+        {
+          "text": "Yumbulagang"
+        },
+        {
+          "text": "Trip ends in Lhasa"
+        }
+      ],
+      "desc": "Leaving Cuoyu Village we head north via Samye Monastery — one of the most important monasteries in Tibetan history — then up to Yumbulagang, overlooking the Yarlung Valley. Then back to central Lhasa, where the trip ends.",
+      "note": {
+        "label": "Tip:",
+        "text": "The drive back is long; follow local rules when visiting monasteries. If you need to catch a flight or train that day, leave plenty of margin to allow for delays on the road."
+      },
+      "overview": {
+        "segment": "Cuoyu → Samye Monastery → Yumbulagang → Lhasa",
+        "stay": "None",
+        "keyword": "Samye Monastery · Yumbulagang · Trip ends in Lhasa"
+      },
+      "highlights": [
+        {
+          "title": "Samye Monastery",
+          "category": "Monastery",
+          "description": "An important monastery in Shannan with a unique layout. A visit on the way; time depends on road conditions and the group's pace."
+        },
+        {
+          "title": "Yumbulagang",
+          "category": "Palace / monastery",
+          "description": "Yumbulagang stands on a hilltop overlooking the Yarlung Valley. Take the mountain path and steps at your own pace."
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle: 4×4 (3 guests per car)",
+          "Today's route: Cuoyu Village → Samye Monastery → Yumbulagang → Lhasa"
+        ]
+      },
+      "ending": {
+        "title": "Farewell",
+        "lines": [
+          "Drop-off: Lhasa",
+          "Until our paths cross again — see you next time."
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "Transport",
+      "lines": [
+        "Vehicle for the whole trip (3 guests per car)",
+        "Tolls, parking and fuel"
+      ]
+    },
+    {
+      "label": "Stay",
+      "lines": [
+        "5 nights' accommodation (1 night Lhasa, 1 night Tsome, 1 night Lhakang, 2 nights Cuoyu at the Cuoyu Hotel (Sela Township, Lhozhag); mostly twin rooms, with local guesthouses / homestays in Lhakang)"
+      ]
+    },
+    {
+      "label": "Meals",
+      "lines": [
+        "Snacks and drinking water in the car"
+      ]
+    },
+    {
+      "label": "Tickets / experiences",
+      "lines": [
+        "Yamdrok Tso scenic-area ticket",
+        "Gongga Tso kayaking (weather permitting)"
+      ]
+    },
+    {
+      "label": "Driver-guide service",
+      "lines": [
+        "Professional trip leader throughout",
+        "Guided Gurula Tso / Pema Ling Tso hikes"
+      ]
+    },
+    {
+      "label": "Insurance",
+      "lines": [
+        "Travel accident insurance"
+      ]
+    },
+    {
+      "label": "Gear & experiences",
+      "lines": [
+        "Medical oxygen in the car",
+        "Trekking poles (on loan as needed)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "Food & drink",
+      "lines": [
+        "Meals along the way are as simple or lavish as you like; the leader recommends local restaurants. Pay your own way or split the bill with the group."
+      ]
+    },
+    {
+      "label": "Personal expenses",
+      "lines": [
+        "Any personal expenses not listed as included above."
+      ]
+    },
+    {
+      "label": "Single supplement",
+      "lines": [
+        "Twin rooms by default; a single room requires a single supplement, calculated by departure date."
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "Land Rover Discovery 4",
+      "rows": [
+        [
+          "Role",
+          "Hard-core crossings"
+        ],
+        [
+          "Seats",
+          "3 guests / car"
+        ],
+        [
+          "Best for",
+          "Scree roads, valley tracks and village roads"
+        ]
+      ],
+      "image": {
+        "alt": "Land Rover Discovery 4"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is this route at high altitude? Will I get altitude sickness?",
+      "a": "We start in Lhasa at 3,650 m, cross Kamba La (about 4,900 m) and spend the night in Tsome at about 4,100 m; the middle and later sections around Lhakang, Cuoyu and the Pema Ling Tso hike are roughly 4,000–5,000 m. <b>The overall rhythm is gradually south, then back north</b>. Medical oxygen is carried in the car; on the first night, no shower, no alcohol and an early night are the most effective ways to adjust to altitude."
+    },
+    {
+      "q": "Are the Gurula Tso and Pema Ling Tso hikes hard?",
+      "a": "Gurula Tso is about 5 km round trip with a steep scree slope in the middle — the relatively hard part of the trip. Pema Ling Tso is a light hike with lower intensity, but still at high altitude. <b>Basic fitness and a habit of regular walking are enough</b>; if you have a knee injury or a history of serious altitude sickness, please tell us in advance."
+    },
+    {
+      "q": "Do I need a border permit?",
+      "a": "The trip is mainly within Shannan and normally does not enter the border zone that requires a separate border permit. Policies can change, so the leader will confirm again before departure. Carry your ID card at all times."
+    },
+    {
+      "q": "What standard is the accommodation? Can I have a single room?",
+      "a": "Lhasa and Tsome use chain or standard hotels; in Cuoyu we stay at the Cuoyu Hotel (Sela Township, Lhozhag); Lhakang is mostly local guesthouses / homestays with limited facilities — the photos show what to expect. The default is a <b>twin room shared by two</b>; a single room requires a single supplement."
+    },
+    {
+      "q": "Is the Kula Kangri golden sunrise guaranteed? Can we always kayak on Gongga Tso?",
+      "a": "Both depend on the weather. The <b>golden sunrise</b> is strongly affected by cloud; <b>kayaking</b> is limited by wind and water level. Neither can be guaranteed every day; the leader adjusts on the spot, with safety first."
+    }
+  ],
+  "tips": [
+    {
+      "title": "Acclimatisation",
+      "text": "The first night is in Lhasa at 3,650 m: on arrival, no shower, no alcohol, no strenuous exercise, and an early night. Altitude rises gradually over the following days — tell the leader promptly if you feel unwell."
+    },
+    {
+      "title": "Hiking gear",
+      "text": "Non-slip hiking shoes, windproof jacket, trekking poles, gloves, sun protection and drinking water. Travel light on the Gurula Tso and Pema Ling Tso days."
+    },
+    {
+      "title": "ID & tickets",
+      "text": "Carry your ID card throughout. A border permit is normally not required; the Yamdrok Tso ticket is included."
+    },
+    {
+      "title": "Weather & roads",
+      "text": "Valley and village roads may be dirt and slippery after rain or snow; in bad weather the leader may change the hiking, kayaking or viewing plans."
+    },
+    {
+      "title": "Best window",
+      "text": "May–June and September–October are better: meadows and visibility are relatively kind. In winter the scenery is different, but it is cold and roads may be icy."
+    },
+    {
+      "title": "Signal & supplies",
+      "text": "Signal is weak on some roads and in villages beyond Tsome — download offline maps and carry a little cash."
+    }
+  ],
+  "footer": {
+    "headline": "Six days, from Yamdrok Tso to the foot of Kula Kangri.",
+    "meta": [
+      {
+        "k": "Duration",
+        "v": "6 days, 5 nights"
+      },
+      {
+        "k": "Start / end cities",
+        "v": "Lhasa → Lhasa"
+      },
+      {
+        "k": "Group format",
+        "v": "3 guests per car"
+      },
+      {
+        "k": "Highlights",
+        "v": "Gurula Tso · Gongga Tso · Kula Kangri"
+      }
+    ],
+    "fine": "This trip includes high-altitude sections and light hikes. The actual itinerary may change due to weather, road conditions, policy and other factors; the leader's pre-departure notice prevails. What is and isn't included is as set out in \"Cost details\" on this page; accommodation is in twin rooms, with the single supplement charged separately."
+  },
+  "whyCards": [
+    {
+      "title": "Further in, south of Yamdrok Tso",
+      "desc": "More than a glance at Yamdrok Tso from Kaqingla: we circle round to Rito Monastery and cross the Zhegu Grassland, making Tsome the real gateway to the south."
+    },
+    {
+      "title": "The heart-shaped lake isn't the end",
+      "desc": "After Gurula Tso we carry on to Lhakang and Gongga Tso; kayaking and monasteries stretch a \"two-day check-in\" into a complete Southern Tibet route."
+    },
+    {
+      "title": "For Kula Kangri, stay in Cuoyu",
+      "desc": "Only by spending the night in Cuoyu Village do you get the chance to wait for the golden sunrise — then a light hike to Pema Ling Tso."
+    }
+  ],
+  "images": [
+    {
+      "alt": "Two kayaks on the golden reflections of Gongga Tso"
+    },
+    {
+      "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+    },
+    {
+      "alt": "Distant view over Yamdrok Tso from the Kaqingla viewpoint"
+    },
+    {
+      "alt": "Yamdrok Tso shoreline below the Kaqingla viewpoint"
+    },
+    {
+      "alt": "Rito Monastery standing on the shore of Yamdrok Tso"
+    },
+    {
+      "alt": "Rito Monastery with the surrounding lake and mountains"
+    },
+    {
+      "alt": "The heart-shaped Gurula Tso ringed by snow peaks"
+    },
+    {
+      "alt": "Kajiu Monastery's small gold-roofed hall on a cliff edge, backed by dense forest and rock walls"
+    },
+    {
+      "alt": "Kajiu Monastery's small hall and forest half-hidden in mist"
+    },
+    {
+      "alt": "A Himalayan monal on a grassy slope near Kajiu Monastery"
+    },
+    {
+      "alt": "A goral beside rocks near Kajiu Monastery"
+    },
+    {
+      "alt": "A black bear cub climbing a tree in the forest near Kajiu Monastery"
+    },
+    {
+      "alt": "A black bear on a meadow at the forest edge near Kajiu Monastery"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — twin room"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — double room"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — double room window view"
+    },
+    {
+      "alt": "Vienna Hotel (Tsome, Shannan) — twin room with window seat"
+    },
+    {
+      "alt": "Atour Hotel, Binhe Road, Tibet University, Lhasa — exterior at night"
+    },
+    {
+      "alt": "On the shore of Gongga Tso, a traveller in an orange jacket gazes at the snow peaks and lake"
+    },
+    {
+      "alt": "Looking down on Gongga Tso and the surrounding snow peaks"
+    },
+    {
+      "alt": "Gongga Tso with a pyramid-shaped snow peak on the far shore"
+    },
+    {
+      "alt": "Two kayaks on the golden reflections of Gongga Tso"
+    },
+    {
+      "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — exterior at night"
+    },
+    {
+      "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — twin room"
+    },
+    {
+      "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — terrace water feature and snow peaks"
+    },
+    {
+      "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — aerial view with village and snow peaks"
+    },
+    {
+      "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — self-service laundry"
+    },
+    {
+      "alt": "Cuoyu Hotel (Sela Township, Lhozhag) — room window view of snow peaks"
+    },
+    {
+      "alt": "Silhouette of a photographer before the pyramid-shaped peak of Kula Kangri"
+    },
+    {
+      "alt": "Hikers below the pyramid-shaped peak of Kula Kangri"
+    },
+    {
+      "alt": "The Pema Ling Tso valley below glaciated snow peaks, a hiker sitting on a rock gazing out"
+    },
+    {
+      "alt": "Silhouette of a viewer on a rock pillar beside a frozen lake at sunset"
+    }
+  ],
+  "presentation": {
+    "heroBrand": "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+    "navBrand": [
+      "Tsome, Southern Tibet",
+      "Kula Kangri"
+    ],
+    "heroLine": {
+      "before": "Further south — ",
+      "emphasis": "Kula Kangri",
+      "after": ", beyond Cuoyu Village"
+    },
+    "routeTitle": "Six days in Southern Tibet",
+    "whyTitle": {
+      "before": "Three ",
+      "emphasis": "unconventional",
+      "after": " moments on this route"
+    },
+    "vehicleSubtitle": "Off-road convoy",
+    "vehicleIntro": "On valley tracks, village roads and scree we use proper 4×4s throughout, 3 guests per car, with everyone in the back getting their own seat and plenty of luggage space.",
+    "costNote": "Prices assume 3 guests per car; 2 guests per car or a private charter is quoted separately.",
+    "costBasis": "3 guests per car",
+    "footerLine": {
+      "before": "Six days, ",
+      "emphasis": "from Yamdrok Tso",
+      "after": " to the foot of Kula Kangri."
+    }
+  },
+  "routeDiagram": {
+    "nodes": [
+      {
+        "name": "Lhasa",
+        "sub": "Meet-up"
+      },
+      {
+        "name": "Tsome",
+        "sub": "Yamdrok Tso · Zhegu"
+      },
+      {
+        "name": "Lhakang",
+        "sub": "Gurula Tso"
+      },
+      {
+        "name": "Cuoyu",
+        "sub": "Gongga Tso"
+      },
+      {
+        "name": "Kula Kangri",
+        "sub": "Golden sunrise"
+      },
+      {
+        "name": "Lhasa",
+        "sub": "Trip ends"
+      }
+    ],
+    "regions": [
+      {
+        "label": "SOUTHERN TIBET　D1 — D6"
+      }
+    ]
+  },
+  "elevation": {
+    "peak": {
+      "label": "Kamba La ~4900m"
+    },
+    "legend": [
+      {
+        "label": "Overnight altitude",
+        "text": "How high each night's stay is, in metres (approx.)"
+      },
+      {
+        "label": "Highest point",
+        "text": "D2 via Kamba La about 4900m; D5 viewpoint / hike about 5000m"
+      },
+      {
+        "label": "Descent",
+        "text": "D6 back to Lhasa 3650m via Samye and Yumbulagang, where the trip ends"
+      }
+    ],
+    "note": "Altitudes are approximate reference values for the county town / village / base, not GPS measurements: Lhasa 3650m, Tsome about 4100m, Lhakang about 4000m, Cuoyu about 4500–4800m; Kamba La and the Pema Ling Tso / Kula Kangri viewpoints are waypoints. Actual altitudes may differ on site."
+  }
+}

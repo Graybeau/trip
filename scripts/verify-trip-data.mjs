@@ -31,11 +31,14 @@ try {
   assert.equal(new Set(routeCards.map(card => card.shortLabel)).size, routeCards.length, 'shortLabel 不得重复')
   assert.equal(routeCards.find(card => card.slug === 'cangdong-12d')?.shortLabel, '藏东')
   assert.equal(routeCards.find(card => card.slug === 'cuomei-2d')?.shortLabel, '措美')
+  assert.equal(routeCards.find(card => card.slug === 'zangnan-6d')?.shortLabel, '藏南')
+  assert.equal(routeCards.find(card => card.slug === 'zangnan-6d')?.price, 6880)
+  assert.equal(routeCards.find(card => card.slug === 'zangnan-6d')?.status, '可直接出发')
   assert.equal(showRouteChips, routeCards.length > 1)
   assert.throws(() => assertShortLabel({ slug: 'bad', shortLabel: '' }), /缺少 shortLabel/)
   assert.throws(() => assertShortLabel({ slug: 'bad', shortLabel: '藏东秘境线' }), /超过 4 字/)
-  console.log('P2-3 shortLabel 通过（藏东 / 措美，≤4 字，缺省或超长会抛错）')
-  console.log('P1-1 价格 × 状态矩阵通过（措美 ¥1680 / 藏东 ¥13880 均可直接出发；矛盾数据会抛错）')
+  console.log('P2-3 shortLabel 通过（藏东 / 措美 / 藏南，≤4 字，缺省或超长会抛错）')
+  console.log('P1-1 价格 × 状态矩阵通过（措美 ¥1680 / 藏东 ¥13880 / 藏南 ¥6880 均可直接出发；矛盾数据会抛错）')
   const { buildTimeline } = await server.ssrLoadModule('/src/data/itinerary.ts')
   const { scenerySlides } = await server.ssrLoadModule('/src/data/scenery.ts')
   assert.equal(new Set(scenerySlides.map(item => item.id)).size, scenerySlides.length)
@@ -91,6 +94,176 @@ try {
   }
   for (const slug of ['not-entered', 'constructor', '__proto__', 'toString', '']) {
     assert.equal(await loadTrip(slug), null, `${slug} 不可加载默认路线`)
+  }
+
+  // ---------- 特价团期：藏东 12 天出发日期 2026-11-04～11-06（北京时间，团期而非下单时间）特价 6880，原价 13880 划线；即日起展示至团期结束 ----------
+  {
+    const { promotionPhase, effectivePrice, displayedPromotion, validatePromotions, nextPromotionBoundary } = await server.ssrLoadModule('/src/data/promotion.ts')
+    const { setPromotionNow } = await server.ssrLoadModule('/src/composables/usePromotion.ts')
+    const cangdong = await loadTrip('cangdong-12d')
+    assert.equal(cangdong.info.price, 13880, 'info.price 保持原价，不随活动改动')
+    assert.equal(cangdong.promotions?.length, 1)
+    const [promo] = cangdong.promotions
+    assert.equal(promo.price, 6880)
+    assert.equal(promo.departureStart, '2026-11-04T00:00:00+08:00')
+    assert.equal(promo.departureEnd, '2026-11-07T00:00:00+08:00')
+    assert.equal(promo.publishAt, undefined, '未设公开时间：即日起展示')
+    assert.ok(!('startsAt' in promo) && !('endsAt' in promo), '旧字段 startsAt / endsAt 已改为 departureStart / departureEnd')
+    for (const text of [promo.title, promo.desc, ...(promo.terms ?? [])]) assert.ok(!/下单|下單/.test(text), `团期文案不得出现下单：${text}`)
+    const at = iso => Date.parse(iso)
+    // 团期开始前（现在起）即展示特价
+    assert.equal(promotionPhase(promo, at('2026-11-02T22:00:00+08:00')), 'active')
+    assert.equal(promotionPhase(promo, at('2026-11-03T23:59:59+08:00')), 'active')
+    assert.equal(promotionPhase(promo, at('2026-11-04T00:00:00+08:00')), 'active')
+    assert.equal(promotionPhase(promo, at('2026-11-06T23:59:59+08:00')), 'active', '最后出发日当天仍为特价')
+    assert.equal(promotionPhase(promo, at('2026-11-07T00:00:00+08:00')), 'ended', '团期结束次日 00:00 恢复原价')
+    // 时区无关：UTC 2026-11-06T15:59:59Z 即北京时间 11-06 23:59:59；16:00Z 即 11-07 00:00
+    assert.equal(promotionPhase(promo, at('2026-11-06T15:59:59Z')), 'active')
+    assert.equal(promotionPhase(promo, at('2026-11-06T16:00:00Z')), 'ended')
+    assert.equal(effectivePrice(13880, cangdong.promotions, at('2026-11-02T22:00:00+08:00')), 6880)
+    assert.equal(effectivePrice(13880, cangdong.promotions, at('2026-11-05T12:00:00+08:00')), 6880)
+    assert.equal(effectivePrice(13880, cangdong.promotions, at('2026-11-07T00:00:00+08:00')), 13880)
+    assert.equal(displayedPromotion(cangdong.promotions, at('2026-11-07T00:00:00+08:00')), undefined, '团期结束后不再展示')
+    assert.equal(nextPromotionBoundary(cangdong.promotions, at('2026-11-02T22:00:00+08:00')), at('2026-11-07T00:00:00+08:00'), '下一个刷新边界是团期结束')
+    // 可选 publishAt：公开前不展示、原价；公开后展示至团期结束
+    const scheduled = { ...promo, publishAt: '2026-11-03T10:00:00+08:00' }
+    assert.equal(promotionPhase(scheduled, at('2026-11-03T09:59:59+08:00')), 'scheduled')
+    assert.equal(displayedPromotion([scheduled], at('2026-11-03T09:59:59+08:00')), undefined)
+    assert.equal(effectivePrice(13880, [scheduled], at('2026-11-03T09:59:59+08:00')), 13880)
+    assert.equal(promotionPhase(scheduled, at('2026-11-03T10:00:00+08:00')), 'active')
+    assert.equal(nextPromotionBoundary([scheduled], at('2026-11-02T22:00:00+08:00')), at('2026-11-03T10:00:00+08:00'))
+    const fail = message => { throw new Error(message) }
+    const bad = patch => () => validatePromotions([{ ...promo, ...patch }], 13880, fail)
+    assert.throws(bad({ price: 13880 }), /低于原价/)
+    assert.throws(bad({ price: 0 }), /特价无效/)
+    assert.throws(bad({ departureStart: '2026-11-04T00:00:00' }), /团期.*时区偏移/)
+    assert.throws(bad({ departureEnd: '2026-11-04T00:00:00+08:00' }), /早于团期结束/)
+    assert.throws(bad({ publishAt: '2026-11-07T00:00:00+08:00' }), /公开展示时间必须早于团期结束/)
+    assert.throws(bad({ publishAt: '2026-11-03' }), /公开展示时间须为/)
+    assert.throws(bad({ timeZone: 'Mars/Base' }), /时区/)
+    assert.throws(bad({ title: '' }), /缺失/)
+    assert.throws(() => validatePromotions([promo, promo], 13880, fail), /重复/)
+    assert.throws(bad({ seatsPerCar: 0 }), /每车人数/)
+    assert.throws(bad({ seatsPerCar: 3.5 }), /每车人数/)
+    // 只有特价 6880 是 4 人 1 车；原价 13880 仍按 3 人 1 车
+    assert.equal(promo.seatsPerCar, 4, '特价团期按 4 人 1 车核算')
+    assert.equal(cangdong.presentation.costBasis, '3 人 1 车', '原价口径保持 3 人 1 车')
+    assert.ok(promo.terms.some(term => term.includes('4 人 1 车')) && !promo.terms.some(term => /特价按 3 人/.test(term)), '团期规则写明特价 4 人 1 车')
+    assert.throws(() => validatePromotions([promo], 0, fail), /未定价/)
+
+    const { buildConsultMessage } = await server.ssrLoadModule('/src/composables/useConsult.ts')
+    const consultBase = { title: '藏东', days: 12, nights: 11, start: '拉萨', end: '成都', price: 13880 }
+    assert.ok(buildConsultMessage({ ...consultBase, promo: { label: promo.label, price: promo.price } }).includes('限时特价 6,880 元 / 人（原价 13,880 元 / 人）'), '特价期咨询文案写明特价与原价')
+    assert.ok(buildConsultMessage(consultBase).includes('13,880 元 / 人') && !buildConsultMessage(consultBase).includes('6,880'))
+    const { promotionBasis } = await server.ssrLoadModule('/src/composables/usePromotion.ts')
+    assert.equal(promotionBasis(promo, '3 人 1 车'), '4 人 1 车')
+    assert.equal(promotionBasis(undefined, '3 人 1 车'), '3 人 1 车')
+    assert.ok(buildConsultMessage({ ...consultBase, basis: promotionBasis(promo, '3 人 1 车'), promo: { label: promo.label, price: promo.price } }).includes('限时特价 6,880 元 / 人（原价 13,880 元 / 人），4 人 1 车'), '特价期咨询文案按 4 人 1 车')
+    assert.ok(buildConsultMessage({ ...consultBase, basis: promotionBasis(undefined, '3 人 1 车') }).includes('13,880 元 / 人，3 人 1 车'), '原价咨询文案仍是 3 人 1 车')
+    const heroVehicle = html => html.match(/<div class="k">用车<\/div><div class="v">([\s\S]*?)<\/div>/)?.[1]?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+    const costBasisText = html => html.match(/<dt>成行方式<\/dt><dd>([^<]*)<\/dd>/)?.[1]
+    const heroMetaText = html => html.match(/class="hero-price__meta">([\s\S]*?)<\/span>/)?.[1]?.replace(/<!--[\s\S]*?-->/g, '')
+    const bbNum = html => html.match(/class="bb-num">([\s\S]*?)<\/div>/)?.[1] ?? ''
+    const costPrice = html => html.match(/class="cost-summary__price"><b>([^<]*)<\/b>/)?.[1]
+    const heroPrice = html => html.match(/class="hero-price__num">([^<]*)</)?.[1]
+    const cases = [
+      ['2026-11-02T22:00:00+08:00', 'active'],
+      ['2026-11-03T23:59:59+08:00', 'active'],
+      ['2026-11-04T00:00:00+08:00', 'active'],
+      ['2026-11-06T23:59:59+08:00', 'active'],
+      ['2026-11-07T00:00:00+08:00', 'ended'],
+    ]
+    try {
+      for (const [now, phase] of cases) {
+        setPromotionNow(now)
+        const html = await renderPage(cangdong)
+        const bar = bbNum(html)
+        if (phase === 'active') {
+          assert.match(html, /class="promo promo--active"/, `${now} 活动卡展示特价`)
+          assert.ok(!html.includes('promo--upcoming') && !html.includes('即将开始') && !html.includes('promo-card__note'), `${now} 不再出现「即将开始」预告`)
+          assert.ok(html.includes('出发日期') && !html.includes('下单'), `${now} 活动卡标注出发日期，不出现下单`)
+          assert.ok(html.includes('11月4日—11月6日（北京时间）'), '团期日期按北京时间展示')
+          assert.ok(bar.startsWith('6,880'), `${now} 底栏显示特价：${bar}`)
+          assert.match(bar, /<s class="bb-was"[^>]*>13,880<\/s>/, `${now} 底栏原价划线`)
+          assert.equal(heroPrice(html), '6,880')
+          assert.match(html, /class="hero-price__was"[^>]*>13,880<\/s>/)
+          assert.equal(costPrice(html), '6,880')
+          assert.ok(html.includes('7,000'), '活动卡显示立省金额')
+          assert.equal(heroVehicle(html), '4 人 1 车', `${now} Hero 用车为特价口径`)
+          assert.equal(costBasisText(html), '4 人 1 车', `${now} 费用区成行方式为特价口径`)
+          assert.ok(heroMetaText(html)?.includes('· 4 人 1 车'), `${now} Hero 价格 meta 为 4 人 1 车`)
+          assert.ok(html.includes('限时特价按 4 人 1 车 核算；原价 13,880 元 / 人按 3 人 1 车 核算。'), `${now} 费用说明写明两种口径`)
+          assert.match(html, /<dt>成行方式<\/dt>\s*<dd>4 人 1 车<\/dd>/, `${now} 活动卡显示 4 人 1 车`)
+        } else {
+          assert.ok(bar.startsWith('13,880'), `${now} 底栏原价：${bar}`)
+          assert.ok(!bar.includes('bb-was'), `${now} 底栏无划线`)
+          assert.equal(heroPrice(html), '13,880')
+          assert.equal(costPrice(html), '13,880')
+          assert.ok(!html.includes('hero-price__was') && !html.includes('cost-summary__promo'))
+          assert.ok(!html.includes('promo-card'), '团期结束后活动卡自动隐藏')
+          assert.ok(!html.includes('6,880'), '团期结束后不出现特价')
+          assert.equal(heroVehicle(html), '3 人 1 车', '团期结束 Hero 用车恢复 3 人 1 车')
+          assert.equal(costBasisText(html), '3 人 1 车')
+          assert.ok(heroMetaText(html)?.includes('· 3 人 1 车'))
+          assert.ok(!html.includes('4 人 1 车'), '团期结束后不出现 4 人 1 车')
+        }
+      }
+      // 其它路线没有特价团期：底栏不受影响
+      setPromotionNow('2026-11-05T12:00:00+08:00')
+      const cuomeiHtml = await renderPage(await loadTrip('cuomei-2d'))
+      assert.ok(!cuomeiHtml.includes('promo-card') && !cuomeiHtml.includes('bb-was'))
+
+      // ---------- 首页路线卡：与详情页同源（路线 JSON promotions），不手写首页特价；摘要 price 仍是原价 ----------
+      const { routePromotions, tripCard: homeCangdong } = await server.ssrLoadModule('/src/data/home.ts')
+      const { routePricingNow } = await server.ssrLoadModule('/src/composables/usePromotion.ts')
+      assert.deepEqual(routePromotions('cangdong-12d'), cangdong.promotions, '首页摘要的特价团期与详情 promotions 是同一份数据')
+      assert.equal(routePromotions('cuomei-2d'), undefined)
+      assert.equal(routePromotions('zangnan-6d'), undefined)
+      assert.equal(routePromotions('__proto__'), undefined)
+      assert.equal(homeCangdong.price, 13880, '首页摘要 price 保持原价，与 info.price 一致')
+      assert.equal(homeCangdong.price, cangdong.info.price)
+      const { default: TripCardList } = await server.ssrLoadModule('/src/components/home/TripCard.vue')
+      const renderHomeCards = async () => {
+        const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', name: 'home', component: { template: '<div />' } }, { path: '/trip/:slug', name: 'trip-detail', component: { template: '<div />' } }] })
+        await router.push('/')
+        const app = createSSRApp(TripCardList)
+        app.use(router)
+        app.directive('reveal', {})
+        app.directive('img-skeleton', {})
+        return renderToString(app)
+      }
+      const cardPrice = (html, slug) => {
+        const article = html.match(new RegExp(`<article[^>]*aria-labelledby="trip-${slug}-title"[\\s\\S]*?</article>`))?.[0] ?? ''
+        return article.match(/<p class="[^"]*\btrip-card-price\b[^"]*">[\s\S]*?<\/p>/)?.[0] ?? ''
+      }
+      for (const [now, phase] of cases) {
+        setPromotionNow(now)
+        const html = await renderHomeCards()
+        const price = cardPrice(html, 'cangdong-12d')
+        const pricing = routePricingNow(homeCangdong)
+        if (phase === 'active') {
+          assert.match(price, /<strong>¥6,880<\/strong>/, `${now} 首页卡显示特价：${price}`)
+          assert.match(price, /<s class="trip-card-price-was"[^>]*>¥13,880<\/s>/, `${now} 首页卡原价划线`)
+          assert.ok(price.includes('is-promo'))
+          assert.deepEqual([pricing.price, pricing.originalPrice, pricing.active?.id], [6880, 13880, promo.id])
+          assert.ok(price.includes('按 4 人 1 车 核算') && !price.includes('3 人 1 车'), `${now} 首页卡特价按 4 人 1 车：${price}`)
+        } else {
+          assert.match(price, /<strong>¥13,880<\/strong>/, `${now} 首页卡恢复原价：${price}`)
+          assert.ok(!price.includes('trip-card-price-was') && !price.includes('is-promo'), `${now} 首页卡无划线`)
+          assert.deepEqual([pricing.price, pricing.originalPrice, pricing.active], [13880, undefined, undefined])
+          assert.ok(price.includes('按 3 人 1 车 核算'), `${now} 首页卡原价仍按 3 人 1 车`)
+        }
+        // 其它路线不受影响
+        assert.match(cardPrice(html, 'cuomei-2d'), /<strong>¥1,680<\/strong>/)
+        assert.ok(!cardPrice(html, 'cuomei-2d').includes('trip-card-price-was'))
+        assert.match(cardPrice(html, 'zangnan-6d'), /<strong>¥6,880<\/strong>/)
+        assert.ok(!cardPrice(html, 'zangnan-6d').includes('trip-card-price-was'))
+        assert.ok(cardPrice(html, 'zangnan-6d').includes('按 3 人 1 车 核算'), '藏南 6 天原价 6880 仍是 3 人 1 车，不受藏东特价影响')
+      }
+    } finally {
+      setPromotionNow(null)
+    }
+    console.log('特价团期：出发日期 11-04～11-06（北京时间）；即日起至 11-07 00:00 前底栏 / Hero / 费用区显示 6,880 + 13,880 划线，团期结束自动恢复原价并隐藏活动卡；publishAt 可选；info.price 不变；首页路线卡与详情同源同步切换；非法数据会抛错')
   }
 
   const original = await loadTrip('cangdong-12d')

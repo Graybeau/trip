@@ -2,12 +2,14 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import BrandMark from '@/components/BrandMark.vue'
+import LocaleSwitcher from '@/components/LocaleSwitcher.vue'
 import BackButton from '@/components/trip/BackButton.vue'
 import { useTripConsult } from '@/composables/useConsult'
 import { scrollToId, useScrollProgress, useScrolledPast } from '@/composables/useScroll'
 import { useScrollSpy } from '@/composables/useScrollSpy'
 import { useTripData } from '@/composables/useTripData'
 import { getLongform } from '@/data/longform'
+import { currentLocale, t } from '@/i18n'
 
 const { detail, presentation, trip } = useTripData()
 /** 吸顶栏「咨询」：有渠道直接外链；无渠道复制咨询信息并滚到费用区 */
@@ -24,14 +26,14 @@ const visible = useScrolledPast(sentinel)
 
 // 路线总览只在有路线图 / 海拔数据时出现
 const links = computed(() => [
-  ...(detail.value.routeDiagram || detail.value.elevation ? [{ href: '#overview', label: '总览' }] : []),
-  { href: '#days', label: '行程' },
+  ...(detail.value.routeDiagram || detail.value.elevation ? [{ href: '#overview', label: t('trip.nav.overview') }] : []),
+  { href: '#days', label: t('trip.nav.days') },
   // 只有配置了手帐长图的路线才出现「手帐」入口
-  ...(getLongform(trip.value.slug) ? [{ href: '#route-story', label: '手帐' }] : []),
-  { href: '#cost', label: '费用' },
-  ...(detail.value.vehicles.length ? [{ href: '#cars', label: '用车' }] : []),
-  ...(detail.value.faqs.length ? [{ href: '#faq', label: 'FAQ' }] : []),
-  ...(detail.value.tips.length ? [{ href: '#tips', label: '提示' }] : []),
+  ...(getLongform(trip.value.slug) ? [{ href: '#route-story', label: t('trip.nav.story') }] : []),
+  { href: '#cost', label: t('trip.nav.cost') },
+  ...(detail.value.vehicles.length ? [{ href: '#cars', label: t('trip.nav.cars') }] : []),
+  ...(detail.value.faqs.length ? [{ href: '#faq', label: t('trip.nav.faq') }] : []),
+  ...(detail.value.tips.length ? [{ href: '#tips', label: t('trip.nav.tips') }] : []),
 ])
 
 /**
@@ -57,6 +59,8 @@ function placeIndicator() {
   }
 }
 watch(activeHref, async () => { await nextTick(); placeIndicator() })
+// 切换语言后章节名宽度变化，下划线重新对齐
+watch(currentLocale, async () => { await nextTick(); placeIndicator() })
 onMounted(() => {
   window.addEventListener('resize', placeIndicator, { passive: true })
   // 宋体等字体加载后宽度会变
@@ -77,7 +81,7 @@ function onNavClick(event: MouseEvent, href: string) {
 <template>
   <!-- 首屏结束标记：吸顶导航与底部价格栏共用（BottomNavbar 通过 id 读取），保证成对出现 -->
   <div id="hero-end" ref="sentinel" class="nav-sentinel" aria-hidden="true"></div>
-  <nav class="nav" :class="{ 'is-on': visible }" :inert="visible ? undefined : true" aria-label="页面章节">
+  <nav class="nav" :class="{ 'is-on': visible }" :inert="visible ? undefined : true" :aria-label="t('trip.navAria')">
     <div class="wrap">
       <div class="nav__inner">
         <div class="nav-left">
@@ -101,9 +105,10 @@ function onNavClick(event: MouseEvent, href: string) {
           ></span>
         </div>
         <div class="nav-cta">
+          <LocaleSwitcher class="nav-locale" />
           <!-- 价格只在底部价格栏展示（两条栏同时出现），这里只保留咨询入口，避免重复 -->
-          <a v-if="consultHref" class="nav-cta__btn" :href="consultHref" target="_blank" rel="noopener noreferrer">咨询</a>
-          <a v-else class="nav-cta__btn" href="#cost" @click="goConsult">咨询</a>
+          <a v-if="consultHref" class="nav-cta__btn" :href="consultHref" target="_blank" rel="noopener noreferrer">{{ t('consult.short') }}</a>
+          <a v-else class="nav-cta__btn" href="#cost" @click="goConsult">{{ t('consult.short') }}</a>
         </div>
       </div>
     </div>

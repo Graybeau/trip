@@ -1,14 +1,42 @@
-import { assertRouteStatus, routeCards, type TripSummary } from './home'
+import { currentLocale, DEFAULT_LOCALE, type AppLocale } from '@/i18n'
+import { mergeOverlay } from '@/i18n/content'
+import { assertRouteStatus, routeCards, routeCardSources, routePromotions, type TripSummary } from './home'
+import { validatePromotions } from './promotion'
 import type { TripDetail } from './types'
 
-/** 每条路线一个 JSON，文件名即 slug；不可返回其它路线作为兜底。 */
+/** 每条路线一个 JSON（简体中文源，唯一事实来源），文件名即 slug；不可返回其它路线作为兜底。 */
 const tripLoaders: Record<string, () => Promise<TripDetail>> = {
   'cangdong-12d': () => import('./routes/cangdong-12d.json').then(module => module.default as unknown as TripDetail),
   'cuomei-2d': () => import('./routes/cuomei-2d.json').then(module => module.default as unknown as TripDetail),
+  'zangnan-6d': () => import('./routes/zangnan-6d.json').then(module => module.default as unknown as TripDetail),
 }
 
+/**
+ * i18n 二期：文字 overlay `routes/<slug>.<locale>.json`，同结构只含可翻译字段；按需加载、与源数据分块。
+ * en 为人工翻译，zh-TW 由 scripts/gen-zh-tw.mjs 用 OpenCC（简→繁·台湾用词）从源预生成。
+ */
+const overlayLoaders = import.meta.glob<{ default: unknown }>('./routes/*.{en,zh-TW}.json')
+
+async function loadOverlay(slug: string, locale: AppLocale): Promise<unknown> {
+  if (locale === DEFAULT_LOCALE) return undefined
+  const loader = overlayLoaders[`./routes/${slug}.${locale}.json`]
+  if (!loader) return undefined
+  try {
+    return (await loader()).default
+  } catch {
+    // overlay 缺失 / 加载失败只影响译文，整条路线回退简体中文
+    return undefined
+  }
+}
+
+/** 当前语言的路线摘要（首页卡片用） */
 export function getTripSummary(slug: string): TripSummary | undefined {
   return routeCards.find(item => item.slug === slug)
+}
+
+/** 简中源摘要：与路线 JSON 源数据做一致性校验，不受界面语言影响 */
+function getTripSummarySource(slug: string): TripSummary | undefined {
+  return routeCardSources.find(item => item.slug === slug)
 }
 
 /** 数据接入时检查基础约束，避免卡片天数与实际行程不一致。 */
@@ -26,10 +54,13 @@ export function validateTrip(detail: TripDetail): void {
     if (!Array.isArray(day.highlights) || !day.ending) fail(`${day.label} 缺少独立时间线数据`)
     if (day.highlights.some(item => !item.title || !item.kind)) fail(`${day.label} 亮点数据不完整`)
   }
+  // 限时活动：活动价低于原价、时间带时区且起止有序；info.price 始终是原价
+  validatePromotions(detail.promotions, info.price, fail)
 }
 
-export async function loadTrip(slug: string): Promise<TripDetail | null> {
-  const summary = getTripSummary(slug)
+/** 加载路线：先用简中源做全部校验，再按 locale 合并文字 overlay（缺字段回退简中）。默认取当前界面语言。 */
+export async function loadTrip(slug: string, locale: AppLocale = currentLocale.value): Promise<TripDetail | null> {
+  const summary = getTripSummarySource(slug)
   if (!summary || !Object.hasOwn(tripLoaders, slug)) return null
   assertRouteStatus(summary)
   const detail = await tripLoaders[slug]!()
@@ -38,7 +69,11 @@ export async function loadTrip(slug: string): Promise<TripDetail | null> {
   for (const field of ['days', 'nights', 'price', 'start', 'end'] as const) {
     if (summary[field] !== detail.info[field]) throw new Error(`路线 ${slug} 的摘要与详情 ${field} 不一致`)
   }
+  // 首页路线卡的特价团期与详情页必须是同一份（同源于路线 JSON），否则两边展示价会不一致
+  if (JSON.stringify(routePromotions(slug) ?? []) !== JSON.stringify(detail.promotions ?? [])) throw new Error(`路线 ${slug} 的摘要与详情 promotions 不一致`)
   // P0-1：首页与详情页对「是否有真实咨询渠道」必须一致，否则会一边显示「预约」一边只能复制
   if ((summary.consultHref?.trim() ?? '') !== (detail.presentation.consultHref?.trim() ?? '')) throw new Error(`路线 ${slug} 的摘要与详情 consultHref 不一致`)
-  return detail
+  const overlay = await loadOverlay(slug, locale)
+  // 无 overlay 时也返回副本，调用方改动不会污染模块缓存里的源数据
+  return mergeOverlay(detail, overlay)
 }

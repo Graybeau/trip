@@ -77,6 +77,7 @@ try {
   assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".nav__links a")).map(el=>el.textContent.trim())'), ['总览', '行程', '手帐', '费用', '用车', 'FAQ', '提示'])
   assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".nav__links a")).filter(a=>!document.querySelector(a.getAttribute("href"))).map(a=>a.getAttribute("href"))'), [], '导航锚点都应有对应区块')
   assert.equal(await evaluate('document.querySelector("#elev") === null'), true, '海拔剖面不应再渲染')
+  assert.equal(await evaluate('document.querySelector(".trip-page .hero .hero-actions") === null && document.querySelectorAll(".trip-page .hero .btn").length === 0'), true, '详情 Hero 不应再有「复制咨询信息 / 看 N 天行程」双 CTA')
   assert.equal(await evaluate('document.querySelector("#route") === null'), true, '路线区块不应再渲染')
   assert.equal(await evaluate('document.querySelector(".why-sec") === null'), true, '非常规时刻区块不应再渲染')
   assert.equal(await evaluate('document.querySelector(".nav").classList.contains("is-on")'), false, '首屏不应显示导航')
@@ -106,6 +107,24 @@ try {
   assert.ok((await evaluate(`Array.from(document.querySelectorAll('.highlight-gallery')).find(d=>d.open).querySelector('.gallery-stage .gallery-image').getAttribute('src')`)).includes('foyu-camel'), '下一张应切换到骆驼素材')
   await evaluate(`Array.from(document.querySelectorAll('.highlight-gallery')).find(d=>d.open).querySelector('.gallery-close').click()`)
   await waitFor('!Array.from(document.querySelectorAll(".highlight-gallery")).some(d=>d.open)')
+  // 底栏「二维码」：单独弹层只出详情页二维码图（origin+pathname，不展示链接文字）+ 保存图片；本地地址给出提示
+  await scrollThroughHeroEnd('top()+200')
+  assert.equal(await evaluate('document.querySelectorAll(".bb-actions .bb-cta").length'), 1, '咨询主按钮应保持唯一')
+  await evaluate('document.querySelector(".bb-qr").click()')
+  await waitFor('document.querySelector(".qr-dialog").open && document.querySelector(".qr-dialog .qr-image, .qr-dialog [role=alert]")')
+  assert.equal(await evaluate('document.querySelector(".qr-dialog [role=alert]")?.textContent ?? null'), null, '二维码不应生成失败')
+  await evaluate('document.querySelector(".qr-dialog .qr-image").decode()')
+  const qrState = await evaluate(`(()=>{const d=document.querySelector('.qr-dialog');const img=d.querySelector('.qr-image');const save=d.querySelector('.poster-save');return {urlEl:!!d.querySelector('.qr-url'),hasUrlText:d.textContent.includes(location.host+location.pathname),warn:!!d.querySelector('.poster-warn'),w:img.naturalWidth,h:img.naturalHeight,href:save.getAttribute('href'),download:save.getAttribute('download'),posterOpen:document.querySelector('.poster-dialog:not(.qr-dialog)').open}})()`)
+  assert.equal(qrState.urlEl, false, '二维码弹层不应有短网址元素')
+  assert.equal(qrState.hasUrlText, false, '二维码弹层不应展示链接地址')
+  assert.equal(qrState.warn, true, '本地地址应提示手机扫码打不开')
+  assert.deepEqual([qrState.w, qrState.h], [960, 960], '二维码图应为 960×960（不含网址文字）')
+  assert.ok(qrState.href?.startsWith('blob:'), '保存图片应指向生成的 blob')
+  assert.equal(qrState.download, 'cangdong-12d-qrcode.png')
+  assert.equal(qrState.posterOpen, false, '二维码按钮不应打开整张海报')
+  await evaluate('document.querySelector(".qr-dialog .poster-close").click()')
+  await waitFor('!document.querySelector(".qr-dialog").open')
+  await scrollThroughHeroEnd('0')
   const navigate = async target => evaluate(`(async()=>{
     const router=document.querySelector('#app').__vue_app__.config.globalProperties.$router;
     await router.push(${JSON.stringify(target)});await new Promise(requestAnimationFrame);
@@ -129,9 +148,10 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width < 600 }, sessionId)
     await evaluate('new Promise(requestAnimationFrame)')
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), true)
+    assert.ok(await evaluate('document.querySelector(".bb-actions").getBoundingClientRect().right <= innerWidth + 1'), `${width} 宽下底栏按钮不应溢出`)
   }
   assert.deepEqual(errors, [])
-  console.log('详情回归通过：首页入口、12天内容、景点预览、独立展开、未知路线、折叠复位、历史链接和390/1280布局。')
+  console.log('详情回归通过：首页入口、12天内容、景点预览、独立展开、底栏二维码、未知路线、折叠复位、历史链接和390/1280布局。')
 } finally {
   ws?.close()
   if (chrome.exitCode === null) {

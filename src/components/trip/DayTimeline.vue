@@ -5,6 +5,9 @@ import { buildTimeline, itineraryCopy } from '@/data/itinerary'
 import ItineraryHighlight from './ItineraryHighlight.vue'
 import CollapseTransition from './CollapseTransition.vue'
 import TimelineIcon from './TimelineIcon.vue'
+import { t } from '@/i18n'
+
+const NO_STAY = new Set(['无', '無', 'None', 'none', 'N/A'])
 
 const props = defineProps<{
   day: DayPlan
@@ -23,7 +26,8 @@ const previewHighlights = computed(() => {
   return [...sights.filter(item => item.image), ...sights.filter(item => !item.image)]
 })
 const routeTitle = computed(() => {
-  if (props.day.title?.trim()) return props.day.title.trim()
+  // 箭头两侧不留空格：拉萨→雅鲁藏布→…
+  if (props.day.title?.trim()) return props.day.title.trim().replace(/\s*→\s*/g, '→')
   if (props.day.opening?.kind === 'gather') return props.day.stops.join(' - ') + (props.day.suffix ?? '')
   return props.day.overview.segment.replaceAll(' → ', ' - ')
 })
@@ -33,7 +37,8 @@ const meta = computed(() => {
   const stay = overview.stay?.trim()
   return {
     altitude: overview.altitude?.trim() ?? '',
-    stay: stay && stay !== '无' ? stay : '',
+    // 「无住宿」占位：简中源 / zh-TW（OpenCC）/ en overlay 三种写法
+    stay: stay && !NO_STAY.has(stay) ? stay : '',
     keyword: overview.keyword?.trim() ?? '',
   }
 })
@@ -50,17 +55,17 @@ function toggle() {
       <span class="day-badge">{{ day.label }}</span>
       <div class="day-heading__main">
         <h4 :id="`${day.id}-title`">{{ routeTitle }}</h4>
-        <ul v-if="meta.altitude || meta.stay || meta.keyword" class="day-meta" aria-label="当日概要">
+        <ul v-if="meta.altitude || meta.stay || meta.keyword" class="day-meta" :aria-label="t('itinerary.dayMetaAria')">
           <li v-if="meta.altitude" class="day-meta__item day-meta__item--alt">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20l6-12 4 7 3-5 5 10H3" /></svg>
-            <span class="sr-only">夜宿海拔</span>{{ meta.altitude }}
+            <span class="sr-only">{{ t('itinerary.altitudeSr') }}</span>{{ meta.altitude }}
           </li>
           <li v-if="meta.stay" class="day-meta__item day-meta__item--stay">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18V7 M21 18v-7H3 M3 15h18 M7 11V8h4v3 M3 18v3 M21 18v3" /></svg>
-            <span class="sr-only">住宿</span>{{ meta.stay }}
+            <span class="sr-only">{{ t('itinerary.staySr') }}</span>{{ meta.stay }}
           </li>
           <li v-if="meta.keyword" class="day-meta__item day-meta__item--kw">
-            <span class="sr-only">关键词</span>{{ meta.keyword }}
+            <span class="sr-only">{{ t('itinerary.keywordSr') }}</span>{{ meta.keyword }}
           </li>
         </ul>
       </div>

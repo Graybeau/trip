@@ -3,10 +3,11 @@ import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTripData } from '@/composables/useTripData'
 import { itineraryCopy } from '@/data/itinerary'
-import { anchorOffsetFor, scrollToId } from '@/composables/useScroll'
+import { anchorOffsetFor, prefersReducedMotion, scrollToId } from '@/composables/useScroll'
 import { useScrollSpy } from '@/composables/useScrollSpy'
 import { dayJumpRequest } from '@/composables/useDayJump'
 import DayTimeline from './DayTimeline.vue'
+import { t } from '@/i18n'
 
 const { days, trip, routeDiagram } = useTripData()
 const route = useRoute()
@@ -50,14 +51,21 @@ const spiedDay = useScrollSpy(() => days.value.map(day => day.id), {
 })
 watch(spiedDay, id => { activeDay.value = id }, { immediate: true })
 
-/** 横向条：把当前天平移到可视区（只动容器 scrollLeft，不触发页面纵向滚动） */
+/**
+ * 横向条：当前天居中，等价 scrollIntoView({ inline: 'center', block: 'nearest' })。
+ * 不直接调 scrollIntoView：它会连带视口参与滚动，iOS Safari / Chrome 上会打断点击日芯片后
+ * scrollToId 正在进行的平滑纵向滚动；这里只动容器 scrollLeft。
+ * 用 rect 差值而非 offsetLeft——.day-jump 是 sticky（定位祖先）且带 padding-inline，offsetLeft 会多算内边距。
+ */
 watch(activeDay, async id => {
   await nextTick()
   const list = jumpList.value
   const link = list?.querySelector<HTMLElement>(`[data-day="${id}"]`)
   if (!list || !link || list.scrollWidth <= list.clientWidth) return
-  const target = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2
-  list.scrollTo({ left: Math.max(0, target), behavior: 'smooth' })
+  const delta = link.getBoundingClientRect().left - list.getBoundingClientRect().left
+  const target = list.scrollLeft + delta - (list.clientWidth - link.offsetWidth) / 2
+  const max = list.scrollWidth - list.clientWidth
+  list.scrollTo({ left: Math.min(max, Math.max(0, target)), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 })
 
 async function jumpToDay(id: string, updateHash = true) {
@@ -98,7 +106,7 @@ watch(() => route.hash, () => { void openHashDay(true) })
       <div v-reveal class="eyebrow">{{ itineraryCopy.eyebrow }}</div>
       <h2 v-reveal="60">{{ itineraryCopy.title }}</h2>
       <div class="days-layout">
-        <nav class="day-jump" aria-label="按天跳转">
+        <nav class="day-jump" :aria-label="t('itinerary.jumpAria')">
           <ol ref="jumpList" class="day-jump__list">
             <li v-for="item in jumpItems" :key="item.id">
               <a
@@ -117,11 +125,11 @@ watch(() => route.hash, () => { void openHashDay(true) })
         <div class="itinerary-card">
           <div v-reveal="90" class="itinerary-heading">
             <div>
-              <h3>{{ trip.days }} 天 {{ trip.nights }} 晚行程</h3>
+              <h3>{{ t('itinerary.heading', { days: trip.days, nights: trip.nights }) }}</h3>
               <p class="itinerary-heading__hint">{{ itineraryCopy.instruction }}</p>
             </div>
             <button class="itinerary-toggle-all" type="button" @click="toggleAll">
-              {{ allExpanded ? '全部收起' : '全部展开' }}
+              {{ allExpanded ? t('itinerary.collapseAll') : t('itinerary.expandAll') }}
             </button>
           </div>
           <DayTimeline

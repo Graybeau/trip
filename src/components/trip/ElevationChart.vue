@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useTripData } from '@/composables/useTripData'
 import type { ElevationPoint } from '@/data/types'
+import { t } from '@/i18n'
 
 /** interactive：总览里使用——裁掉留白、强调最高点、每个夜宿点可点击跳到当天（P1-8） */
 const props = withDefaults(defineProps<{ interactive?: boolean }>(), { interactive: false })
@@ -41,7 +42,7 @@ function onSelect(event: MouseEvent, label: string) {
     v-if="elevation"
     :viewBox="viewBox"
     :role="interactive ? 'group' : 'img'"
-    :aria-label="`${trip.days} 天行程夜宿海拔剖面示意${peak ? `，最高点${peak.label}` : ''}${interactive ? '，点击夜宿点跳到当天行程' : ''}`"
+    :aria-label="t('overview.chartAria', { days: trip.days }) + (peak ? t('overview.chartPeak', { label: peak.label }) : '') + (interactive ? t('overview.chartAriaInteractive') : '')"
     :class="{ 'is-interactive': interactive }"
   >
     <defs>
@@ -110,7 +111,7 @@ function onSelect(event: MouseEvent, label: string) {
         :key="`hit-${point.day}`"
         class="map-hit"
         :href="`#${dayIdOf(point.day)}`"
-        :aria-label="`${point.day} 夜宿海拔 ${point.altitude} 米：查看当天行程`"
+        :aria-label="t('overview.chartPointAria', { day: point.day, altitude: point.altitude })"
         @click="onSelect($event, point.day)"
       >
         <rect :x="point.x - 34" :y="point.y - 28" width="68" :height="292 - point.y + 28" rx="10" />

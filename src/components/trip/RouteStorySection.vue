@@ -4,6 +4,7 @@ import { useScrollFrame } from '@/composables/useScroll'
 import { useTripData } from '@/composables/useTripData'
 import { getLongform } from '@/data/longform'
 import LongformViewer from './LongformViewer.vue'
+import { t } from '@/i18n'
 
 const { trip } = useTripData()
 
@@ -50,16 +51,6 @@ async function toggle() {
 <template>
   <section v-if="longform" id="route-story" ref="section" class="route-story">
     <div class="wrap route-story-grid">
-      <div class="route-story-intro">
-        <div v-reveal class="eyebrow">Route Journal</div>
-        <h2 v-reveal="60">一路手帐 <span class="thin">／ {{ longform.title }}</span></h2>
-        <p class="lede">{{ trip.routeIntro }}</p>
-        <ol class="route-story-stops" aria-label="手帐沿途">
-          <li v-for="stop in longform.stops" :key="stop">{{ stop }}</li>
-        </ol>
-        <a class="route-story-raw" :href="longform.jpg" target="_blank" rel="noopener noreferrer">新窗口查看原图 ↗</a>
-      </div>
-
       <div class="route-album" :class="{ 'is-expanded': expanded }">
         <div v-if="expanded" class="route-album-progress" aria-hidden="true"><i ref="progressBar"></i></div>
         <figure id="route-longform" ref="viewport" class="route-longform">
@@ -97,13 +88,13 @@ async function toggle() {
             :aria-expanded="expanded"
             aria-controls="route-longform"
             @click="toggle"
-          >{{ expanded ? '收起手帐 ↑' : '展开完整手帐 ↓' }}</button>
+          >{{ expanded ? t('story.collapse') : t('story.expand') }}</button>
           <button
             class="route-album-toggle route-album-zoom"
             type="button"
             aria-haspopup="dialog"
             @click="viewer?.open()"
-          >全屏查看</button>
+          >{{ t('story.fullscreen') }}</button>
         </div>
       </div>
     </div>

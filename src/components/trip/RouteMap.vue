@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useTripData } from '@/composables/useTripData'
 import type { RouteNode } from '@/data/types'
+import { t } from '@/i18n'
 
 /** interactive：总览里使用——裁掉上下留白，节点可点击 / 键盘聚焦跳到对应日（P1-8） */
 const props = withDefaults(defineProps<{ interactive?: boolean }>(), { interactive: false })
@@ -41,7 +42,7 @@ function onSelect(event: MouseEvent, label: string) {
     v-if="routeDiagram"
     :viewBox="viewBox"
     :role="interactive ? 'group' : 'img'"
-    :aria-label="`${trip.start}至${trip.end} ${trip.days} 天路线示意${interactive ? '，点击节点跳到当天行程' : ''}`"
+    :aria-label="t('overview.mapAria', { start: trip.start, end: trip.end, days: trip.days }) + (interactive ? t('overview.mapAriaInteractive') : '')"
     :class="{ 'is-interactive': interactive }"
   >
     <!-- 区域标签与分界线 -->
@@ -115,7 +116,7 @@ function onSelect(event: MouseEvent, label: string) {
         :key="`hit-${node.day}`"
         class="map-hit"
         :href="`#${dayIdOf(node.day)}`"
-        :aria-label="`${node.day} ${node.name}${node.sub ? `（${node.sub}）` : ''}：查看当天行程`"
+        :aria-label="t('overview.mapNodeAria', { label: `${node.day} ${node.name}${node.sub ? `（${node.sub}）` : ''}` })"
         @click="onSelect($event, node.day)"
       >
         <rect :x="node.x - hitWidth / 2" :y="node.y - 30" :width="hitWidth" :height="290 - node.y + 30" rx="10" />

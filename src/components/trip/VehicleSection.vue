@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useTripData } from '@/composables/useTripData'
+import { isProjectAsset } from '@/data/credit'
 import type { ItineraryImage } from '@/data/types'
 import HighlightGallery from './HighlightGallery.vue'
+import { currentLocale, t } from '@/i18n'
+
+/** i18n 二期：英文界面里 cn 字段已是英文车型名，副标题英文名不再重复显示 */
+const carName = (car: { cn: string; en: string }) => (currentLocale.value === 'en' || car.cn === car.en ? car.cn : `${car.cn} ${car.en}`)
 
 const { vehicles, presentation } = useTripData()
 const galleryRef = ref<InstanceType<typeof HighlightGallery> | null>(null)
@@ -27,7 +32,9 @@ const cards = computed(() => vehicles.value.map(car => ({
 
 /** 车型图片共用一个灯箱，按点击的车型定位到对应张 */
 const galleryImages = computed<ItineraryImage[]>(() => vehicles.value.flatMap(car => (car.image
-  ? [{ ...car.image, author: `${car.cn} ${car.en}${car.image.author ? ` · ${car.image.author}` : ''}` }]
+  ? [isProjectAsset(car.image)
+      ? { ...car.image, author: carName(car), license: '', licenseUrl: '' }
+      : { ...car.image, author: `${carName(car)}${car.image.author ? ` · ${car.image.author}` : ''}` }]
   : [])))
 function openCar(index: number) {
   const src = vehicles.value[index]?.image?.src
@@ -40,9 +47,9 @@ function openCar(index: number) {
   <section id="cars">
     <div class="wrap">
       <div v-reveal class="eyebrow">Vehicles</div>
-      <h2 v-reveal="60">用车 <span class="thin">／ {{ presentation.vehicleSubtitle }}</span></h2>
+      <h2 v-reveal="60">{{ t('vehicle.title') }} <span class="thin">／ {{ presentation.vehicleSubtitle }}</span></h2>
       <p class="lede">{{ presentation.vehicleIntro }}</p>
-      <p v-if="sharedLine" class="cars-shared">所有车型统一：{{ sharedLine }}</p>
+      <p v-if="sharedLine" class="cars-shared">{{ t('vehicle.shared', { line: sharedLine }) }}</p>
 
       <div class="cars">
         <article v-for="(car, index) in cards" :key="car.en" v-reveal="(index % 4) * 55" class="car">
@@ -50,7 +57,7 @@ function openCar(index: number) {
             v-if="car.image"
             class="car-media"
             type="button"
-            :aria-label="`查看 ${car.cn} 大图`"
+            :aria-label="t('vehicle.viewLarge', { name: car.cn })"
             @click="openCar(index)"
           >
             <img
@@ -67,14 +74,14 @@ function openCar(index: number) {
           </button>
           <div class="car-body">
             <div class="cn">{{ car.cn }}</div>
-            <div class="en">{{ car.en }}</div>
+            <div v-if="currentLocale !== 'en'" class="en">{{ car.en }}</div>
             <ul v-if="car.tags.length" class="car-tags">
               <li v-for="row in car.tags" :key="row[0]" class="car-tag"><span>{{ row[0] }}</span>{{ row[1] }}</li>
             </ul>
           </div>
         </article>
       </div>
-      <HighlightGallery v-if="galleryImages.length" ref="galleryRef" :images="galleryImages" title="车型图片" eyebrow="VEHICLES" />
+      <HighlightGallery v-if="galleryImages.length" ref="galleryRef" :images="galleryImages" :title="t('vehicle.galleryTitle')" eyebrow="VEHICLES" />
     </div>
   </section>
 </template>

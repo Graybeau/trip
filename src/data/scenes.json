@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "南迦巴瓦峰",
+    "category": "雪山观景",
+    "description": "日落前抵达索松村，等待南迦巴瓦的光影。",
+    "image": {
+      "src": "/assets/img/itinerary/namcha-cover.webp",
+      "alt": "南迦巴瓦日照金山与江面皮划艇",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Namcha Barwa",
+        "category": "Snow-peak views",
+        "description": "Reach Suosong Village before sunset and wait for the light on Namcha Barwa."
+      },
+      "zh-TW": {
+        "title": "南迦巴瓦峰",
+        "category": "雪山觀景",
+        "description": "日落前抵達索松村，等待南迦巴瓦的光影。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "色季拉山",
+    "category": "山口 · 4728m",
+    "description": "海拔 4728 米的色季拉山口，是回望南迦巴瓦与加拉白垒的位置。天气通透时，雪山群会在身后一路铺开。",
+    "image": {
+      "src": "/assets/img/itinerary/sejila-peak.webp",
+      "alt": "色季拉山日照金山峰峦",
+      "width": 1204,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Sejila Mountain",
+        "category": "Pass · 4728m",
+        "description": "At 4,728 m, Sejila Pass is where you look back at Namcha Barwa and Gyala Peri. On a clear day the whole range unfolds behind you."
+      },
+      "zh-TW": {
+        "title": "色季拉山",
+        "category": "山口 · 4728m",
+        "description": "海拔 4728 米的色季拉山口，是回望南迦巴瓦與加拉白壘的位置。天氣通透時，雪山群會在身後一路鋪開。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "墨脱云海",
+    "category": "清晨风光",
+    "description": "清晨在墨脱等待云海，山谷湿气凝成雾。",
+    "image": {
+      "src": "/assets/img/itinerary/motuo-cover.webp",
+      "alt": "墨脱云海拼图与峡谷",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Medog sea of clouds",
+        "category": "Morning scenery",
+        "description": "Early morning in Medog waiting for the sea of clouds as valley moisture turns to fog."
+      },
+      "zh-TW": {
+        "title": "墨脫雲海",
+        "category": "清晨風光",
+        "description": "清晨在墨脫等待雲海，山谷溼氣凝成霧。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d12",
+    "dayLabel": "D12",
+    "title": "理小路",
+    "category": "返程风光",
+    "description": "沿小金川北上，翻山到理县。",
+    "image": {
+      "src": "/assets/img/itinerary/lixiaolu-valley.webp",
+      "alt": "理小路秋色河谷与雪山",
+      "width": 1199,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Lixian–Xiaojin Road",
+        "category": "Return-leg scenery",
+        "description": "North along the Xiaojin River and over the mountains to Lixian."
+      },
+      "zh-TW": {
+        "title": "理小路",
+        "category": "返程風光",
+        "description": "沿小金川北上，翻山到理縣。"
+      }
+    }
+  },
+  {
+    "slug": "cuomei-2d",
+    "dayId": "d1",
+    "dayLabel": "D1",
+    "title": "羊湖 · 喀庆拉观景台",
+    "category": "高原湖泊",
+    "description": "翻过岗巴拉山口，羊卓雍措在脚下铺开。喀庆拉观景台是看湖面、湖岸线与远处雪山同框的位置。",
+    "image": {
+      "src": "/assets/img/itinerary/kaqingla-1.webp",
+      "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+      "width": 1455,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Yamdrok Tso · Kaqingla viewpoint",
+        "category": "Plateau lakes",
+        "description": "Over Kamba La, Yamdrok Tso spreads out below. The Kaqingla viewpoint frames the lake, its shoreline and the distant snow peaks together."
+      },
+      "zh-TW": {
+        "title": "羊湖 · 喀慶拉觀景臺",
+        "category": "高原湖泊",
+        "description": "翻過崗巴拉山口，羊卓雍措在腳下鋪開。喀慶拉觀景臺是看湖面、湖岸線與遠處雪山同框的位置。"
+      }
+    }
+  },
+  {
+    "slug": "cuomei-2d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "古如拉措",
+    "category": "高山湖泊 · 4400m",
+    "description": "藏在雪山之间的一处心形湖面，翻过垭口才看得到全貌。湖水颜色随光线变化，四周是完整的雪山环抱。",
+    "image": {
+      "src": "/assets/img/itinerary/gurulacuo-1.webp",
+      "alt": "雪山环抱中的古如拉措心形湖面",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Gurula Tso",
+        "category": "Alpine lake · 4400m",
+        "description": "A heart-shaped lake hidden among snow peaks, seen whole only once you cross the pass. Its colour shifts with the light, and it is completely ringed by snow peaks."
+      },
+      "zh-TW": {
+        "title": "古如拉措",
+        "category": "高山湖泊 · 4400m",
+        "description": "藏在雪山之間的一處心形湖面，翻過埡口才看得到全貌。湖水顏色隨光線變化，四周是完整的雪山環抱。"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "日托寺",
+    "category": "湖畔寺院",
+    "description": "羊卓雍措西南岸的一座小寺，三面临水，只有一条路通进去。寺不大，位置极少见——湖、寺、雪山在一个画面里。",
+    "image": {
+      "src": "/assets/img/itinerary/rituo-temple-1.webp",
+      "alt": "日托寺伫立在羊卓雍措湖畔",
+      "width": 1079,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Rito Monastery",
+        "category": "Lakeside monastery",
+        "description": "A small monastery on the southwest shore of Yamdrok Tso, surrounded by water on three sides with a single road in. Small, but in a rare spot — lake, monastery and snow peaks in one frame."
+      },
+      "zh-TW": {
+        "title": "日托寺",
+        "category": "湖畔寺院",
+        "description": "羊卓雍措西南岸的一座小寺，三面臨水，只有一條路通進去。寺不大，位置極少見——湖、寺、雪山在一個畫面裡。"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "卡久寺",
+    "category": "寺院",
+    "description": "措美南下途中的寺院节点，停靠礼佛、短暂停留后继续前往拉康。",
+    "image": {
+      "src": "/assets/img/itinerary/kajiu-temple-1.webp",
+      "alt": "卡久寺金顶小殿立于崖边，背倚密林与峭壁",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Kajiu Monastery",
+        "category": "Monastery",
+        "description": "A monastery stop on the way south from Tsome — a short visit to pay respects before continuing to Lhakang."
+      },
+      "zh-TW": {
+        "title": "卡久寺",
+        "category": "寺院",
+        "description": "措美南下途中的寺院節點，停靠禮佛、短暫停留後繼續前往拉康。"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "贡嘎措",
+    "category": "高山湖泊",
+    "description": "拉康前往措玉途中的高山湖泊，湖面开阔、光线变化明显，是当日皮划艇体验与湖岸停留的核心节点。",
+    "image": {
+      "src": "/assets/img/itinerary/gonggacuo-1.webp",
+      "alt": "贡嘎措湖岸，身着橙色外套的旅人眺望雪山与湖面",
+      "width": 1920,
+      "height": 1080,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Gongga Tso",
+        "category": "Alpine lake",
+        "description": "An alpine lake on the way from Lhakang to Cuoyu, wide open with dramatic shifts of light — the centrepiece of the day's kayaking and lakeside stop."
+      },
+      "zh-TW": {
+        "title": "貢嘎措",
+        "category": "高山湖泊",
+        "description": "拉康前往措玉途中的高山湖泊，湖面開闊、光線變化明顯，是當日皮划艇體驗與湖岸停留的核心節點。"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "库拉岗日日照金山",
+    "category": "雪山观景",
+    "description": "在合适的观景点等待日出光线爬上库拉岗日雪面。是否出现日照金山取决于当日天气，领队会据云层灵活调整出发时间。",
+    "image": {
+      "src": "/assets/img/itinerary/kulagangri-3.webp",
+      "alt": "库拉岗日金字塔形雪峰前的拍摄者剪影",
+      "width": 1440,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Kula Kangri golden sunrise",
+        "category": "Snow-peak views",
+        "description": "We wait at a good viewpoint for the sunrise to climb the snow face of Kula Kangri. Whether the golden sunrise appears depends on the weather; the leader adjusts the departure time to the clouds."
+      },
+      "zh-TW": {
+        "title": "庫拉崗日日照金山",
+        "category": "雪山觀景",
+        "description": "在合適的觀景點等待日出光線爬上庫拉崗日雪面。是否出現日照金山取決於當日天氣，領隊會據云層靈活調整出發時間。"
+      }
+    }
+  }
+]
