@@ -9,7 +9,6 @@ const { trip, elevation } = useTripData()
 <template>
   <section v-if="elevation" id="elev" class="elev">
     <div class="wrap">
-      <div class="eyebrow">Altitude Profile</div>
       <h2>{{ t('overview.elevationTitle') }} <span class="thin">{{ t('overview.elevationSubtitle', { days: trip.days }) }}</span></h2>
       <p class="lede">{{ trip.elevationIntro }}</p>
 

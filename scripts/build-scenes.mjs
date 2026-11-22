@@ -15,11 +15,23 @@ const outFile = path.join(root, 'src/data/scenes.json')
 /** 每条路线最多展示几屏，避免首屏轮播过长 */
 const MAX_PER_ROUTE = 5
 const LOCALES = ['en', 'zh-TW']
+/**
+ * 首屏轮播顺序：A 线必须在 B 线之前。
+ * 不能只按文件名排序——`cangdong-12d-b.json` 的字典序在 `cangdong-12d.json` 之前，
+ * 会让反向线抢占首屏，并且先占掉图片，导致 A 线的画面被换掉。
+ */
+const ROUTE_ORDER = ['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d']
 
 // 只取主文件（cangdong-12d.json）；.en.json / .zh-TW.json 是同一条路线的其它语言版本
 const files = (await readdir(routesDir))
   .filter(file => file.endsWith('.json') && !file.slice(0, -5).includes('.'))
-  .sort()
+  .sort((a, b) => {
+    const rank = name => {
+      const index = ROUTE_ORDER.indexOf(name.replace(/\.json$/, ''))
+      return index === -1 ? ROUTE_ORDER.length : index
+    }
+    return rank(a) - rank(b) || a.localeCompare(b)
+  })
 
 const readJson = async file => {
   try { return JSON.parse(await readFile(path.join(routesDir, file), 'utf8')) }

@@ -4,16 +4,13 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import BrandMark from '@/components/BrandMark.vue'
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue'
 import BackButton from '@/components/trip/BackButton.vue'
-import { useTripConsult } from '@/composables/useConsult'
-import { scrollToId, useScrollProgress, useScrolledPast } from '@/composables/useScroll'
+import { scrollToId, useHeroPassed, useScrollProgress } from '@/composables/useScroll'
 import { useScrollSpy } from '@/composables/useScrollSpy'
 import { useTripData } from '@/composables/useTripData'
 import { getLongform } from '@/data/longform'
 import { currentLocale, t } from '@/i18n'
 
 const { detail, presentation, trip } = useTripData()
-/** 吸顶栏「咨询」：有渠道直接外链；无渠道复制咨询信息并滚到费用区 */
-const { href: consultHref, goConsult } = useTripConsult()
 const bar = ref<HTMLElement | null>(null)
 const sentinel = ref<HTMLElement | null>(null)
 const linksEl = ref<HTMLElement | null>(null)
@@ -22,11 +19,9 @@ const activeHref = ref('')
 useScrollProgress(bar)
 
 // 首屏不占位；滚过首屏底部后，导航才从顶部吸附出现。
-const visible = useScrolledPast(sentinel)
+const visible = useHeroPassed(sentinel)
 
-// 路线总览只在有路线图 / 海拔数据时出现
 const links = computed(() => [
-  ...(detail.value.routeDiagram || detail.value.elevation ? [{ href: '#overview', label: t('trip.nav.overview') }] : []),
   { href: '#days', label: t('trip.nav.days') },
   // 只有配置了手帐长图的路线才出现「手帐」入口
   ...(getLongform(trip.value.slug) ? [{ href: '#route-story', label: t('trip.nav.story') }] : []),
@@ -106,9 +101,6 @@ function onNavClick(event: MouseEvent, href: string) {
         </div>
         <div class="nav-cta">
           <LocaleSwitcher class="nav-locale" />
-          <!-- 价格只在底部价格栏展示（两条栏同时出现），这里只保留咨询入口，避免重复 -->
-          <a v-if="consultHref" class="nav-cta__btn" :href="consultHref" target="_blank" rel="noopener noreferrer">{{ t('consult.short') }}</a>
-          <a v-else class="nav-cta__btn" href="#cost" @click="goConsult">{{ t('consult.short') }}</a>
         </div>
       </div>
     </div>

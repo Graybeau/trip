@@ -8,10 +8,12 @@
 <meta name="description" content="Trip 设计规范系统 v1.0：设计令牌、组件库、无障碍标准与接入指南。">
 <title>Trip · Design System v1.0</title>
 
-<!-- 设计系统三层：令牌 → 基础 → 组件 -->
+<!-- 设计系统三层：令牌 → 基础 → 组件（v1.1 增加扩展组件与图标） -->
 <link rel="stylesheet" href="./assets/design-system/tokens.css">
 <link rel="stylesheet" href="./assets/design-system/base.css">
 <link rel="stylesheet" href="./assets/design-system/components.css">
+<link rel="stylesheet" href="./assets/design-system/components-ext.css">
+<link rel="stylesheet" href="./assets/design-system/icons.css">
 <!-- 仅本规范站外壳使用，业务页面请勿引用 -->
 <link rel="stylesheet" href="./assets/design-system/spec.css">
 </head>
@@ -23,9 +25,18 @@
 <header class="spec-topbar">
   <div class="spec-topbar__title">
     <strong>Trip Design System</strong>
-    <span>v1.0 · 2026</span>
+    <span>v1.1 · 2026</span>
   </div>
   <div class="spec-topbar__actions">
+    <label class="spec-search" role="search">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-search"/></svg>
+      <input id="specSearch" type="search" placeholder="搜索令牌 / 组件…" autocomplete="off" aria-label="搜索规范">
+    </label>
+    <div class="spec-viewport" role="group" aria-label="预览宽度">
+      <button type="button" data-vp="desktop" aria-pressed="true" title="桌面 1280">桌面</button>
+      <button type="button" data-vp="tablet" aria-pressed="false" title="平板 768">平板</button>
+      <button type="button" data-vp="mobile" aria-pressed="false" title="手机 390">手机</button>
+    </div>
     <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">深色预览</button>
     <a class="btn btn--neutral btn--sm" href="./index.html">返回产品</a>
   </div>
@@ -35,14 +46,20 @@
 
   <!-- ======================= 侧边目录 ======================= -->
   <nav class="spec-nav" aria-label="规范目录">
+    <p class="spec-nav__label">开始</p>
+    <ul class="spec-nav__group">
+      <li><a href="#overview">视觉语言</a></li>
+      <li><a href="#voice">文案语气</a></li>
+      <li><a href="#motion-principles">动效原则</a></li>
+    </ul>
     <p class="spec-nav__label">基础</p>
     <ul class="spec-nav__group">
-      <li><a href="#overview">设计原则</a></li>
       <li><a href="#color">颜色</a></li>
       <li><a href="#type">字体排印</a></li>
       <li><a href="#space">间距与布局</a></li>
       <li><a href="#shape">形状与层级</a></li>
-      <li><a href="#motion">动效</a></li>
+      <li><a href="#icon">图标系统</a></li>
+      <li><a href="#motion">动效令牌</a></li>
     </ul>
     <p class="spec-nav__label">组件</p>
     <ul class="spec-nav__group">
@@ -51,6 +68,12 @@
       <li><a href="#cmp-chip">标签</a></li>
       <li><a href="#cmp-card">卡片</a></li>
       <li><a href="#cmp-data">数据展示</a></li>
+      <li><a href="#cmp-form">表单控件</a></li>
+      <li><a href="#cmp-segmented">分段与选项卡</a></li>
+      <li><a href="#cmp-overlay">模态与抽屉</a></li>
+      <li><a href="#cmp-toast">轻反馈</a></li>
+      <li><a href="#cmp-state">状态组件</a></li>
+      <li><a href="#cmp-badge">徽标与头像</a></li>
       <li><a href="#cmp-timeline">时间轴</a></li>
       <li><a href="#cmp-table">表格</a></li>
       <li><a href="#cmp-faq">折叠问答</a></li>
@@ -63,6 +86,7 @@
       <li><a href="#dataviz">数据图形</a></li>
       <li><a href="#a11y">无障碍</a></li>
       <li><a href="#adoption">接入与迁移</a></li>
+      <li><a href="#governance">设计治理</a></li>
     </ul>
   </nav>
 
@@ -132,7 +156,66 @@
 &lt;link rel="stylesheet" href="./assets/design-system/tokens.css"&gt;
 &lt;link rel="stylesheet" href="./assets/design-system/base.css"&gt;
 &lt;link rel="stylesheet" href="./assets/design-system/components.css"&gt;
+&lt;link rel="stylesheet" href="./assets/design-system/components-ext.css"&gt;  <span class="c">/* v1.1 扩展组件 */</span>
+&lt;link rel="stylesheet" href="./assets/design-system/icons.css"&gt;  <span class="c">/* v1.1 图标 */</span>
 &lt;link rel="stylesheet" href="./assets/home.css"&gt;  <span class="c">/* 页面层：只写布局，不写令牌 */</span></div>
+    </section>
+
+    <!-- ---------------- 文案语气 ---------------- -->
+    <section class="spec-sec" id="voice">
+      <span class="eyebrow">Voice &amp; Tone</span>
+      <h2>文案语气</h2>
+      <p class="lede">
+        产品讲的是「路上的事」，语气应当像一个去过很多次的朋友在讲路，而不是旅行社在念说明书。
+        三原则：<strong>具体、克制、有温度</strong>。
+      </p>
+      <div class="spec-table--wrap">
+        <table class="spec-table">
+          <thead><tr><th>原则</th><th>要这样写</th><th>不要这样写</th></tr></thead>
+          <tbody>
+            <tr><td>具体优先</td><td>「穿过嘎隆拉隧道，气候在一小时里翻页」</td><td>「沿途风景优美，令人流连忘返」</td></tr>
+            <tr><td>克制不夸张</td><td>「3 人 1 车，走非铺装路段」</td><td>「豪华越野，极致体验，震撼心灵」</td></tr>
+            <tr><td>有温度但不煽情</td><td>「第一天不安排行程，早点睡」</td><td>「让心灵在圣洁的高原得到终极洗礼」</td></tr>
+            <tr><td>数字说人话</td><td>「12 天 11 晚 · 13880 元 / 人」</td><td>「Duration: 12D11N · Price: ¥13880」</td></tr>
+            <tr><td>动词短句</td><td>「集合、签免责、核装备」</td><td>「我们将进行行前的相关准备工作」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--info" style="margin-top:var(--sp-4);">
+        <b>术语统一：</b>「天 / 晚」用中文数字连写（12 天 11 晚）；海拔统一 <code>m</code> 且留空格（3650 m）；
+        价格统一「元 / 人」；路段用「→」连接，不用「-」或「至」。
+      </div>
+    </section>
+
+    <!-- ---------------- 动效原则 ---------------- -->
+    <section class="spec-sec" id="motion-principles">
+      <span class="eyebrow">Motion Principles</span>
+      <h2>动效原则</h2>
+      <p class="lede">
+        动效不是装饰，是<strong>空间与因果的解释</strong>。回答三个问题：它从哪来、它去哪、它可不可点。
+      </p>
+      <div class="principles">
+        <article class="principle">
+          <span class="principle__n">01</span>
+          <h4>短、轻、可中断</h4>
+          <p>常规过渡 150–300ms；出场比进场快（--ease-exit）；任何动画都能被用户操作打断，不阻塞输入。</p>
+        </article>
+        <article class="principle">
+          <span class="principle__n">02</span>
+          <h4>动效不承载信息</h4>
+          <p>颜色、位移、透明度只是强化；关掉动画后内容必须完整可读（prefers-reduced-motion）。</p>
+        </article>
+        <article class="principle">
+          <span class="principle__n">03</span>
+          <h4>同一场景用同一曲线</h4>
+          <p>进场 --ease-enter、退场 --ease-exit、回弹 --ease-spring；禁止逐个元素手调贝塞尔值。</p>
+        </article>
+        <article class="principle">
+          <span class="principle__n">04</span>
+          <h4>尊重性能</h4>
+          <p>只动 transform 与 opacity，避免触发布局重排；列表入场错峰不超过 60ms 总延迟。</p>
+        </article>
+      </div>
     </section>
 
     <!-- ---------------- 颜色 ---------------- -->
@@ -337,6 +420,63 @@
       </div>
     </section>
 
+    <!-- ---------------- 图标系统 ---------------- -->
+    <section class="spec-sec" id="icon">
+      <span class="eyebrow">05 · Iconography</span>
+      <h2>图标系统</h2>
+      <p class="lede">
+        统一 <strong>24×24 视窗、1.7 描边、currentColor 着色</strong>的线性图标。尺寸只用 6 档令牌；
+        通过外部 sprite 引用，禁止在图标里写死颜色或尺寸。
+      </p>
+
+      <h3 class="spec-h3">尺寸档位</h3>
+      <div class="spec-demo">
+        <div class="spec-demo__row" style="align-items:flex-end;">
+          <div style="text-align:center;"><svg class="icon icon--xs" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-mountain"/></svg><div class="spec-icon-label">xs · 14</div></div>
+          <div style="text-align:center;"><svg class="icon icon--sm" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-mountain"/></svg><div class="spec-icon-label">sm · 16</div></div>
+          <div style="text-align:center;"><svg class="icon icon--md" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-mountain"/></svg><div class="spec-icon-label">md · 20</div></div>
+          <div style="text-align:center;"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-mountain"/></svg><div class="spec-icon-label">lg · 24</div></div>
+          <div style="text-align:center;"><svg class="icon icon--xl" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-mountain"/></svg><div class="spec-icon-label">xl · 32</div></div>
+          <div style="text-align:center;"><svg class="icon icon--2xl" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-mountain"/></svg><div class="spec-icon-label">2xl · 48</div></div>
+        </div>
+      </div>
+
+      <h3 class="spec-h3">图标库 · 行程与地理</h3>
+      <div class="spec-demo">
+        <div class="spec-icon-grid" id="iconGrid">
+          <div class="spec-icon-cell" data-name="i-location"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-location"/></svg><span>i-location</span></div>
+          <div class="spec-icon-cell" data-name="i-route"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-route"/></svg><span>i-route</span></div>
+          <div class="spec-icon-cell" data-name="i-calendar"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-calendar"/></svg><span>i-calendar</span></div>
+          <div class="spec-icon-cell" data-name="i-clock"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-clock"/></svg><span>i-clock</span></div>
+          <div class="spec-icon-cell" data-name="i-mountain"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-mountain"/></svg><span>i-mountain</span></div>
+          <div class="spec-icon-cell" data-name="i-compass"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-compass"/></svg><span>i-compass</span></div>
+          <div class="spec-icon-cell" data-name="i-altitude"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-altitude"/></svg><span>i-altitude</span></div>
+          <div class="spec-icon-cell" data-name="i-flag"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-flag"/></svg><span>i-flag</span></div>
+          <div class="spec-icon-cell" data-name="i-car"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-car"/></svg><span>i-car</span></div>
+          <div class="spec-icon-cell" data-name="i-tent"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-tent"/></svg><span>i-tent</span></div>
+          <div class="spec-icon-cell" data-name="i-bed"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-bed"/></svg><span>i-bed</span></div>
+          <div class="spec-icon-cell" data-name="i-camera"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-camera"/></svg><span>i-camera</span></div>
+          <div class="spec-icon-cell" data-name="i-backpack"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-backpack"/></svg><span>i-backpack</span></div>
+          <div class="spec-icon-cell" data-name="i-oxygen"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-oxygen"/></svg><span>i-oxygen</span></div>
+          <div class="spec-icon-cell" data-name="i-sun"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-sun"/></svg><span>i-sun</span></div>
+          <div class="spec-icon-cell" data-name="i-snow"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-snow"/></svg><span>i-snow</span></div>
+          <div class="spec-icon-cell" data-name="i-water"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-water"/></svg><span>i-water</span></div>
+          <div class="spec-icon-cell" data-name="i-leaf"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-leaf"/></svg><span>i-leaf</span></div>
+          <div class="spec-icon-cell" data-name="i-info"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-info"/></svg><span>i-info</span></div>
+          <div class="spec-icon-cell" data-name="i-warning"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-warning"/></svg><span>i-warning</span></div>
+          <div class="spec-icon-cell" data-name="i-check-circle"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-check-circle"/></svg><span>i-check-circle</span></div>
+          <div class="spec-icon-cell" data-name="i-star"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-star"/></svg><span>i-star</span></div>
+          <div class="spec-icon-cell" data-name="i-print"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-print"/></svg><span>i-print</span></div>
+          <div class="spec-icon-cell" data-name="i-share"><svg class="icon icon--lg" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-share"/></svg><span>i-share</span></div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:var(--sp-4);">
+        <b>用法：</b>装饰图标加 <code>aria-hidden="true"</code>；表达语义时给 <code>&lt;svg&gt;</code> 加
+        <code>role="img"</code> 与 <code>aria-label</code>。点击复制图标名即可引用。
+      </div>
+    </section>
+
     <!-- ---------------- 形状与层级 ---------------- -->
     <section class="spec-sec" id="shape">
       <span class="eyebrow">04 · Shape &amp; Elevation</span>
@@ -520,6 +660,163 @@
             <span class="chip chip--hi">装备核对</span>
             <span class="chip">随车医用氧气</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 组件：表单控件 ---------------- -->
+    <section class="spec-sec" id="cmp-form">
+      <span class="eyebrow">06 · Components — 表单</span>
+      <h2>表单控件</h2>
+      <p class="lede">输入框统一 44px 高、4px 圆角、聚焦环用 <code>--ring-focus</code>。字段结构固定：标签 → 控件 → 提示 / 错误。</p>
+
+      <div class="spec-demo spec-demo--paper">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-2);max-width:760px;">
+          <div class="field">
+            <label class="field__label" for="sp-name">姓名 <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="sp-name" type="text" placeholder="请输入真实姓名">
+            <span class="field__hint">用于购买保险，请与证件一致</span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sp-select">出发城市</label>
+            <select class="select" id="sp-select"><option>拉萨</option><option>成都</option><option>北京</option></select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sp-search">搜索</label>
+            <div class="input-wrap">
+              <span class="input-wrap__icon"><svg class="icon icon--sm" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-search"/></svg></span>
+              <input class="input" id="sp-search" type="search" placeholder="搜索行程">
+            </div>
+          </div>
+          <div class="field is-error">
+            <label class="field__label" for="sp-phone">手机号 <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="sp-phone" type="tel" value="138" aria-invalid="true">
+            <span class="field__error"><svg class="icon icon--xs" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-danger"/></svg>请输入 11 位手机号</span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sp-ta">备注</label>
+            <textarea class="textarea" id="sp-ta" placeholder="特殊饮食、身体状况等"></textarea>
+          </div>
+          <div class="field">
+            <span class="field__label">选项</span>
+            <label class="check"><input type="checkbox" checked><span class="check__box" aria-hidden="true"></span><span>已阅读并同意行前须知</span></label>
+            <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>接收出发提醒</span></label>
+            <label class="radio"><input type="radio" name="sp-gender" checked><span class="radio__dot" aria-hidden="true"></span><span>男</span></label>
+            <label class="radio"><input type="radio" name="sp-gender"><span class="radio__dot" aria-hidden="true"></span><span>女</span></label>
+            <label class="switch"><input type="switch" checked><span class="switch__track" aria-hidden="true"></span><span>接收推送</span></label>
+          </div>
+        </div>
+        <div class="spec-demo__row" style="margin-top:var(--sp-6);">
+          <button class="btn btn--primary" type="button">提交</button>
+          <button class="btn btn--neutral" type="button">重置</button>
+          <input class="input" type="text" value="禁用态" disabled style="width:auto;">
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 组件：分段与选项卡 ---------------- -->
+    <section class="spec-sec" id="cmp-segmented">
+      <span class="eyebrow">06 · Components — 分段控件</span>
+      <h2>分段控件与选项卡</h2>
+      <div class="spec-demo">
+        <div class="spec-demo__row">
+          <div class="segmented" role="group" aria-label="视图切换">
+            <button class="segmented__item is-active" type="button" aria-pressed="true">全部</button>
+            <button class="segmented__item" type="button" aria-pressed="false">藏东</button>
+            <button class="segmented__item" type="button" aria-pressed="false">川西</button>
+          </div>
+        </div>
+        <div class="spec-demo__row" style="margin-top:var(--sp-8);">
+          <div class="tabs" role="tablist" style="width:100%;">
+            <button class="tabs__item" role="tab" aria-selected="true" type="button">每日行程</button>
+            <button class="tabs__item" role="tab" aria-selected="false" type="button">费用说明</button>
+            <button class="tabs__item" role="tab" aria-selected="false" type="button">用车</button>
+            <button class="tabs__item" role="tab" aria-selected="false" type="button">行前提示</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 组件：模态与抽屉 ---------------- -->
+    <section class="spec-sec" id="cmp-overlay">
+      <span class="eyebrow">06 · Components — 浮层</span>
+      <h2>模态框与抽屉</h2>
+      <p class="lede">遮罩用 <code>--scrim</code>，层级 <code>--z-overlay</code>；打开时锁滚动、焦点移入、Esc 关闭、关闭后焦点归还触发元素。</p>
+      <div class="spec-demo">
+        <div class="spec-demo__row">
+          <button class="btn btn--primary" type="button" data-demo-modal>打开模态框</button>
+          <button class="btn btn--outline" type="button" data-demo-drawer>打开抽屉</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 组件：轻反馈 ---------------- -->
+    <section class="spec-sec" id="cmp-toast">
+      <span class="eyebrow">06 · Components — 反馈</span>
+      <h2>Toast 与 Tooltip</h2>
+      <div class="spec-demo">
+        <div class="spec-demo__row">
+          <button class="btn btn--neutral" type="button" data-toast="success">成功提示</button>
+          <button class="btn btn--neutral" type="button" data-toast="error">错误提示</button>
+          <button class="btn btn--neutral" type="button" data-toast="warning">警告提示</button>
+          <button class="btn btn--neutral" type="button" data-toast="info">信息提示</button>
+        </div>
+        <div class="spec-demo__row" style="margin-top:var(--sp-6);">
+          <button class="btn btn--outline tooltip" type="button" data-tip="悬停或聚焦显示说明文字">悬停 / 聚焦我</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 组件：状态组件 ---------------- -->
+    <section class="spec-sec" id="cmp-state">
+      <span class="eyebrow">06 · Components — 状态</span>
+      <h2>加载 / 骨架 / 空状态 / 进度</h2>
+      <div class="spec-demo spec-demo--paper">
+        <div class="spec-demo__row">
+          <span class="spinner" role="status" aria-label="加载中"></span>
+          <span class="spinner spinner--sm" aria-hidden="true"></span>
+          <span class="spinner spinner--lg" aria-hidden="true"></span>
+          <div class="loading-block" style="min-height:0;"><span class="spinner spinner--sm" aria-hidden="true"></span>正在加载行程…</div>
+        </div>
+        <div class="spec-demo__row" style="align-items:stretch;">
+          <div style="flex:1 1 200px;">
+            <span class="skeleton skeleton--title" aria-hidden="true"></span>
+            <span class="skeleton skeleton--text" aria-hidden="true"></span>
+            <span class="skeleton skeleton--text" style="width:80%" aria-hidden="true"></span>
+            <span class="skeleton skeleton--text" style="width:60%" aria-hidden="true"></span>
+          </div>
+          <div class="progress" style="flex:1 1 200px;align-self:center;"><span class="progress__bar" style="width:64%"></span></div>
+        </div>
+        <div class="spec-demo__row" style="margin-top:var(--sp-6);">
+          <div class="empty-state" style="padding:var(--sp-10) var(--sp-6);">
+            <svg class="icon icon--2xl empty-state__icon" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-compass"/></svg>
+            <h4 class="empty-state__title">还没有收藏的路线</h4>
+            <p class="empty-state__text">去首页看看正在进行的线路，把喜欢的收进这里。</p>
+            <a class="btn btn--outline btn--sm" href="#cmp-state">去逛逛</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- 组件：徽标与头像 ---------------- -->
+    <section class="spec-sec" id="cmp-badge">
+      <span class="eyebrow">06 · Components — 徽标</span>
+      <h2>徽标与头像</h2>
+      <div class="spec-demo">
+        <div class="spec-demo__row">
+          <span class="badge">3</span>
+          <span class="badge badge--jade">12</span>
+          <span class="badge badge--muted">99+</span>
+          <span class="avatar">藏</span>
+          <span class="avatar avatar--sm">李</span>
+          <span class="avatar avatar--lg">川</span>
+        </div>
+        <div class="spec-demo__row" style="margin-top:var(--sp-6);">
+          <nav class="breadcrumb" aria-label="面包屑">
+            <a href="#cmp-badge">首页</a><span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <a href="#cmp-badge">线路</a><span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span aria-current="page">藏东 12 日</span>
+          </nav>
         </div>
       </div>
     </section>
@@ -959,28 +1256,114 @@
       </div>
     </section>
 
+    <!-- ---------------- 设计治理 ---------------- -->
+    <section class="spec-sec" id="governance">
+      <span class="eyebrow">10 · Governance</span>
+      <h2>设计治理</h2>
+      <p class="lede">规范不是一次性交付，而是一套持续生效的约定。以下规则保证系统随产品演进不被侵蚀。</p>
+
+      <h3 class="spec-h3">令牌唯一事实来源</h3>
+      <div class="spec-table--wrap">
+        <table class="spec-table">
+          <thead><tr><th>规则</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>值只在 tokens.css 定义</td><td>颜色 / 字号 / 间距 / 圆角 / 阴影 / 动效 / 层级；任何组件与页面禁止写死十六进制色值或散字号。</td></tr>
+            <tr><td>新值先加令牌再用</td><td>确需新值时，先在 tokens.css 增加语义令牌并注释用途，再引用；禁止就地写死。</td></tr>
+            <tr><td>只新增不破坏</td><td>扩展组件走 components-ext.css，不改 components.css 既有类，避免污染已上线页面。</td></tr>
+            <tr><td>深色模式同步</td><td>新增语义色令牌时，必须在 <code>[data-theme="dark"]</code> 提供对应覆盖值。</td></tr>
+            <tr><td>图标入 sprite</td><td>新图标先加进 icons.svg，再在规范站登记；禁止在业务里内联绘制一次性图标。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="spec-h3">提交前自检</h3>
+      <div class="spec-code"><span class="c"># 构建与类型</span>
+npm run build
+
+<span class="c"># 三档宽度无横向滚动</span>
+375 / 390 / 1280
+
+<span class="c"># 规范站回归</span>
+design-system.html：搜索 / 复制 / 视图切换 / 深色预览 / 模态 / Toast
+
+<span class="c"># 无障碍</span>
+Tab 焦点环可见 · 减弱动效开启后内容完整 · SVG 有 role=img + aria-label</div>
+
+      <div class="callout callout--warning" style="margin-top:var(--sp-4);">
+        <b>版本：</b>v1.1 · 新增图标系统、表单 / 浮层 / 反馈 / 状态组件、文案语气、动效原则、设计治理；
+        规范站支持令牌与图标一键复制、组件搜索、响应式预览。
+      </div>
+    </section>
+
   </main>
+</div>
+
+<!-- 全局 Toast 区（规范站演示与复制反馈共用） -->
+<div class="toast-region" id="specToast" aria-live="polite" aria-atomic="true"></div>
+
+<!-- 模态框演示 -->
+<div class="overlay" id="demoModal" hidden>
+  <div class="overlay__scrim" data-close-modal></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal__head">
+      <h3 class="modal__title" id="demoModalTitle">出发前确认</h3>
+      <button class="icon-btn" type="button" data-close-modal aria-label="关闭"><svg class="icon icon--md" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-close"/></svg></button>
+    </div>
+    <div class="modal__body">该线路包含非铺装路段与边境通行区域，请确认已阅读行前须知并备好证件。确认后领队将在出发前 3 天联系你。</div>
+    <div class="modal__foot">
+      <button class="btn btn--neutral" type="button" data-close-modal>取消</button>
+      <button class="btn btn--primary" type="button" data-close-modal>确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 抽屉演示 -->
+<div id="demoDrawerWrap" hidden>
+  <div class="overlay__scrim" data-close-drawer style="position:fixed;inset:0;z-index:calc(var(--z-overlay) - 1);"></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="demoDrawerTitle">
+    <div class="modal__head">
+      <h3 class="modal__title" id="demoDrawerTitle">行程筛选</h3>
+      <button class="icon-btn" type="button" data-close-drawer aria-label="关闭"><svg class="icon icon--md" aria-hidden="true"><use href="./assets/design-system/icons.svg#i-close"/></svg></button>
+    </div>
+    <div class="modal__body">按区域、天数与难度筛选线路。抽屉打开时锁滚动、焦点移入，Esc 关闭后焦点归还触发按钮。</div>
+  </aside>
 </div>
 
 <script>
 (function () {
-  /* ---- 目录高亮 ---- */
+  'use strict';
+
+  /* ============ 目录高亮 ============ */
   var links = Array.prototype.slice.call(document.querySelectorAll('.spec-nav__group a'));
   var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-
   function syncActive() {
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     var current = 0;
-    sections.forEach(function (sec, i) {
-      if (sec && sec.offsetTop - 120 <= y) { current = i; }
-    });
+    sections.forEach(function (sec, i) { if (sec && sec.offsetTop - 140 <= y) { current = i; } });
     links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
   }
   window.addEventListener('scroll', syncActive, { passive: true });
   window.addEventListener('resize', syncActive);
   syncActive();
 
-  /* ---- 深色预览：验证整套令牌可主题化 ---- */
+  /* ============ Toast 反馈 ============ */
+  var toastRegion = document.getElementById('specToast');
+  var toastTimer;
+  function toast(message, type, iconId) {
+    if (!toastRegion) return;
+    toastRegion.innerHTML = '';
+    var el = document.createElement('div');
+    el.className = 'toast' + (type ? ' toast--' + type : '');
+    el.innerHTML =
+      '<svg class="icon icon--sm toast__icon" aria-hidden="true"><use href="./assets/design-system/icons.svg#' + (iconId || 'i-check-circle') + '"/></svg>' +
+      '<span></span>';
+    el.querySelector('span').textContent = message;
+    toastRegion.appendChild(el);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastRegion.innerHTML = ''; }, 2400);
+  }
+
+  /* ============ 深色预览 ============ */
   var toggle = document.getElementById('themeToggle');
   if (toggle) {
     toggle.addEventListener('click', function () {
@@ -996,6 +1379,178 @@
       }
     });
   }
+
+  /* ============ 响应式预览宽度 ============ */
+  var main = document.getElementById('main');
+  var vpButtons = Array.prototype.slice.call(document.querySelectorAll('.spec-viewport button'));
+  vpButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var vp = btn.getAttribute('data-vp');
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      vpButtons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      if (on) {
+        btn.setAttribute('aria-pressed', 'true');
+        main.setAttribute('data-vp', vp);
+        toast('预览宽度：' + btn.textContent.trim(), 'info', 'i-info');
+      } else {
+        main.removeAttribute('data-vp');
+      }
+    });
+  });
+
+  /* ============ 令牌 / 图标一键复制 ============ */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+  /* 色板：点芯片复制 HEX，点令牌名复制变量名 */
+  Array.prototype.slice.call(document.querySelectorAll('.swatch')).forEach(function (sw) {
+    var hex = sw.querySelector('.swatch__hex');
+    var name = sw.querySelector('.swatch__name');
+    if (hex) {
+      sw.setAttribute('data-copy', hex.textContent.trim());
+      sw.setAttribute('title', '点击复制 ' + hex.textContent.trim());
+    }
+    if (name && name.parentNode === sw) {
+      name.style.cursor = 'copy';
+      name.title = '点击复制变量名';
+      name.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyText(name.textContent.trim()).then(function () { toast('已复制 ' + name.textContent.trim(), '', 'i-check'); });
+      });
+    }
+    sw.addEventListener('click', function () {
+      var v = sw.getAttribute('data-copy');
+      if (v) copyText(v).then(function () { toast('已复制 ' + v, '', 'i-check'); });
+    });
+  });
+  /* 图标：点格子复制 ID */
+  Array.prototype.slice.call(document.querySelectorAll('.spec-icon-cell')).forEach(function (cell) {
+    cell.addEventListener('click', function () {
+      var id = cell.getAttribute('data-name');
+      copyText(id).then(function () { toast('已复制图标 ID：' + id, '', 'i-check'); });
+    });
+  });
+
+  /* ============ 规范搜索 ============ */
+  var searchInput = document.getElementById('specSearch');
+  var allSections = Array.prototype.slice.call(document.querySelectorAll('.spec-main > .spec-sec'));
+  var noResult = document.createElement('p');
+  noResult.className = 'spec-no-result';
+  noResult.textContent = '没有匹配的章节或令牌';
+  noResult.hidden = true;
+  if (main) main.appendChild(noResult);
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      var q = searchInput.value.trim().toLowerCase();
+      var hit = 0;
+      allSections.forEach(function (sec) {
+        var text = (sec.textContent || '').toLowerCase();
+        var match = !q || text.indexOf(q) !== -1;
+        if (match && q) hit++;
+        if (match) { sec.removeAttribute('data-search-hidden'); } else { sec.setAttribute('data-search-hidden', ''); }
+      });
+      noResult.hidden = !(q && hit === 0);
+      if (q) { window.scrollTo({ top: 0, behavior: 'auto' }); }
+    });
+  }
+
+  /* ============ Toast 演示 ============ */
+  var toastMeta = {
+    success: ['已保存到行程', '', 'i-check-circle'],
+    error: ['提交失败，请重试', 'error', 'i-danger'],
+    warning: ['路况受天气影响可能调整', 'warning', 'i-warning'],
+    info: ['集合时间为出发当日全天', 'info', 'i-info']
+  };
+  Array.prototype.slice.call(document.querySelectorAll('[data-toast]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = toastMeta[btn.getAttribute('data-toast')] || toastMeta.success;
+      toast(t[0], t[1], t[2]);
+    });
+  });
+
+  /* ============ 模态框 ============ */
+  var modal = document.getElementById('demoModal');
+  var modalTrigger = null;
+  function openModal(trigger) {
+    modalTrigger = trigger || null;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var f = modal.querySelector('.btn--primary');
+    if (f) f.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (modalTrigger) modalTrigger.focus();
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-demo-modal]')).forEach(function (btn) {
+    btn.addEventListener('click', function () { openModal(btn); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('[data-close-modal]')).forEach(function (el) {
+    el.addEventListener('click', closeModal);
+  });
+
+  /* ============ 抽屉 ============ */
+  var drawerWrap = document.getElementById('demoDrawerWrap');
+  var drawerTrigger = null;
+  function openDrawer(trigger) {
+    drawerTrigger = trigger || null;
+    drawerWrap.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var f = drawerWrap.querySelector('.icon-btn');
+    if (f) f.focus();
+  }
+  function closeDrawer() {
+    drawerWrap.hidden = true;
+    document.body.style.overflow = '';
+    if (drawerTrigger) drawerTrigger.focus();
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-demo-drawer]')).forEach(function (btn) {
+    btn.addEventListener('click', function () { openDrawer(btn); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('[data-close-drawer]')).forEach(function (el) {
+    el.addEventListener('click', closeDrawer);
+  });
+
+  /* ============ Esc 统一关闭 ============ */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (modal && !modal.hidden) closeModal();
+    if (drawerWrap && !drawerWrap.hidden) closeDrawer();
+  });
+
+  /* ============ 分段 / 选项卡交互（视觉演示） ============ */
+  document.querySelectorAll('.segmented').forEach(function (group) {
+    group.querySelectorAll('.segmented__item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        group.querySelectorAll('.segmented__item').forEach(function (i) {
+          i.classList.remove('is-active');
+          i.setAttribute('aria-pressed', 'false');
+        });
+        item.classList.add('is-active');
+        item.setAttribute('aria-pressed', 'true');
+      });
+    });
+  });
+  document.querySelectorAll('.tabs').forEach(function (group) {
+    group.querySelectorAll('.tabs__item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        group.querySelectorAll('.tabs__item').forEach(function (i) { i.setAttribute('aria-selected', 'false'); });
+        item.setAttribute('aria-selected', 'true');
+      });
+    });
+  });
 })();
 </script>
 </body>

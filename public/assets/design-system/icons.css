@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Trip Design System · Icon System — 图标系统（v1.1 新增）
+   --------------------------------------------------------------------------
+   线性图标库：24×24 视窗、1.7 描边、currentColor 着色。
+   用法：<svg class="icon" aria-hidden="true"><use href="/assets/design-system/icons.svg# mountain"/></svg>
+   语义图标必须配 role="img" + aria-label；装饰图标用 aria-hidden="true"。
+   ========================================================================== */
+
+/* ---------- 基础 ---------- */
+.icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -.15em;
+  color: inherit;
+}
+.icon--xs { width: var(--icon-xs); height: var(--icon-xs); }
+.icon--sm { width: var(--icon-sm); height: var(--icon-sm); }
+.icon--md { width: var(--icon-md); height: var(--icon-md); }
+.icon--lg { width: var(--icon-lg); height: var(--icon-lg); }
+.icon--xl { width: var(--icon-xl); height: var(--icon-xl); }
+.icon--2xl { width: var(--icon-2xl); height: var(--icon-2xl); }
+
+/* 实心变体：仅少数图标（如星标填充态） */
+.icon--solid { fill: currentColor; stroke: none; }
+
+/* 图标按钮：把图标放进 44px 触控区 */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0;
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+.icon-btn:hover { color: var(--accent); background: var(--accent-wash); }
+.icon-btn:active { background: var(--accent-soft); }
+.icon-btn--bordered { border-color: var(--line); background: var(--surface); }
+.icon-btn--bordered:hover { border-color: var(--accent-ring); }
+.icon-btn:disabled,
+.icon-btn[aria-disabled="true"] {
+  color: var(--ink-4);
+  background: transparent;
+  border-color: var(--line);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 前导图标与文字的贴合间距 */
+.icon-lead { display: inline-flex; align-items: center; gap: var(--sp-2); }

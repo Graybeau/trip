@@ -1,92 +1,362 @@
 {
   "slides": {
-    "namcha-barwa": {
+    "cangdong-12d-d2-0": {
+      "presentation": {
+        "titleLines": [
+          "Bailang Gully",
+          "Mountain valley"
+        ],
+        "region": "Tibet · Sichuan",
+        "lede": "A mountain valley on the way back to Lhasa.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route, 12 Days",
+          "D2 · 12 days"
+        ],
+        "cover": {
+          "alt": "Bailang Gully",
+          "caption": "Bailang Gully · E. Tibet"
+        }
+      }
+    },
+    "cangdong-12d-d4-1": {
+      "presentation": {
+        "titleLines": [
+          "Gangyun Spruce Forest",
+          "Forest walk"
+        ],
+        "region": "Tibet · Sichuan",
+        "lede": "Into old-growth spruce, following the forest trail with only water and quiet for company.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route, 12 Days",
+          "D4 · 12 days"
+        ],
+        "cover": {
+          "alt": "Gangyun Spruce Forest",
+          "caption": "Gangyun Spruce Forest · E. Tibet"
+        }
+      }
+    },
+    "cangdong-12d-d5-2": {
+      "presentation": {
+        "titleLines": [
+          "Guoguotang Great Bend",
+          "Canyon scenery"
+        ],
+        "region": "Tibet · Sichuan",
+        "lede": "A bend of the Yarlung Tsangpo inside Medog.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route, 12 Days",
+          "D5 · 12 days"
+        ],
+        "cover": {
+          "alt": "Guoguotang Great Bend",
+          "caption": "Guoguotang Great Bend · E. Tibet"
+        }
+      }
+    },
+    "cangdong-12d-d9-3": {
+      "presentation": {
+        "titleLines": [
+          "M Line",
+          "Sichuan–Tibet route scenery"
+        ],
+        "region": "Tibet · Sichuan",
+        "lede": "The McDonald's Line, also called the M Line of the Sichuan–Tibet route, runs west from Waichong Village, the first village on the way into Tibet — cliff-side dirt tracks, high passes and off-road convoys on the toughest route in.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route, 12 Days",
+          "D9 · 12 days"
+        ],
+        "cover": {
+          "alt": "M Line",
+          "caption": "M Line · E. Tibet"
+        }
+      }
+    },
+    "cangdong-12d-d10-4": {
+      "presentation": {
+        "titleLines": [
+          "Lansong Lake",
+          "Lake scenery"
+        ],
+        "region": "Tibet · Sichuan",
+        "lede": "An alpine lake beside the Ganzi–Baiyu Road, its water a clear sapphire blue reflecting the surrounding peaks.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route, 12 Days",
+          "D10 · 12 days"
+        ],
+        "cover": {
+          "alt": "Lansong Lake",
+          "caption": "Lansong Lake · E. Tibet"
+        }
+      }
+    },
+    "cangdong-12d-b-d2-5": {
+      "presentation": {
+        "titleLines": [
+          "Lixiao Road",
+          "Scenic road"
+        ],
+        "region": "Sichuan · Tibet",
+        "lede": "Over the mountains from Lixian to Xiaojin — a western Sichuan transverse road few people drive, and quieter still in this direction.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route B, 12 Days",
+          "D2 · 12 days"
+        ],
+        "cover": {
+          "alt": "Lixiao Road",
+          "caption": "Lixiao Road · E. Tibet B"
+        }
+      }
+    },
+    "cangdong-12d-b-d3-6": {
+      "presentation": {
+        "titleLines": [
+          "Dawu Sacred Mountain",
+          "Snow mountain"
+        ],
+        "region": "Sichuan · Tibet",
+        "lede": "A sacred peak seen along the way, its ridges standing out in the light.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route B, 12 Days",
+          "D3 · 12 days"
+        ],
+        "cover": {
+          "alt": "Dawu Sacred Mountain",
+          "caption": "Dawu Sacred Mountain · E. Tibet B"
+        }
+      }
+    },
+    "cangdong-12d-b-d7-7": {
+      "presentation": {
+        "titleLines": [
+          "Xianggela Glacier",
+          "Glacier views"
+        ],
+        "region": "Sichuan · Tibet",
+        "lede": "A glacier in the eastern Nyainqêntanglha range, its tongue almost touching the road.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route B, 12 Days",
+          "D7 · 12 days"
+        ],
+        "cover": {
+          "alt": "Xianggela Glacier",
+          "caption": "Xianggela Glacier · E. Tibet B"
+        }
+      }
+    },
+    "cangdong-12d-b-d8-8": {
+      "presentation": {
+        "titleLines": [
+          "Yigong Tsangpo Grand Canyon",
+          "Through the canyon"
+        ],
+        "region": "Sichuan · Tibet",
+        "lede": "The road hugs the river south via Rika Village and Bagai Township.",
+        "facts": [
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route B, 12 Days",
+          "D8 · 12 days"
+        ],
+        "cover": {
+          "alt": "Yigong Tsangpo Grand Canyon",
+          "caption": "Yigong Tsangpo Grand Canyon · E. Tibet B"
+        }
+      }
+    },
+    "cangdong-12d-b-d11-9": {
       "presentation": {
         "titleLines": [
           "Namcha Barwa",
-          "The far side of the snow peaks"
+          "Snow-peak views"
         ],
-        "region": "Tibet · Nyingchi",
-        "lede": "Follow the Yarlung Tsangpo into the canyon and wait in Suosong Village for the last light on the snow peak. The journey opens with Namcha Barwa.",
+        "region": "Sichuan · Tibet",
+        "lede": "The morning in Suosong Village is your one chance at sunrise gold on Namcha Barwa.",
         "facts": [
-          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
-          "D2 Snow-peak views"
+          "Hidden Eastern Tibet · Sichuan–Tibet Central Route B, 12 Days",
+          "D11 · 12 days"
         ],
         "cover": {
-          "alt": "Namcha Barwa and the surrounding valleys, real view",
-          "caption": "Namcha Barwa · Nyingchi, Tibet"
+          "alt": "Namcha Barwa",
+          "caption": "Namcha Barwa · E. Tibet B"
         }
       }
     },
-    "lulang": {
+    "cuomei-2d-d1-10": {
       "presentation": {
         "titleLines": [
-          "Lulang Valley",
-          "Through the forest"
+          "Yamdrok Tso · Kaqingla viewpoint",
+          "Plateau lakes"
         ],
-        "region": "Tibet · Lulang",
-        "lede": "Over Sejila Pass, let the plateau wind blow into the forest. Snow peaks, meadows and villages spread out into another landscape in Lulang.",
+        "region": "Tibet · Shannan",
+        "lede": "Over Kamba La, Yamdrok Tso spreads out below. The Kaqingla viewpoint frames the lake, its shoreline and the distant snow peaks together.",
         "facts": [
-          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
-          "D3 Forest scenery"
+          "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+          "D1 · 2 days"
         ],
         "cover": {
-          "alt": "Lulang town and the surrounding valley, real view",
-          "caption": "Lulang town · photographed 2024"
+          "alt": "Yamdrok Tso · Kaqingla viewpoint",
+          "caption": "Yamdrok Tso · Kaqingla viewpoint · Tsome"
         }
       }
     },
-    "medog": {
+    "cuomei-2d-d2-11": {
       "presentation": {
         "titleLines": [
-          "Hidden Medog",
-          "In the rainforest"
+          "Gurula Tso",
+          "Alpine lake · 4400m"
         ],
-        "region": "Tibet · Medog",
-        "lede": "From the snow peaks down to humid valleys, through the Galongla Tunnel, climate and scenery turn the page together. Today belongs to Medog.",
+        "region": "Tibet · Shannan",
+        "lede": "A heart-shaped lake hidden among snow peaks, seen whole only once you cross the pass. Its colour shifts with the light, and it is completely ringed by snow peaks.",
         "facts": [
-          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
-          "D4 Rainforest town"
+          "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+          "D2 · 2 days"
         ],
         "cover": {
-          "alt": "Medog town and the surrounding valley, archival photo",
-          "caption": "Medog town · archival photo, not the town's current appearance"
+          "alt": "Gurula Tso",
+          "caption": "Gurula Tso · Tsome"
         }
       }
     },
-    "parlung": {
+    "zangnan-6d-d2-12": {
       "presentation": {
         "titleLines": [
-          "Parlung Tsangpo",
-          "Between the canyons"
+          "Rito Monastery",
+          "Lakeside monastery"
         ],
-        "region": "Tibet · Tongmai",
-        "lede": "The river runs through old-growth forest and the road follows the canyon. Past Tongmai and into the Yigong Tsangpo, the scenery unfolds along a real road.",
+        "region": "Tibet · Shannan",
+        "lede": "A small monastery on the southwest shore of Yamdrok Tso, surrounded by water on three sides with a single road in. Small, but in a rare spot — lake, monastery and snow peaks in one frame.",
         "facts": [
-          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
-          "D6 Through the canyon"
+          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "D2 · 6 days"
         ],
         "cover": {
-          "alt": "Forest on the Parlung Tsangpo east of Tongmai, real view",
-          "caption": "East of Tongmai · forest on the Parlung Tsangpo"
+          "alt": "Rito Monastery",
+          "caption": "Rito Monastery · S. Tibet"
         }
       }
     },
-    "jiaju": {
+    "zangnan-6d-d3-13": {
       "presentation": {
         "titleLines": [
-          "Danba Tibetan villages",
-          "Homes in the mountains"
+          "Kajiu Monastery",
+          "Monastery"
         ],
-        "region": "Sichuan · Danba",
-        "lede": "Through the canyons and forests of the Danba–Dawu road to Jiaju Tibetan Village. Watchtowers and villages on the hillside give this crossing a gentle ending.",
+        "region": "Tibet · Shannan",
+        "lede": "A monastery stop on the way south from Tsome — a short visit to pay respects before continuing to Lhakang.",
         "facts": [
-          "Hidden Eastern Tibet · Central Sichuan–Tibet Route",
-          "D11 Tibetan villages"
+          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "D3 · 6 days"
         ],
         "cover": {
-          "alt": "Jiaju Tibetan Village, Danba, Sichuan — archival photo",
-          "caption": "Jiaju Tibetan Village · archival photo, not the current buildings"
+          "alt": "Kajiu Monastery",
+          "caption": "Kajiu Monastery · S. Tibet"
+        }
+      }
+    },
+    "zangnan-6d-d4-14": {
+      "presentation": {
+        "titleLines": [
+          "Gongga Tso",
+          "Alpine lake"
+        ],
+        "region": "Tibet · Shannan",
+        "lede": "An alpine lake on the way from Lhakang to Cuoyu, wide open with dramatic shifts of light — the centrepiece of the day's kayaking and lakeside stop.",
+        "facts": [
+          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "D4 · 6 days"
+        ],
+        "cover": {
+          "alt": "Gongga Tso",
+          "caption": "Gongga Tso · S. Tibet"
+        }
+      }
+    },
+    "zangnan-6d-d5-15": {
+      "presentation": {
+        "titleLines": [
+          "Kula Kangri golden sunrise",
+          "Snow-peak views"
+        ],
+        "region": "Tibet · Shannan",
+        "lede": "We wait at a good viewpoint for the sunrise to climb the snow face of Kula Kangri. Whether the golden sunrise appears depends on the weather; the leader adjusts the departure time to the clouds.",
+        "facts": [
+          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "D5 · 6 days"
+        ],
+        "cover": {
+          "alt": "Kula Kangri golden sunrise",
+          "caption": "Kula Kangri golden sunrise · S. Tibet"
+        }
+      }
+    },
+    "zhufeng-9d-d2-16": {
+      "presentation": {
+        "titleLines": [
+          "SE shore of Yamdrok",
+          "Alpine lake"
+        ],
+        "region": "Tibet · Shigatse",
+        "lede": "The bays and snow peaks along the southeast shore of Yamdrok Tso; the road follows the lake with many stops for photos.",
+        "facts": [
+          "Qomolangma Circuit · Himalaya 9 Days",
+          "D2 · 9 days"
+        ],
+        "cover": {
+          "alt": "SE shore of Yamdrok",
+          "caption": "SE shore of Yamdrok · Qomolangma"
+        }
+      }
+    },
+    "zhufeng-9d-d5-17": {
+      "presentation": {
+        "titleLines": [
+          "Qomolangma",
+          "Snow peak"
+        ],
+        "region": "Tibet · Shigatse",
+        "lede": "The world's highest peak; in its foothill area you can view the summit and flag clouds when weather allows.",
+        "facts": [
+          "Qomolangma Circuit · Himalaya 9 Days",
+          "D5 · 9 days"
+        ],
+        "cover": {
+          "alt": "Qomolangma",
+          "caption": "Qomolangma · Qomolangma"
+        }
+      }
+    },
+    "zhufeng-9d-d6-18": {
+      "presentation": {
+        "titleLines": [
+          "Qolha Kangri",
+          "Snow peak"
+        ],
+        "region": "Tibet · Shigatse",
+        "lede": "The snow massif along the route, forming a continuous snow-peak landscape with the Cho Oyu area.",
+        "facts": [
+          "Qomolangma Circuit · Himalaya 9 Days",
+          "D6 · 9 days"
+        ],
+        "cover": {
+          "alt": "Qolha Kangri",
+          "caption": "Qolha Kangri · Qomolangma"
+        }
+      }
+    },
+    "zhufeng-9d-d8-19": {
+      "presentation": {
+        "titleLines": [
+          "Tashilhunpo Monastery",
+          "Monastery"
+        ],
+        "region": "Tibet · Shigatse",
+        "lede": "A Gelug monastery in Shigatse and seat of successive Panchen Lamas, its halls built against the hill on a grand scale.",
+        "facts": [
+          "Qomolangma Circuit · Himalaya 9 Days",
+          "D8 · 9 days"
+        ],
+        "cover": {
+          "alt": "Tashilhunpo Monastery",
+          "caption": "Tashilhunpo Monastery · Qomolangma"
         }
       }
     }

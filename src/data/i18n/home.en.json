@@ -24,6 +24,42 @@
           "alt": "Namcha Barwa, real view — snow peak and surrounding valleys",
           "caption": "Namcha Barwa · Nyingchi, Tibet"
         }
+      },
+      "variant": {
+        "label": "Line A",
+        "note": "Meet in Lhasa",
+        "summary": "Lhasa → Chengdu · Start high, then descend; altitude rises and falls"
+      }
+    },
+    "cangdong-12d-b": {
+      "start": "Chengdu",
+      "end": "Lhasa",
+      "vehicleLabel": "Land Rover convoy · Small groups",
+      "priceBasis": "3 guests per car",
+      "title": "Hidden Eastern Tibet · Sichuan–Tibet Central Route B, 12 Days",
+      "shortLabel": "E. Tibet B",
+      "desc": "From Chengdu over the Li County pass into Danba, past Yarchen Gar and the McDonald Line, then down from Bianba's glaciers into the Medog rainforest, ending in Lhasa.",
+      "hero": {
+        "titleLines": [
+          "From Chengdu to Lhasa",
+          "The same road, reversed"
+        ],
+        "region": "Sichuan · Tibet",
+        "lede": "Walked the other way, the altitude curve is steeper and the scenery arrives in a completely different order.",
+        "facts": [
+          "12 days, 11 nights",
+          null,
+          "Max 4,728 m"
+        ],
+        "cover": {
+          "alt": "Namcha Barwa, real view — snow peak and surrounding valleys",
+          "caption": "Namcha Barwa · Nyingchi, Tibet"
+        }
+      },
+      "variant": {
+        "label": "Line B",
+        "note": "Meet in Chengdu",
+        "summary": "Chengdu → Lhasa · Up to 3,390 m by day 3, a steeper climb"
       }
     },
     "cuomei-2d": {
@@ -75,6 +111,32 @@
         "cover": {
           "alt": "Two kayaks on the golden reflections of Gongga Tso",
           "caption": "Gongga Tso · Shannan, Tibet"
+        }
+      }
+    },
+    "zhufeng-9d": {
+      "start": "Lhasa",
+      "end": "Lhasa",
+      "vehicleLabel": "Off-road convoy · Small groups",
+      "priceBasis": "3 guests per car",
+      "title": "Qomolangma Circuit · Himalaya 9 Days",
+      "shortLabel": "Qomolangma",
+      "desc": "South from Yamdrok and Pumo Yumco to Cuoyu for Kula Kangri, past the Luozha twin lakes and Jomolhari to Kangba, then straight to Qomolangma along the border road, over Cho Oyu and Shishapangma back to Shigatse and Lhasa.",
+      "hero": {
+        "titleLines": [
+          "Along the Himalaya",
+          "to the foot of Qomolangma"
+        ],
+        "region": "Tibet · Shigatse",
+        "lede": "Nine days west along the Himalaya, joining Qomolangma and the lakes and snow peaks along the way into one line.",
+        "facts": [
+          "9 days, 8 nights",
+          "Lhasa round trip",
+          "Max ~5,200 m"
+        ],
+        "cover": {
+          "alt": "Yamdrok Tso lake and snow peaks photo spot",
+          "caption": "Yamdrok Tso · Shannan, Tibet"
         }
       }
     }

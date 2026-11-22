@@ -27,8 +27,11 @@
     "saveImage": "Save image",
     "longPressTip": "On mobile, long-press the image to save or share it",
     "daysNights": "{days} days {nights} nights",
+    "daysShort": "{days} days",
+    "gatherAt": "Meet in {city}",
     "fromTo": "{start} → {end}",
     "perPerson": "CNY / person",
+    "perPersonBar": "/ person",
     "maxAltitude": "Max {altitude} m",
     "imageCredits": "Image credits",
     "originalWork": "Original",
@@ -49,7 +52,8 @@
   "consult": {
     "entryBook": "Book a consultation",
     "entryAsk": "Ask about this trip",
-    "actionCopy": "Copy inquiry",
+    "actionCopy": "Copy inquiry info",
+    "actionCopyShort": "Copy inquiry",
     "actionBook": "Inquire / Reserve",
     "actionBookLong": "Inquire now / Reserve a spot",
     "short": "Inquire",
@@ -63,6 +67,17 @@
   "home": {
     "navAria": "Home navigation",
     "routes": "Routes",
+    "categoryEnter": "Into Tibet",
+    "categoryAll": "All",
+    "categoryWinter": "Winter in Tibet",
+    "categoryAria": "Route category",
+    "winterEmptyTitle": "Winter in Tibet · Coming soon",
+    "winterEmptyDesc": "Snow-season routes are being scouted and will be published here as soon as they are confirmed.",
+    "about": "About",
+    "aboutTitle": "About us",
+    "aboutText": "This page is still on the road. We're gathering the stories from the trail — we'll be with you soon.",
+    "aboutOk": "Got it",
+    "closeAbout": "Close about us",
     "search": "Search routes & scenery",
     "closeSearch": "Close search",
     "searchSr": "Search routes, scenery, regions or day numbers",
@@ -84,6 +99,8 @@
     "carouselStage": "Scenery carousel",
     "previousScene": "Previous scene",
     "nextScene": "Next scene",
+    "playCarousel": "Play scenery carousel",
+    "pauseCarousel": "Pause scenery carousel",
     "progressAria": "Scenery progress",
     "imageFailed": "The background image could not be loaded. You can still browse the itinerary.",
     "nextLandscapes": "Up next",
@@ -113,17 +130,29 @@
       "tips": "Tips"
     },
     "priceAria": "Price",
+    "routeVariant": "Choose direction",
+    "routeVariantSwitched": "Switched to {label} · {note}",
+    "routeVariantCurrent": "Current",
+    "routeVariantSwitch": "Switch route",
+    "routeVariantChoose": "Choose a route",
+    "routeVariantClose": "Close",
+    "routeVariantDays": "{n} days",
+    "routeVariantTriggerAria": "Current: {label} · {note}. Switch route",
     "seeCost": "See price",
     "poster": "Poster",
     "qr": "QR code",
     "missingTitle": "Route not found or not yet published",
     "missingLede": "Please go back to the home page and choose an available route.",
     "missingBack": "Back to routes →",
-    "backToList": "Back to route list",
+    "backToList": "Back to all routes ›",
     "copyShare": "Copy share link",
     "shareCopied": "Share link copied",
     "shareFailed": "Couldn't copy automatically. Please copy the link below.",
-    "shareUrlAria": "Share link"
+    "shareUrlAria": "Share link",
+    "heroCarousel": "{title} photo carousel",
+    "heroSlide": "Photo {n} of {total}",
+    "heroPrev": "Previous photo",
+    "heroNext": "Next photo"
   },
   "cost": {
     "title": "Price",
@@ -133,6 +162,9 @@
     "cities": "Start / end",
     "included": "Included",
     "excluded": "Not included"
+  },
+  "refund": {
+    "title": "Cancellation & refund"
   },
   "poster": {
     "title": "Share poster",
@@ -156,11 +188,24 @@
     "localWarn": "This is a local address that phones can't open. Please regenerate on the deployed site or a LAN IP.",
     "exportFailed": "Failed to export QR code"
   },
+  "group": {
+    "entry": "Private group",
+    "title": "About private groups",
+    "subtitle": "What to know before you apply",
+    "intro": "If you love this route and want to share the trip privately with friends or colleagues, you can book it as a private group. Please note the rules below:",
+    "ageLabel": "Age limit:",
+    "ageText": "16 to 55 years old (inclusive)",
+    "sizeLabel": "Group size & price:",
+    "sizeLarge": "17 or more travelers: same as the web price",
+    "sizeSmall": "16 or fewer: quoted per route (*prices may rise on holidays)",
+    "timeLabel": "Itinerary & dates:",
+    "timeText": "Itinerary follows the web standard (minor tweaks possible); dates are flexible, and the guide adjusts by group size",
+    "close": "Close"
+  },
   "itinerary": {
     "title": "Day by Day",
     "expand": "Expand",
     "collapse": "Collapse",
-    "instruction": "Tap a day to see its plan",
     "previewLabel": "Highlights of the day",
     "timelineLabel": "Timeline of the day",
     "gather": "Meet-up",
@@ -170,7 +215,7 @@
     "info": "Plan of the day",
     "stay": "Stay",
     "finish": "Tour ends",
-    "note": "Travel tip",
+    "food": "Meals",
     "credits": "Image credits & licenses",
     "creditsNote": "Photos are historical and for scenic reference only; they may not reflect conditions on your travel day. Images are downscaled to WebP and shown at a fixed ratio.",
     "source": "Original",
@@ -183,20 +228,14 @@
     "staySr": "Stay",
     "keywordSr": "Keyword",
     "highlightDefaultAlt": "{title} placeholder image",
-    "highlightGallery": "View {count} photos of {title}"
+    "highlightGallery": "View {count} photos of {title}",
+    "descriptionLabel": "Note: "
   },
   "story": {
-    "title": "Route Journal",
+    "title": "Photo Details",
     "stopsAria": "Journal stops",
-    "raw": "Open original in new tab ↗",
-    "expand": "Expand full journal ↓",
-    "collapse": "Collapse journal ↑",
-    "fullscreen": "Full screen",
-    "viewerAria": "{title} journal, full screen",
-    "viewerTitle": "{title} · Journal",
-    "fitWidth": "Fit width",
-    "zoomIn": "Zoom in",
-    "scrollAria": "Journal image, scroll to browse"
+    "expand": "Load full journal",
+    "collapse": "Collapse"
   },
   "overview": {
     "subtitle": "/ {days}-day overview",
@@ -217,7 +256,7 @@
     "chartPointAria": "{day} overnight altitude {altitude} m: see that day"
   },
   "faq": {
-    "title": "Frequently asked before departure"
+    "title": "Q&A"
   },
   "tips": {
     "title": "Travel tips",
@@ -225,7 +264,6 @@
   },
   "vehicle": {
     "title": "Vehicles",
-    "shared": "All vehicles: {line}",
     "viewLarge": "View larger image of {name}",
     "galleryTitle": "Vehicle photos"
   },

@@ -2,9 +2,11 @@
 import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
 import type { TripDetail } from '@/data/types'
 import { tripDataKey } from '@/composables/useTripData'
+import { consumeVariantSwitch, finishVariantSwitch } from '@/composables/useRouteVariants'
 import BackToTop from '@/components/trip/BackToTop.vue'
 import BottomNavbar from '@/components/trip/BottomNavbar.vue'
 import CostSection from '@/components/trip/CostSection.vue'
+import RefundSection from '@/components/trip/RefundSection.vue'
 import DaySection from '@/components/trip/DaySection.vue'
 import RouteStorySection from '@/components/trip/RouteStorySection.vue'
 import PromotionSection from '@/components/trip/PromotionSection.vue'
@@ -26,6 +28,9 @@ provide(tripDataKey, computed(() => props.detail))
 const mainContent = ref<HTMLElement | null>(null)
 const focusMainContent = async () => {
   await nextTick()
+  // 点 A/B 选择卡换线：焦点落到新页面的选中卡并播报，替代回到 main
+  const switchSource = consumeVariantSwitch(props.detail?.info.slug)
+  if (switchSource && finishVariantSwitch(props.detail?.info.slug, switchSource)) return
   mainContent.value?.focus({ preventScroll: true })
 }
 
@@ -49,6 +54,7 @@ watch(() => props.detail?.info.slug, (slug, previousSlug) => {
       <DaySection />
       <RouteStorySection />
       <CostSection />
+      <RefundSection />
       <VehicleSection v-if="detail.vehicles.length" />
       <FaqSection v-if="detail.faqs.length" />
       <TipsSection v-if="detail.tips.length" />
@@ -63,7 +69,6 @@ watch(() => props.detail?.info.slug, (slug, previousSlug) => {
     <a class="skip-link" href="#main-content">{{ t('common.skipToMain') }}</a>
     <main ref="mainContent" id="main-content" tabindex="-1" aria-labelledby="missing-trip-title">
     <div class="wrap">
-      <div class="eyebrow">TRIP</div>
       <h1 id="missing-trip-title">{{ t('trip.missingTitle') }}</h1>
       <p class="lede">{{ t('trip.missingLede') }}</p>
       <RouterLink class="missing-trip-link" :to="{ name: 'home' }">{{ t('trip.missingBack') }}</RouterLink>

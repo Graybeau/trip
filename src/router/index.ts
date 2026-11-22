@@ -1,11 +1,23 @@
 import { watch } from 'vue'
-import { createRouter, createWebHistory, type RouteLocationNormalizedLoaded, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHistory, type RouteLocationNormalized, type RouteLocationNormalizedLoaded, type RouteRecordRaw } from 'vue-router'
 
 import HomeView from '@/views/HomeView.vue'
 import { loadTrip } from '@/data/trips'
+import { SHORT_CODE_BY_SLUG, slugForShortCode } from '@/data/shortLinks'
 import { anchorOffsetFor, prefersReducedMotion } from '@/composables/useScroll'
-import { applyCanonical } from '@/composables/shareUrl'
+import { applyCanonical, tripPath } from '@/composables/shareUrl'
 import { currentLocale, t } from '@/i18n'
+
+/** 短码路由只匹配已登记的码，其它路径落到 catch-all，避免 /about 之类误入详情空页 */
+const SHORT_CODE_ROUTE_PATTERN = Object.values(SHORT_CODE_BY_SLUG).join('|')
+/** 两条详情路由（长链接兼容 + 短码）共用同一组件与 props */
+const detailComponent = () => import('@/views/TripView.vue')
+const detailProps = (to: RouteLocationNormalized) => ({ detail: to.meta.tripDetail ?? null })
+/** 从任一条详情路由取出真实 slug；短码路由先反查，查不到即视为无效 */
+function routeSlug(to: RouteLocationNormalized): string {
+  if (to.name === 'trip-short') return slugForShortCode(String(to.params.shortCode ?? ''))
+  return String(to.params.slug ?? '')
+}
 
 const routes: RouteRecordRaw[] = [
   {
@@ -19,18 +31,55 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    // 历史长链接继续可用，但站内不再生成；canonical 统一指向短码
     path: '/trip/:slug',
     name: 'trip-detail',
-    // 页面和对应路线数据均按需加载。
-    component: () => import('@/views/TripView.vue'),
-    props: to => ({ detail: to.meta.tripDetail ?? null }),
+    component: detailComponent,
+    props: detailProps,
     meta: { themeColor: '#faf7f2' },
   },
   // 只兼容确切的历史链接，不把其它路线错误导向藏东行程。
-  { path: '/trip/藏东川藏中线穿越12日.html', redirect: '/trip/cangdong-12d' },
-  { path: '/trip/:pathMatch(.*)*', name: 'trip-missing', component: () => import('@/views/TripView.vue'), props: { detail: null }, meta: { titleKey: 'meta.missingTitle', descriptionKey: 'meta.missingDescription', themeColor: '#faf7f2' } },
+  { path: '/trip/藏东川藏中线穿越12日.html', redirect: '/cd1' },
+  { path: '/trip/:pathMatch(.*)*', name: 'trip-missing', component: detailComponent, props: { detail: null }, meta: { titleKey: 'meta.missingTitle', descriptionKey: 'meta.missingDescription', themeColor: '#faf7f2' } },
+  // 分享短链：直接渲染对应详情，地址栏保持 /<code>，不跳长路径、不暴露路线语义。
+  {
+    path: `/:shortCode(${SHORT_CODE_ROUTE_PATTERN})`,
+    name: 'trip-short',
+    component: detailComponent,
+    props: detailProps,
+    meta: { themeColor: '#faf7f2' },
+  },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
+
+/** 详情页之间换 slug（A/B 线切换）：与首页进入、同页锚点跳转区分开 */
+function isSlugSwitch(to: RouteLocationNormalized, from: RouteLocationNormalized) {
+  const detailNames = ['trip-detail', 'trip-short']
+  return detailNames.includes(String(to.name)) && detailNames.includes(String(from.name))
+    && routeSlug(to) !== routeSlug(from)
+}
+
+function queryHash(hash: string): Element | null {
+  try { return document.querySelector(decodeURIComponent(hash)) } catch { return null }
+}
+
+/** 等 hash 目标出现（上限 1500ms，MutationObserver），再定位；不平滑滚。超时回落到顶部 */
+const HASH_WAIT_MS = 1500
+function settleOnHash(hash: string): Promise<{ el: Element; top: number; behavior: 'instant' } | { top: number }> {
+  return new Promise(resolve => {
+    const done = (el: Element | null) => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+      resolve(el ? { el, top: anchorOffsetFor(el), behavior: 'instant' } : { top: 0 })
+    }
+    const observer = new MutationObserver(() => {
+      const el = queryHash(hash)
+      if (el) done(el)
+    })
+    const timer = window.setTimeout(() => done(queryHash(hash)), HASH_WAIT_MS)
+    observer.observe(document.body, { childList: true, subtree: true })
+  })
+}
 
 /** 语言切换触发的同地址重载：scrollBehavior 据此不滚动 */
 let localeReloadPending = false
@@ -51,18 +100,26 @@ const router = createRouter({
       // P1-14：与 scroll-margin-top / scrollToId 共用同一偏移
       let target: Element | null = null
       try { target = document.querySelector(decodeURIComponent(to.hash)) } catch { target = null }
-      if (!target) return { top: 0 }
-      return { el: target, top: anchorOffsetFor(target), behavior: prefersReducedMotion() ? 'auto' : 'smooth' }
+      if (!target) {
+        // 换线（同一路由换 slug，如 A/B 线选择卡）：新页面刚重建 / 数据刚到，等锚点出现再定位，超时才回顶部
+        if (isSlugSwitch(to, from)) return settleOnHash(to.hash)
+        return { top: 0 }
+      }
+      // 换线停在选择卡：跨路线不平滑滚。注意 trip.css 给 html 设了 scroll-behavior:smooth，
+      // 'auto' 会被它接管成平滑，所以这里必须显式 'instant'；其它锚点跳转保持原样
+      const behavior = isSlugSwitch(to, from) ? 'instant' : prefersReducedMotion() ? 'auto' : 'smooth'
+      return { el: target, top: anchorOffsetFor(target), behavior }
     }
     return { top: 0 }
   },
 })
 
-/** beforeResolve 同样处理同一路由仅 slug 变化的切换，避免沿用上一条路线。 */
+/** beforeResolve 同样处理同一路由仅 slug / 短码变化的切换，避免沿用上一条路线。 */
 router.beforeResolve(async to => {
-  if (to.name !== 'trip-detail') return
-  // i18n 二期：按当前界面语言合并路线文字 overlay，缺字段回退简体中文
-  const detail = await loadTrip(String(to.params.slug ?? ''), currentLocale.value)
+  if (to.name !== 'trip-detail' && to.name !== 'trip-short') return
+  const slug = routeSlug(to)
+  // 短码白名单已在路由正则里约束，这里再挡一层：解析不到 slug 时按「路线不存在」渲染。
+  const detail = slug ? await loadTrip(slug, currentLocale.value) : null
   to.meta.tripDetail = detail
   // 路线标题 / 简介来自当前语言的路线内容；路线不存在时走 UI 字典
   to.meta.title = detail ? `${detail.info.title} | ${detail.info.subtitle}` : undefined
@@ -95,8 +152,13 @@ function applyMeta(to: RouteLocationNormalizedLoaded) {
 
 router.afterEach(to => {
   applyMeta(to)
-  // canonical / og:url 指向线上域名（生产）或当前 origin（开发），不带 hash / query
-  applyCanonical(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${to.path}`)
+  // canonical / og:url 指向规范短链：分享一律用短码，不暴露 /trip/<slug> 语义、不带 hash / query。
+  // 首页及非详情路由仍按当前路径；历史长链接打开时也归一到短码，避免同一页两个规范地址。
+  const detail = to.meta.tripDetail as { info?: { slug?: string } } | null | undefined
+  const canonicalPath = detail?.info?.slug
+    ? tripPath(detail.info.slug)
+    : `${import.meta.env.BASE_URL.replace(/\/$/, '')}${to.path}`
+  applyCanonical(canonicalPath)
 })
 
 /**
@@ -105,7 +167,7 @@ router.afterEach(to => {
  */
 watch(currentLocale, () => {
   const current = router.currentRoute.value
-  if (current.name === 'trip-detail') {
+  if (current.name === 'trip-detail' || current.name === 'trip-short') {
     localeReloadPending = true
     void router.replace({ path: current.path, query: current.query, hash: current.hash, force: true })
       .catch(() => undefined)

@@ -1,0 +1,1561 @@
+{
+  "info": {
+    "title": "Qomolangma Circuit · Himalaya 9 Days",
+    "subtitle": "Lhasa—Qomolangma—Shigatse, 9 days 8 nights",
+    "start": "Lhasa",
+    "end": "Lhasa",
+    "headline": [
+      "Nine days west",
+      "to the foot of Qomolangma"
+    ],
+    "intro": "Set out from Lhasa, head south along Yamdrok Tso and Pumo Yumco to Cuoyu for Kula Kangri and Pema Ling Tso, then cross the Luozha twin lakes and Jomolhari to Kangba, and push straight to Qomolangma along the border road. Cross the passes past Cho Oyu and Shishapangma, return via Peiku Tso to Tingri and Shigatse, visit Tashilhunpo Monastery, and finally come back to Lhasa along Karola Glacier. Nine days across the grandest stretch of the Himalaya.",
+    "meta": [
+      {
+        "k": "Start / End",
+        "v": "Lhasa",
+        "v2": "→ Lhasa"
+      },
+      {
+        "k": "Duration",
+        "v": "9 days",
+        "v2": "8 nights"
+      },
+      {
+        "k": "Vehicle",
+        "v": "3 guests",
+        "v2": "1 car"
+      },
+      {
+        "k": "Altitude range"
+      }
+    ],
+    "routeIntro": "A loop along the Himalaya from east to west: from the lakes and snow peaks of Yamdrok and Pumo Yumco, to the dunes and glaciers at the foot of Qomolangma, then back to Shigatse and Lhasa.",
+    "elevationIntro": "From Lhasa at 3,650 m, via Cuoyu around 4,000 m and Kangba around 4,700 m, the high point is around 5,000 m at Qomolangma Town; it then descends along the Shishapangma line, Shigatse around 3,840 m, and back to Lhasa on the last day.",
+    "whyIntro": "More than just Qomolangma — it strings Yamdrok, Pumo Yumco, Kula Kangri, Jomolhari and Shishapangma into one complete Himalayan line.",
+    "pull": "Qomolangma is only one stop;",
+    "pullEm": "the whole Himalaya is the main story.",
+    "cover": {
+      "alt": "Yamdrok Tso lake and snow peaks photo spot"
+    }
+  },
+  "days": [
+    {
+      "title": "Lhasa arrival & meet-up",
+      "stops": [
+        "Lhasa"
+      ],
+      "suffix": " · Meet-up day",
+      "stay": "Accommodation: Lhasa Intercity Hotel",
+      "chips": [
+        {
+          "text": "Airport / station pickup"
+        },
+        {
+          "text": "Acclimatize to altitude"
+        },
+        {
+          "text": "Trip meeting"
+        }
+      ],
+      "desc": "Arrive in Lhasa and meet up today; after airport / station pickup, check in at Lhasa Intercity Hotel. No long drive on day one — take time to acclimatize and sort out gear, while the leader goes over the route book and notes.",
+      "overview": {
+        "segment": "Lhasa arrival & meet-up",
+        "stay": "Lhasa Intercity Hotel",
+        "keyword": "Pickup · Acclimatization · Briefing"
+      },
+      "highlights": [
+        {
+          "title": "Lhasa arrival & meet-up",
+          "category": "Meet-up",
+          "description": "On arrival in Lhasa, airport / station pickup and check in at the hotel to acclimatize."
+        },
+        {
+          "nodeTitle": "Trip meeting",
+          "title": "Trip meeting",
+          "category": "Gathering-day theme",
+          "description": "Evening trip meeting: the leader walks through the 9-day road book, vehicle and seating arrangements, permits and the gear list, including the border permit."
+        }
+      ],
+      "opening": {
+        "title": "Meet-up",
+        "lines": [
+          "Meeting city: Lhasa",
+          "Airport / station pickup, check in at Lhasa Intercity Hotel"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 3,650 m"
+        ],
+        "highlights": [
+          {
+            "title": "Lhasa Intercity Hotel",
+            "category": "Upscale",
+            "description": "Check in on the arrival night in Lhasa, convenient for acclimatizing and sorting gear.",
+            "image": {
+              "alt": "Lhasa Intercity Hotel — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Lhasa Intercity Hotel — real photo 1"
+              },
+              {
+                "alt": "Lhasa Intercity Hotel — real photo 2"
+              },
+              {
+                "alt": "Lhasa Intercity Hotel — real photo 3"
+              },
+              {
+                "alt": "Lhasa Intercity Hotel — real photo 4"
+              },
+              {
+                "alt": "Lhasa Intercity Hotel — real photo 5"
+              },
+              {
+                "alt": "Lhasa Intercity Hotel — real photo 6"
+              },
+              {
+                "alt": "Lhasa Intercity Hotel — real photo 7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lhasa → SE shore of Yamdrok → Pumo Yumco → Cuoyu Village",
+      "stops": [
+        "Lhasa",
+        "SE shore of Yamdrok",
+        "Pumo Yumco",
+        "Cuoyu Village"
+      ],
+      "stay": "Accommodation: Cuoyu Hotel (Luozha Cuoyu Village)",
+      "breakfast": "Hotel breakfast included",
+      "chips": [
+        {
+          "text": "SE shore of Yamdrok"
+        },
+        {
+          "text": "Pumo Yumco"
+        },
+        {
+          "text": "Cuoyu Village"
+        }
+      ],
+      "desc": "After breakfast, travel along the southeast shore of Yamdrok Tso, the lake colour shifting with the light. Continue south to the higher Pumo Yumco, a broad lake backed by snow peaks. Arrive at Cuoyu Village in Luozha in the evening and check in, ready for the mountains next morning.",
+      "overview": {
+        "segment": "Lhasa → Yamdrok → Cuoyu Village",
+        "stay": "Cuoyu Hotel (Luozha Cuoyu Village)",
+        "altitude": "approx. 4,000 m",
+        "keyword": "SE shore of Yamdrok · Pumo Yumco"
+      },
+      "highlights": [
+        {
+          "title": "SE shore of Yamdrok",
+          "category": "Alpine lake",
+          "description": "The bays and snow peaks along the southeast shore of Yamdrok Tso; the road follows the lake with many stops for photos.",
+          "image": {
+            "alt": "Yamdrok Tso lake and snow peaks photo spot"
+          },
+          "gallery": [
+            {
+              "alt": "Yamdrok Tso lake and snow peaks photo spot"
+            }
+          ]
+        },
+        {
+          "title": "Pumo Yumco",
+          "category": "Alpine lake",
+          "description": "An alpine lake in Luozha, broad with distant snow peaks, higher than Yamdrok.",
+          "image": {
+            "alt": "Century sunset at Pumo Yumco, lake and distant peaks lit red by the afterglow"
+          },
+          "gallery": [
+            {
+              "alt": "Century sunset at Pumo Yumco, lake and distant peaks lit red by the afterglow"
+            },
+            {
+              "alt": "Pumo Yumco sunset, photo 1"
+            },
+            {
+              "alt": "Pumo Yumco sunset, photo 2"
+            },
+            {
+              "alt": "Pumo Yumco sunset, photo 3"
+            },
+            {
+              "alt": "Pumo Yumco sunset, photo 4"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Lhasa → SE shore of Yamdrok → Pumo Yumco → Cuoyu Village"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 4,000 m"
+        ],
+        "highlights": [
+          {
+            "title": "Cuoyu Hotel (Luozha Cuoyu Village)",
+            "category": "Upscale",
+            "description": "Stay in Cuoyu Village, Luozha, convenient for an early start into Kula Kangri.",
+            "image": {
+              "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 1"
+              },
+              {
+                "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 2"
+              },
+              {
+                "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 3"
+              },
+              {
+                "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 4"
+              },
+              {
+                "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 5"
+              },
+              {
+                "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 6"
+              },
+              {
+                "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo 7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Cuoyu Village → Kula Kangri → Pema Ling Tso light hike → Luozha County",
+      "stops": [
+        "Cuoyu Village",
+        "Kula Kangri",
+        "Pema Ling Tso",
+        "Luozha County"
+      ],
+      "stay": "Accommodation: Vienna Hotel (Shannan Luozha)",
+      "breakfast": "Hotel breakfast included",
+      "chips": [
+        {
+          "text": "Kula Kangri"
+        },
+        {
+          "text": "Pema Ling Tso"
+        },
+        {
+          "text": "Light hike"
+        }
+      ],
+      "desc": "Face Kula Kangri early in the morning; on a clear day the golden sunrise on the peak is visible. Then a light hike at Pema Ling Tso for a close look at the snow peak and the lake. Descend to Luozha County in the afternoon to check in and restock.",
+      "overview": {
+        "segment": "Cuoyu → Kula Kangri → Luozha",
+        "stay": "Vienna Hotel (Shannan Luozha)",
+        "altitude": "approx. 3,800 m",
+        "keyword": "Kula Kangri · Pema Light Hike"
+      },
+      "highlights": [
+        {
+          "title": "Kula Kangri",
+          "category": "Snow peak",
+          "description": "One of the main peaks of the eastern Himalaya; from the Cuoyu area you can view the snow peak group and the golden sunrise up close.",
+          "image": {
+            "alt": "Golden sunrise over the pyramid-shaped peak of Kula Kangri"
+          },
+          "gallery": [
+            {
+              "alt": "Golden sunrise over the pyramid-shaped peak of Kula Kangri"
+            },
+            {
+              "alt": "Silhouette of a photographer before the pyramid-shaped peak of Kula Kangri"
+            }
+          ]
+        },
+        {
+          "title": "Pema Ling Tso",
+          "category": "Alpine lake / Hike",
+          "description": "An alpine lake at the foot of Kula Kangri; a light hike takes you to the shore, at a moderate pace.",
+          "image": {
+            "alt": "The Pema Ling Tso valley below glaciated snow peaks, a hiker sitting on a rock gazing out"
+          },
+          "gallery": [
+            {
+              "alt": "The Pema Ling Tso valley below glaciated snow peaks, a hiker sitting on a rock gazing out"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Cuoyu Village → Kula Kangri → Pema Ling Tso → Luozha County"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 3,800 m"
+        ],
+        "highlights": [
+          {
+            "title": "Vienna Hotel (Shannan Luozha)",
+            "category": "Upscale",
+            "description": "Stay in Luozha County, convenient for supplies and rest.",
+            "image": {
+              "alt": "Vienna Hotel (Shannan Luozha) — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 1"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 2"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 3"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 4"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Luozha County → Chongba Yumco → Doqing Tso → Jomolhari → Kangba Town",
+      "stops": [
+        "Luozha County",
+        "Chongba Yumco",
+        "Doqing Tso",
+        "Jomolhari",
+        "Kangba Town"
+      ],
+      "stay": "Accommodation: Grand Oxygen Hotel",
+      "breakfast": "Hotel breakfast included",
+      "chips": [
+        {
+          "text": "Chongba Yumco"
+        },
+        {
+          "text": "Doqing Tso"
+        },
+        {
+          "text": "Jomolhari"
+        }
+      ],
+      "desc": "Leave Luozha along the border road via Chongba Yumco and Doqing Tso — two adjacent lakes in contrasting colours. View Jomolhari in the distance, and check in at the oxygen-enriched hotel in Kangba Town in the evening.",
+      "overview": {
+        "segment": "Luozha → Twin Lakes → Kangba",
+        "stay": "Grand Oxygen Hotel",
+        "altitude": "approx. 4,700 m",
+        "keyword": "Chongba Yumco · Doqing Tso · Jomolhari"
+      },
+      "highlights": [
+        {
+          "title": "Chongba Yumco",
+          "category": "Alpine lake",
+          "description": "An alpine lake on the Luozha–Kangba road, clear water, next to Doqing Tso.",
+          "image": {
+            "alt": "Chongba Yumco alpine lake, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Chongba Yumco alpine lake, photo 1 (cover)"
+            },
+            {
+              "alt": "Chongba Yumco lakeside, photo 2"
+            },
+            {
+              "alt": "Chongba Yumco lakeside, photo 3"
+            }
+          ]
+        },
+        {
+          "title": "Doqing Tso",
+          "category": "Alpine lake",
+          "description": "A lake separated from Chongba Yumco by a single ridge; the two lakes contrast in colour and are a classic roadside viewpoint.",
+          "image": {
+            "alt": "Doqing Tso alpine lake winding between the mountain ranges like a river, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Doqing Tso alpine lake winding between the mountain ranges like a river, photo 1 (cover)"
+            },
+            {
+              "alt": "Doqing Tso alpine lake, photo 2"
+            },
+            {
+              "alt": "Doqing Tso alpine lake, photo 3"
+            },
+            {
+              "alt": "Doqing Tso alpine lake, photo 4"
+            },
+            {
+              "alt": "Doqing Tso alpine lake, photo 5"
+            }
+          ]
+        },
+        {
+          "title": "Jomolhari",
+          "category": "Snow peak",
+          "description": "One of the famous peaks of the Himalaya; the long chequerboard ridge of snow peaks can be seen from the road.",
+          "image": {
+            "alt": "Jomolhari snow peak and the border road, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Jomolhari snow peak and the border road, photo 1 (cover)"
+            },
+            {
+              "alt": "Jomolhari snow peak, photo 2"
+            },
+            {
+              "alt": "Jomolhari snow peak, photo 3"
+            },
+            {
+              "alt": "Jomolhari snow peak, photo 4"
+            },
+            {
+              "alt": "Jomolhari snow peak, photo 5"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Luozha County → Chongba Yumco → Doqing Tso → Jomolhari → Kangba Town"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 4,700 m"
+        ],
+        "highlights": [
+          {
+            "title": "Grand Oxygen Hotel",
+            "category": "Economy",
+            "description": "Stay in Kangba Town; the hotel is oxygen-enriched to ease overnight discomfort at high altitude.",
+            "image": {
+              "alt": "Grand Oxygen Hotel — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Grand Oxygen Hotel — real photo 1"
+              },
+              {
+                "alt": "Grand Oxygen Hotel — real photo 2"
+              },
+              {
+                "alt": "Grand Oxygen Hotel — real photo 3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kangba → Amadri → Zong Tso → Hundred Thousand Dunes → Qomolangma → Zhaxizong",
+      "stops": [
+        "Kangba",
+        "Amadri",
+        "Zong Tso",
+        "Hundred Thousand Dunes",
+        "Qomolangma",
+        "Zhaxizong"
+      ],
+      "stay": "Accommodation: Shanzhiji Hotel (Qomolangma Town, Zhaxizong)",
+      "breakfast": "Breakfast included",
+      "chips": [
+        {
+          "text": "Amadri"
+        },
+        {
+          "text": "Hundred Thousand Dunes"
+        },
+        {
+          "text": "Qomolangma"
+        }
+      ],
+      "desc": "Set out from Kangba via the Amadri snow peak and Zong Tso; the landscape shifts from lakes to gobi dunes. Pass through the Hundred Thousand Dunes to reach the foot of Qomolangma and check in at Qomolangma Town, Zhaxizong.",
+      "overview": {
+        "segment": "Kangba → Qomolangma → Zhaxizong",
+        "stay": "Shanzhiji Hotel (Qomolangma Town)",
+        "altitude": "approx. 5,000 m",
+        "keyword": "Amadri · Hundred Thousand Dunes · Qomolangma"
+      },
+      "highlights": [
+        {
+          "title": "Amadri",
+          "category": "Snow peak",
+          "description": "A snow peak group of the Himalaya; the continuous snow ridges can be viewed along the way.",
+          "image": {
+            "alt": "Ama Zhimi golden sunrise in Tibet, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Ama Zhimi golden sunrise in Tibet, photo 1 (cover)"
+            },
+            {
+              "alt": "Ama Zhimi golden sunrise, photo 2"
+            },
+            {
+              "alt": "Ama Zhimi golden sunrise, photo 3"
+            },
+            {
+              "alt": "Ama Zhimi golden sunrise, photo 4"
+            },
+            {
+              "alt": "Ama Zhimi golden sunrise, photo 5"
+            }
+          ]
+        },
+        {
+          "title": "Zong Tso",
+          "category": "Alpine lake",
+          "description": "An alpine lake on the Kangba–Qomolangma stretch, calm water reflecting the snow peaks.",
+          "image": {
+            "alt": "Zong Co lake and golden mountain in one frame, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Zong Co lake and golden mountain in one frame, photo 1 (cover)"
+            },
+            {
+              "alt": "Zong Co lake, photo 2"
+            },
+            {
+              "alt": "Zong Co lake, photo 3"
+            },
+            {
+              "alt": "Zong Co lake, photo 4"
+            }
+          ]
+        },
+        {
+          "title": "Hundred Thousand Dunes",
+          "category": "Gobi dunes",
+          "description": "A vast dune landscape toward Qomolangma — a unique sight before reaching the peak.",
+          "image": {
+            "alt": "Hundred Thousand Dunes on the road to Dingqing (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Hundred Thousand Dunes on the road to Dingqing (cover)"
+            }
+          ]
+        },
+        {
+          "title": "Qomolangma",
+          "category": "Snow peak",
+          "description": "The world's highest peak; in its foothill area you can view the summit and flag clouds when weather allows.",
+          "image": {
+            "alt": "Qomolangma golden sunrise (cover), photo 3"
+          },
+          "gallery": [
+            {
+              "alt": "Qomolangma golden sunrise (cover), photo 3"
+            },
+            {
+              "alt": "Qomolangma, photo 1"
+            },
+            {
+              "alt": "Qomolangma, photo 4"
+            },
+            {
+              "alt": "Qomolangma, photo 9"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Kangba → Amadri → Zong Tso → Hundred Thousand Dunes → Qomolangma → Zhaxizong"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 5,000 m"
+        ],
+        "highlights": [
+          {
+            "title": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong)",
+            "category": "Deluxe",
+            "description": "Stay at Qomolangma Town, Zhaxizong, rested for crossing the Himalayan pass next day.",
+            "image": {
+              "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 1"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 2"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 3"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 4"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 5"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 6"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo 7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Zhaxizong → Cho Oyu → Qolha Kangri → Niangjue Zongma Glacier → Gangga Town",
+      "stops": [
+        "Zhaxizong",
+        "Cho Oyu",
+        "Qolha Kangri",
+        "Niangjue Zongma Glacier",
+        "Gangga Town"
+      ],
+      "stay": "Accommodation: Wangshan Hotel",
+      "breakfast": "Hotel breakfast included",
+      "chips": [
+        {
+          "text": "Cho Oyu"
+        },
+        {
+          "text": "Niangjue Zongma Glacier"
+        },
+        {
+          "text": "Gangga Town"
+        }
+      ],
+      "desc": "Continue west along the Himalayan passes, viewing Cho Oyu and Qolha Kangri in the distance and stopping at Niangjue Zongma Glacier. Arrive at Gangga Town in the evening to check in, facing Shishapangma.",
+      "overview": {
+        "segment": "Zhaxizong → Glacier → Gangga",
+        "stay": "Wangshan Hotel",
+        "altitude": "approx. 4,300 m",
+        "keyword": "Cho Oyu · Niangjue Zongma Glacier"
+      },
+      "highlights": [
+        {
+          "title": "Cho Oyu",
+          "category": "Snow peak",
+          "description": "One of the high peaks of the Himalaya, viewable from several angles along the route.",
+          "image": {
+            "alt": "Cho Oyu golden sunrise, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Cho Oyu golden sunrise, photo 1 (cover)"
+            },
+            {
+              "alt": "Cho Oyu, photo 2"
+            },
+            {
+              "alt": "Cho Oyu, photo 4"
+            },
+            {
+              "alt": "Cho Oyu, photo 5"
+            },
+            {
+              "alt": "Cho Oyu, photo 6"
+            },
+            {
+              "alt": "Cho Oyu, photo 7"
+            }
+          ]
+        },
+        {
+          "title": "Niangjue Zongma Glacier",
+          "category": "Glacier",
+          "description": "A valley glacier in the Himalaya, viewable at a safe distance including its ice tongue.",
+          "image": {
+            "alt": "Niangjue Zongma Glacier, photo 10 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Niangjue Zongma Glacier, photo 10 (cover)"
+            },
+            {
+              "alt": "Himalaya border glacier and snow peak, photo 1"
+            },
+            {
+              "alt": "photo 2"
+            },
+            {
+              "alt": "photo 3"
+            },
+            {
+              "alt": "photo 9"
+            }
+          ]
+        },
+        {
+          "title": "Kayaking at Niangjue Zongma Glacier",
+          "nodeTitle": "Kayaking at Niangjue Zongma Glacier",
+          "category": "On the lake",
+          "description": "A light kayaking session on the lake in front of Niangjue Zongma Glacier, surrounded by glacier and snow peaks. Whether it goes ahead depends on the day's weather, wind and water level, and is decided on the spot by the leader.",
+          "stats": [
+            {
+              "k": "Format",
+              "v": "Light kayaking"
+            },
+            {
+              "k": "Condition",
+              "v": "Weather and water level permitting"
+            }
+          ],
+          "notes": [
+            "Wear a windproof jacket; protect against sun and cold at altitude.",
+            "Non-swimmers can join the basic session—follow the on-site guidance.",
+            "If conditions are unsuitable, view the glacier from shore instead; no forced entry into the water."
+          ],
+          "image": {
+            "alt": "Kayaking on the lake in front of Niangjue Zongma Glacier (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Kayaking on the lake in front of Niangjue Zongma Glacier (cover)"
+            },
+            {
+              "alt": "Kayaking beneath the glacier ice tongue"
+            }
+          ]
+        },
+        {
+          "title": "Qolha Kangri",
+          "category": "Snow peak",
+          "description": "The snow massif along the route, forming a continuous snow-peak landscape with the Cho Oyu area.",
+          "image": {
+            "alt": "Qolha Kangri snow peak, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Qolha Kangri snow peak, photo 1 (cover)"
+            },
+            {
+              "alt": "Himalaya border snow peak and glacier, photo 10"
+            },
+            {
+              "alt": "photo 2"
+            },
+            {
+              "alt": "photo 3"
+            },
+            {
+              "alt": "photo 9"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Zhaxizong → Cho Oyu → Qolha Kangri → Niangjue Zongma Glacier → Gangga Town"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 4,300 m"
+        ],
+        "highlights": [
+          {
+            "title": "Wangshan Hotel",
+            "category": "Comfort",
+            "description": "Stay in Gangga Town, facing Shishapangma, convenient for viewing next morning.",
+            "image": {
+              "alt": "Wangshan Hotel — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Wangshan Hotel — real photo 1"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 2"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 3"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 4"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 5"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Gangga Town → Shishapangma → Peiku Tso → Tingri County",
+      "stops": [
+        "Gangga Town",
+        "Shishapangma",
+        "Peiku Tso",
+        "Tingri County"
+      ],
+      "stay": "Accommodation: Shanzhiji Hotel (Dingqing County)",
+      "breakfast": "Hotel breakfast included",
+      "chips": [
+        {
+          "text": "Shishapangma"
+        },
+        {
+          "text": "Peiku Tso"
+        },
+        {
+          "text": "Tingri County"
+        }
+      ],
+      "desc": "On a clear day, view Shishapangma from the Gangga area, then pass Peiku Tso — an alpine lake backed by snow peaks. The altitude then drops; arrive at Tingri County to check in and rest.",
+      "overview": {
+        "segment": "Gangga → Shishapangma → Tingri",
+        "stay": "Shanzhiji Hotel (Dingqing County)",
+        "altitude": "approx. 4,300 m",
+        "keyword": "Shishapangma · Peiku Tso"
+      },
+      "highlights": [
+        {
+          "title": "Shishapangma",
+          "category": "Snow peak",
+          "description": "The only 8,000 m peak entirely within China; its snow peak group can be viewed from the Gangga area.",
+          "image": {
+            "alt": "Shishapangma and Tsocyclo Tso golden sunrise (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Shishapangma and Tsocyclo Tso golden sunrise (cover)"
+            },
+            {
+              "alt": "Shishapangma seen from Chagu Tso"
+            },
+            {
+              "alt": "Shishapangma and Tsocyclo Tso, photo 2"
+            },
+            {
+              "alt": "Shishapangma and Tsocyclo Tso, photo 3"
+            },
+            {
+              "alt": "Shishapangma and Tsocyclo Tso, photo 4"
+            },
+            {
+              "alt": "Shishapangma and Tsocyclo Tso, photo 5"
+            },
+            {
+              "alt": "Shishapangma and Tsocyclo Tso, photo 6"
+            }
+          ]
+        },
+        {
+          "title": "Peiku Tso",
+          "category": "Alpine lake",
+          "description": "An alpine lake backed by Shishapangma, lake and snow peak in one frame — a classic viewpoint along the route.",
+          "image": {
+            "alt": "Peiku Tso and Lhapu village viewpoint (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Peiku Tso and Lhapu village viewpoint (cover)"
+            },
+            {
+              "alt": "Peiku Tso, photo 2"
+            },
+            {
+              "alt": "Peiku Tso, photo 3"
+            },
+            {
+              "alt": "Peiku Tso, photo 4"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Gangga Town → Shishapangma → Peiku Tso → Tingri County"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 4,300 m"
+        ],
+        "highlights": [
+          {
+            "title": "Shanzhiji Hotel (Dingqing County)",
+            "category": "Upscale",
+            "description": "Stay in Tingri County; the altitude drops from Qomolangma Town, good for recovery.",
+            "image": {
+              "alt": "Shanzhiji Hotel (Dingqing County) — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 1"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 2"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 3"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 4"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 5"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 6"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 7"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 8"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tingri County → Gyatso La → Tashilhunpo Monastery → Shigatse City",
+      "stops": [
+        "Tingri County",
+        "Gyatso La",
+        "Tashilhunpo Monastery",
+        "Shigatse City"
+      ],
+      "stay": "Accommodation: Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse)",
+      "breakfast": "Hotel breakfast included",
+      "chips": [
+        {
+          "text": "Gyatso La"
+        },
+        {
+          "text": "Tashilhunpo Monastery"
+        },
+        {
+          "text": "Shigatse"
+        }
+      ],
+      "desc": "Cross Gyatso La back toward Shigatse, and visit Tashilhunpo Monastery in the afternoon — seat of successive Panchen Lamas, its red and white halls built against the hill. Stay in Shigatse city tonight.",
+      "overview": {
+        "segment": "Tingri → Tashilhunpo → Shigatse",
+        "stay": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse)",
+        "altitude": "approx. 3,840 m",
+        "keyword": "Gyatso La · Tashilhunpo Monastery"
+      },
+      "highlights": [
+        {
+          "title": "Tashilhunpo Monastery",
+          "category": "Monastery",
+          "description": "A Gelug monastery in Shigatse and seat of successive Panchen Lamas, its halls built against the hill on a grand scale.",
+          "image": {
+            "alt": "Tashilhunpo Monastery red walls and golden roofs (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Tashilhunpo Monastery red walls and golden roofs (cover)"
+            },
+            {
+              "alt": "Tashilhunpo Monastery, photo 2"
+            },
+            {
+              "alt": "Tashilhunpo Monastery, photo 3"
+            },
+            {
+              "alt": "Tashilhunpo Monastery, photo 4"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Tingri County → Gyatso La → Tashilhunpo Monastery → Shigatse City"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: approx. 3,840 m"
+        ],
+        "highlights": [
+          {
+            "title": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse)",
+            "category": "Upscale",
+            "description": "Stay in Shigatse city, next to Tashilhunpo Temple Pedestrian Street — the last night before the return.",
+            "image": {
+              "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo 1"
+              },
+              {
+                "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo 2"
+              },
+              {
+                "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo 3"
+              },
+              {
+                "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo 4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shigatse → Karola Glacier → Ririla Viewpoint → Kaqingla Viewpoint → Lhasa",
+      "stops": [
+        "Shigatse",
+        "Karola Glacier",
+        "Ririla Viewpoint",
+        "Kaqingla Viewpoint",
+        "Lhasa"
+      ],
+      "stay": "No accommodation today",
+      "breakfast": "Hotel breakfast included",
+      "chips": [
+        {
+          "text": "Karola Glacier"
+        },
+        {
+          "text": "Kaqingla"
+        },
+        {
+          "text": "Lhasa tour ends"
+        }
+      ],
+      "desc": "Leave Shigatse and head north via Karola Glacier, Ririla and Kaqingla viewpoints for another look over Yamdrok Tso. Return to Lhasa city in the afternoon for the end of the trip.",
+      "overview": {
+        "segment": "Shigatse → Lhasa",
+        "stay": "None",
+        "keyword": "Karola Glacier · Kaqingla · Lhasa tour ends"
+      },
+      "highlights": [
+        {
+          "title": "Karola Glacier",
+          "category": "Glacier",
+          "description": "A glacier on the Shigatse–Lhasa road, its ice tongue close to the road and viewable up close.",
+          "image": {
+            "alt": "Karola Glacier (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Karola Glacier (cover)"
+            },
+            {
+              "alt": "Karola Glacier, photo 2"
+            },
+            {
+              "alt": "Karola Glacier, photo 3"
+            },
+            {
+              "alt": "Karola Glacier, photo 4"
+            }
+          ]
+        },
+        {
+          "title": "Kaqingla Viewpoint",
+          "category": "Viewpoint",
+          "description": "A spot overlooking Yamdrok Tso and the distant snow peaks — a classic viewpoint on the return leg.",
+          "image": {
+            "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+          },
+          "gallery": [
+            {
+              "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Vehicle reference: off-road vehicle (3 guests per car)",
+          "Today's route: Shigatse → Karola Glacier → Ririla Viewpoint → Kaqingla Viewpoint → Lhasa"
+        ]
+      },
+      "ending": {
+        "title": "Dismissal",
+        "lines": [
+          "Dismissal point: Lhasa city",
+          "Hope to travel together again."
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "Transport",
+      "lines": [
+        "Vehicle throughout the trip (3 guests per car)",
+        "Tolls, parking and fuel"
+      ]
+    },
+    {
+      "label": "Accommodation",
+      "lines": [
+        "8 nights accommodation: Lhasa 1, Cuoyu 1, Luozha 1, Kangba 1, Qomolangma Town 1, Gangga 1, Tingri 1, Shigatse 1; mostly twin rooms"
+      ]
+    },
+    {
+      "label": "Meals",
+      "lines": [
+        "Hotel breakfast",
+        "Drinking water in the vehicle"
+      ]
+    },
+    {
+      "label": "Tickets / Experiences",
+      "lines": [
+        "Tashilhunpo Monastery ticket",
+        "Stops at viewpoints and lakes along the route"
+      ]
+    },
+    {
+      "label": "Guide & driver service",
+      "lines": [
+        "Professional leader throughout",
+        "Guided Pema Ling Tso light hike"
+      ]
+    },
+    {
+      "label": "Insurance",
+      "lines": [
+        "Travel accident insurance"
+      ]
+    },
+    {
+      "label": "Gear & experiences",
+      "lines": [
+        "Medical oxygen in the car",
+        "Trekking poles (on loan as needed)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "Dining",
+      "lines": [
+        "Main meals are flexible; the leader recommends local restaurants, at your own cost or shared AA."
+      ]
+    },
+    {
+      "label": "Personal expenses",
+      "lines": [
+        "Any personal expenses not listed as included above."
+      ]
+    },
+    {
+      "label": "Single-room supplement",
+      "lines": [
+        "Twin rooms by default; a supplement applies for single occupancy, quoted by departure date."
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "Range Rover Sport",
+      "rows": [
+        [
+          "Role",
+          "Road + light off-road"
+        ],
+        [
+          "Seats",
+          "3 guests / car"
+        ],
+        [
+          "Best for",
+          "Comfort first"
+        ]
+      ],
+      "image": {
+        "alt": "Range Rover Sport"
+      }
+    },
+    {
+      "cn": "Discovery 4",
+      "rows": [
+        [
+          "Role",
+          "Hardcore expedition"
+        ],
+        [
+          "Seats",
+          "3 guests / car"
+        ],
+        [
+          "Best for",
+          "Complex terrain"
+        ]
+      ],
+      "image": {
+        "alt": "Discovery 4"
+      }
+    },
+    {
+      "cn": "Tank 500",
+      "rows": [
+        [
+          "Role",
+          "Hardcore off-road"
+        ],
+        [
+          "Seats",
+          "3 guests / car"
+        ],
+        [
+          "Best for",
+          "Heavy-duty expedition"
+        ]
+      ],
+      "image": {
+        "alt": "Tank 500"
+      }
+    },
+    {
+      "cn": "Tank 400",
+      "rows": [
+        [
+          "Role",
+          "Hardcore off-road + hybrid"
+        ],
+        [
+          "Seats",
+          "3 guests / car"
+        ],
+        [
+          "Best for",
+          "Long-distance travel with better fuel economy"
+        ]
+      ],
+      "image": {
+        "alt": "Tank 400"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is this route high in altitude? Is altitude sickness likely?",
+      "a": "From Lhasa at 3,650 m, Cuoyu around 4,000 m, Kangba around 4,700 m, with the high point around 5,000 m at Qomolangma Town, then a gradual descent. <b>The overall pace is a gentle climb followed by a descent.</b> No shower, no alcohol and an early night on the first night are the most effective ways to acclimatize."
+    },
+    {
+      "q": "Do I need a border permit?",
+      "a": "This trip runs along the China–Nepal border and the Qomolangma area; some sections fall under border control, so <b>a border permit is usually required</b>. The leader will explain how to apply and what documents are needed before departure; carry your ID at all times."
+    },
+    {
+      "q": "Is the Pema Ling Tso hike difficult?",
+      "a": "Pema Ling Tso is a light hike of moderate intensity, suitable for travellers with a basic fitness level; <b>please tell us in advance if you have knee problems or a history of severe altitude sickness</b>, and the leader will adjust as needed."
+    },
+    {
+      "q": "Can we see Qomolangma and the golden sunrise on the peaks?",
+      "a": "Views of Qomolangma and Kula Kangri depend on the weather; <b>thick cloud may hide the summit or the golden sunrise</b>. The leader adjusts the time at each stop based on conditions, with safety first."
+    },
+    {
+      "q": "What is the accommodation standard?",
+      "a": "Mostly comfort hotels along the route, Shanzhiji Hotel (deluxe) at Qomolangma Town and an oxygen-enriched hotel in Kangba. <b>Twin rooms by default</b>; a supplement applies for single occupancy. High-altitude accommodation is simpler than in cities, please understand."
+    }
+  ],
+  "tips": [
+    {
+      "title": "Altitude acclimatization",
+      "text": "First night in Lhasa at 3,650 m: no shower, no alcohol, no strenuous activity, and an early night. The altitude rises gradually over the following days; tell the leader promptly if you feel unwell."
+    },
+    {
+      "title": "Documents & border permit",
+      "text": "Carry your ID at all times. The Qomolangma and border areas usually require a border permit; apply in advance as the leader explains before departure."
+    },
+    {
+      "title": "Hiking gear",
+      "text": "Non-slip hiking shoes, windproof jacket, trekking poles, gloves, sunscreen and drinking water. Travel light on the Pema Ling Tso hiking day."
+    },
+    {
+      "title": "Weather & road conditions",
+      "text": "Passes and gobi sections may see strong wind, temperature drops or dust; in bad weather the leader may adjust the viewing and hiking plan."
+    },
+    {
+      "title": "Best season",
+      "text": "May–June and September–October are best, with better visibility and road conditions. Winter is colder and some sections may be snowy or icy."
+    }
+  ],
+  "footer": {
+    "headline": "Nine days, along the Himalaya to the foot of Qomolangma.",
+    "meta": [
+      {
+        "k": "Trip duration",
+        "v": "9 days 8 nights"
+      },
+      {
+        "k": "Start / End cities",
+        "v": "Lhasa → Lhasa"
+      },
+      {
+        "k": "Core experiences",
+        "v": "Yamdrok · Kula Kangri · Qomolangma · Shishapangma"
+      }
+    ],
+    "fine": "This trip includes high-altitude sections and a light hike; the actual itinerary may be adjusted for weather, road or policy reasons, subject to the leader's notice before departure. Inclusions and exclusions follow the \"Cost\" section on this page; twin rooms by default, single supplement extra."
+  },
+  "whyCards": [
+    {
+      "title": "More than just Qomolangma",
+      "desc": "From the southeast shore of Yamdrok and Pumo Yumco heading south, walk Kula Kangri and Pema Ling Tso first, then continue to Qomolangma."
+    },
+    {
+      "title": "A border road with no backtracking",
+      "desc": "Luozha twin lakes, Jomolhari, Kangba, Qomolangma, Cho Oyu and Shishapangma — one line west to east across the whole Himalaya."
+    },
+    {
+      "title": "Lakes, dunes and glaciers in one frame",
+      "desc": "In a single day go from alpine lakes to the Hundred Thousand Dunes and on to the glaciers at the foot of Qomolangma — the changing landscape is the highlight of this line."
+    }
+  ],
+  "images": [
+    {
+      "alt": "Lhasa Intercity Hotel — real photo"
+    },
+    {
+      "alt": "Lhasa Intercity Hotel — real photo"
+    },
+    {
+      "alt": "Lhasa Intercity Hotel — real photo"
+    },
+    {
+      "alt": "Lhasa Intercity Hotel — real photo"
+    },
+    {
+      "alt": "Lhasa Intercity Hotel — real photo"
+    },
+    {
+      "alt": "Lhasa Intercity Hotel — real photo"
+    },
+    {
+      "alt": "Lhasa Intercity Hotel — real photo"
+    },
+    {
+      "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo"
+    },
+    {
+      "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo"
+    },
+    {
+      "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo"
+    },
+    {
+      "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo"
+    },
+    {
+      "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo"
+    },
+    {
+      "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo"
+    },
+    {
+      "alt": "Cuoyu Hotel (Luozha Cuoyu Village) — real photo"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo"
+    },
+    {
+      "alt": "Grand Oxygen Hotel — real photo"
+    },
+    {
+      "alt": "Grand Oxygen Hotel — real photo"
+    },
+    {
+      "alt": "Grand Oxygen Hotel — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Qomolangma Town, Zhaxizong) — real photo"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo"
+    },
+    {
+      "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo"
+    },
+    {
+      "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo"
+    },
+    {
+      "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo"
+    },
+    {
+      "alt": "Atour Hotel (Tashilhunpo Temple Pedestrian Street, Shigatse) — real photo"
+    },
+    {
+      "alt": "Yamdrok Tso lake and snow peaks photo spot"
+    },
+    {
+      "alt": "Silhouette of a photographer before the pyramid-shaped peak of Kula Kangri"
+    },
+    {
+      "alt": "The Pema Ling Tso valley below glaciated snow peaks, a hiker sitting on a rock gazing out"
+    },
+    {
+      "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+    }
+  ],
+  "presentation": {
+    "heroBrand": "Qomolangma Circuit · Himalaya 9 Days",
+    "navBrand": [
+      "Qomolangma Circuit",
+      "Himalaya 9 Days"
+    ],
+    "heroLine": {
+      "before": "Along the Himalaya,",
+      "emphasis": "to Qomolangma",
+      "after": "at its foot"
+    },
+    "routeTitle": "Nine days in the Himalaya",
+    "whyTitle": {
+      "before": "Three of this route's",
+      "emphasis": "unconventional",
+      "after": "moments"
+    },
+    "vehicleSubtitle": "Off-road convoy",
+    "vehicleIntro": "Border roads, passes and gobi sections are covered by a choice of off-road vehicles — Range Rover Sport, Discovery 4, Tank 500 and Tank 400 — 3 guests per car, with the specific model arranged by departure batch, guaranteeing an independent rear seat and luggage space.",
+    "costNote": "Quoted on a 3-guests-per-car basis; a 2-guests-per-car or private charter can be quoted separately.",
+    "costBasis": "3 guests per car",
+    "footerLine": {
+      "before": "Nine days,",
+      "emphasis": "the whole Himalaya",
+      "after": "joined into one line."
+    }
+  },
+  "refund": [
+    {
+      "condition": "Cancellation 11+ days before meet-up",
+      "policy": "1% of the total trip cost as cancellation fee"
+    },
+    {
+      "condition": "Cancellation 10–8 days before meet-up",
+      "policy": "10% of the total trip cost as cancellation fee"
+    },
+    {
+      "condition": "Cancellation 7–5 days before meet-up",
+      "policy": "30% of the total trip cost as cancellation fee"
+    },
+    {
+      "condition": "Cancellation 4–2 days before meet-up",
+      "policy": "50% of the total trip cost as cancellation fee"
+    },
+    {
+      "condition": "Cancellation 1 day before meet-up",
+      "policy": "70% of the total trip cost as cancellation fee"
+    },
+    {
+      "condition": "Cancellation on the meet-up day",
+      "policy": "Only the unincurred entrance tickets can be refunded"
+    }
+  ]
+}

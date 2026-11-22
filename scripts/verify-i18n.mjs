@@ -28,6 +28,21 @@ const errors = []
 const warnings = []
 const fail = message => errors.push(message)
 
+const messageKeys = (value, prefix = '') => Object.entries(value).flatMap(([key, child]) => {
+  const path = prefix ? `${prefix}.${key}` : key
+  return isObject(child) ? messageKeys(child, path) : [path]
+}).sort()
+const uiMessages = await Promise.all(['zh-CN', ...OVERLAY_LOCALES].map(async locale => ({
+  locale,
+  keys: messageKeys(JSON.parse(await readFile(`${ROOT}src/locales/${locale}.json`, 'utf8'))),
+})))
+for (const messages of uiMessages) {
+  assert.deepEqual(messages.keys, uiMessages[0].keys, `${messages.locale} UI 翻译键与简中一致`)
+  for (const key of ['trip.routeVariantAlso', 'trip.routeVariantAlsoMany', 'overview.count', 'itinerary.instruction', 'vehicle.shared']) {
+    assert.ok(!messages.keys.includes(key), `${messages.locale} 已删除的 UI 键 ${key} 不应残留`)
+  }
+}
+
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {
   const { isTranslatable } = await server.ssrLoadModule('/src/i18n/content.ts')
@@ -96,14 +111,55 @@ try {
   const { getLongform, longformContentSource } = await server.ssrLoadModule('/src/data/longform.ts')
   const { default: TripView } = await server.ssrLoadModule('/src/views/TripView.vue')
   const renderPage = async detail => {
-    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', name: 'home', component: { template: '<div />' } }] })
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', name: 'home', component: { template: '<div />' } }, // 详情页 A/B 换线用短码字符串路径跳转，SSR 渲染需要这些路由才能解析
+       { path: '/trip/:slug', name: 'trip-detail', component: { template: '<div />' } },
+       { path: '/:shortCode', name: 'trip-short', component: { template: '<div />' } }] })
     await router.push('/')
     const app = createSSRApp(TripView, { detail })
     app.use(router)
     app.directive('reveal', {})
     return renderToString(app)
   }
-  const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+  const plainText = html => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '').trim()
+  function assertDeclutteredSections(html, detail, locale) {
+    const context = `${locale} ${detail.info.slug}`
+    const carsHtml = html.match(/<section[^>]*id="cars"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(carsHtml, `${context} 用车区存在`)
+    assert.ok(!carsHtml.includes('cars-shared'), `${context} 不再显示所有车型统一说明`)
+    const cards = [...carsHtml.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)]
+    assert.equal(cards.length, detail.vehicles.length, `${context} 保留全部车卡`)
+    for (const [index, card] of cards.entries()) {
+      const car = detail.vehicles[index]
+      const name = card[1].match(/<div class="cn">([\s\S]*?)<\/div>/)?.[1]
+      assert.equal(plainText(name ?? ''), escapeHtml(car.cn), `${context} 仅显示当前语言车型名`)
+      assert.ok(!/class="en"/.test(card[1]), `${context} 不重复显示英文车型名`)
+      assert.ok(card[1].includes('car-media__zoom') === Boolean(car.image), `${context} 保留车图放大镜`)
+      const tags = [...card[1].matchAll(/<li class="car-tag">([\s\S]*?)<\/li>/g)]
+      const sharedLabels = new Set(detail.vehicles.length < 2 ? [] : detail.vehicles[0].rows
+        .filter(([label, value]) => detail.vehicles.every(vehicle => vehicle.rows.some(row => row[0] === label && row[1] === value)))
+        .map(([label]) => label))
+      const rows = car.rows.filter(([label]) => !sharedLabels.has(label))
+      assert.equal(tags.length, rows.length, `${context} 保留车型独有参数`)
+      for (const [tagIndex, tag] of tags.entries()) {
+        const [label, value] = rows[tagIndex]
+        assert.ok(tag[1].includes(`<span class="sr-only">${escapeHtml(label)}：</span>`), `${context} 参数名仅供读屏`)
+        assert.equal(plainText(tag[1].replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '')), escapeHtml(value), `${context} 参数可见文字仅含值`)
+      }
+    }
+    const tipsHtml = html.match(/<section[^>]*id="tips"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(tipsHtml, `${context} 出行提示区存在`)
+    // 「去 AI 味」约束针对提示卡片本身（不加编号/图标/缩进列）；章节标题的装饰图标不算，先剔除 h2 再校验
+    const tipsCardsHtml = tipsHtml.replace(/<h2[\s\S]*?<\/h2>/, '')
+    assert.ok(!/tip-icon|tip-body|tip--key|<svg\b|<i\b/.test(tipsCardsHtml), `${context} 提示卡片不再渲染编号、图标或缩进列`)
+    const headings = [...tipsHtml.matchAll(/<h4>([\s\S]*?)<\/h4>/g)]
+    assert.equal(headings.length, detail.tips.length, `${context} 保留全部提示`)
+    for (const [index, tip] of detail.tips.entries()) {
+      assert.ok(headings[index][1].startsWith(escapeHtml(tip.title)), `${context} 提示直接以标题开头`)
+      assert.ok(tipsHtml.includes(`<p>${escapeHtml(tip.text)}</p>`), `${context} 保留提示正文`)
+      assert.equal(headings[index][1].includes('tip-flag'), /边防证|高原适应|邊防證|高原適應|border permit|acclimati/i.test(tip.title), `${context} 保留重点徽标`)
+    }
+  }
 
   assert.equal(currentLocale.value, DEFAULT_LOCALE)
   const zhTitles = {}
@@ -137,9 +193,11 @@ try {
         for (const field of ['start', 'end']) if (card[field] !== detail.info[field]) fail(`${locale} ${slug}：首页 ${field}「${card[field]}」≠ 详情「${detail.info[field]}」`)
       }
       const html = await renderPage(detail)
-      assert.ok(html.includes(escapeHtml(detail.days[0].desc)) || html.includes(detail.days[0].desc), `${locale} ${slug} TripView 渲染出译文`)
+      assertDeclutteredSections(html, detail, locale)
+      // 「当日安排 / day.desc」节点已移除， TripView 不应再渲染这段当日描述
+      assert.ok(!html.includes(escapeHtml(detail.days[0].desc)) && !html.includes(detail.days[0].desc), `${locale} ${slug} TripView 不再渲染当日安排描述`)
       if (locale === 'en') {
-        assert.ok(html.includes(escapeHtml(detail.presentation.routeTitle)) || html.includes(detail.presentation.routeTitle), `en ${slug} 渲染路线标题`)
+        assert.ok(html.includes(escapeHtml(detail.info.headline[0])) || html.includes(detail.info.headline[0]), `en ${slug} 渲染 Hero 标题`)
         // 详情页纯文本中不应残留源数据汉字（署名 / 状态等不翻译字段除外，只抽样 day 区块）
         const daysHtml = html.match(/<section[^>]*id="days"[\s\S]*?<\/section>/)?.[0] ?? ''
         const leaked = daysHtml.replace(/<[^>]+>/g, ' ').match(/[\p{Script=Han}][\p{Script=Han}\s·，。]*/gu) ?? []
@@ -166,7 +224,9 @@ try {
   setLocale(DEFAULT_LOCALE)
   for (const slug of ROUTE_SLUGS) {
     const source = JSON.parse(await readFile(`${ROOT}src/data/routes/${slug}.json`, 'utf8'))
-    assert.deepEqual(JSON.parse(JSON.stringify(await loadTrip(slug))), source, `zh-CN ${slug} 应与源一致`)
+    const detail = await loadTrip(slug)
+    assert.deepEqual(JSON.parse(JSON.stringify(detail)), source, `zh-CN ${slug} 应与源一致`)
+    assertDeclutteredSections(await renderPage(detail), detail, DEFAULT_LOCALE)
   }
   assert.deepEqual(routeCards.map(card => card.title), zhCardTitles)
   for (const card of routeCards) assert.deepEqual(JSON.parse(JSON.stringify(card)), JSON.parse(JSON.stringify(homeContentSource.routes[card.slug])), `zh-CN 首页 ${card.slug} 应与源一致`)

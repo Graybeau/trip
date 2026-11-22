@@ -56,10 +56,6 @@
         }
       ],
       "desc": "Airport and station pickups all day, then check in to a hotel in the city. Evening pre-trip briefing: the leader walks through the 12-day road book, vehicle and seating, permits and the gear list. Nothing else is planned on day one — the only job is letting your body adjust to 3,650 m.",
-      "note": {
-        "label": "Tip:",
-        "text": "No shower, no alcohol and no strenuous exercise tonight; go to bed early."
-      },
       "overview": {
         "segment": "Meet in Lhasa",
         "stay": "Atour Hotel, Binhe Road, Tibet University, Lhasa",
@@ -97,37 +93,80 @@
       }
     },
     {
-      "title": "Lhasa→Yarlung Tsangpo→Namcha Barwa→Buddha's Palm Dunes→Suosong Village",
+      "title": "Lhasa → Nyingchi → Bailang Gully → Basum Tso → Yarlung Tsangpo → Buddha's Palm Dunes → Suosong Village",
       "stops": [
         "Lhasa",
+        "Nyingchi",
+        "Bailang Gully",
+        "Basum Tso",
         "Yarlung Tsangpo",
-        "Namcha Barwa",
         "Buddha's Palm Dunes",
         "Suosong Village"
       ],
-      "stay": "Stay: Jifeng Resort Hotel (Suosong Village)",
+      "stay": "Stay: Jifeng Resort Hotel (Suosong Village) (3,050 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Yarlung Tsangpo Grand Canyon"
+          "text": "Lhasa–Nyingchi expressway"
         },
         {
-          "text": "Danniang Buddha's Palm Dunes"
+          "text": "Buddha’s Palm Dunes"
         },
         {
-          "text": "Sunset on Namcha Barwa"
+          "text": "Basum Tso"
+        },
+        {
+          "text": "Bailang Gully"
         }
       ],
-      "desc": "Head east along the Nyang River valley into the Yarlung Tsangpo Grand Canyon. Across the river, the Buddha's Palm Dunes put river, windblown sand and snow peaks in a single frame — few people ever catch them in the right light. Reach Suosong Village before sunset, where Namcha Barwa fills the window; with luck you'll see the peak turn to gold.",
+      "desc": "Head east from Lhasa on the Lhasa–Nyingchi expressway. Bailang Gully opens below the snow peaks, then the road follows Basum Tso for a stretch. In the afternoon continue along the Yarlung Tsangpo valley to Buddha’s Palm Dunes, where river, sand and mountains share one frame, and reach Suosong Village before sunset.",
       "overview": {
-        "segment": "Lhasa → Yarlung Tsangpo → Suosong Village",
+        "segment": "Lhasa → Suosong Village",
         "stay": "Jifeng Resort Hotel (Suosong Village)",
-        "keyword": "Grand Canyon · Buddha's Palm Dunes · Namcha Barwa sunset"
+        "altitude": null,
+        "keyword": "Basum Tso · Buddha’s Palm Dunes · Bailang Gully"
       },
       "highlights": [
         {
-          "title": "Yarlung Tsangpo Grand Canyon",
-          "category": "Canyon scenery",
-          "description": "East along the Nyang River valley into the Yarlung Tsangpo Grand Canyon."
+          "title": "Bailang Gully",
+          "category": "Mountain valley",
+          "description": "A mountain valley on the way back to Lhasa.",
+          "gallery": [
+            {
+              "alt": "Winter Bailang Gully: the Bailang Gully signboard with yaks in the snowy forest"
+            },
+            {
+              "alt": "Winter Bailang Gully: snow-laden trees and prayer flags in the forest"
+            },
+            {
+              "alt": "Winter Bailang Gully: snowy forest and mountain valley"
+            },
+            {
+              "alt": "Winter Bailang Gully: a trail with a Tibetan wooden sign in the snowy forest"
+            },
+            {
+              "alt": "Winter Bailang Gully: pristine snow-covered forest"
+            }
+          ],
+          "image": {
+            "alt": "Winter Bailang Gully: the Bailang Gully signboard with yaks in the snowy forest"
+          }
+        },
+        {
+          "title": "Basum Tso",
+          "category": "Alpine lake",
+          "description": "An alpine lake along the Lhasa–Nyingchi expressway.",
+          "gallery": [
+            {
+              "alt": "Winter Basum Tso: turquoise lake and snow-covered village beneath cloud-wrapped peaks"
+            },
+            {
+              "alt": "Winter Basum Tso: aerial view of the snowy shoreline road and turquoise water"
+            }
+          ],
+          "image": {
+            "alt": "Winter Basum Tso: turquoise lake and snow-covered village beneath cloud-wrapped peaks"
+          }
         },
         {
           "title": "Buddha's Palm Dunes",
@@ -147,35 +186,19 @@
               "alt": "Buddha's Palm Dunes with the Yarlung Tsangpo and snow peaks"
             }
           ]
-        },
-        {
-          "title": "Namcha Barwa",
-          "category": "Snow-peak views",
-          "description": "Reach Suosong Village before sunset and wait for the light on Namcha Barwa.",
-          "image": {
-            "alt": "Golden sunlit Namcha Barwa with kayaks on the river"
-          },
-          "gallery": [
-            {
-              "alt": "Golden sunlit Namcha Barwa with kayaks on the river"
-            },
-            {
-              "alt": "Namcha Barwa, real view"
-            }
-          ]
         }
       ],
       "opening": {
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Lhasa → Yarlung Tsangpo → Namcha Barwa → Buddha's Palm Dunes → Suosong Village"
+          "Today's route：Lhasa → Nyingchi → Bailang Gully → Basum Tso → Yarlung Tsangpo → Buddha's Palm Dunes → Suosong Village"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 3050 m"
+          "Overnight altitude: 3,050 m"
         ],
         "highlights": [
           {
@@ -204,45 +227,58 @@
       }
     },
     {
-      "title": "Suosong Village→Sejila Mountain→Lulang→Tongmai Bridge→Baipulong Gully→Bomi",
+      "title": "Suosong Village → Sejila Mountain → Lulang → Tongmai → Bomi",
       "stops": [
         "Suosong Village",
         "Sejila Mountain",
         "Lulang",
-        "Tongmai Bridge",
-        "Baipulong Gully",
+        "Tongmai",
         "Bomi"
       ],
-      "stay": "Stay: JI Hotel (Mainling City Government, Nyingchi)",
+      "stay": "Stay: JI Hotel (Mainling City Government, Nyingchi) (2,750 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Sejila Pass 4728m"
+          "text": "Namcha Barwa"
         },
         {
-          "text": "Lulang forest"
+          "text": "Sejila Pass 4,728 m"
         },
         {
-          "text": "Three Tongmai bridges"
+          "text": "Nyingchi forest"
         },
         {
-          "text": "Kayaking"
+          "text": "Tongmai bridges"
         }
       ],
-      "desc": "Cross Sejila Pass and look back at Namcha Barwa and Gyala Peri, then drop into the Lulang forest, where stone-pot chicken is the standard lunch. The three Tongmai bridges stand side by side — the most famous piece of history on the Sichuan–Tibet road. In the afternoon, kayak in Baipulong Gully beside the Parlung Tsangpo and look up at the snow peaks and canyon from the water.",
-      "note": {
-        "label": "Includes:",
-        "text": "Kayaking, outdoor seating and safety gear."
-      },
+      "desc": "Look back once more at Namcha Barwa from Suosong Village, then cross Sejila Pass and turn west. Lunch is the forest and stone-pot chicken of Nyingchi; after the Tongmai bridges the road drops back to Bomi for the night.",
       "overview": {
-        "segment": "Suosong Village → Lulang → Bomi",
+        "segment": "Suosong Village → Bomi",
         "stay": "JI Hotel (Mainling City Government, Nyingchi)",
-        "keyword": "Sejila Pass 4728m · Three Tongmai bridges · Kayaking"
+        "altitude": null,
+        "keyword": "Namcha Barwa · Sejila Pass 4,728 m"
       },
       "highlights": [
         {
+          "title": "Namcha Barwa",
+          "category": "Snow-peak views",
+          "description": "The morning in Suosong Village is your one chance at sunrise gold on Namcha Barwa.",
+          "image": {
+            "alt": "Golden sunlit Namcha Barwa with kayaks on the river"
+          },
+          "gallery": [
+            {
+              "alt": "Golden sunlit Namcha Barwa with kayaks on the river"
+            },
+            {
+              "alt": "Namcha Barwa, real view"
+            }
+          ]
+        },
+        {
           "title": "Sejila Mountain",
           "category": "Pass · 4728m",
-          "description": "At 4,728 m, Sejila Pass is where you look back at Namcha Barwa and Gyala Peri. On a clear day the whole range unfolds behind you.",
+          "description": "At 4,728 m, Sejila Pass is where you look back at Namcha Barwa and Gyala Peri. Climbing this way, the road drops all the way to Suosong Village beyond.",
           "image": {
             "alt": "Sunrise gold on the peaks of Sejila Mountain"
           },
@@ -258,42 +294,23 @@
         {
           "title": "Lulang forest",
           "category": "Forest scenery",
-          "description": "Over Sejila Pass and down into the Lulang forest.",
+          "description": "Up through Lulang forest, where stone-pot chicken is the standard dinner.",
           "image": {
             "alt": "Lulang forest, archival photo"
           }
-        },
-        {
-          "title": "Baipulong Gully",
-          "category": "Canyon · Kayaking",
-          "description": "A side gully off the Parlung Tsangpo. In the afternoon we get on the water and look up at the snow peaks and canyon.",
-          "image": {
-            "alt": "Kayaking in Baipulong Gully below snow peaks"
-          },
-          "gallery": [
-            {
-              "alt": "Kayaking in Baipulong Gully below snow peaks"
-            },
-            {
-              "alt": "Snow peaks above Baipulong Gully"
-            },
-            {
-              "alt": "Kayaks on the river in Baipulong Gully with snow peaks"
-            }
-          ]
         }
       ],
       "opening": {
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Suosong Village → Sejila Mountain → Lulang → Tongmai Bridge → Baipulong Gully → Bomi"
+          "Today's route：Suosong Village → Sejila Mountain → Lulang → Tongmai → Bomi"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 2750 m"
+          "Overnight altitude: 2,750 m"
         ],
         "highlights": [
           {
@@ -322,61 +339,89 @@
       }
     },
     {
-      "title": "Bomi→Galongla→Guoguotang→Medog",
+      "title": "Bomi → Gangyun Spruce Forest → Medog sea of clouds",
       "stops": [
         "Bomi",
-        "Galongla",
-        "Guoguotang",
-        "Medog"
+        "Gangyun Spruce Forest",
+        "Medog sea of clouds"
       ],
-      "stay": "Stay: Atour Hotel, Lotus Park, Medog, Nyingchi",
+      "stay": "Stay: Atour Hotel, Lotus Park, Medog, Nyingchi (1,100 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Galongla Tunnel"
+          "text": "Gangyun spruce forest"
         },
         {
-          "text": "Medog Highway"
+          "text": "Medog sea of clouds"
         },
         {
-          "text": "Guoguotang Great Bend"
+          "text": "Parlung Tsangpo"
         }
       ],
-      "desc": "Through the Galongla Tunnel the climate turns a page within an hour: snow peaks, rhododendrons, banana groves and rice paddies appear one after another. The Guoguotang Great Bend is the most beautiful curve the Yarlung Tsangpo makes inside Medog. Medog was the last county in China to be reached by road.",
-      "note": {
-        "label": "Tip:",
-        "text": "Entering Medog requires a border permit — please arrange it in advance."
-      },
+      "desc": "From Bomi, first walk the quiet trail under centuries-old spruce in Gangyun Forest. Then drop into Medog and wait for the Yarlung Tsangpo mist to flood the valley as a sea of clouds.",
       "overview": {
-        "segment": "Bomi → Medog",
+        "segment": "Bomi → Medog sea of clouds",
         "stay": "Atour Hotel, Lotus Park, Medog, Nyingchi",
-        "keyword": "Galongla Tunnel · Guoguotang Great Bend"
+        "altitude": null,
+        "keyword": "Medog sea of clouds · Gangyun spruce forest"
       },
       "highlights": [
         {
-          "title": "Guoguotang Great Bend",
-          "category": "Canyon scenery",
-          "description": "A bend of the Yarlung Tsangpo inside Medog."
+          "title": "Gangyun Spruce Forest",
+          "category": "Forest walk",
+          "description": "Into old-growth spruce, following the forest trail with only water and quiet for company.",
+          "gallery": [
+            {
+              "alt": "Winter Gangyun Spruce Forest: an off-road vehicle on the snow-covered forest road"
+            },
+            {
+              "alt": "Winter Gangyun Spruce Forest: a snowy forest trail beneath snow-laden spruces"
+            },
+            {
+              "alt": "Winter Gangyun Spruce Forest: a vehicle driving through the snowy spruce gorge"
+            }
+          ],
+          "image": {
+            "alt": "Winter Gangyun Spruce Forest: an off-road vehicle on the snow-covered forest road"
+          }
         },
         {
-          "title": "Medog",
-          "category": "Rainforest town",
-          "description": "Through the Galongla Tunnel into a subtropical valley.",
+          "title": "Medog sea of clouds",
+          "category": "Morning scenery",
+          "description": "Early morning in Medog waiting for the sea of clouds as valley moisture turns to fog.",
           "image": {
-            "alt": "Medog town and the surrounding valley, archival photo"
-          }
+            "alt": "Medog sea of clouds panorama over the canyon"
+          },
+          "gallery": [
+            {
+              "alt": "Medog sea of clouds panorama over the canyon"
+            },
+            {
+              "alt": "Medog sea of clouds and the mountain town"
+            },
+            {
+              "alt": "Sea of clouds wrapping a Medog village"
+            },
+            {
+              "alt": "Looking down on the Medog town through clouds"
+            },
+            {
+              "alt": "Morning fog in a Medog valley"
+            }
+          ]
         }
       ],
       "opening": {
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Bomi → Galongla → Guoguotang → Medog"
+          "Today's route：Bomi → Gangyun Spruce Forest → Medog sea of clouds"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 1100 m"
+          "Overnight altitude: 1,100 m"
         ],
         "highlights": [
           {
@@ -405,73 +450,67 @@
       }
     },
     {
-      "title": "Medog sea of clouds → Gangyun Spruce Forest → Bomi",
+      "title": "Medog → Guoguotang → Galongla → Bomi",
       "stops": [
-        "Medog sea of clouds",
-        "Gangyun Spruce Forest",
+        "Medog",
+        "Guoguotang",
+        "Galongla",
         "Bomi"
       ],
-      "stay": "Stay: JI Hotel (Mainling City Government, Nyingchi)",
+      "stay": "Stay: JI Hotel (Mainling City Government, Nyingchi) (2,750 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Medog morning mist"
+          "text": "Guoguo Tang Great Bend"
         },
         {
-          "text": "Gangyun Spruce Forest"
+          "text": "Galongla tunnel"
         },
         {
-          "text": "Parlung Tsangpo"
+          "text": "Medog highway"
         }
       ],
-      "desc": "An early start in Medog to wait for the sea of clouds: moisture from the Yarlung Tsangpo pools as fog on the valley floor and, at first light, spills across the whole valley — the softest scene of the trip. Out of the mountains we turn into the Gangyun Spruce Forest, a stand of old-growth spruce in Bomi, many trees centuries old; half an hour on the forest trail and the only sound is water. Overnight in Bomi, back at 2,750 m.",
+      "desc": "Leave Medog for the Great Bend at Guoguo Tang — the Yarlung Tsangpo at its most beautiful — then return through the Galongla tunnel to Bomi. The climb from 1,100 m to 2,750 m changes the climate twice in one day.",
       "overview": {
-        "segment": "Medog → Gangyun Spruce Forest → Bomi",
+        "segment": "Medog → Bomi",
         "stay": "JI Hotel (Mainling City Government, Nyingchi)",
-        "keyword": "Medog sea of clouds · Gangyun Spruce Forest"
+        "altitude": null,
+        "keyword": "Galongla tunnel · Guoguo Tang Great Bend"
       },
       "highlights": [
         {
-          "title": "Medog sea of clouds",
-          "category": "Morning scenery",
-          "description": "Early morning in Medog waiting for the sea of clouds as valley moisture turns to fog.",
+          "title": "Medog",
+          "category": "Rainforest town",
+          "description": "Through the Galongla Tunnel into a subtropical valley.",
           "image": {
-            "alt": "Medog sea of clouds panorama over the canyon"
-          },
-          "gallery": [
-            {
-              "alt": "Medog sea of clouds panorama over the canyon"
-            },
-            {
-              "alt": "Medog sea of clouds and the mountain town"
-            },
-            {
-              "alt": "Sea of clouds wrapping a Medog village"
-            },
-            {
-              "alt": "Looking down on the Medog town through clouds"
-            },
-            {
-              "alt": "Morning fog in a Medog valley"
-            }
-          ]
+            "alt": "Medog town and the surrounding valley, archival photo"
+          }
         },
         {
-          "title": "Gangyun Spruce Forest",
-          "category": "Forest walk",
-          "description": "Into old-growth spruce, following the forest trail with only water and quiet for company."
+          "title": "Guoguotang Great Bend",
+          "category": "Canyon scenery",
+          "description": "A bend of the Yarlung Tsangpo inside Medog.",
+          "gallery": [
+            {
+              "alt": "Guoguotang Great Bend: the Yarlung Tsangpo curving around a forested island in an Omega shape"
+            }
+          ],
+          "image": {
+            "alt": "Guoguotang Great Bend: the Yarlung Tsangpo curving around a forested island in an Omega shape"
+          }
         }
       ],
       "opening": {
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Medog sea of clouds → Gangyun Spruce Forest → Bomi"
+          "Today's route：Medog → Guoguotang → Galongla → Bomi"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 2750 m"
+          "Overnight altitude: 2,750 m"
         ],
         "highlights": [
           {
@@ -500,7 +539,7 @@
       }
     },
     {
-      "title": "Bomi→Tongmai → Yigong Tsangpo Grand Canyon → Rika Village → Bagai → Banbar",
+      "title": "Bomi → Tongmai → Yigong Tsangpo Grand Canyon → Rika Village → Bagai → Banbar",
       "stops": [
         "Bomi",
         "Tongmai",
@@ -509,10 +548,11 @@
         "Bagai",
         "Banbar"
       ],
-      "stay": "Stay: Ruikang Hotel (County Government)",
+      "stay": "Stay: Ruikang Hotel (County Government) (3,900 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Three Tongmai bridges"
+          "text": "Tongmai bridges"
         },
         {
           "text": "Yigong Tsangpo Grand Canyon"
@@ -524,21 +564,18 @@
           "text": "Bagai"
         }
       ],
-      "desc": "After Tongmai we turn into the Yigong Tsangpo canyon; the road hugs the river between old-growth forest and steep side streams. North via Rika Village and Bagai Township, then over the mountains into Banbar. The longest day of the trip, and the densest in scenery.",
-      "note": {
-        "label": "Tip:",
-        "text": "The canyon section is winding and narrow with long driving hours and few supply stops — leave early."
-      },
+      "desc": "Cross Tongmai from Bomi and follow the Yigong Tsangpo Grand Canyon north, back through Rika Village and Bagai to Banbar. Canyons, primeval forest and steep tributary mouths come one after another — the densest scenery day of the trip.",
       "overview": {
-        "segment": "Bomi → Yigong Tsangpo → Banbar",
+        "segment": "Bomi → Banbar",
         "stay": "Ruikang Hotel (County Government)",
-        "keyword": "Tongmai · Yigong Tsangpo canyon · Rika Village · Bagai"
+        "altitude": null,
+        "keyword": "Yigong Tsangpo canyon · Rika Village · Bagai"
       },
       "highlights": [
         {
           "title": "Tongmai · Parlung Tsangpo",
           "category": "Along the way",
-          "description": "Past Tongmai into the Yigong Tsangpo canyon. Pictured: forest on the Parlung Tsangpo east of Tongmai.",
+          "description": "Past Tongmai, back from the Yigong Tsangpo canyon to the Parlung Tsangpo. Pictured: forest on the Parlung Tsangpo east of Tongmai.",
           "image": {
             "alt": "Forest beside the Parlung Tsangpo east of Tongmai"
           }
@@ -546,7 +583,7 @@
         {
           "title": "Yigong Tsangpo Grand Canyon",
           "category": "Through the canyon",
-          "description": "The road hugs the river north via Rika Village and Bagai Township.",
+          "description": "The road hugs the river south via Rika Village and Bagai Township.",
           "image": {
             "alt": "Yigong Tsangpo Grand Canyon with snow-peak river valley"
           },
@@ -573,13 +610,13 @@
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Bomi → Tongmai → Yigong Tsangpo Grand Canyon → Rika Village → Bagai → Banbar"
+          "Today's route：Bomi → Tongmai → Yigong Tsangpo Grand Canyon → Rika Village → Bagai → Banbar"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 3900 m"
+          "Overnight altitude: 3,900 m"
         ],
         "highlights": [
           {
@@ -612,20 +649,25 @@
         "Xianggela Glacier",
         "Lhorong"
       ],
-      "stay": "Stay: Huisheng Hotel (Lhorong)",
+      "stay": "Stay: Huisheng Hotel (Lhorong) (3,600 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Three-Color Lakes"
+          "text": "Three-Colour Lake"
         },
         {
           "text": "Xianggela Glacier"
+        },
+        {
+          "text": null
         }
       ],
-      "desc": "The black, white and yellow lakes of the Three-Color Lakes lie in a row — each a different colour, all in the same valley. Behind them, the Xianggela Glacier belongs to the eastern Nyenchen Tanglha; its tongue reaches almost to the roadside, making it the \"closest\" glacier on this route.",
+      "desc": "From Banbar, see the black, white and yellow lakes of Three-Colour Lake in one valley, then the Xianggela Glacier, whose ice tongue almost reaches the road. Overnight in Lhorong, back down to 3,600 m.",
       "overview": {
         "segment": "Banbar → Lhorong",
         "stay": "Huisheng Hotel (Lhorong)",
-        "keyword": "Three-Color Lakes · Xianggela Glacier"
+        "altitude": null,
+        "keyword": "Xianggela Glacier · Three-Colour Lake"
       },
       "highlights": [
         {
@@ -650,7 +692,7 @@
         {
           "title": "Xianggela Glacier",
           "category": "Glacier views",
-          "description": "A glacier behind the lakes, its tongue almost touching the road.",
+          "description": "A glacier in the eastern Nyainqêntanglha range, its tongue almost touching the road.",
           "image": {
             "alt": "Snow peaks and glacial lake at Xianggela Glacier"
           },
@@ -671,13 +713,13 @@
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Banbar → Three-Color Lakes → Xianggela Glacier → Lhorong"
+          "Today's route：Banbar → Three-Color Lakes → Xianggela Glacier → Lhorong"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 3600 m"
+          "Overnight altitude: 3,600 m"
         ],
         "highlights": [
           {
@@ -704,29 +746,31 @@
         "Xiangdui Road",
         "Gonjo"
       ],
-      "stay": "Stay: Gonjo Huanyu Hotel",
+      "stay": "Stay: Gonjo Huanyu Hotel (3,600 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
           "text": "Chamang Road"
         },
         {
-          "text": "Xiangdui"
+          "text": "Xiangdui Road"
         },
         {
-          "text": "Lancang (Mekong) basin"
+          "text": "Lancang River valley"
         }
       ],
-      "desc": "Into the canyon country of eastern Tibet: the road follows tributaries of the Lancang east, with villages, barley fields and monasteries scattered over the river terraces. A long day on the road — and the day we move from \"scenic spots\" into everyday life.",
+      "desc": "Follow the Chamang and Xiangdui roads towards Gongjo, hugging a tributary of the Lancang River. Villages, barley fields and monasteries are scattered across the river terraces.",
       "overview": {
         "segment": "Lhorong → Gonjo",
         "stay": "Gonjo Huanyu Hotel",
-        "keyword": "Chamang Road · Xiangdui Road"
+        "altitude": null,
+        "keyword": "Xiangdui Road · Chamang Road"
       },
       "highlights": [
         {
           "title": "Chamang Road",
           "category": "Scenic road",
-          "description": "Into the canyons of eastern Tibet, east along tributaries of the Lancang."
+          "description": "West along tributaries of the Lancang, into the canyons of eastern Tibet."
         },
         {
           "title": "Xiangdui Road",
@@ -738,13 +782,13 @@
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Lhorong → Chamang Road → Xiangdui Road → Gonjo"
+          "Today's route：Lhorong → Chamang Road → Xiangdui Road → Gonjo"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 3600 m"
+          "Overnight altitude: 3,600 m"
         ],
         "highlights": [
           {
@@ -770,51 +814,61 @@
         "\"McDonald's Line\" crossing",
         "Baiyu"
       ],
-      "stay": "Stay: Yuchen Hotel (Baiyu)",
+      "stay": "Stay: Yuchen Hotel (Baiyu) (3,000 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
           "text": "Off-road crossing"
         },
         {
-          "text": "High-altitude passes"
+          "text": "High-altitude pass"
         },
         {
           "text": "Jinsha River"
         }
       ],
-      "desc": "The toughest stretch of the trip. Unpaved mountain tracks over high passes — no signal, no supplies, no fuel — crossed on the convoy's rhythm and experience. At the bottom lies Baiyu on the Jinsha River, where we leave Tibet for Sichuan.",
-      "note": {
-        "label": "Tip:",
-        "text": "Conditions on the crossing depend heavily on weather; the leader may change the order or reroute as needed."
-      },
+      "desc": "Cross the M-Line back to Baiyu from Gongjo — the hardest stretch of the trip: unsurfaced mountain roads, high passes, no signal and no supplies, navigated by the convoy’s rhythm.",
       "overview": {
         "segment": "Gonjo → Baiyu",
         "stay": "Yuchen Hotel (Baiyu)",
-        "keyword": "\"McDonald's Line\" crossing · Jinsha River"
+        "altitude": null,
+        "keyword": "M-Line crossing · Jinsha River"
       },
       "highlights": [
         {
-          "title": "\"McDonald's Line\" crossing",
-          "category": "Off-road experience",
-          "description": "Unpaved mountain tracks over high passes, crossed on the convoy's rhythm and experience."
-        },
-        {
-          "title": "Jinsha River",
-          "category": "Riverside scenery",
-          "description": "Down to Baiyu on the Jinsha River, leaving Tibet for Sichuan."
+          "title": "M Line",
+          "category": "Sichuan–Tibet route scenery",
+          "description": "The McDonald's Line, also called the M Line of the Sichuan–Tibet route, runs west from Waichong Village, the first village on the way into Tibet — cliff-side dirt tracks, high passes and off-road convoys on the toughest route in.",
+          "gallery": [
+            {
+              "alt": "The \"M Line\" sign at Waichong Village, the first village on the route into Tibet"
+            },
+            {
+              "alt": "Off-road convoy on the narrow dirt road along a cliff on the M Line"
+            },
+            {
+              "alt": "The M Line landmark sculpture of the Sichuan–Tibet route with off-road vehicles"
+            },
+            {
+              "alt": "Sign at the 4,013 m climb on the M Line with an off-road vehicle"
+            }
+          ],
+          "image": {
+            "alt": "The \"M Line\" sign at Waichong Village, the first village on the route into Tibet"
+          }
         }
       ],
       "opening": {
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Gonjo → \"McDonald's Line\" crossing → Baiyu"
+          "Today's route：Gonjo → \"McDonald's Line\" crossing → Baiyu"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 3000 m"
+          "Overnight altitude: 3,000 m"
         ],
         "highlights": [
           {
@@ -843,76 +897,159 @@
       }
     },
     {
-      "title": "Baiyu → Yarchen Gar → Ganzi–Baiyu Road → Ganzi",
+      "title": "Baiyu → Lansong Lake → Ganzi–Baiyu Road → Yarchen Gar → Daofu",
       "stops": [
         "Baiyu",
-        "Yarchen Gar",
+        "Lansong Lake",
         "Ganzi–Baiyu Road",
-        "Ganzi"
+        "Yarchen Gar",
+        "Daofu"
       ],
-      "stay": "Stay: Hanting Hotel (G317, Ganzi County)",
+      "stay": "Stay: Hanting Hotel (G317, Ganzi County) (3,390 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Yarchen Gar · Nuns' Island"
+          "text": "Lansong Tso"
         },
         {
-          "text": "Changtai Grassland"
+          "text": "Yarchen Gar · nuns’ island"
         },
         {
-          "text": "Ganzi–Baiyu Road"
+          "text": "Gan–Bai Road"
         }
       ],
-      "desc": "Yarchen Gar sits on a river bend in the Changtai Grassland, where thousands of small red huts form the \"Nuns' Island\"; the light is best at dawn and dusk. In the afternoon we head south on the Ganzi–Baiyu Road, past meadows, yaks and snow peaks, to Ganzi.",
-      "note": {
-        "label": "Tip:",
-        "text": "Follow local rules when photographing at the monastery: no photos of Buddha statues and do not disturb practitioners."
-      },
+      "desc": "Follow the Gan–Bai Road east from Baiyu to Lansong Tso, a lake blue as a gem where kayaking can be arranged. In the afternoon reach Yarchen Gar, thousands of red huts forming the nuns’ island, and stay in Dawu.",
       "overview": {
-        "segment": "Baiyu → Ganzi",
-        "stay": "Hanting Hotel (G317, Ganzi County)",
-        "keyword": "Yarchen Gar · Ganzi–Baiyu Road"
+        "segment": "Baiyu → Daofu",
+        "stay": "Kangzang International Hotel, Daofu",
+        "altitude": null,
+        "keyword": "Yarchen Gar · Gan–Bai Road · Lansong Tso"
       },
       "highlights": [
         {
-          "title": "Yarchen Gar · Nuns' Island",
-          "category": "Culture",
-          "description": "Thousands of red huts forming the Nuns' Island on a grassland river bend."
+          "title": "Lansong Lake kayaking",
+          "nodeTitle": "Lansong Lake kayaking",
+          "category": "Lake experience",
+          "description": "Kayaking on the gem-blue water of Lansong Lake. Whether it runs depends on the day's weather, wind and water level, decided on site by the guide.",
+          "image": {
+            "alt": "A kayaker on the turquoise water of Lansong Lake"
+          },
+          "gallery": [
+            {
+              "alt": "A kayaker on the turquoise water of Lansong Lake"
+            },
+            {
+              "alt": "Sapphire-blue shoreline of Lansong Lake"
+            },
+            {
+              "alt": "Lansong Lake bay encircled by mountains"
+            },
+            {
+              "alt": "Clear Lansong Lake water and shoreline meadow"
+            },
+            {
+              "alt": "Distant peaks reflected in Lansong Lake"
+            },
+            {
+              "alt": "Panorama of the alpine Lansong Lake"
+            }
+          ]
         },
         {
-          "title": "Changtai Grassland",
-          "category": "Grassland scenery",
-          "description": "South on the Ganzi–Baiyu Road, with meadows, yaks and snow peaks all the way."
+          "title": "Lansong Lake",
+          "category": "Lake scenery",
+          "description": "An alpine lake beside the Ganzi–Baiyu Road, its water a clear sapphire blue reflecting the surrounding peaks.",
+          "gallery": [
+            {
+              "alt": "A kayaker on the turquoise water of Lansong Lake"
+            },
+            {
+              "alt": "Sapphire-blue shoreline of Lansong Lake"
+            },
+            {
+              "alt": "Lansong Lake bay encircled by mountains"
+            },
+            {
+              "alt": "Clear Lansong Lake water and shoreline meadow"
+            },
+            {
+              "alt": "Distant peaks reflected in Lansong Lake"
+            },
+            {
+              "alt": "Panorama of the alpine Lansong Lake"
+            }
+          ],
+          "image": {
+            "alt": "A kayaker on the turquoise water of Lansong Lake"
+          }
+        },
+        {
+          "title": "Yarchen Gar · Nuns' Island",
+          "category": "Culture",
+          "description": "Thousands of red huts forming the Nuns' Island on a grassland river bend; the morning light is the cleanest.",
+          "gallery": [
+            {
+              "alt": "Red monastic houses of Yarchen Gar Nuns’ Island by the river"
+            },
+            {
+              "alt": "Yarchen Gar highland Buddhist settlement and red houses"
+            },
+            {
+              "alt": "Panorama of Yarchen Gar: the island encircled by a river"
+            },
+            {
+              "alt": "Red cells and a shrine hall on the hillside at Yarchen Gar"
+            }
+          ],
+          "image": {
+            "alt": "Red monastic houses of Yarchen Gar Nuns’ Island by the river"
+          }
         }
       ],
       "opening": {
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Baiyu → Yarchen Gar → Ganzi–Baiyu Road → Ganzi"
+          "Today's route：Baiyu → Lansong Lake → Ganzi–Baiyu Road → Yarchen Gar → Daofu"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 3390 m"
+          "Overnight altitude: approx. 3,000 m"
         ],
         "highlights": [
           {
-            "title": "Hanting Hotel (G317, Ganzi County)",
-            "category": "Comfort",
-            "description": "Overnight in Ganzi, about 3,390 m.",
+            "title": "Kangzang International Hotel, Daofu",
+            "category": "Upscale",
+            "description": "Overnight in Daofu County at about 3,000 m, rested for the westward journey.",
             "image": {
-              "alt": "Hanting Hotel (G317, Ganzi County) — exterior"
+              "alt": "Kangzang International Hotel Daofu — real photo"
             },
             "gallery": [
               {
-                "alt": "Hanting Hotel (G317, Ganzi County) — exterior"
+                "alt": "Kangzang International Hotel, Daofu — real photo 1"
               },
               {
-                "alt": "Hanting Hotel (G317, Ganzi County) — guest room"
+                "alt": "Kangzang International Hotel, Daofu — real photo 2"
               },
               {
-                "alt": "Hanting Hotel (G317, Ganzi County) — details"
+                "alt": "Kangzang International Hotel, Daofu — real photo 3"
+              },
+              {
+                "alt": "Kangzang International Hotel, Daofu — real photo 4"
+              },
+              {
+                "alt": "Kangzang International Hotel, Daofu — real photo 5"
+              },
+              {
+                "alt": "Kangzang International Hotel, Daofu — real photo 6"
+              },
+              {
+                "alt": "Kangzang International Hotel, Daofu — real photo 7"
+              },
+              {
+                "alt": "Kangzang International Hotel, Daofu — real photo 8"
               }
             ]
           }
@@ -920,71 +1057,148 @@
       }
     },
     {
-      "title": "Ganzi → Hidden Danba–Dawu Road → Danba",
+      "title": "Daofu County → Bamei → Dawu Sacred Mountain → Fubian Township → Danba",
       "stops": [
-        "Ganzi",
-        "Hidden Danba–Dawu Road",
+        "Daofu County",
+        "Bamei",
+        "Dawu Sacred Mountain",
+        "Fubian Township",
         "Danba"
       ],
-      "stay": "Stay: Hanting Hotel (Danba County, Ganzi)",
+      "stay": "Stay: Hanting Hotel (Danba, Ganzi) (1,800 m)",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Hidden Danba–Dawu Road"
+          "text": "Mount Dawa"
         },
         {
           "text": "Towards Mount Yala"
         },
         {
-          "text": "Jiaju Tibetan Village"
+          "text": "1600 m climb"
         }
       ],
-      "desc": "The Danba–Dawu road is one of western Sichuan's most underrated scenic drives: canyons, old-growth forest and Tibetan villages unfold layer after layer, with few cars and dense scenery. We reach Danba at dusk, as the watchtowers of Jiaju Tibetan Village stand one by one in the fading light.",
+      "desc": "From Dawu cross the pass via Bamei and Mount Dawa, the snow peak drifting in and out of the clouds. Meadows and Tibetan villages unfold; by evening reach Fubian and Danba and check into Yueqi Mountain Lodge.",
       "overview": {
-        "segment": "Ganzi → Danba",
-        "stay": "Hanting Hotel (Danba County, Ganzi)",
-        "keyword": "Hidden Danba–Dawu Road · Jiaju Tibetan Village"
+        "segment": "Daofu County → Danba",
+        "stay": "Yueqi Mountain Lodge",
+        "altitude": "approx. 3,000 m",
+        "keyword": "Mount Dawa"
       },
       "highlights": [
         {
-          "title": "Hidden Danba–Dawu Road",
-          "category": "Scenic road",
-          "description": "Canyons, old-growth forest and Tibetan villages, layer after layer."
+          "title": "Dawu Sacred Mountain",
+          "nodeTitle": "Snow-peak climb · Dawu Sacred Mountain",
+          "category": "Snow-peak climb",
+          "description": "An out-and-back climb toward Dawu Sacred Mountain for close views of the snowline and glacier. High altitude and demanding — go at your own pace and follow the guide.",
+          "stats": [
+            {
+              "k": "Max altitude",
+              "v": "5,020 m"
+            },
+            {
+              "k": "Round-trip hike",
+              "v": "approx. 6 km"
+            },
+            {
+              "k": "Total ascent",
+              "v": "approx. 800 m"
+            }
+          ],
+          "image": {
+            "alt": "Climber selfie in a snowstorm at the 5,020 m summit of Dawu Sacred Mountain, with prayer flags and snow peaks"
+          },
+          "gallery": [
+            {
+              "alt": "Climber selfie in a snowstorm at the 5,020 m summit of Dawu Sacred Mountain, with prayer flags and snow peaks"
+            },
+            {
+              "alt": "Climber holding prayer flags beside the 5,020 m summit marker of Dawu Sacred Mountain"
+            },
+            {
+              "alt": "Climber pausing to take in the sea of clouds"
+            },
+            {
+              "alt": "Climbers posing with the snow peak on Mount Dawu"
+            },
+            {
+              "alt": "Climber at the summit overlooking the sea of clouds"
+            },
+            {
+              "alt": "Snow peaks emerging above the clouds at Mount Dawu"
+            },
+            {
+              "alt": "Climber gazing at the Mount Dawu range and clouds"
+            },
+            {
+              "alt": "Climber with trekking poles on the snowy slope"
+            }
+          ]
         },
         {
-          "title": "Jiaju Tibetan Village",
-          "category": "Tibetan village scenery",
-          "description": "Reach Danba at dusk and watch the watchtowers rise one by one in the twilight.",
+          "title": "Dawu Sacred Mountain",
+          "category": "Snow mountain",
+          "description": "A sacred peak seen along the way, its ridges standing out in the light.",
           "image": {
-            "alt": "Jiaju Tibetan Village, Danba — archival photo"
-          }
+            "alt": "Climber selfie in a snowstorm at the 5,020 m summit of Dawu Sacred Mountain, with prayer flags and snow peaks"
+          },
+          "gallery": [
+            {
+              "alt": "Climber selfie in a snowstorm at the 5,020 m summit of Dawu Sacred Mountain, with prayer flags and snow peaks"
+            },
+            {
+              "alt": "Climber holding prayer flags beside the 5,020 m summit marker of Dawu Sacred Mountain"
+            },
+            {
+              "alt": "Climber pausing to take in the sea of clouds"
+            },
+            {
+              "alt": "Climbers posing with the snow peak on Mount Dawu"
+            },
+            {
+              "alt": "Climber at the summit overlooking the sea of clouds"
+            },
+            {
+              "alt": "Snow peaks emerging above the clouds at Mount Dawu"
+            },
+            {
+              "alt": "Climber gazing at the Mount Dawu range and clouds"
+            },
+            {
+              "alt": "Climber with trekking poles on the snowy slope"
+            }
+          ]
         }
       ],
       "opening": {
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Ganzi → Hidden Danba–Dawu Road → Danba"
+          "Today's route：Daofu County → Bamei → Dawu Sacred Mountain → Fubian Township → Danba"
         ]
       },
       "ending": {
         "title": "Stay",
         "lines": [
-          "Overnight altitude: 1800 m"
+          "Overnight altitude: 1,800 m"
         ],
         "highlights": [
           {
-            "title": "Hanting Hotel (Danba County, Ganzi)",
+            "title": "Yueqi Mountain Lodge",
             "category": "Comfort",
-            "description": "Overnight in Danba, about 1,800 m.",
+            "description": "Overnight in Danba, at about 1,800 m.",
             "image": {
-              "alt": "Hanting Hotel (Danba County, Ganzi) — exterior"
+              "alt": "Guest room at Yueqi Mountain Lodge with mountain view"
             },
             "gallery": [
               {
-                "alt": "Hanting Hotel (Danba County, Ganzi) — exterior"
+                "alt": "Guest room at Yueqi Mountain Lodge with mountain view"
               },
               {
-                "alt": "Hanting Hotel (Danba County, Ganzi) — guest room"
+                "alt": "Mountain and field view from Yueqi Mountain Lodge"
+              },
+              {
+                "alt": "Bedside and bathroom of a guest room at Yueqi Mountain Lodge"
               }
             ]
           }
@@ -992,57 +1206,40 @@
       }
     },
     {
-      "title": "Danba → Xiaojin → Jiesi Gully → Lixian–Xiaojin Road → Lixian → Chengdu",
+      "title": "Danba → Fubian Township → Jiesigou → Lixiao Road → Lixian → Chengdu",
       "stops": [
         "Danba",
-        "Xiaojin",
-        "Jiesi Gully",
-        "Lixian–Xiaojin Road",
+        "Fubian Township",
+        "Jiesigou",
+        "Lixiao Road",
         "Lixian",
         "Chengdu"
       ],
-      "stay": "No accommodation today",
+      "stay": "No accommodation that night",
+      "breakfast": "Breakfast at hotel",
       "chips": [
         {
-          "text": "Xiaojin River"
+          "text": "Jiesi Gully"
         },
         {
-          "text": "Lixian–Xiaojin Road"
+          "text": "Lixiao Road"
         },
         {
-          "text": "Trip ends"
+          "text": "Chengdu tour ends"
         }
       ],
-      "desc": "On the last day we follow the Xiaojin River north and take the Lixian–Xiaojin road (Xiaojin → Lixian) over the mountains to Lixian, then the expressway back to Chengdu. We reach Chengdu around evening and the trip ends.",
+      "desc": "Leave Danba through Fubian and Jiesi Gully, cross Lixiao Road back to Lixian, then take the expressway to Chengdu. The altitude falls from 1,800 m to 500 m; the trip ends in Chengdu around dusk.",
       "overview": {
-        "segment": "Danba → Xiaojin → Jiesi Gully → Lixian–Xiaojin Road → Lixian → Chengdu",
+        "segment": "Danba → Chengdu",
         "stay": "None",
-        "keyword": "Lixian–Xiaojin Road · Trip ends"
+        "altitude": null,
+        "keyword": "Lixiao Road · Jiesi Gully · Chengdu"
       },
       "highlights": [
         {
-          "title": "Lixian–Xiaojin Road",
-          "category": "Return-leg scenery",
-          "description": "North along the Xiaojin River and over the mountains to Lixian.",
-          "image": {
-            "alt": "Autumn river valley and snow peaks on the Lixian–Xiaojin Road"
-          },
-          "gallery": [
-            {
-              "alt": "Autumn river valley and snow peaks on the Lixian–Xiaojin Road"
-            },
-            {
-              "alt": "Stream and autumn woods on the Lixian–Xiaojin Road"
-            },
-            {
-              "alt": "River valley with horses by the water on the Lixian–Xiaojin Road"
-            }
-          ]
-        },
-        {
-          "title": "Jiesi Gully",
+          "title": "Jiesigou",
           "category": "Natural landscape",
-          "description": "Golden autumn larches, snow peaks and their reflection on the lake — a rare taste of plateau autumn before heading home.",
+          "description": "Golden larches, snow peaks and reflections on the lake — the most underrated stretch of the first day.",
           "image": {
             "alt": "Autumn lake and snow peaks in Jiesi Gully"
           },
@@ -1062,6 +1259,25 @@
           ]
         },
         {
+          "title": "Lixiao Road",
+          "category": "Scenic road",
+          "description": "Over the mountains from Lixian to Xiaojin — a western Sichuan transverse road few people drive, and quieter still in this direction.",
+          "image": {
+            "alt": "Autumn river valley and snow peaks on the Lixian–Xiaojin Road"
+          },
+          "gallery": [
+            {
+              "alt": "Autumn river valley and snow peaks on the Lixian–Xiaojin Road"
+            },
+            {
+              "alt": "Stream and autumn woods on the Lixian–Xiaojin Road"
+            },
+            {
+              "alt": "River valley with horses by the water on the Lixian–Xiaojin Road"
+            }
+          ]
+        },
+        {
           "title": "Trip ends in Chengdu",
           "category": "End of trip",
           "description": "Arrive in Chengdu around evening, ending the 12-day crossing."
@@ -1071,13 +1287,13 @@
         "title": "Vehicle",
         "lines": [
           "Vehicle: 4×4 (3 guests per car)",
-          "Today's route: Danba → Xiaojin → Lixian–Xiaojin Road → Lixian → Chengdu"
+          "Today's route：Danba → Fubian Township → Jiesigou → Lixiao Road → Lixian → Chengdu"
         ]
       },
       "ending": {
-        "title": "Trip ends",
+        "title": "Tour ends",
         "lines": [
-          "Arrive in Chengdu around evening; end of trip."
+          "Arrive in Chengdu around dusk; the trip ends here."
         ]
       }
     }
@@ -1205,6 +1421,26 @@
       ],
       "image": {
         "alt": "Land Rover Discovery 4"
+      }
+    },
+    {
+      "cn": "Tank 500",
+      "rows": [
+        [
+          "Role",
+          "Hard-core off-road"
+        ],
+        [
+          "Seats",
+          "3 guests / car"
+        ],
+        [
+          "Best for",
+          "Heavy-duty crossings"
+        ]
+      ],
+      "image": {
+        "alt": "Tank 500"
       }
     }
   ],
@@ -1418,6 +1654,30 @@
     },
     {
       "alt": "Golden sunlit Namcha Barwa with kayaks on the river"
+    },
+    {
+      "alt": "Climber selfie in a snowstorm at the 5,020 m summit of Dawu Sacred Mountain, with prayer flags and snow peaks"
+    },
+    {
+      "alt": "Red monastic houses of Yarchen Gar Nuns’ Island by the river"
+    },
+    {
+      "alt": "A kayaker on the turquoise water of Lansong Lake"
+    },
+    {
+      "alt": "The \"M Line\" sign at Waichong Village, the first village on the route into Tibet"
+    },
+    {
+      "alt": "Guoguotang Great Bend: the Yarlung Tsangpo curving around a forested island in an Omega shape"
+    },
+    {
+      "alt": "Winter Gangyun Spruce Forest: an off-road vehicle on the snow-covered forest road"
+    },
+    {
+      "alt": "Winter Basum Tso: turquoise lake and snow-covered village beneath cloud-wrapped peaks"
+    },
+    {
+      "alt": "Winter Bailang Gully: the Bailang Gully signboard with yaks in the snowy forest"
     }
   ],
   "presentation": {
@@ -1437,7 +1697,6 @@
       "emphasis": "unconventional",
       "after": " moments on this route"
     },
-    "vehicleSubtitle": "Land Rover convoy",
     "vehicleIntro": "Proper 4×4s throughout, 3 guests per car, so everyone in the back has their own seat and plenty of luggage space. Models are assigned according to the fleet schedule.",
     "costNote": "Prices assume 3 guests per car; 2 guests per car or a private charter is quoted separately.",
     "costBasis": "3 guests per car",
@@ -1536,6 +1795,32 @@
         "Based on the departure date (Beijing time); the regular price returns automatically after the special-price departures end.",
         "The special price assumes 4 guests per car; the regular price of 13,880 CNY / person still assumes 3 guests per car."
       ]
+    }
+  ],
+  "refund": [
+    {
+      "condition": "Cancel 11 or more days before the gathering date",
+      "policy": "1% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 10-8 days before the gathering date",
+      "policy": "10% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 7-5 days before the gathering date",
+      "policy": "30% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 4-2 days before the gathering date",
+      "policy": "50% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 1 day before the gathering date",
+      "policy": "70% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel on the gathering date",
+      "policy": "Only unincurred scenic-area ticket fees are refunded"
     }
   ]
 }

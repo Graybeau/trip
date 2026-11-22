@@ -7,10 +7,23 @@ import { anchorOffsetFor, prefersReducedMotion, scrollToId } from '@/composables
 import { useScrollSpy } from '@/composables/useScrollSpy'
 import { dayJumpRequest } from '@/composables/useDayJump'
 import DayTimeline from './DayTimeline.vue'
+import SectionIcon from './SectionIcon.vue'
+import RouteSwitch from './RouteSwitch.vue'
+import VariantMenu from './VariantMenu.vue'
+import { useRouteVariants } from '@/composables/useRouteVariants'
+import { toggleVariantMenu, variantMenu, VARIANT_MENU_ID } from '@/composables/useVariantMenu'
 import { t } from '@/i18n'
 
 const { days, trip, routeDiagram } = useTripData()
 const route = useRoute()
+/** 有 A/B…N 线配对时：左栏 / 天数条显示当前线并可换线；单线路线整块不渲染 */
+const { current: currentVariant, enabled: hasVariants, hasOverview } = useRouteVariants()
+const variantAria = computed(() => currentVariant.value
+  ? t('trip.routeVariantTriggerAria', { label: currentVariant.value.label, note: currentVariant.value.note })
+  : '')
+function onVariantTrigger(event: MouseEvent) {
+  toggleVariantMenu(event.currentTarget as HTMLElement, event.detail === 0)
+}
 
 const expandedMap = reactive<Record<string, boolean>>({})
 
@@ -103,10 +116,42 @@ watch(() => route.hash, () => { void openHashDay(true) })
 <template>
   <section id="days" class="days">
     <div class="wrap">
-      <div v-reveal class="eyebrow">{{ itineraryCopy.eyebrow }}</div>
-      <h2 v-reveal="60">{{ itineraryCopy.title }}</h2>
+      <div v-reveal="60" class="days-heading">
+        <h2><SectionIcon name="itinerary" />{{ itineraryCopy.title }}</h2>
+        <button class="itinerary-toggle-all" type="button" @click="toggleAll">
+          {{ allExpanded ? t('itinerary.collapseAll') : t('itinerary.expandAll') }}
+        </button>
+      </div>
+      <!-- 兜底：路线总览不渲染但有配对时，选择卡改挂在这里 -->
+      <RouteSwitch v-if="!hasOverview" />
       <div class="days-layout">
-        <nav class="day-jump" :aria-label="t('itinerary.jumpAria')">
+        <nav class="day-jump" :class="{ 'day-jump--variants': hasVariants }" :aria-label="t('itinerary.jumpAria')">
+          <template v-if="hasVariants && currentVariant">
+            <!-- ≥1100：左栏顶部，跟着左栏一起吸顶 -->
+            <div class="day-variant">
+              <div class="day-variant__name">{{ currentVariant.label }}</div>
+              <div class="day-variant__note">{{ currentVariant.note }}</div>
+              <button
+                class="day-variant__trigger"
+                type="button"
+                data-variant-trigger
+                :aria-expanded="variantMenu.open && variantMenu.trigger?.classList.contains('day-variant__trigger') ? 'true' : 'false'"
+                :aria-controls="VARIANT_MENU_ID"
+                @click="onVariantTrigger"
+              >{{ t('trip.routeVariantSwitch') }}<svg class="variant-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            </div>
+            <!-- ≤1099：天数条最左的固定按钮 + 竖线 -->
+            <button
+              class="day-jump__variant"
+              type="button"
+              data-variant-trigger
+              :aria-label="variantAria"
+              :aria-expanded="variantMenu.open && variantMenu.trigger?.classList.contains('day-jump__variant') ? 'true' : 'false'"
+              :aria-controls="VARIANT_MENU_ID"
+              @click="onVariantTrigger"
+            >{{ currentVariant.label }}<svg class="variant-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <span class="day-jump__sep" aria-hidden="true"></span>
+          </template>
           <ol ref="jumpList" class="day-jump__list">
             <li v-for="item in jumpItems" :key="item.id">
               <a
@@ -123,15 +168,7 @@ watch(() => route.hash, () => { void openHashDay(true) })
         </nav>
 
         <div class="itinerary-card">
-          <div v-reveal="90" class="itinerary-heading">
-            <div>
-              <h3>{{ t('itinerary.heading', { days: trip.days, nights: trip.nights }) }}</h3>
-              <p class="itinerary-heading__hint">{{ itineraryCopy.instruction }}</p>
-            </div>
-            <button class="itinerary-toggle-all" type="button" @click="toggleAll">
-              {{ allExpanded ? t('itinerary.collapseAll') : t('itinerary.expandAll') }}
-            </button>
-          </div>
+          <h3 class="sr-only">{{ t('itinerary.heading', { days: trip.days, nights: trip.nights }) }}<template v-if="hasVariants && currentVariant">{{ ' ' }}<span class="itinerary-heading__variant">· {{ currentVariant.label }} {{ currentVariant.note }}</span></template></h3>
           <DayTimeline
             v-for="day in days"
             :key="day.id"
@@ -141,5 +178,6 @@ watch(() => route.hash, () => { void openHashDay(true) })
         </div>
       </div>
     </div>
+    <VariantMenu />
   </section>
 </template>

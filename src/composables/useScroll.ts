@@ -86,6 +86,45 @@ export function useScrolledPast(target: Ref<HTMLElement | null>) {
 }
 
 /**
+ * 详情页吸顶导航 / 底部价格栏的显隐：每次都按 `scrollY > 首屏底部 - 导航高` 现算，不依赖 IntersectionObserver 的「跨越」事件。
+ * 原因：首屏结束标记在 1280×800 下落在视口外（Hero 高 803），瞬时回顶 / 锚点跳转时标记从「视口上方」直接变到
+ * 「视口下方」，isIntersecting 都是 false，IO 不触发，两条栏会卡在已显示状态。
+ * 重算时机：滚动 / 尺寸变化（共用 rAF 节流）、scrollend、hashchange / popstate / pageshow / load，
+ * 以及挂载后的几次延迟补算（刷新带 hash 时浏览器与路由的滚动恢复会晚于挂载）。
+ * 标记元素只负责提供首屏底部位置，仍可保留为辅助。
+ */
+export function useHeroPassed(target: Ref<HTMLElement | null>) {
+  const passed = ref(false)
+  let off: (() => void) | null = null
+  const timers: number[] = []
+  const events = ['scrollend', 'hashchange', 'popstate', 'pageshow', 'load'] as const
+
+  const sync = () => {
+    const element = target.value
+    if (!element) return
+    const root = document.querySelector<HTMLElement>('.trip-page') ?? document.documentElement
+    const navHeight = readPx(getComputedStyle(root), '--nav-h') || 56
+    const heroBottom = window.scrollY + element.getBoundingClientRect().top
+    const next = window.scrollY > heroBottom - navHeight
+    if (next !== passed.value) passed.value = next
+  }
+
+  onMounted(() => {
+    sync()
+    off = subscribe(sync)
+    for (const name of events) window.addEventListener(name, sync, { passive: true })
+    for (const delay of [0, 120, 400, 1000]) timers.push(window.setTimeout(sync, delay))
+  })
+  onUnmounted(() => {
+    off?.()
+    for (const name of events) window.removeEventListener(name, sync)
+    timers.forEach(id => window.clearTimeout(id))
+  })
+
+  return passed
+}
+
+/**
  * 元素顶部进入视口某一比例以上（或已整体滚过）时返回 true。
  * 例：ratio = .5 → 元素顶部到达视口中线即为 true。
  */

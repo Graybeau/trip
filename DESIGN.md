@@ -1,7 +1,11 @@
-# Trip · 设计规范系统 v1.0
+# Trip · 设计规范系统 v1.1
 
 > 面向桌面浏览器、全自适应的旅行线路站点。视觉语言来自三件事：**宣纸的底色、路书的排版、高原土墙的赭红**。
 > 本规范把这套语言拆成可复用的令牌与组件，让新页面不需要重新「找感觉」。
+>
+> **v1.1 更新**（2026-11-20）：新增图标系统、表单 / 浮层 / 反馈 / 状态等扩展组件（Layer 2b）、
+> 全量深色模式令牌、文案语气 / 动效原则 / 设计治理三章；规范站支持令牌与图标一键复制、组件搜索、
+> 响应式预览、模态 / Toast 交互演示。原有令牌值与既有组件类保持不变，已上线页面不受影响。
 
 ---
 
@@ -9,7 +13,7 @@
 
 ```
 Trip/
-├── index.html                      # Vite 入口（app 挂载点 + 首屏底色 + 首页图片预加载）
+├── index.html                      # Vite 入口（app 挂载点 + 首屏底色 + 三层设计系统 CSS <link>）
 ├── src/
 │   ├── styles/
 │   │   ├── brandmark.css           # BrandMark 共享样式（全局类 .brandmark）
@@ -23,16 +27,23 @@ Trip/
 │   └── assets/design-system/
 │       ├── tokens.css              # Layer 0 · 设计令牌（唯一事实来源）
 │       ├── base.css                # Layer 1 · 重置 / 排版基线 / 无障碍
-│       ├── components.css          # Layer 2 · 组件库
+│       ├── components.css          # Layer 2a · 核心组件库（v1.0）
+│       ├── components-ext.css      # Layer 2b · 扩展组件（v1.1：表单/浮层/反馈/状态/徽标）
+│       ├── icons.css               # 图标驱动样式（v1.1）
+│       ├── icons.svg               # 图标 sprite 库（v1.1，50 枚线性图标）
 │       └── spec.css                # 仅规范站外壳，业务页面勿引用
 └── DESIGN.md                       # 本文档：开发者交接说明
 ```
 
 **引入顺序不可颠倒：**
 
-```ts
-<!-- index.html：令牌层由 <link> 引入，构建后内联，首屏零额外请求 -->
+```html
+<!-- index.html：令牌 → 基础 → 核心组件 → 扩展组件 → 图标；构建后内联，首屏零额外请求 -->
 <link rel="stylesheet" href="/assets/design-system/tokens.css">
+<link rel="stylesheet" href="/assets/design-system/base.css">
+<link rel="stylesheet" href="/assets/design-system/components.css">
+<link rel="stylesheet" href="/assets/design-system/components-ext.css">
+<link rel="stylesheet" href="/assets/design-system/icons.css">
 ```
 
 ```ts
@@ -42,8 +53,9 @@ import './styles/home.css'          // 页面层：只写布局，值全部取�
 // trip.css 由 TripView 按需引入
 ```
 
-> **H-P2-17 现状**：home.css / trip.css 的颜色、字体、间距、圆角、阴影、动效均读 `tokens.css`，页面里不再重复声明色板。
-> base.css / components.css 尚未接入（两页各有重置与组件写法，接入需整体回归，另排期）。
+> **落地现状（v1.1）**：`index.html` 已全量引入三层 + 扩展层 + 图标层；`home.css` / `trip.css` 的颜色、字体、
+> 间距、圆角、阴影、动效均读 `tokens.css`。两页沿用各自的重置与布局写法（未强制改写为 base.css），
+> 但**新增页面应直接使用 base.css 的 `.container` / `.grid` / `.scroll-x` 等原语与 components(-ext) 组件**。
 >
 > **页面级变量（有意保留）**
 >
@@ -220,6 +232,24 @@ import './styles/home.css'          // 页面层：只写布局，值全部取�
 | 图例 | `.legend` | 图表下方文字说明 |
 | 入场动效 | `.reveal` / `.is-in` | JS 加类 |
 
+### 7.1 v1.1 新增组件（`components-ext.css`）
+
+| 组件族 | 类名 | 说明 |
+|--------|------|------|
+| 图标 | `.icon` / `.icon--{xs,sm,md,lg,xl,2xl}` / `.icon-btn` | 24 视窗线性图标，currentColor；sprite 见 `icons.svg` |
+| 表单字段 | `.field` / `__label` / `__hint` / `__error` / `.is-error` | 标签→控件→提示固定结构 |
+| 输入控件 | `.input` / `.select` / `.textarea` / `.input-wrap` | 44px 高，聚焦用 `--ring-focus` |
+| 复选 / 单选 / 开关 | `.check` / `.radio` / `.switch` | 隐藏原生控件，保留 focus 环与 44px 触控 |
+| 分段控件 | `.segmented` / `.segmented__item` | `aria-pressed` 驱动选中态 |
+| 选项卡 | `.tabs` / `.tabs__item` | `aria-selected` 驱动，底部 2px 指示线 |
+| 模态框 | `.overlay` / `.overlay__scrim` / `.modal` | 锁滚动、焦点移入、Esc 关闭、焦点归还 |
+| 抽屉 | `.drawer` | 右侧滑入，同模态的可访问性约束 |
+| Toast | `.toast-region` / `.toast` / `--error/warning/info` | `aria-live=polite`，2.4s 自动消失 |
+| Tooltip | `.tooltip[data-tip]` | 纯 CSS，hover / focus 显示 |
+| 加载 / 骨架 | `.spinner` / `.loading-block` / `.skeleton` | `--sm/--lg`、`--text/title/avatar` |
+| 空状态 / 进度 | `.empty-state` / `.progress` / `.progress__bar` | 图标 + 标题 + 说明 + 行动 |
+| 徽标 / 头像 | `.badge` / `.avatar` / `.breadcrumb` | `--jade/muted`、`--sm/lg` |
+
 ---
 
 ## 8. 数据图形规范
@@ -304,7 +334,68 @@ import './styles/home.css'          // 页面层：只写布局，值全部取�
 
 ---
 
-## 12. 验收清单
+## 12. 图标系统
+
+- **规格**：24×24 视窗、`--icon-stroke: 1.7` 描边、`currentColor` 着色、round 端点。
+- **尺寸**：只用 `--icon-xs/sm/md/lg/xl/2xl`（14/16/20/24/32/48），禁止散值。
+- **引用**：外部 sprite，`<svg class="icon icon--md" aria-hidden="true"><use href="/assets/design-system/icons.svg#i-mountain"/></svg>`。
+- **无障碍**：装饰图标 `aria-hidden="true"`；表达语义时 `<svg role="img" aria-label="...">`。
+- **新增图标**：先加进 `icons.svg`（`<symbol id="i-xxx">`），再在规范站图标网格登记。当前 50 枚，覆盖方向 / 操作 / 行程地理 / 交通住宿 / 天气自然 / 状态 / 通讯 / 内容。
+- **图标按钮**：`.icon-btn` 提供 44×44 触控区，`.icon-btn--bordered` 为描边态。
+
+---
+
+## 13. 深色模式
+
+`tokens.css` 的 `[data-theme="dark"]` 提供**全量**覆盖：纸感底色、四级文字、细线、品牌色（赭红转 `#e08363`）、
+语义色（降饱和版，均 ≥4.5:1）、阴影（靠亮度而非黑色堆叠）、表单 / 浮层 / 骨架令牌。
+
+- 接入：`<html data-theme="dark">`，规范站右上「深色预览」可实时验证。
+- **规则**：新增任何语义色令牌，必须同步提供深色覆盖值，否则禁用在深色模式下。
+- 当前产品以浅色为主视觉，深色仅用于页脚反转面与规范站预览；完整夜间模式为后续能力。
+
+---
+
+## 14. 文案语气（Voice & Tone）
+
+产品讲的是「路上的事」，语气像去过很多次的朋友在讲路，而非旅行社念说明书。三原则：**具体、克制、有温度**。
+
+| 原则 | 要这样写 | 不要这样写 |
+|------|----------|------------|
+| 具体优先 | 「穿过嘎隆拉隧道，气候在一小时里翻页」 | 「沿途风景优美，令人流连忘返」 |
+| 克制不夸张 | 「3 人 1 车，走非铺装路段」 | 「豪华越野，极致体验，震撼心灵」 |
+| 有温度不煽情 | 「第一天不安排行程，早点睡」 | 「让心灵在圣洁高原得到终极洗礼」 |
+| 数字说人话 | 「12 天 11 晚 · 13880 元 / 人」 | 「Duration: 12D11N · Price: ¥13880」 |
+
+**术语**：天数连写（12 天 11 晚）；海拔 `m` 留空格（3650 m）；价格「元 / 人」；路段用「→」连接。
+
+---
+
+## 15. 动效原则
+
+1. **短、轻、可中断**：常规 150–300ms；出场比进场快（`--ease-exit`）；可被打断、不阻塞输入。
+2. **不承载信息**：关掉动画后内容必须完整可读；全局 `prefers-reduced-motion` 降级。
+3. **曲线统一**：进场 `--ease-enter`、退场 `--ease-exit`、回弹 `--ease-spring`，禁止逐元素手调贝塞尔。
+4. **尊重性能**：只动 `transform` / `opacity`，避免布局重排；列表错峰总延迟 ≤60ms。
+
+---
+
+## 16. 设计治理
+
+| 规则 | 说明 |
+|------|------|
+| 值只在 tokens.css 定义 | 颜色/字号/间距/圆角/阴影/动效/层级，组件与页面禁止写死色值散值 |
+| 新值先加令牌再用 | 确需新值先在 tokens.css 增语义令牌并注释，再引用 |
+| 只新增不破坏 | 扩展组件走 `components-ext.css`，不改 `components.css` 既有类 |
+| 深色模式同步 | 新增语义色令牌必须在 `[data-theme="dark"]` 提供覆盖 |
+| 图标入 sprite | 新图标先加进 `icons.svg` 并在规范站登记 |
+
+规范站 `design-system.html` 已实现：令牌/图标一键复制、章节与令牌搜索、桌面/平板/手机预览宽度、
+深色实时预览、模态 / 抽屉 / Toast 交互演示、目录滚动高亮。
+
+---
+
+## 17. 验收清单
 
 - [ ] 页面上没有任何写死的十六进制色值
 - [ ] 所有 margin / padding / gap 落在 4 的倍数上
@@ -314,8 +405,10 @@ import './styles/home.css'          // 页面层：只写布局，值全部取�
 - [ ] 开启系统「减弱动态效果」后入场动画消失、内容完整可读
 - [ ] 所有 SVG 图表有 `role="img"` + `aria-label`
 - [ ] 移动端正文 ≥16px
+- [ ] 新增语义色令牌已提供深色模式覆盖
+- [ ] 图标均来自 `icons.svg`，无内联一次性绘制
 
 ---
 
-**版本**：v1.0 · **日期**：2026-10-31 · **状态**：可供开发接入
-**规范站**：浏览器打开 `design-system.html` 可交互查阅全部令牌与组件
+**版本**：v1.1 · **日期**：2026-11-20 · **状态**：可供开发接入
+**规范站**：浏览器打开 `public/design-system.html` 可交互查阅全部令牌与组件

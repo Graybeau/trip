@@ -3,36 +3,30 @@ import { computed, ref, watch } from 'vue'
 import { dayTarget, featuredTrip, heroClaim, routeCards } from '@/data/home'
 import { scenerySlides, sceneryUi } from '@/data/scenery'
 import { useRouteCarousel } from '@/composables/useRouteCarousel'
-import { useRoutePricing } from '@/composables/usePromotion'
 import HeroRouteCard from './HeroRouteCard.vue'
 import { hasPublicCredit, creditText } from '@/data/credit'
 import { t } from '@/i18n'
 const {
-  activeIndex, current, upcoming, progress, autoPlaying, setPaused,
+  activeIndex, current, upcoming, progress, autoPlaying, canNavigate, togglePlay, setPaused,
   loading, imageFailed, goTo, previous, next, onKeydown, onPointerdown, onPointerup, cancelGesture, captureClick,
 } = useRouteCarousel(scenerySlides)
-/** 事实条价格与路线卡同口径：特价团期有效时为特价（来源同路线 JSON promotions） */
-const { pricing } = useRoutePricing()
 const stage = ref<HTMLElement>()
 const carousel = ref<HTMLElement>()
 const nextButton = ref<HTMLButtonElement>()
 const railViewport = ref<HTMLElement>()
-
+/** 轮播默认静止，提供明确的播放 / 暂停入口，避免自动轮播无法停止。 */
+const playLabel = computed(() => t(autoPlaying.value ? 'home.pauseCarousel' : 'home.playCarousel'))
+/** 当前风景所属路线：主张、事实条与主行动按钮共用，切路线时同步更新。 */
+const heroRoute = computed(() => current.value?.route ?? featuredTrip)
 /** 首屏主张跟随当前风景所属的路线：同一条路线的多屏文案不变，切到另一条路线才换主张。 */
 const claim = computed(() => {
-  const route = current.value?.route ?? featuredTrip
+  const route = heroRoute.value
   const hero = route.hero
   const index = Math.max(1, routeCards.findIndex(item => item.slug === route.slug) + 1)
   return {
     eyebrow: `ROUTE ${String(index).padStart(2, '0')} · ${hero?.region ?? ''}`,
     titleLines: hero?.titleLines ?? heroClaim.titleLines,
     lede: hero?.lede ?? heroClaim.lede,
-    facts: [
-      t('common.daysNights', { days: route.days, nights: route.nights }),
-      `${route.start} → ${route.end}`,
-      route.maxAltitude ? t('common.maxAltitude', { altitude: route.maxAltitude.toLocaleString('zh-CN') }) : '',
-      route.price > 0 ? t('price.yuanPerPerson', { price: pricing(route).price.toLocaleString('zh-CN') }) : t('price.pending'),
-    ].filter(Boolean),
   }
 })
 
@@ -70,15 +64,14 @@ defineExpose({ selectScene, setPaused })
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="container hero-content">
-      <!-- 路线主张：跟随当前风景所属的路线 -->
-      <div class="hero-copy">
-        <p class="hero-eyebrow">{{ claim.eyebrow }}</p>
-        <h1 id="hero-title"><span v-for="(line, index) in claim.titleLines" :key="index" class="hero-title-line">{{ line }}</span></h1>
-        <p class="hero-lede">{{ claim.lede }}</p>
-        <ul class="hero-facts" :aria-label="t('home.factsAria')">
-          <li v-for="fact in claim.facts" :key="fact">{{ fact }}</li>
-        </ul>
-      </div>
+      <!-- 路线主张：跟随当前风景所属的路线；切到另一条路线时整组文案淡入淡出，不硬切 -->
+      <Transition name="hero-copy" mode="out-in">
+        <div :key="heroRoute.slug" class="hero-copy">
+          <p class="hero-eyebrow">{{ claim.eyebrow }}</p>
+          <h1 id="hero-title"><span v-for="(line, index) in claim.titleLines" :key="index" class="hero-title-line">{{ line }}</span></h1>
+          <p class="hero-lede">{{ claim.lede }}</p>
+        </div>
+      </Transition>
 
       <!-- 次层：沿途风景轮播 -->
       <div v-if="current" ref="carousel" class="hero-carousel" role="group" :aria-roledescription="t('home.carousel')" :aria-label="sceneryUi.stageLabel" tabindex="0">
@@ -100,6 +93,11 @@ defineExpose({ selectScene, setPaused })
             <button type="button" :aria-label="sceneryUi.previous" @click="previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
             <button ref="nextButton" type="button" :aria-label="sceneryUi.next" @click="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
           </div>
+          <!-- 轮播默认静止：明确的播放 / 暂停入口，触屏与键盘用户都能控制动态内容 -->
+          <button v-if="canNavigate" class="hero-play" type="button" :aria-label="playLabel" @click="togglePlay">
+            <svg v-if="autoPlaying" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+            <svg v-else viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.5 17 12l-8 5.5z"/></svg>
+          </button>
           <div class="hero-progress" role="progressbar" :aria-label="t('home.progressAria')" :aria-valuenow="activeIndex + 1" :aria-valuemin="1" :aria-valuemax="scenerySlides.length"><span :style="{ transform: `scaleX(${progress})` }"></span></div>
           <p class="hero-pagination"><strong>{{ String(activeIndex + 1).padStart(2, '0') }}</strong><span>/ {{ String(scenerySlides.length).padStart(2, '0') }}</span></p>
         </div>
@@ -107,7 +105,6 @@ defineExpose({ selectScene, setPaused })
     </div>
 
     <div class="container hero-bottom">
-      <a class="hero-scroll" href="#route-list"><span aria-hidden="true">↓</span>{{ t('home.scrollDown') }} <span class="hero-scroll-line" aria-hidden="true"></span></a>
       <p class="hero-collection">{{ sceneryUi.collection }} <span>{{ t('home.collectionCount', { routes: routeCards.length, scenes: scenerySlides.length }) }}</span></p>
       <details v-if="current && hasPublicCredit(current.presentation.cover.credit)" :key="current.id" class="hero-credit" @toggle="setPaused('credit', ($event.target as HTMLDetailsElement).open)"><summary>{{ t('home.photoCredit') }} <span aria-hidden="true">↗</span></summary><div class="hero-credit-panel"><p>{{ current.presentation.cover.caption }}</p><template v-if="current.presentation.cover.credit.sourceUrl"><p>{{ creditText(current.presentation.cover.credit.author) }} / Wikimedia Commons</p><p><a :href="current.presentation.cover.credit.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('common.originalWork') }}</a> · <a :href="current.presentation.cover.credit.licenseUrl" target="_blank" rel="noopener noreferrer">{{ creditText(current.presentation.cover.credit.license) }}</a></p></template><p v-else>{{ creditText(current.presentation.cover.credit.author) }} · {{ creditText(current.presentation.cover.credit.license) }}</p><p>{{ sceneryUi.imageProcessing }}</p></div></details>
     </div>

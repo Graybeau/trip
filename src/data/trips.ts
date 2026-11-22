@@ -7,8 +7,12 @@ import type { TripDetail } from './types'
 /** 每条路线一个 JSON（简体中文源，唯一事实来源），文件名即 slug；不可返回其它路线作为兜底。 */
 const tripLoaders: Record<string, () => Promise<TripDetail>> = {
   'cangdong-12d': () => import('./routes/cangdong-12d.json').then(module => module.default as unknown as TripDetail),
+  // B 线：同一条川藏中线反向走，成都集合、拉萨散团
+  'cangdong-12d-b': () => import('./routes/cangdong-12d-b.json').then(module => module.default as unknown as TripDetail),
   'cuomei-2d': () => import('./routes/cuomei-2d.json').then(module => module.default as unknown as TripDetail),
   'zangnan-6d': () => import('./routes/zangnan-6d.json').then(module => module.default as unknown as TripDetail),
+  // 珠峰环线：拉萨起止 9 天，沿喜马拉雅走到珠峰脚下
+  'zhufeng-9d': () => import('./routes/zhufeng-9d.json').then(module => module.default as unknown as TripDetail),
 }
 
 /**
@@ -58,7 +62,12 @@ export function validateTrip(detail: TripDetail): void {
   validatePromotions(detail.promotions, info.price, fail)
 }
 
-/** 加载路线：先用简中源做全部校验，再按 locale 合并文字 overlay（缺字段回退简中）。默认取当前界面语言。 */
+/**
+ * 加载路线：先用简中源做全部校验，再按 locale 合并文字 overlay（缺字段回退简中）。默认取当前界面语言。
+ *
+ * 只读打包在产物里的本地 JSON，不请求 /api/routes（本地后端没起时 vite proxy 会一直报 ECONNREFUSED）。
+ * `src/api/trip.ts` 的 fetchRouteDetail 与 `server/` 保留，后续要接后端时在这里再接回即可。
+ */
 export async function loadTrip(slug: string, locale: AppLocale = currentLocale.value): Promise<TripDetail | null> {
   const summary = getTripSummarySource(slug)
   if (!summary || !Object.hasOwn(tripLoaders, slug)) return null

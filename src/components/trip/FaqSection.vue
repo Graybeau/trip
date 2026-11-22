@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
 import CollapseTransition from '@/components/trip/CollapseTransition.vue'
+import SectionIcon from '@/components/trip/SectionIcon.vue'
 import { useTripData } from '@/composables/useTripData'
 import { t } from '@/i18n'
 
@@ -16,8 +17,7 @@ function toggle(index: number) {
 <template>
   <section id="faq">
     <div class="wrap">
-      <div v-reveal class="eyebrow">FAQ</div>
-      <h2 v-reveal="60">{{ t('faq.title') }}</h2>
+      <h2 v-reveal="60"><SectionIcon name="faq" />{{ t('faq.title') }}</h2>
 
       <div class="trip-faq">
         <div
@@ -34,7 +34,7 @@ function toggle(index: number) {
               :aria-expanded="open[index] ? 'true' : 'false'"
               :aria-controls="`faq-a-${index}`"
               @click="toggle(index)"
-            >{{ item.q }}</button>
+            ><span class="faq-q__index" aria-hidden="true">Q{{ index + 1 }}</span><span class="faq-q__text">{{ item.q }}</span></button>
           </h3>
           <CollapseTransition>
             <div

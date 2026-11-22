@@ -45,12 +45,6 @@ function onSelect(event: MouseEvent, label: string) {
     :aria-label="t('overview.chartAria', { days: trip.days }) + (peak ? t('overview.chartPeak', { label: peak.label }) : '') + (interactive ? t('overview.chartAriaInteractive') : '')"
     :class="{ 'is-interactive': interactive }"
   >
-    <defs>
-      <linearGradient id="elevation-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" :stop-color="profileColor" stop-opacity="0.22" />
-        <stop offset="100%" :stop-color="profileColor" stop-opacity="0.02" />
-      </linearGradient>
-    </defs>
 
     <!-- 网格 -->
     <g stroke="#e3d9ca" stroke-width="1">
@@ -58,7 +52,7 @@ function onSelect(event: MouseEvent, label: string) {
     </g>
 
     <!-- 面积与曲线 -->
-    <path :d="elevationArea" fill="url(#elevation-fill)" />
+    <path :d="elevationArea" :fill="profileColor" fill-opacity="0.08" />
     <path :d="elevationPath" fill="none" :stroke="profileColor" stroke-width="2" stroke-linejoin="round" />
 
     <!-- 最高点标注 -->

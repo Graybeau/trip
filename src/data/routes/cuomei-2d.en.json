@@ -64,10 +64,6 @@
         }
       ],
       "desc": "Leaving Lhasa we head west along the Yarlung Tsangpo and over Kamba La, where Yamdrok Tso first appears below as a blue line before spreading out. The Kaqingla viewpoint frames the lake and snow peaks together. After lunch we detour to Rito Monastery, a small monastery on the southwest shore surrounded by water on three sides. Further south lies the Zhegu Grassland, where meadows, yaks and distant snow peaks stretch all the way to Tsome.",
-      "note": {
-        "label": "Tip:",
-        "text": "Rest early after check-in to adjust gradually to the altitude and save energy for tomorrow's Gurula Tso hike. Pack your hiking gear in advance (non-slip hiking shoes, windproof jacket, trekking poles, drinking water) and travel light; avoid strenuous activity and drinking too much water before bed so you sleep well."
-      },
       "overview": {
         "segment": "Lhasa → Yamdrok Tso → Tsome",
         "stay": "Vienna Hotel (Tsome, Shannan)",
@@ -176,10 +172,6 @@
         }
       ],
       "desc": "From Tsome town we drive into the valley and start the out-and-back hike to Gurula Tso. The first part is gentle scree slopes and scrub; in the middle there is a steep scree slope to scramble up on hands and feet, and only after the pass does the heart-shaped lake, ringed by snow peaks, open up in full. About 5 km and 5 hours in total, with 500 m of cumulative ascent and descent. Back to the car afterwards and the same road to Lhasa; the trip ends at about 20:00.",
-      "note": {
-        "label": "Tip:",
-        "text": "The hike is at 4,000–4,400 m — go at your own pace. If you have altitude symptoms, descend immediately; don't push on. The drive back is long, so bring a set of dry clothes."
-      },
       "overview": {
         "segment": "Tsome → Gurula Tso → Lhasa",
         "stay": "None",
@@ -523,5 +515,31 @@
       }
     ],
     "note": "Altitudes are reference values for the county town / base: from Lhasa at 3650m, D1 overnight in Tsome at about 4100m; no overnight on D2, counted as back in Lhasa. Kamba La and Gurula Tso are waypoints, not overnight stops."
-  }
+  },
+  "refund": [
+    {
+      "condition": "Cancel 11 or more days before the gathering date",
+      "policy": "1% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 10-8 days before the gathering date",
+      "policy": "10% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 7-5 days before the gathering date",
+      "policy": "30% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 4-2 days before the gathering date",
+      "policy": "50% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 1 day before the gathering date",
+      "policy": "70% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel on the gathering date",
+      "policy": "Only unincurred scenic-area ticket fees are refunded"
+    }
+  ]
 }

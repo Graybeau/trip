@@ -1,0 +1,22 @@
+# TRIP · 藏东川藏中线旅行站
+# 策略：放行搜索引擎抓取公开行程，只屏蔽非公开路径与带参数的重复地址。
+# 恶意采集器不会遵守 robots.txt，真正的拦截在 deploy/nginx-hardening.conf。
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /design-system.html
+Disallow: /trip/藏东川藏中线穿越12日.html
+Disallow: /*?
+Disallow: /*&
+
+# 已知商业采集器：声明拒绝（不遵守的由 Nginx UA 黑名单处理）
+User-agent: SemrushBot
+User-agent: AhrefsBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: PetalBot
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://trip.aboutmeking.cn/sitemap.xml

@@ -7,7 +7,6 @@ const { trip, whyCards, presentation } = useTripData()
 <template>
   <section class="why-sec">
     <div class="wrap">
-      <div class="eyebrow">Why This Line</div>
       <h2>{{ presentation.whyTitle.before }}<em class="accent-em">{{ presentation.whyTitle.emphasis }}</em>{{ presentation.whyTitle.after }}</h2>
       <p class="lede">{{ trip.whyIntro }}</p>
 

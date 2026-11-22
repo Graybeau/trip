@@ -3,9 +3,279 @@
     "slug": "cangdong-12d",
     "dayId": "d2",
     "dayLabel": "D2",
+    "title": "白朗沟",
+    "category": "山谷路段",
+    "description": "回拉萨途中经过的山谷路段。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/bailanggou/%E7%99%BD%E6%9C%97%E6%B2%9F%E4%B8%8B%E9%9B%AA%E4%BA%86.jpg",
+      "alt": "冬季白朗沟：白朗沟石碑与雪覆森林中的牦牛",
+      "width": 4284,
+      "height": 5712,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Bailang Gully",
+        "category": "Mountain valley",
+        "description": "A mountain valley on the way back to Lhasa."
+      },
+      "zh-TW": {
+        "title": "白朗溝",
+        "category": "山谷路段",
+        "description": "回拉薩途中經過的山谷路段。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "岗云杉林",
+    "category": "森林漫步",
+    "description": "走进原始云杉林，沿林间步道感受水声与静谧。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/gangyunshanlin/%E5%B7%A6%E5%88%92%E4%B8%80%E8%B5%B7%E6%8E%A2%E7%B4%A2%E7%99%BD%E9%9B%AA%E6%A3%AE%E6%9E%97%E7%9A%84%E6%B7%B1%E5%A4%84%20%281%29.jpg",
+      "alt": "冬季岗云杉林：越野车穿行在白雪覆盖的云杉林间公路",
+      "width": 1632,
+      "height": 2176,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Gangyun Spruce Forest",
+        "category": "Forest walk",
+        "description": "Into old-growth spruce, following the forest trail with only water and quiet for company."
+      },
+      "zh-TW": {
+        "title": "崗雲杉林",
+        "category": "森林漫步",
+        "description": "走進原始雲杉林，沿林間步道感受水聲與靜謐。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "果果塘大拐弯",
+    "category": "峡谷风光",
+    "description": "雅鲁藏布在墨脱境内的一道江湾。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/guoguotang/image_%E6%9E%9C%E6%9E%9C%E5%A1%98%E5%A4%A7%E6%8B%90%E5%BC%AF%E8%80%B6R_0.jpg",
+      "alt": "果果塘大拐弯：雅鲁藏布江环绕植被小岛形成的 Omega 形江湾",
+      "width": 1280,
+      "height": 1706,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Guoguotang Great Bend",
+        "category": "Canyon scenery",
+        "description": "A bend of the Yarlung Tsangpo inside Medog."
+      },
+      "zh-TW": {
+        "title": "果果塘大拐彎",
+        "category": "峽谷風光",
+        "description": "雅魯藏布在墨脫境內的一道江灣。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d9",
+    "dayLabel": "D9",
+    "title": "M线",
+    "category": "川藏中线风光",
+    "description": "麦当劳线又称川藏中线 M 线，从外冲村「入藏第一村」一路向西，悬崖土石路、高山垭口与越野车队构成这条最硬核的进藏通道。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/Mxian/image_%E5%B7%9D%E8%97%8F%E4%B8%AD%E7%BA%BF%E9%BA%A6%E5%BD%93%E5%8A%B3%E7%BA%BF%E9%A3%8E%E6%99%AF%E4%B9%8B%E7%BE%8E%E5%B0%B1%E6%98%AF%E6%97%B6%E9%97%B4..._0.jpg",
+      "alt": "M线外冲村「入藏第一村」路牌",
+      "width": 3072,
+      "height": 4096,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "M Line",
+        "category": "Sichuan–Tibet route scenery",
+        "description": "The McDonald's Line, also called the M Line of the Sichuan–Tibet route, runs west from Waichong Village, the first village on the way into Tibet — cliff-side dirt tracks, high passes and off-road convoys on the toughest route in."
+      },
+      "zh-TW": {
+        "title": "M線",
+        "category": "川藏中線風光",
+        "description": "麥當勞線又稱川藏中線 M 線，從外衝村「入藏第一村」一路向西，懸崖土石路、高山埡口與越野車隊構成這條最硬核的進藏通道。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d10",
+    "dayLabel": "D10",
+    "title": "蓝松湖",
+    "category": "湖泊风光",
+    "description": "甘白路旁的高原湖泊，湖水呈通透的蓝宝石色，远山倒映其中。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/lansonghu/image_%E5%B7%9D%E8%A5%BF%E6%9C%80%E5%90%8E%E7%9A%84%E6%B6%B2%E6%80%81%E8%93%9D%E5%AE%9D%E7%9F%B3%E8%A2%AB%E5%9B%BD%E5%AE%B6%E5%9C%B0%E7%90%86%E9%81%97..._4.jpg",
+      "alt": "蓝松湖碧蓝湖面上划皮划艇的人",
+      "width": 2249,
+      "height": 3000,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Lansong Lake",
+        "category": "Lake scenery",
+        "description": "An alpine lake beside the Ganzi–Baiyu Road, its water a clear sapphire blue reflecting the surrounding peaks."
+      },
+      "zh-TW": {
+        "title": "藍松湖",
+        "category": "湖泊風光",
+        "description": "甘白路旁的高原湖泊，湖水呈通透的藍寶石色，遠山倒映其中。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d-b",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "理小路",
+    "category": "返程风光",
+    "description": "从理县翻山到小金，是川西少有人走的一条横切路，反向走车更少。",
+    "image": {
+      "src": "/assets/img/itinerary/lixiaolu-valley.webp",
+      "alt": "理小路秋色河谷与雪山",
+      "width": 1199,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Lixiao Road",
+        "category": "Scenic road",
+        "description": "Over the mountains from Lixian to Xiaojin — a western Sichuan transverse road few people drive, and quieter still in this direction."
+      },
+      "zh-TW": {
+        "title": "理小路",
+        "category": "返程風光",
+        "description": "從理縣翻山到小金，是川西少有人走的一條橫切路，反向走車更少。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d-b",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "达瓦神山",
+    "category": "雪山风光",
+    "description": "沿途远眺神山雪峰，山体在阳光下层次分明。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/dawashenshan/image_%E8%B0%A8%E4%BB%A5%E6%AD%A4%E7%AF%87_%E7%8C%AE%E7%BB%99%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E5%BA%A7%E9%9B%AA%E5%B1%B1%E4%B8%BA%E4%BB%80..._0.jpg",
+      "alt": "登山者在达瓦神山 5020 米峰顶迎风雪自拍，经幡与雪山为背景",
+      "width": 1773,
+      "height": 2271,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Dawu Sacred Mountain",
+        "category": "Snow mountain",
+        "description": "A sacred peak seen along the way, its ridges standing out in the light."
+      },
+      "zh-TW": {
+        "title": "達瓦神山",
+        "category": "雪山風光",
+        "description": "沿途遠眺神山雪峰，山體在陽光下層次分明。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d-b",
+    "dayId": "d7",
+    "dayLabel": "D7",
+    "title": "祥格拉冰川",
+    "category": "冰川观景",
+    "description": "湖后的冰川，冰舌几乎贴到路边。",
+    "image": {
+      "src": "/assets/img/itinerary/xianggela-glacier.webp",
+      "alt": "祥格拉冰川雪峰与冰湖",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Xianggela Glacier",
+        "category": "Glacier views",
+        "description": "A glacier in the eastern Nyainqêntanglha range, its tongue almost touching the road."
+      },
+      "zh-TW": {
+        "title": "祥格拉冰川",
+        "category": "冰川觀景",
+        "description": "湖後的冰川，冰舌幾乎貼到路邊。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d-b",
+    "dayId": "d8",
+    "dayLabel": "D8",
+    "title": "易贡藏布大峡谷",
+    "category": "峡谷穿行",
+    "description": "公路贴江而行，经日卡村、八盖乡一路南下。",
+    "image": {
+      "src": "/assets/img/itinerary/yigong-valley.webp",
+      "alt": "易贡藏布大峡谷与雪山河谷",
+      "width": 1200,
+      "height": 1600,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Yigong Tsangpo Grand Canyon",
+        "category": "Through the canyon",
+        "description": "The road hugs the river south via Rika Village and Bagai Township."
+      },
+      "zh-TW": {
+        "title": "易貢藏布大峽谷",
+        "category": "峽谷穿行",
+        "description": "公路貼江而行，經日卡村、八蓋鄉一路南下。"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d-b",
+    "dayId": "d11",
+    "dayLabel": "D11",
     "title": "南迦巴瓦峰",
     "category": "雪山观景",
-    "description": "日落前抵达索松村，等待南迦巴瓦的光影。",
+    "description": "清晨在索松村等南迦巴瓦的日照金山，是一天里唯一的机会。",
     "image": {
       "src": "/assets/img/itinerary/namcha-cover.webp",
       "alt": "南迦巴瓦日照金山与江面皮划艇",
@@ -20,102 +290,12 @@
       "en": {
         "title": "Namcha Barwa",
         "category": "Snow-peak views",
-        "description": "Reach Suosong Village before sunset and wait for the light on Namcha Barwa."
+        "description": "The morning in Suosong Village is your one chance at sunrise gold on Namcha Barwa."
       },
       "zh-TW": {
         "title": "南迦巴瓦峰",
         "category": "雪山觀景",
-        "description": "日落前抵達索松村，等待南迦巴瓦的光影。"
-      }
-    }
-  },
-  {
-    "slug": "cangdong-12d",
-    "dayId": "d3",
-    "dayLabel": "D3",
-    "title": "色季拉山",
-    "category": "山口 · 4728m",
-    "description": "海拔 4728 米的色季拉山口，是回望南迦巴瓦与加拉白垒的位置。天气通透时，雪山群会在身后一路铺开。",
-    "image": {
-      "src": "/assets/img/itinerary/sejila-peak.webp",
-      "alt": "色季拉山日照金山峰峦",
-      "width": 1204,
-      "height": 1600,
-      "author": "用户提供",
-      "source": "",
-      "license": "项目素材",
-      "licenseUrl": ""
-    },
-    "i18n": {
-      "en": {
-        "title": "Sejila Mountain",
-        "category": "Pass · 4728m",
-        "description": "At 4,728 m, Sejila Pass is where you look back at Namcha Barwa and Gyala Peri. On a clear day the whole range unfolds behind you."
-      },
-      "zh-TW": {
-        "title": "色季拉山",
-        "category": "山口 · 4728m",
-        "description": "海拔 4728 米的色季拉山口，是回望南迦巴瓦與加拉白壘的位置。天氣通透時，雪山群會在身後一路鋪開。"
-      }
-    }
-  },
-  {
-    "slug": "cangdong-12d",
-    "dayId": "d5",
-    "dayLabel": "D5",
-    "title": "墨脱云海",
-    "category": "清晨风光",
-    "description": "清晨在墨脱等待云海，山谷湿气凝成雾。",
-    "image": {
-      "src": "/assets/img/itinerary/motuo-cover.webp",
-      "alt": "墨脱云海拼图与峡谷",
-      "width": 1200,
-      "height": 1600,
-      "author": "用户提供",
-      "source": "",
-      "license": "项目素材",
-      "licenseUrl": ""
-    },
-    "i18n": {
-      "en": {
-        "title": "Medog sea of clouds",
-        "category": "Morning scenery",
-        "description": "Early morning in Medog waiting for the sea of clouds as valley moisture turns to fog."
-      },
-      "zh-TW": {
-        "title": "墨脫雲海",
-        "category": "清晨風光",
-        "description": "清晨在墨脫等待雲海，山谷溼氣凝成霧。"
-      }
-    }
-  },
-  {
-    "slug": "cangdong-12d",
-    "dayId": "d12",
-    "dayLabel": "D12",
-    "title": "理小路",
-    "category": "返程风光",
-    "description": "沿小金川北上，翻山到理县。",
-    "image": {
-      "src": "/assets/img/itinerary/lixiaolu-valley.webp",
-      "alt": "理小路秋色河谷与雪山",
-      "width": 1199,
-      "height": 1600,
-      "author": "用户提供",
-      "source": "",
-      "license": "项目素材",
-      "licenseUrl": ""
-    },
-    "i18n": {
-      "en": {
-        "title": "Lixian–Xiaojin Road",
-        "category": "Return-leg scenery",
-        "description": "North along the Xiaojin River and over the mountains to Lixian."
-      },
-      "zh-TW": {
-        "title": "理小路",
-        "category": "返程風光",
-        "description": "沿小金川北上，翻山到理縣。"
+        "description": "清晨在索松村等南迦巴瓦的日照金山，是一天裡唯一的機會。"
       }
     }
   },
@@ -277,10 +457,10 @@
     "category": "雪山观景",
     "description": "在合适的观景点等待日出光线爬上库拉岗日雪面。是否出现日照金山取决于当日天气，领队会据云层灵活调整出发时间。",
     "image": {
-      "src": "/assets/img/itinerary/kulagangri-3.webp",
-      "alt": "库拉岗日金字塔形雪峰前的拍摄者剪影",
-      "width": 1440,
-      "height": 1920,
+      "src": "https://static.aboutmeking.cn/common/linshi/KuLaGangRi/ogfVtW7HBfDep0xEVlFpaIALJ0A3QgF0kxAQ5A~tplv-dy-aweme-images_q75.webp",
+      "alt": "库拉岗日金字塔形雪峰日照金山实拍",
+      "width": 2160,
+      "height": 3840,
       "author": "用户提供",
       "source": "",
       "license": "项目素材",
@@ -296,6 +476,126 @@
         "title": "庫拉崗日日照金山",
         "category": "雪山觀景",
         "description": "在合適的觀景點等待日出光線爬上庫拉崗日雪面。是否出現日照金山取決於當日天氣，領隊會據云層靈活調整出發時間。"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "羊湖东南岸",
+    "category": "高原湖泊",
+    "description": "羊卓雍措东南岸的湖湾与雪山，公路沿湖延伸，多处观景点可停留拍照。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/YangHu/%E8%87%AA%E9%A9%BE318%E5%B7%9D%E8%97%8F%E5%8D%97%E7%BA%BF__%E7%BE%8A%E6%B9%96%E6%89%93%E5%8D%A1%E6%9D%8E%E7%8E%B0%E5%90%8C%E6%AC%BE%E6%9C%BA%E4%BD%8D.jpg",
+      "alt": "羊湖（羊卓雍措）雪山湖泊打卡实拍",
+      "width": 3442,
+      "height": 4590,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "SE shore of Yamdrok",
+        "category": "Alpine lake",
+        "description": "The bays and snow peaks along the southeast shore of Yamdrok Tso; the road follows the lake with many stops for photos."
+      },
+      "zh-TW": {
+        "title": "羊湖東南岸",
+        "category": "高原湖泊",
+        "description": "羊卓雍措東南岸的湖灣與雪山，公路沿湖延伸，多處觀景點可停留拍照。"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "珠峰",
+    "category": "雪山",
+    "description": "世界最高峰，抵达其脚下区域，天气允许时可远观峰体与旗云。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/ZhuFeng/%E5%9C%A8%E8%A5%BF%E8%97%8F%20%E6%88%91%E7%9C%8B%E5%88%B0%E4%BA%86%E7%8F%A0%E7%A9%86%E6%9C%97%E7%8E%9B%E5%B3%B0%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1%F0%9F%8F%94%EF%B8%8F-3.jpeg",
+      "alt": "珠峰日照金山实拍（封面）",
+      "width": 3024,
+      "height": 4032,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Qomolangma",
+        "category": "Snow peak",
+        "description": "The world's highest peak; in its foothill area you can view the summit and flag clouds when weather allows."
+      },
+      "zh-TW": {
+        "title": "珠峰",
+        "category": "雪山",
+        "description": "世界最高峰，抵達其腳下區域，天氣允許時可遠觀峰體與旗雲。"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "乔拉藏雪山",
+    "category": "雪山",
+    "description": "沿线的雪山山体，与卓奥友峰一带共同构成连绵的雪峰景观。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-1.jpeg",
+      "alt": "乔拉藏雪山实拍（封面）",
+      "width": 2762,
+      "height": 4599,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Qolha Kangri",
+        "category": "Snow peak",
+        "description": "The snow massif along the route, forming a continuous snow-peak landscape with the Cho Oyu area."
+      },
+      "zh-TW": {
+        "title": "喬拉藏雪山",
+        "category": "雪山",
+        "description": "沿線的雪山山體，與卓奧友峰一帶共同構成連綿的雪峰景觀。"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d8",
+    "dayLabel": "D8",
+    "title": "扎什伦布寺",
+    "category": "寺院",
+    "description": "日喀则的格鲁派寺院，历代班禅驻锡地，殿宇依山而建，规模宏大。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/%E6%89%8E%E4%BB%80%E4%BC%A6%E5%B8%83%E5%AF%BA%EF%BC%8C%E7%BA%A2%E5%A2%99%E9%87%91%E9%A1%B6%E4%B8%8B%E7%9A%84%E4%B8%80%E5%9C%BA%E6%B2%BB%E6%84%88-1.jpeg",
+      "alt": "扎什伦布寺红墙金顶实拍（封面）",
+      "width": 3072,
+      "height": 4020,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Tashilhunpo Monastery",
+        "category": "Monastery",
+        "description": "A Gelug monastery in Shigatse and seat of successive Panchen Lamas, its halls built against the hill on a grand scale."
+      },
+      "zh-TW": {
+        "title": "扎什倫布寺",
+        "category": "寺院",
+        "description": "日喀則的格魯派寺院，歷代班禪駐錫地，殿宇依山而建，規模宏大。"
       }
     }
   }

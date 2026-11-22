@@ -46,19 +46,39 @@ function routePromotions(): Plugin {
  */
 function siteOriginMeta(): Plugin {
   let origin = ''
+  let host = ''
   return {
     name: 'trip-site-origin-meta',
     configResolved(config) {
       const raw = String(config.env.VITE_SITE_ORIGIN ?? '').trim()
-      try { origin = raw ? new URL(raw).origin : '' } catch { origin = '' }
+      try {
+        const url = raw ? new URL(raw) : null
+        origin = url?.origin ?? ''
+        host = url?.hostname ?? ''
+      } catch {
+        origin = ''
+        host = ''
+      }
     },
     transformIndexHtml() {
       if (!origin) return
       const meta = (property: string, content: string) => ({ tag: 'meta', attrs: { property, content }, injectTo: 'head' as const })
+      /** 域名来源校验：仅阻止把构建产物整站挂到别的域名；本地/局域网预览放行。
+       *  不是安全边界（脚本可被删掉），只拦最低级的整站盗用。 */
+      const hostGuard = `
+(function () {
+  var h = location.hostname;
+  if (h === ${JSON.stringify(host)} || h === 'localhost' || h === '127.0.0.1' || h === '[::1]') return;
+  if (/^(192\\.168|10|172\\.(1[6-9]|2[0-9]|3[01]))\\./.test(h)) return;
+  location.replace(${JSON.stringify(origin)} + location.pathname + location.search);
+})();`
       return [
         { tag: 'link', attrs: { rel: 'canonical', href: `${origin}/` }, injectTo: 'head' },
         meta('og:url', `${origin}/`),
         meta('og:image', `${origin}/assets/img/itinerary/namcha-wide-1280.webp`),
+        { tag: 'meta', attrs: { name: 'robots', content: 'index,follow,max-snippet:200,max-image-preview:large,max-video-preview:-1' }, injectTo: 'head' },
+        { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' }, injectTo: 'head' },
+        { tag: 'script', children: hostGuard, injectTo: 'head' },
       ]
     },
   }
@@ -78,6 +98,13 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    proxy: {
+      // 本地开发：/api 转到本机后端。启动后端见 server/README 说明
+      // （cd server && .venv/bin/uvicorn app.main:app --reload --port 8000）
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false },
+    },
+  },
   build: {
     // 目标浏览器：iOS 15+ / Android Chrome 100+，避免多余降级代码
     target: 'es2020',
@@ -85,5 +112,9 @@ export default defineConfig({
     reportCompressedSize: true,
     // 产物目录由 CI / 部署脚本先行清理，构建过程不删除已有文件
     emptyOutDir: false,
+    // 不产出 source map：浏览器端可借此还原原始 TS/Vue 源码，线上必须关闭
+    sourcemap: false,
+    // 产出构建清单供 scripts/harden-dist.mjs 精确清理历史 hash 产物（旧 JS 也能被下载）
+    manifest: true,
   },
 })

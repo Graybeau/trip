@@ -1,99 +1,85 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BackButton from '@/components/trip/BackButton.vue'
+import HeroCarousel from '@/components/trip/HeroCarousel.vue'
 import { formatPrice } from '@/composables/useConsult'
 import { usePromotion } from '@/composables/usePromotion'
 import { useTripData } from '@/composables/useTripData'
-import { hasPublicCredit, creditText } from '@/data/credit'
+import { buildHeroSlides } from '@/data/heroSlides'
 import { t } from '@/i18n'
+import '@/styles/trip-hero-carousel.css'
 
-const { trip, presentation } = useTripData()
+const { trip, presentation, detail } = useTripData()
 /** 有效期内与底栏同步显示活动价 + 原价划线 */
-const { price, originalPrice, active: activePromo, basis } = usePromotion()
+const { price, originalPrice, active: activePromo } = usePromotion()
 
 /** 「1100」+「— 4728 m」这类区间拆成同字号数字 + 小单位，避免后半段被 small 弱化 */
 const metaItems = computed(() => trip.value.meta.map(item => {
   // 「用车」条目随特价口径切换（如特价 4 人 1 车），团期结束恢复路线原值
   const seats = activePromo.value?.seatsPerCar
-  if (item.role === 'vehicle' && seats) return { k: item.k, v: t('promo.metaSeats', { n: seats }), small: t('promo.metaCar') }
+  if (item.role === 'vehicle' && seats) {
+    const value = t('promo.metaSeats', { n: seats })
+    const small = t('promo.metaCar')
+    return { k: item.k, v: value, small, label: `${value} ${small}`, role: item.role }
+  }
   const range = item.v2?.match(/^[—–-]\s*(.+?)\s*([a-zA-Z]+)?$/)
-  if (!range) return { k: item.k, v: item.v, small: item.v2 ?? '' }
-  return { k: item.k, v: `${item.v} – ${range[1]}`, small: range[2] ?? '' }
+  const value = range ? `${item.v}–${range[1]}` : item.v
+  const small = range ? range[2] ?? '' : item.v2 ?? ''
+  const label = /海拔|altitude/i.test(item.k)
+    ? `${item.k.replace(/跨度|range/i, '').trim()} ${value}${small ? ` ${small}` : ''}`
+    : `${value}${small ? ` ${small}` : ''}`
+  return { k: item.k, v: value, small, label, role: item.role }
 }))
 
-/** 封面随路线数据自带；没有 cover 的路线不渲染，避免串用其它路线素材 */
-const heroImage = computed(() => {
-  const cover = trip.value.cover
-  if (!cover) return null
-  return {
-    src: cover.src,
-    srcset: cover.srcset,
-    sizes: '(min-width: 1024px) 600px, 100vw',
-    alt: cover.alt,
-    caption: cover.caption ?? cover.alt,
-    author: cover.author,
-    license: cover.license,
-    sourceUrl: cover.source,
-    licenseUrl: cover.licenseUrl,
-    width: cover.width,
-    height: cover.height,
-  }
-})
+/**
+ * 首屏全宽轮播：封面固定第一张，其余按 info.heroSlides 或自动选图（src/data/heroSlides.ts）。
+ * 没有 cover 也没有合格大图的路线不渲染轮播，避免串用其它路线素材；图片署名统一在页脚「图片来源」。
+ */
+const heroSlides = computed(() => buildHeroSlides(detail.value))
 </script>
 
 <template>
-  <header class="hero">
-    <div class="wrap hero-inner">
-      <div class="topbar">
-        <div class="topbar-left">
+  <header class="hero trip-hero">
+    <HeroCarousel
+      v-if="heroSlides.length"
+      :slides="heroSlides"
+      :label="t('trip.heroCarousel', { title: presentation.heroBrand })"
+    >
+      <template #top>
+        <div class="trip-hero__back">
           <BackButton variant="hero" />
-          <div class="trip-brand">{{ presentation.heroBrand }}</div>
+          <div class="trip-hero__brand">{{ presentation.heroBrand }}</div>
         </div>
-        <div class="topbar-right">{{ trip.subtitle }}</div>
+      </template>
+    </HeroCarousel>
+    <!-- 没有可用大图（无 cover）时不渲染轮播，返回条放回纸底 -->
+    <div v-else class="trip-hero__plain-top">
+      <div class="trip-hero__back is-plain">
+        <BackButton variant="hero" />
+        <div class="trip-hero__brand">{{ presentation.heroBrand }}</div>
+      </div>
+    </div>
+
+    <div class="trip-hero__card" :class="{ 'is-flat': !heroSlides.length }">
+      <div class="trip-hero__head">
+        <div class="trip-hero__copy">
+          <h1 id="trip-title" class="trip-hero__title">{{ trip.headline[0] }}<br>{{ presentation.heroLine.before }}<em>{{ presentation.heroLine.emphasis }}</em>{{ presentation.heroLine.after }}</h1>
+          <p id="trip-intro" class="trip-hero__intro">{{ trip.intro }}</p>
+        </div>
+
+        <!-- 促销期：不显示角标，只在现价左边保留划线原价 -->
+        <div class="trip-hero__price" :aria-label="t('trip.priceAria')">
+          <s v-if="originalPrice" class="hero-price__was" :aria-label="t('promo.originalAria', { price: formatPrice(originalPrice) })">{{ formatPrice(originalPrice) }}</s>
+          <span class="hero-price__num">{{ formatPrice(price) }}</span>
+          <span v-if="price > 0" class="hero-price__unit">{{ t('common.perPerson') }}</span>
+          <span v-else class="hero-price__unit">{{ t('price.hint') }}</span>
+        </div>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 id="trip-title">{{ trip.headline[0] }}<br>{{ presentation.heroLine.before }}<em>{{ presentation.heroLine.emphasis }}</em>{{ presentation.heroLine.after }}</h1>
-          <p id="trip-intro" class="sub">{{ trip.intro }}</p>
-
-          <div class="hero-price" :aria-label="t('trip.priceAria')">
-            <span v-if="activePromo" class="hero-price__tag">{{ activePromo.label }}</span>
-            <span class="hero-price__num">{{ formatPrice(price) }}</span>
-            <span v-if="price > 0" class="hero-price__unit">{{ t('common.perPerson') }}</span>
-            <span v-else class="hero-price__unit">{{ t('price.hint') }}</span>
-            <s v-if="originalPrice" class="hero-price__was" :aria-label="t('promo.originalAria', { price: formatPrice(originalPrice) })">{{ formatPrice(originalPrice) }}</s>
-            <span class="hero-price__meta">{{ t('common.daysNights', { days: trip.days, nights: trip.nights }) }}<template v-if="basis"> · {{ basis }}</template></span>
-          </div>
-
-          <div class="hero-meta">
-            <div v-for="item in metaItems" :key="item.k" class="hm">
-              <div class="k">{{ item.k }}</div>
-              <div class="v">{{ item.v }} <small v-if="item.small">{{ item.small }}</small></div>
-            </div>
-          </div>
+      <div class="hero-meta">
+        <div v-for="item in metaItems" :key="item.k" class="hm" :data-role="item.role" :aria-label="item.k">
+          <div class="v">{{ item.label }}</div>
         </div>
-
-        <figure v-if="heroImage" class="hero-visual">
-          <img
-            :src="heroImage.src"
-            :srcset="heroImage.srcset"
-            :sizes="heroImage.sizes"
-            :alt="heroImage.alt"
-            :width="heroImage.width"
-            :height="heroImage.height"
-            fetchpriority="high"
-            decoding="async"
-          >
-          <figcaption>
-            <span>{{ heroImage.caption }}</span>
-            <!-- 署名随路线数据自带，与首页封面一致 -->
-            <template v-if="hasPublicCredit(heroImage)">
-              <a v-if="heroImage.sourceUrl" :href="heroImage.sourceUrl" target="_blank" rel="noopener noreferrer">{{ creditText(heroImage.author) }} · {{ creditText(heroImage.license) }}</a>
-              <span v-else>{{ creditText(heroImage.author) }} · {{ creditText(heroImage.license) }}</span>
-            </template>
-          </figcaption>
-        </figure>
       </div>
     </div>
   </header>

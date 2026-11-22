@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 export const OVERLAY_LOCALES = ['en', 'zh-TW']
-export const ROUTE_SLUGS = ['cangdong-12d', 'cuomei-2d', 'zangnan-6d']
+export const ROUTE_SLUGS = ['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d']
 
 /** @param {import('vite').ViteDevServer} server */
 export async function loadUnits(server) {

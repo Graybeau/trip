@@ -32,7 +32,7 @@ export interface PosterInput {
 }
 
 /** 分享地址统一由 shareUrl.ts 生成，这里转导出，保持既有引用不变 */
-export { currentPageUrl, isLocalHost } from './shareUrl'
+export { currentPageUrl, isLocalHost, tripPath, tripShareUrl } from './shareUrl'
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {

@@ -1,6 +1,6 @@
 # Trip
 
-藏东川藏中线旅行站，PC 优先、全自适应的 Vue 3 + Vite + TypeScript 单页应用。两个路由：线路入口 `/`，行程详情 `/trip/cangdong-12d`。
+藏东川藏中线旅行站，PC 优先、全自适应的 Vue 3 + Vite + TypeScript 单页应用。路由：线路入口 `/`，行程详情用分享短码 `/<code>`（如 `/cd1`）；`/trip/<slug>` 长链接仅作历史兼容。
 
 ## 技术栈
 
@@ -39,7 +39,7 @@ public/
 ├── assets/img/          # 首屏图 AVIF/WebP 各 4 档 + JPEG 兜底
 ├── assets/design-system/# tokens / base / components / spec
 ├── design-system.html   # 规范站（/design-system.html）
-└── trip/藏东川藏中线穿越12日.html  # 旧链接 → /trip/cangdong-12d 的重定向页
+└── trip/藏东川藏中线穿越12日.html  # 旧链接 → /cd1 的重定向页
 ```
 
 ## 数据驱动
@@ -91,7 +91,7 @@ src/data/trips.ts                   # slug → JSON 的加载、校验与摘要�
 | staging | `npm run build:staging`（`vite build --mode staging`） | `.env.staging` | 占位，预发域名确定后填 | 填了用预发域名；留空回退部署后的当前 origin |
 | production | `npm run build` | `.env.production` | `https://trip.aboutmeking.cn` | 固定线上域名（本机 `npm run preview` 也指向线上） |
 
-- 详情页「复制链接」、二维码、分享海报统一由 `src/composables/shareUrl.ts` 生成 `VITE_SITE_ORIGIN + pathname`（不带 hash / query）。
+- 详情页「复制链接」、二维码、分享海报统一由 `src/composables/shareUrl.ts` 生成 `VITE_SITE_ORIGIN + 短码路径`（不带 hash / query），短码映射见 `src/data/shortLinks.ts`；新增路线必须登记唯一短码。
 - 配置了 `VITE_SITE_ORIGIN` 的构建会在 `index.html` 注入 `canonical` / `og:url` / `og:image` 绝对地址；路由切换后 canonical / og:url 跟着更新。
 - 本机临时覆盖写在 `.env.<mode>.local`（已被 git 忽略），或构建时 `VITE_SITE_ORIGIN=https://… npm run build`。不要把生产域名写进开发默认。
 
@@ -100,7 +100,7 @@ rm -rf dist && npm run build
 scp -r ./dist/. root@你的服务器IP:/opt/nginx-static/site/
 ```
 
-Nginx（history 路由必须配 `try_files`，否则刷新 `/trip/cangdong-12d` 会 404）：
+Nginx（history 路由必须配 `try_files`，否则刷新短链 `/cd1` 或历史长链接 `/trip/cangdong-12d` 会 404）：
 
 ```nginx
 root /opt/nginx-static/site;
@@ -120,7 +120,36 @@ location /assets/ {
 }
 ```
 
-`index.html` 不要加长缓存（每次发版 hash 会变）。旧的 `/trip/藏东川藏中线穿越12日.html` 会命中 `public/trip/` 里的重定向页并跳到新地址。
+`index.html` 不要加长缓存（每次发版 hash 会变）。旧的 `/trip/藏东川藏中线穿越12日.html` 会命中 `public/trip/` 里的重定向页并跳到短链 `/cd1`。
+
+## 安全加固（防爬 / 防逆向）
+
+站点是纯静态 SPA，加固分三层。**能力边界要先说清**：浏览器必须下载并执行完整 JS，前端代码无法真正"防反编译"，只能提高阅读成本；真正能挡住批量采集的是服务器层的访问控制。`src/data/` 里的行程与报价本来就是要公开展示的内容，所以策略是**放行搜索引擎、拦截恶意采集**，而不是全禁爬虫（全禁会伤 SEO）。
+
+### 已随代码落地
+
+- `vite.config.ts`：`build.sourcemap: false`（不出 source map，避免还原 TS/Vue 源码）、`build.manifest: true`（给清理脚本提供产物清单）；构建时在 HTML 注入 `robots` / `referrer` meta 和域名来源校验（整站被挂到别的域名会跳回官方域名）。
+- `public/robots.txt`：允许主流搜索引擎抓公开行程，拒绝 `/api/`、设计规范站与带参数的重复地址；声明 sitemap。
+- `public/sitemap.xml`：只提交规范短链（`/`、`/cd1`、`/cd2`、`/cm2`、`/zn6`、`/zf9`），与页面 canonical 一致。
+- `scripts/harden-dist.mjs`（已接入 `build` / `build:staging`）：按 manifest 删除历史 hash 产物（旧版本 JS 可直接下载）、清理任何 `sourceMappingURL` 与 `.map`、移除 manifest、校验 robots/sitemap 就位。
+- `deploy/nginx-hardening.conf`：服务器侧配置模板。
+
+### 服务器侧必须执行
+
+```bash
+# 1) 把 deploy/nginx-hardening.conf 的【一、http 块】并入 /etc/nginx/nginx.conf 的 http { }
+# 2) 用【二、server 块】替换 /etc/nginx/conf.d/trip.conf 里现有的 server { }
+# 3) 校验并重载
+nginx -t && nginx -s reload
+```
+
+配置做了：恶意 UA 拦截（搜索引擎优先放行）、页面请求 8r/s 限速 + 单 IP 12 并发、非 GET/HEAD 拒绝、隐藏文件与备份/源码文件拒绝、图片防盗链、安全响应头、漏洞扫描路径记日志（`trip-scan.log`）。蜜罐没有放在 HTML 里——隐藏链接有 SEO 降权风险。
+
+可选增强：用 fail2ban 读取 `/var/log/nginx/trip-scan.log` 和 `403/429` 日志自动封 IP；若接入 CDN，把 UA/限速规则同步到边缘节点。伪造搜索引擎 UA 绕过黑名单属于正常损耗，不需要继续加码前端混淆。
+
+### 发版注意
+
+`emptyOutDir: false` 仍保留（CI 脚本自行清目录）。现在 `harden-dist.mjs` 会按 manifest 清掉未被本次构建引用的旧产物，所以直接 `npm run build && scp -r ./dist/. …` 也不会把历史 JS 传上去。
 
 ## 设计规范
 

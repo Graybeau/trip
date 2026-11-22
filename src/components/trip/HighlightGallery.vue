@@ -5,7 +5,7 @@ import { prefersReducedMotion } from '@/composables/useScroll'
 import { hasPublicCredit, creditText } from '@/data/credit'
 import { t } from '@/i18n'
 
-const props = defineProps<{ images: ItineraryImage[]; title: string; eyebrow?: string }>()
+const props = defineProps<{ images: ItineraryImage[]; title: string }>()
 
 const dialog = ref<HTMLDialogElement | null>(null)
 const thumbs = ref<HTMLElement | null>(null)
@@ -109,7 +109,6 @@ defineExpose({ open })
     <div class="gallery-panel">
       <header class="gallery-head">
         <div>
-          <p class="gallery-eyebrow">{{ eyebrow ?? 'IMAGE MATERIAL' }}</p>
           <h2>{{ title }}</h2>
         </div>
         <p class="gallery-count">

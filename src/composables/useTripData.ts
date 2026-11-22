@@ -17,6 +17,7 @@ export function useTripData() {
     days: computed(() => detail.value.days),
     included: computed(() => detail.value.included),
     excluded: computed(() => detail.value.excluded),
+    refund: computed(() => detail.value.refund ?? []),
     vehicles: computed(() => detail.value.vehicles),
     faqs: computed(() => detail.value.faqs),
     tips: computed(() => detail.value.tips),

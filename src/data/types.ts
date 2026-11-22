@@ -18,15 +18,21 @@ export interface ItineraryImage {
   licenseUrl: string
   /** 裁切时的焦点位置，如 center 75% */
   position?: string
+  /** 仅详情页首屏轮播使用的焦点位置（object-position），缺省回退 position，再回退居中 */
+  objectPosition?: string
 }
 
-export type TimelineKind = 'gather' | 'car' | 'sight' | 'activity' | 'stay' | 'info' | 'finish'
+export type TimelineKind = 'gather' | 'car' | 'sight' | 'activity' | 'food' | 'stay' | 'info' | 'finish'
 
 export interface DayHighlight {
   title: string
   category: string
   description: string
   kind: TimelineKind
+  /** 活动类节点在时间线上的标题；缺省时用全局「体验」文案。 */
+  nodeTitle?: string
+  /** 仅作一段普通时间线文字呈现，不渲染亮点卡（如集合日行前会议）。 */
+  asText?: boolean
   image?: ItineraryImage
   /** 点击卡片后可查看的完整素材列表；缺省时只展示 image。 */
   gallery?: ItineraryImage[]
@@ -51,11 +57,6 @@ export interface Chip {
   hi?: boolean
 }
 
-export interface DayNote {
-  label: string
-  text: string
-}
-
 export interface DayPlan {
   /** 当日标题；有则优先展示 */
   title?: string
@@ -70,7 +71,8 @@ export interface DayPlan {
   stay: string
   chips: Chip[]
   desc: string
-  note?: DayNote
+  /** 早餐安排（如「酒店含早」），有则生成独立的餐饮时间线节点 */
+  breakfast?: string
   /** 每一天的景点、体验等内容归属于本路线，不按全局 d1/d2 查询。 */
   highlights: DayHighlight[]
   opening?: TimelineEvent
@@ -105,10 +107,14 @@ export interface ElevationPoint {
 }
 
 export interface CostGroup {
-  /** 左侧分类标签 */
   label: string
-  /** 右侧说明，逐条渲染 */
   lines: string[]
+}
+
+/** 退改规则：左为触发条件，右为对应处理结果 */
+export interface RefundRule {
+  condition: string
+  policy: string
 }
 
 export interface Vehicle {
@@ -142,8 +148,11 @@ export interface TripInfo {
   end: string
   headline: string[]
   intro: string
-  /** role: 'vehicle' 标记「用车」条目，特价团期带 seatsPerCar 时 Hero 按特价口径改写 */
-  meta: { k: string; v: string; v2?: string; role?: 'vehicle' }[]
+  /**
+   * role: 'vehicle' 标记「用车」条目，特价团期带 seatsPerCar 时 Hero 按特价口径改写；
+   * role: 'endpoints' 标记「起 / 止」条目，有 A/B 线配对时 Hero 在它下方挂「另有…」小字链接
+   */
+  meta: { k: string; v: string; v2?: string; role?: 'vehicle' | 'endpoints' }[]
   routeIntro: string
   elevationIntro: string
   whyIntro: string
@@ -151,7 +160,15 @@ export interface TripInfo {
   pullEm: string
   /** 详情页头图；每条路线自带，缺省时不渲染封面，避免串用其它路线素材。 */
   cover?: ItineraryImage
+  /**
+   * 可选：详情页首屏轮播，元素是 `images` 里的 src（或 `{ src, objectPosition }`），顺序即播放顺序。
+   * 第一张固定为 cover（写不写都一样）；缺省时按 src/data/heroSlides.ts 的规则自动选横图，最多 5 张。
+   * 手动配置按数组顺序播放（封面之后最多 24 张），用于把每个景点的封面按行程顺序接入。
+   */
+  heroSlides?: HeroSlideRef[]
 }
+
+export type HeroSlideRef = string | { src: string; objectPosition?: string }
 
 export interface TripPresentation {
   heroBrand: string
@@ -211,6 +228,11 @@ export interface TripPromotion {
   terms?: string[]
   /** 可选：特价按几人 1 车核算（与原价口径不同时填写）；生效期内首页卡 / Hero / 费用区 / 咨询文案改用此口径 */
   seatsPerCar?: number
+  /**
+   * 剩余名额，来自后端 Redis（`GET /api/routes/:slug` 注入），**不写在 JSON 里**。
+   * 缺省表示该团期未配置余位（不限量），界面不要显示「仅剩 N 位」。
+   */
+  seatsLeft?: number
 }
 
 /** 一条完整路线：内容来自 `routes/<slug>.json`。 */
@@ -219,6 +241,8 @@ export interface TripDetail {
   days: DayPlan[]
   included: CostGroup[]
   excluded: CostGroup[]
+  /** 退改规则；缺省表示该路线不展示退改区块 */
+  refund?: RefundRule[]
   vehicles: Vehicle[]
   faqs: FaqItem[]
   tips: { title: string; text: string }[]

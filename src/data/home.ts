@@ -1,5 +1,6 @@
 /** 首页文案与结构数据 */
 import { buildConsultMessage, consultEntryLabel, copyConsultMessage } from '@/composables/useConsult'
+import { tripHref } from '@/composables/shareUrl'
 import { promotionBasis, routePricingNow } from '@/composables/usePromotion'
 import { reactive, watch } from 'vue'
 import { currentLocale, t, type AppLocale } from '@/i18n'
@@ -20,6 +21,9 @@ const routeCopy = {
     caption: '南迦巴瓦峰 · 西藏林芝',
   },
 }
+
+/** 路线类别：首页「全部 / 进藏 / 冬游西藏」分类筛选。英文枚举，不随界面语言翻译。 */
+export type RouteCategory = 'enter' | 'winter'
 
 /** 首屏展示属于路线摘要，禁止把同一路线的景点当作多条路线。 */
 export interface HeroPresentation {
@@ -42,6 +46,8 @@ export interface HeroPresentation {
 /** 列表只加载轻量摘要，完整行程在打开对应路线时按需加载。 */
 export interface TripSummary {
   slug: string
+  /** 首页类别归属：进藏 / 冬游西藏。同 group 的走法（A/B 线）必须同类，否则一张卡会被拆散。 */
+  category: RouteCategory
   title: string
   /** P2-3：路线归属短名（必填，1–4 字），多路线时用于风景归属芯片；独立书写，禁止由 title 截断得来 */
   shortLabel: string
@@ -61,6 +67,22 @@ export interface TripSummary {
   hero?: HeroPresentation
   /** 可选：真实咨询 / 预约渠道，必须与路线 JSON presentation.consultHref 一致；缺省时首页入口显示「咨询行程」，不出现「预约」 */
   consultHref?: string
+  /**
+   * 同一路线的不同走法（如川藏中线的 A/B 线反向）。
+   * 同 group 的路线在详情页首屏互相切换；缺省表示这条线没有配对，不渲染切换器。
+   */
+  variant?: RouteVariant
+}
+
+export interface RouteVariant {
+  /** 分组标识，同组可互相切换 */
+  group: string
+  /** 简短标识，如「A 线」/「B 线」 */
+  label: string
+  /** 集合地说明，如「拉萨集合」/「成都集合」 */
+  note: string
+  /** 可选：选择卡第二行的差异说明，如「拉萨 → 成都 · 先上高原再下行，海拔有起伏」；缺省时卡片只显示第一行 */
+  summary?: string
 }
 
 /**
@@ -115,6 +137,7 @@ function defineRoute(input: Omit<TripSummary, 'status'>): TripSummary {
 
 const tripCardSource: TripSummary = defineRoute({
   slug: 'cangdong-12d',
+  category: 'enter',
   days: 12,
   nights: 11,
   price: 13880,
@@ -126,6 +149,7 @@ const tripCardSource: TripSummary = defineRoute({
   title: '藏东秘境 · 川藏中线 12 日',
   shortLabel: '藏东',
   desc: '从南迦巴瓦的雪墙下到墨脱的雨林云海，再翻过金沙江，最后沿小金川回到成都。',
+  variant: { group: 'cangdong-12d', label: 'A 线', note: '拉萨集合', summary: '拉萨 → 成都 · 先上高原再下行，海拔有起伏' },
   hero: {
     titleLines: [routeCopy.title, routeCopy.titleEm],
     region: '西藏 · 四川',
@@ -150,9 +174,50 @@ const tripCardSource: TripSummary = defineRoute({
 })
 
 
+/** B 线：与 A 线同一条川藏中线，反向走（成都集合、拉萨散团），独立 JSON 与独立住宿排期。 */
+const tripCardSourceB: TripSummary = defineRoute({
+  slug: 'cangdong-12d-b',
+  category: 'enter',
+  days: 12,
+  nights: 11,
+  price: 13880,
+  start: '成都',
+  end: '拉萨',
+  vehicleLabel: '路虎车队 · 小团出发',
+  priceBasis: '3 人 1 车',
+  maxAltitude: 4728,
+  title: '藏东秘境 · 川藏中线 B 线 12 日',
+  shortLabel: '藏东B',
+  desc: '从成都翻理小路进丹巴，过亚青寺与麦当劳线，再从边坝的冰川下到墨脱雨林，最后停在拉萨。',
+  variant: { group: 'cangdong-12d', label: 'B 线', note: '成都集合', summary: '成都 → 拉萨 · 第 3 天上到 3390 m，爬升更急' },
+  hero: {
+    titleLines: ['从成都到拉萨', '反着走一遍'],
+    region: '四川 · 西藏',
+    lede: '反着走，海拔曲线更陡，风景的顺序也完全不同。',
+    facts: ['12 天 11 晚', '2,400 km', '最高 4,728 m'],
+    cover: {
+      src: '/assets/img/hero-namcha-1440.webp',
+      srcset: [720, 1080, 1440, 1920].map(width => `/assets/img/hero-namcha-${width}.webp ${width}w`).join(', '),
+      width: 1920,
+      height: 1080,
+      alt: routeCopy.image.alt,
+      caption: routeCopy.image.caption,
+      position: '58% 52%',
+      credit: {
+        author: '钉钉',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Namcha_Barwa,_Tibet.jpg',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+    },
+  },
+})
+
+
 /** 第二条真实路线：藏南措美 2 天，与藏东 12 天各自独立的数据文件。 */
 const cuomeiTripSource: TripSummary = defineRoute({
   slug: 'cuomei-2d',
+  category: 'winter',
   days: 2,
   nights: 1,
   price: 1680,
@@ -191,6 +256,7 @@ const cuomeiTripSource: TripSummary = defineRoute({
 /** 第三条真实路线：藏南库拉岗日 6 天，独立数据文件。 */
 const zangnanTripSource: TripSummary = defineRoute({
   slug: 'zangnan-6d',
+  category: 'winter',
   days: 6,
   nights: 5,
   price: 6880,
@@ -225,8 +291,45 @@ const zangnanTripSource: TripSummary = defineRoute({
   },
 })
 
+/** 第四条真实路线：珠峰环线 9 天，拉萨起止，沿喜马拉雅走到珠峰脚下。已报价 ¥11800。 */
+const zhufengTripSource: TripSummary = defineRoute({
+  slug: 'zhufeng-9d',
+  category: 'winter',
+  days: 9,
+  nights: 8,
+  price: 11800,
+  start: '拉萨',
+  end: '拉萨',
+  vehicleLabel: '越野车队 · 小团出发',
+  priceBasis: '3 人 1 车',
+  maxAltitude: 5200,
+  title: '珠峰环线 · 喜马拉雅 9 日',
+  shortLabel: '珠峰',
+  desc: '从羊湖、普莫雍错南下措玉看库拉岗日，经洛扎双湖与卓木拉日到岗巴，沿边境公路直插珠峰，再翻卓奥友、希夏邦马一线回日喀则与拉萨。',
+  hero: {
+    titleLines: ['沿喜马拉雅', '走到珠峰脚下'],
+    region: '西藏 · 日喀则',
+    lede: '九天，沿喜马拉雅由东向西，把珠峰和一路的湖泊雪峰连成一条线。',
+    facts: ['9 天 8 晚', '拉萨往返', '最高 ~5,200 m'],
+    cover: {
+      src: 'https://static.aboutmeking.cn/common/linshi/YangHu/%E8%87%AA%E9%A9%BE318%E5%B7%9D%E8%97%8F%E5%8D%97%E7%BA%BF__%E7%BE%8A%E6%B9%96%E6%89%93%E5%8D%A1%E6%9D%8E%E7%8E%B0%E5%90%8C%E6%AC%BE%E6%9C%BA%E4%BD%8D.jpg',
+      width: 3442,
+      height: 4590,
+      alt: '羊湖（羊卓雍措）雪山湖泊打卡实拍',
+      caption: '羊湖 · 西藏山南',
+      position: 'center 45%',
+      credit: {
+        author: '用户提供',
+        sourceUrl: '',
+        license: '项目素材',
+        licenseUrl: '',
+      },
+    },
+  },
+})
+
 /** 简体中文源摘要（只读）：loadTrip 用它与路线 JSON 源数据比对，不受界面语言影响。 */
-export const routeCardSources: readonly TripSummary[] = [tripCardSource, cuomeiTripSource, zangnanTripSource]
+export const routeCardSources: readonly TripSummary[] = [tripCardSource, tripCardSourceB, cuomeiTripSource, zangnanTripSource, zhufengTripSource]
 
 /** 首页其它可翻译文案的简中源（i18n overlay 与 verify-i18n 以它为骨架） */
 const homeCopySource = {
@@ -260,19 +363,38 @@ watch(currentLocale, locale => assignDeep(homeState, localizeHomeContent(locale)
 
 export const tripCard: TripSummary = homeState.routes[tripCardSource.slug]!
 export const featuredTrip = tripCard
+export const tripCardB: TripSummary = homeState.routes[tripCardSourceB.slug]!
 export const cuomeiTrip: TripSummary = homeState.routes[cuomeiTripSource.slug]!
 export const zangnanTrip: TripSummary = homeState.routes[zangnanTripSource.slug]!
+export const zhufengTrip: TripSummary = homeState.routes[zhufengTripSource.slug]!
 
 /** 每条路线一个独立摘要和 slug，不复制默认路线来制造其它路线。（随界面语言切换文字） */
 export const routeCards: TripSummary[] = routeCardSources.map(card => homeState.routes[card.slug]!)
+/** 按类别筛选首页路线；'all' 返回全部。供类别切换 tab 使用，简中源与本地化对象是同一批引用。 */
+export function routeCardsByCategory(category: RouteCategory | 'all'): TripSummary[] {
+  return category === 'all' ? routeCards : routeCards.filter(card => card.category === category)
+}
 /** H-P1-16：路线列表为空时，首页只显示「新路线筹备中」，并隐藏指向不存在路线的咨询 / 行程入口。 */
 export const hasRoutes = routeCards.length > 0
 /** P2-3：只有一条路线时不需要归属提示，芯片全部隐藏 */
 export const showRouteChips = routeCards.length > 1
 
-/** 详情页日锚点（与 TripView / DaySection 的 #d1…#d12 一致）。 */
+/**
+ * 同一条路线的全部走法（含当前这条），按 routeCardSources 的定义顺序排（A 线在前）。
+ * 少于 2 条时返回空数组——只有一种走法的路线不渲染切换器。
+ */
+export function routeVariantGroup(slug: string): readonly TripSummary[] {
+  const group = routeCardSources.find(card => card.slug === slug)?.variant?.group
+  if (!group) return []
+  const order = routeCardSources.map(card => card.slug)
+  return routeCards
+    .filter(card => card.variant?.group === group)
+    .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
+}
+
+/** 详情页日锚点（与 TripView / DaySection 的 #d1…#d12 一致）；短码路径不暴露路线 slug。 */
 export function dayTarget(dayId: string, slug: string = featuredTrip.slug) {
-  return { name: 'trip-detail', params: { slug }, hash: dayId ? `#${dayId}` : '#days' } as const
+  return tripHref(slug, dayId ? `#${dayId}` : '#days')
 }
 
 /** H-P1-13：三张带图的「为什么走这条线」，文字取自路线 JSON 的 whyCards（按 num 对应），图片为对应日行程素材。 */
@@ -311,7 +433,7 @@ export const heroClaim = {
 
 /** 咨询入口：暂无真实联系渠道时，统一落到详情页费用区（#cost）的咨询按钮，不虚构联系方式。 */
 export function consultTarget(slug: string = featuredTrip.slug) {
-  return { name: 'trip-detail', params: { slug }, hash: '#cost' } as const
+  return tripHref(slug, '#cost')
 }
 
 /**

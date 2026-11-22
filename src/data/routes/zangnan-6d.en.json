@@ -59,10 +59,6 @@
         }
       ],
       "desc": "Airport and station pickups all day, then check in to the Atour Hotel, Binhe Road, Tibet University, Lhasa. Evening pre-trip briefing: the leader walks through the 6-day road book, vehicles and seating, permits and gear. No long drives on day one — the only job is letting your body adjust to 3,650 m.",
-      "note": {
-        "label": "Tip:",
-        "text": "No shower, no alcohol and no strenuous exercise tonight; go to bed early. The first night on the plateau is for rest."
-      },
       "overview": {
         "segment": "Meet in Lhasa",
         "stay": "Atour Hotel, Binhe Road, Tibet University, Lhasa",
@@ -129,10 +125,6 @@
         }
       ],
       "desc": "Leaving Lhasa we head west along the Yarlung Tsangpo and over Kamba La, where Yamdrok Tso first appears below as a blue line. The Kaqingla viewpoint frames the lake and snow peaks together. After lunch we detour to Rito Monastery, a small monastery on the southwest shore surrounded by water on three sides. Further south lies the Zhegu Grassland, where meadows, yaks and distant snow peaks stretch all the way to Tsome town.",
-      "note": {
-        "label": "Tip:",
-        "text": "Rest early after check-in to adjust gradually to the altitude. Tomorrow brings the Gurula Tso hike and more driving south, so get your windproof jacket, hiking shoes and drinking water ready."
-      },
       "overview": {
         "segment": "Lhasa → Kaqingla → Tsome",
         "stay": "Vienna Hotel (Tsome, Shannan)",
@@ -242,10 +234,6 @@
         }
       ],
       "desc": "From Tsome town we drive into the valley for the out-and-back light hike to Gurula Tso: after gentle scree and scrub we cross the pass, and the heart-shaped lake ringed by snow peaks opens up in full. After the hike we continue south past Kajiu Monastery towards Lhakang and spend the night there.",
-      "note": {
-        "label": "Tip:",
-        "text": "The Gurula Tso hike is at about 4,000–4,400 m — go at your own pace and descend immediately if you have altitude symptoms. There is more driving after the hike, so bring a set of dry clothes."
-      },
       "overview": {
         "segment": "Tsome → Gurula Tso → Lhakang",
         "stay": "Local guesthouse / homestay in Lhakang",
@@ -367,10 +355,6 @@
         }
       ],
       "desc": "Leaving Lhakang for Gongga Tso, we have a light kayaking session on the lake (depending on weather and water level). Then via Sekhar Guthog Monastery we turn towards Cuoyu Village and spend the night there, saving energy for tomorrow's Kula Kangri views and Pema Ling Tso hike.",
-      "note": {
-        "label": "Tip:",
-        "text": "Kayaking depends on safety and weather; if it is too windy or the water level is unsuitable, we stay on the shore instead. Protect yourself from sun and wind on high-altitude water."
-      },
       "overview": {
         "segment": "Lhakang → Gongga Tso → Cuoyu",
         "stay": "Cuoyu Hotel (Sela Township, Lhozhag)",
@@ -503,10 +487,6 @@
         }
       ],
       "desc": "Weather permitting, we head to the Kula Kangri viewpoint at dawn to wait for the golden sunrise — the moment the first rays light up the snow peak. Then a light hike to Pema Ling Tso (mostly gentle slopes and scree; go at your own pace), returning to Cuoyu Village in the afternoon to rest.",
-      "note": {
-        "label": "Tip:",
-        "text": "The golden sunrise depends on weather and cloud and can't be guaranteed every day. The Pema Ling Tso hike is at high altitude — descend immediately if you feel altitude sickness. Windproof layers, sun protection and hiking shoes are essential."
-      },
       "overview": {
         "segment": "Cuoyu → Kula Kangri / Pema Ling Tso → Cuoyu",
         "stay": "Cuoyu Hotel (Sela Township, Lhozhag)",
@@ -518,9 +498,12 @@
           "category": "Snow-peak views",
           "description": "We wait at a good viewpoint for the sunrise to climb the snow face of Kula Kangri. Whether the golden sunrise appears depends on the weather; the leader adjusts the departure time to the clouds.",
           "image": {
-            "alt": "Silhouette of a photographer before the pyramid-shaped peak of Kula Kangri"
+            "alt": "Golden sunrise over the pyramid-shaped peak of Kula Kangri"
           },
           "gallery": [
+            {
+              "alt": "Golden sunrise over the pyramid-shaped peak of Kula Kangri"
+            },
             {
               "alt": "Silhouette of a photographer before the pyramid-shaped peak of Kula Kangri"
             },
@@ -630,10 +613,6 @@
         }
       ],
       "desc": "Leaving Cuoyu Village we head north via Samye Monastery — one of the most important monasteries in Tibetan history — then up to Yumbulagang, overlooking the Yarlung Valley. Then back to central Lhasa, where the trip ends.",
-      "note": {
-        "label": "Tip:",
-        "text": "The drive back is long; follow local rules when visiting monasteries. If you need to catch a flight or train that day, leave plenty of margin to allow for delays on the road."
-      },
       "overview": {
         "segment": "Cuoyu → Samye Monastery → Yumbulagang → Lhasa",
         "stay": "None",
@@ -1018,5 +997,31 @@
       }
     ],
     "note": "Altitudes are approximate reference values for the county town / village / base, not GPS measurements: Lhasa 3650m, Tsome about 4100m, Lhakang about 4000m, Cuoyu about 4500–4800m; Kamba La and the Pema Ling Tso / Kula Kangri viewpoints are waypoints. Actual altitudes may differ on site."
-  }
+  },
+  "refund": [
+    {
+      "condition": "Cancel 11 or more days before the gathering date",
+      "policy": "1% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 10-8 days before the gathering date",
+      "policy": "10% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 7-5 days before the gathering date",
+      "policy": "30% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 4-2 days before the gathering date",
+      "policy": "50% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel 1 day before the gathering date",
+      "policy": "70% of the total travel fee is charged as a penalty"
+    },
+    {
+      "condition": "Cancel on the gathering date",
+      "policy": "Only unincurred scenic-area ticket fees are refunded"
+    }
+  ]
 }

@@ -3,8 +3,8 @@ import { computed, nextTick, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import BrandMark from '@/components/BrandMark.vue'
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue'
-import { consultEntryLabel } from '@/composables/useConsult'
-import { consultTarget, dayTarget, featuredTrip, hasRoutes, routeCards, showRouteChips, startHomeConsult } from '@/data/home'
+import { dayTarget, featuredTrip, hasRoutes, routeCards, showRouteChips } from '@/data/home'
+import { tripHref } from '@/composables/shareUrl'
 import { scenerySlides } from '@/data/scenery'
 import { t } from '@/i18n'
 
@@ -18,7 +18,9 @@ const emit = defineEmits<{
 
 // 只有 1 条路线，收藏先隐藏。H-P1-15：结果直接进详情页对应日；「首屏预览」只切换轮播。
 const dialog = ref<HTMLDialogElement | null>(null)
+const aboutDialog = ref<HTMLDialogElement | null>(null)
 const searchInput = ref<HTMLInputElement | null>(null)
+const aboutCloseButton = ref<HTMLButtonElement | null>(null)
 const query = ref('')
 
 const keyword = computed(() => query.value.trim().toLocaleLowerCase())
@@ -34,11 +36,13 @@ const results = computed(() => {
   const keyword = query.value.trim().toLocaleLowerCase()
   return scenerySlides.map((slide, index) => ({ slide, index })).filter(({ slide }) => {
     if (!keyword) return true
+    // 只匹配景点自身的文案，不匹配 route.title——否则搜「古如拉措」会把同一条路线下的
+    // 所有景点都带出来（路线名里含景点名），风景结果就不再是「命中一处」。
+    // 路线级命中由上面的 routeResults 单独给出。
     return [
       ...slide.presentation.titleLines,
       slide.dayLabel,
       slide.presentation.region,
-      slide.route.title,
       slide.dayId,
       slide.presentation.lede,
     ].join(' ').toLocaleLowerCase().includes(keyword)
@@ -63,6 +67,18 @@ function selectScenery(index: number) {
   emit('select', index)
   closeDialog()
 }
+
+/** 「关于我们」提示弹层：原生 dialog，打开时暂停首屏轮播，关闭后焦点归还触发按钮。 */
+async function openAbout() {
+  if (!aboutDialog.value || aboutDialog.value.open) return
+  aboutDialog.value.showModal()
+  emit('overlay', true)
+  await nextTick()
+  aboutCloseButton.value?.focus()
+}
+function closeAbout() {
+  aboutDialog.value?.close()
+}
 </script>
 
 <template>
@@ -72,11 +88,14 @@ function selectScenery(index: number) {
 
       <nav class="header-nav" :aria-label="t('home.navAria')">
         <a class="header-link" href="#route-list">{{ t('home.routes') }}</a>
-        <!-- P0-1：有 consultHref 才是「预约咨询」外链；否则「咨询行程」→ 复制咨询信息并进详情页费用区 -->
-        <template v-if="hasRoutes">
-          <a v-if="featuredTrip.consultHref" class="header-consult" :href="featuredTrip.consultHref" target="_blank" rel="noopener noreferrer">{{ consultEntryLabel(featuredTrip.consultHref) }}</a>
-          <RouterLink v-else class="header-consult" :to="consultTarget()" @click="startHomeConsult()">{{ consultEntryLabel(featuredTrip.consultHref) }}</RouterLink>
-        </template>
+        <!-- 关于我们：首屏次要入口，点击弹出「这一页还在路上」提示，不承载咨询/导航动作 -->
+        <button
+          class="header-link header-about"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="header-about-dialog"
+          @click="openAbout"
+        >{{ t('home.about') }}</button>
         <button
           v-if="scenerySlides.length"
           class="header-icon"
@@ -132,7 +151,7 @@ function selectScenery(index: number) {
         <template v-if="routeResults.length">
           <p class="explore-group-label" id="explore-routes-label">{{ t('home.groupRoutes') }}</p>
           <div v-for="route in routeResults" :key="`route-${route.slug}`" class="explore-result explore-result--route" :data-route-slug="route.slug">
-            <RouterLink class="explore-result-main" :to="{ name: 'trip-detail', params: { slug: route.slug } }" @click="closeDialog">
+            <RouterLink class="explore-result-main" :to="tripHref(route.slug)" @click="closeDialog">
               <img v-if="route.hero?.cover.src" v-img-skeleton.self :src="route.hero.cover.src" alt="" width="82" height="64" loading="lazy" :style="{ objectPosition: route.hero.cover.position }" />
               <span>
                 <small>{{ route.start }} → {{ route.end }} · {{ t('common.daysNights', { days: route.days, nights: route.nights }) }}<template v-if="route.hero?.region"> · {{ route.hero.region }}</template></small>
@@ -165,11 +184,29 @@ function selectScenery(index: number) {
       <RouterLink
         v-if="hasRoutes && !keyword"
         class="dialog-route"
-        :to="{ name: 'trip-detail', params: { slug: featuredTrip.slug } }"
+        :to="tripHref(featuredTrip.slug)"
         @click="closeDialog"
       >
         <span>{{ t('home.seeFullDays', { days: featuredTrip.days }) }}</span><span aria-hidden="true">→</span>
       </RouterLink>
+    </div>
+  </dialog>
+
+  <!-- 关于我们：轻量提示弹层，复用搜索弹层的纸色卡片视觉；焦点与轮播暂停由原生 dialog 管理 -->
+  <dialog
+    id="header-about-dialog"
+    ref="aboutDialog"
+    class="about-dialog"
+    aria-labelledby="header-about-title"
+    aria-describedby="header-about-text"
+    @close="emit('overlay', false)"
+  >
+    <div class="about-dialog-content">
+      <button ref="aboutCloseButton" class="dialog-close" type="button" :aria-label="t('home.closeAbout')" @click="closeAbout">×</button>
+      <span class="about-dialog-mark" aria-hidden="true">TRIP</span>
+      <h2 id="header-about-title" class="about-dialog-title">{{ t('home.aboutTitle') }}</h2>
+      <p id="header-about-text" class="about-dialog-text">{{ t('home.aboutText') }}</p>
+      <button class="about-dialog-ok" type="button" @click="closeAbout">{{ t('home.aboutOk') }}</button>
     </div>
   </dialog>
 </template>

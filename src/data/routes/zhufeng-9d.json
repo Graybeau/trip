@@ -1,0 +1,3091 @@
+{
+  "info": {
+    "slug": "zhufeng-9d",
+    "title": "珠峰环线 · 喜马拉雅 9 日",
+    "subtitle": "拉萨—珠峰—日喀则 9 天 8 晚",
+    "days": 9,
+    "nights": 8,
+    "price": 11800,
+    "start": "拉萨",
+    "end": "拉萨",
+    "headline": [
+      "九天向西",
+      "走到珠峰脚下"
+    ],
+    "intro": "从拉萨出发，沿羊卓雍措与普莫雍错南下措玉，看库拉岗日与白马林措；再经洛扎双湖与卓木拉日雪山抵达岗巴，沿边境公路直插珠峰。之后翻越卓奥友、希夏邦马一线的山口，经佩枯措回定日、日喀则，看扎什伦布寺，最后沿卡若拉冰川回到拉萨。九天走完喜马拉雅最壮阔的一段。",
+    "meta": [
+      {
+        "k": "起 / 止",
+        "v": "拉萨",
+        "v2": "→ 拉萨"
+      },
+      {
+        "k": "行程",
+        "v": "9 天",
+        "v2": "8 晚"
+      },
+      {
+        "k": "用车",
+        "v": "3 人",
+        "v2": "1 车"
+      },
+      {
+        "k": "海拔跨度",
+        "v": "3650",
+        "v2": "— ~5200 m"
+      }
+    ],
+    "routeIntro": "一条沿喜马拉雅山脉由东向西的环线：从羊湖、普莫雍错的湖泊雪峰，到珠峰脚下的沙丘与冰川，再回到日喀则与拉萨。",
+    "elevationIntro": "从 3650 米的拉萨出发，经措玉约 4000 米、岗巴约 4700 米，抵达珠峰小镇一带约 5000 米为全程高点；之后沿希夏邦马一线回落，日喀则约 3840 米，末日回拉萨。",
+    "whyIntro": "不止看珠峰，而是把羊湖、普莫雍错、库拉岗日、卓木拉日、希夏邦马串成一条完整的喜马拉雅线。",
+    "pull": "珠峰只是其中一站，",
+    "pullEm": "整条喜马拉雅才是主角。",
+    "cover": {
+      "src": "https://static.aboutmeking.cn/common/linshi/YangHu/%E8%87%AA%E9%A9%BE318%E5%B7%9D%E8%97%8F%E5%8D%97%E7%BA%BF__%E7%BE%8A%E6%B9%96%E6%89%93%E5%8D%A1%E6%9D%8E%E7%8E%B0%E5%90%8C%E6%AC%BE%E6%9C%BA%E4%BD%8D.jpg",
+      "alt": "羊湖（羊卓雍措）雪山湖泊打卡实拍",
+      "width": 3442,
+      "height": 4590,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "heroSlides": [
+      "/assets/img/itinerary/kulagangri-3.webp",
+      "/assets/img/itinerary/kulagangri-4.webp",
+      "/assets/img/itinerary/kaqingla-1.webp"
+    ]
+  },
+  "days": [
+    {
+      "id": "d1",
+      "label": "D1",
+      "title": "拉萨集合",
+      "stops": [
+        "拉萨"
+      ],
+      "suffix": " · 集合日",
+      "stay": "住宿：拉萨城际酒店",
+      "chips": [
+        {
+          "text": "接机 / 接站"
+        },
+        {
+          "text": "适应海拔"
+        },
+        {
+          "text": "行程会议"
+        }
+      ],
+      "desc": "全天抵达拉萨集合，接机接站后入住拉萨城际酒店。第一天不安排远行，留出时间适应高原、整理装备，领队会说明后续路书与注意事项。",
+      "overview": {
+        "segment": "拉萨集合",
+        "stay": "拉萨城际酒店",
+        "altitude": "3650 m",
+        "keyword": "接机 · 适应海拔 · 行前说明"
+      },
+      "highlights": [
+        {
+          "title": "拉萨集合",
+          "category": "集合",
+          "description": "抵达拉萨后接机接站，入住酒店，适应高原气候。",
+          "kind": "gather"
+        },
+        {
+          "nodeTitle": "行程会议",
+          "title": "行程会议",
+          "category": "集合日主题",
+          "description": "傍晚行程会议：领队讲清 9 天路书、车辆与座位安排、证件与装备清单，以及边防证办理事项。",
+          "kind": "activity",
+          "asText": true
+        }
+      ],
+      "opening": {
+        "kind": "gather",
+        "title": "集合",
+        "lines": [
+          "集合城市：拉萨",
+          "接机 / 接站，入住拉萨城际酒店"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 3650 m"
+        ],
+        "highlights": [
+          {
+            "title": "拉萨城际酒店",
+            "category": "高档型",
+            "description": "拉萨集合当晚入住，方便适应海拔与整理装备。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg",
+              "alt": "拉萨城际酒店实拍 1",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg",
+                "alt": "拉萨城际酒店实拍 1",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc4n12000mdjb1pgBC44_W_1280_853_R5_Q70.jpg",
+                "alt": "拉萨城际酒店实拍 2",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4n12000mdjb1pgBC44_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4n12000mdjb1pgBC44_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc3y12000mdj5yirF1CA_W_1280_853_R5_Q70.jpg",
+                "alt": "拉萨城际酒店实拍 3",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3y12000mdj5yirF1CA_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3y12000mdj5yirF1CA_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc4k12000mdkncxt7EF2_R_600_400_R5.jpg",
+                "alt": "拉萨城际酒店实拍 4",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4k12000mdkncxt7EF2_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4k12000mdkncxt7EF2_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc4512000mdkn4woD2F5_R_600_400_R5.jpg",
+                "alt": "拉萨城际酒店实拍 5",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4512000mdkn4woD2F5_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4512000mdkn4woD2F5_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5b12000m8vswnj07D5_R_600_400_R5.jpg",
+                "alt": "拉萨城际酒店实拍 6",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5b12000m8vswnj07D5_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5b12000m8vswnj07D5_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc1k12000mdknbg2318B_R_600_400_R5.jpg",
+                "alt": "拉萨城际酒店实拍 7",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1k12000mdknbg2318B_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1k12000mdknbg2318B_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d2",
+      "label": "D2",
+      "title": "拉萨 → 羊湖东南岸 → 普莫雍错 → 措玉村",
+      "stops": [
+        "拉萨",
+        "羊湖东南岸",
+        "普莫雍错",
+        "措玉村"
+      ],
+      "stay": "住宿：措玉酒店(洛扎措玉村店)",
+      "breakfast": "酒店含早",
+      "chips": [
+        {
+          "text": "羊湖东南岸"
+        },
+        {
+          "text": "普莫雍错",
+          "hi": true
+        },
+        {
+          "text": "措玉村"
+        }
+      ],
+      "desc": "早餐后沿羊卓雍措东南岸行进，湖色随光线变化。继续南下到海拔更高的普莫雍错，湖面开阔、背靠雪山。傍晚抵达洛扎措玉村入住，为次日进山做准备。",
+      "overview": {
+        "segment": "拉萨 → 羊湖 → 措玉村",
+        "stay": "措玉酒店(洛扎措玉村店)",
+        "altitude": "约 4000 m",
+        "keyword": "羊湖东南岸 · 普莫雍错"
+      },
+      "highlights": [
+        {
+          "title": "羊湖东南岸",
+          "category": "高原湖泊",
+          "description": "羊卓雍措东南岸的湖湾与雪山，公路沿湖延伸，多处观景点可停留拍照。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/YangHu/%E8%87%AA%E9%A9%BE318%E5%B7%9D%E8%97%8F%E5%8D%97%E7%BA%BF__%E7%BE%8A%E6%B9%96%E6%89%93%E5%8D%A1%E6%9D%8E%E7%8E%B0%E5%90%8C%E6%AC%BE%E6%9C%BA%E4%BD%8D.jpg",
+            "alt": "羊湖（羊卓雍措）雪山湖泊打卡实拍",
+            "width": 3442,
+            "height": 4590,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/YangHu/%E8%87%AA%E9%A9%BE318%E5%B7%9D%E8%97%8F%E5%8D%97%E7%BA%BF__%E7%BE%8A%E6%B9%96%E6%89%93%E5%8D%A1%E6%9D%8E%E7%8E%B0%E5%90%8C%E6%AC%BE%E6%9C%BA%E4%BD%8D.jpg",
+              "alt": "羊湖（羊卓雍措）雪山湖泊打卡实拍",
+              "width": 3442,
+              "height": 4590,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "普莫雍错",
+          "category": "高原湖泊",
+          "description": "位于洛扎境内的高原湖泊，湖面开阔，远处雪山连绵，海拔较羊湖更高。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/PuMoYongCuo/%E6%8B%8D%E5%88%B0%E4%BA%86%E6%99%AE%E8%8E%AB%E9%9B%8D%E6%8E%AA%E7%9A%84%E4%B8%96%E7%BA%AA%E6%97%A5%E8%90%BD%EF%BC%81%EF%BC%81%20%283%29.webp",
+            "alt": "普莫雍错世纪日落，湖面与远山被晚霞染红",
+            "width": 1536,
+            "height": 2560,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/PuMoYongCuo/%E6%8B%8D%E5%88%B0%E4%BA%86%E6%99%AE%E8%8E%AB%E9%9B%8D%E6%8E%AA%E7%9A%84%E4%B8%96%E7%BA%AA%E6%97%A5%E8%90%BD%EF%BC%81%EF%BC%81%20%283%29.webp",
+              "alt": "普莫雍错世纪日落，湖面与远山被晚霞染红",
+              "width": 1536,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/PuMoYongCuo/%E6%8B%8D%E5%88%B0%E4%BA%86%E6%99%AE%E8%8E%AB%E9%9B%8D%E6%8E%AA%E7%9A%84%E4%B8%96%E7%BA%AA%E6%97%A5%E8%90%BD%EF%BC%81%EF%BC%81%20%281%29.webp",
+              "alt": "普莫雍错日落实拍一",
+              "width": 3006,
+              "height": 5010,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/PuMoYongCuo/%E6%8B%8D%E5%88%B0%E4%BA%86%E6%99%AE%E8%8E%AB%E9%9B%8D%E6%8E%AA%E7%9A%84%E4%B8%96%E7%BA%AA%E6%97%A5%E8%90%BD%EF%BC%81%EF%BC%81%20%282%29.webp",
+              "alt": "普莫雍错日落实拍二",
+              "width": 3628,
+              "height": 6048,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/PuMoYongCuo/%E6%8B%8D%E5%88%B0%E4%BA%86%E6%99%AE%E8%8E%AB%E9%9B%8D%E6%8E%AA%E7%9A%84%E4%B8%96%E7%BA%AA%E6%97%A5%E8%90%BD%EF%BC%81%EF%BC%81%20%284%29.webp",
+              "alt": "普莫雍错日落实拍三",
+              "width": 7372,
+              "height": 12288,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/PuMoYongCuo/%E6%8B%8D%E5%88%B0%E4%BA%86%E6%99%AE%E8%8E%AB%E9%9B%8D%E6%8E%AA%E7%9A%84%E4%B8%96%E7%BA%AA%E6%97%A5%E8%90%BD%EF%BC%81%EF%BC%81.webp",
+              "alt": "普莫雍错日落实拍四",
+              "width": 3686,
+              "height": 6144,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：拉萨 → 羊湖东南岸 → 普莫雍错 → 措玉村"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 4000 m"
+        ],
+        "highlights": [
+          {
+            "title": "措玉酒店(洛扎措玉村店)",
+            "category": "高档型",
+            "description": "住在洛扎措玉村，便于第二天一早进库拉岗日。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg",
+              "alt": "措玉酒店(洛扎措玉村店)实拍 1",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg",
+                "alt": "措玉酒店(洛扎措玉村店)实拍 1",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc4o12000u38skc54367_R_600_400_R5.jpg",
+                "alt": "措玉酒店(洛扎措玉村店)实拍 2",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4o12000u38skc54367_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4o12000u38skc54367_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5i12000u341a08AAE2_R_600_400_R5.jpg",
+                "alt": "措玉酒店(洛扎措玉村店)实拍 3",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5i12000u341a08AAE2_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5i12000u341a08AAE2_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc4112000ugabd0e2675_R_600_400_R5.jpg",
+                "alt": "措玉酒店(洛扎措玉村店)实拍 4",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4112000ugabd0e2675_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4112000ugabd0e2675_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5012000ugab8vqFD90_R_600_400_R5.jpg",
+                "alt": "措玉酒店(洛扎措玉村店)实拍 5",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5012000ugab8vqFD90_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5012000ugab8vqFD90_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc6b12000t0ogaaa4AD5_R_600_400_R5.jpg",
+                "alt": "措玉酒店(洛扎措玉村店)实拍 6",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc6b12000t0ogaaa4AD5_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6b12000t0ogaaa4AD5_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5212000ugabh4e9E41_R_600_400_R5.jpg",
+                "alt": "措玉酒店(洛扎措玉村店)实拍 7",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5212000ugabh4e9E41_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5212000ugabh4e9E41_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3",
+      "label": "D3",
+      "title": "措玉村 → 库拉岗日 → 白马林措轻徒步 → 洛扎县",
+      "stops": [
+        "措玉村",
+        "库拉岗日",
+        "白马林措",
+        "洛扎县"
+      ],
+      "stay": "住宿：维也纳酒店(山南洛扎店)",
+      "breakfast": "酒店含早",
+      "chips": [
+        {
+          "text": "库拉岗日",
+          "hi": true
+        },
+        {
+          "text": "白马林措"
+        },
+        {
+          "text": "轻徒步"
+        }
+      ],
+      "desc": "一早面向库拉岗日雪山，天气好时可见日照金山。随后到白马林措做一段轻徒步，近看雪山与湖水。下午下到洛扎县城入住，补给休整。",
+      "overview": {
+        "segment": "措玉 → 库拉岗日 → 洛扎",
+        "stay": "维也纳酒店(山南洛扎店)",
+        "altitude": "约 3800 m",
+        "keyword": "库拉岗日 · 白马林措轻徒步"
+      },
+      "highlights": [
+        {
+          "title": "库拉岗日",
+          "category": "雪山",
+          "description": "喜马拉雅山脉东段的主峰之一，从措玉一带可近距离观看雪山群与日照金山。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/KuLaGangRi/ogfVtW7HBfDep0xEVlFpaIALJ0A3QgF0kxAQ5A~tplv-dy-aweme-images_q75.webp",
+            "alt": "库拉岗日金字塔形雪峰日照金山实拍",
+            "width": 2160,
+            "height": 3840,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/KuLaGangRi/ogfVtW7HBfDep0xEVlFpaIALJ0A3QgF0kxAQ5A~tplv-dy-aweme-images_q75.webp",
+              "alt": "库拉岗日金字塔形雪峰日照金山实拍",
+              "width": 2160,
+              "height": 3840,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/kulagangri-3.webp",
+              "alt": "库拉岗日金字塔形雪峰前的拍摄者剪影",
+              "width": 1440,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "白马林措",
+          "category": "高原湖泊 / 徒步",
+          "description": "库拉岗日脚下的高山湖泊，安排一段轻徒步走近湖边，强度适中。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/kulagangri-4.webp",
+            "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+            "width": 1440,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/kulagangri-4.webp",
+              "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+              "width": 1440,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：措玉村 → 库拉岗日 → 白马林措 → 洛扎县"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 3800 m"
+        ],
+        "highlights": [
+          {
+            "title": "维也纳酒店(山南洛扎店)",
+            "category": "高档型",
+            "description": "洛扎县城住宿，补给与休整都方便。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg",
+              "alt": "维也纳酒店(山南洛扎店)实拍 1",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg",
+                "alt": "维也纳酒店(山南洛扎店)实拍 1",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0201512000t7s7fbu3449_W_1280_853_R5_Q70.jpg",
+                "alt": "维也纳酒店(山南洛扎店)实拍 2",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0201512000t7s7fbu3449_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0201512000t7s7fbu3449_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc1212000t962fd5FBFB_R_600_400_R5.jpg",
+                "alt": "维也纳酒店(山南洛扎店)实拍 3",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1212000t962fd5FBFB_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1212000t962fd5FBFB_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc1p12000t9617hxB153_R_600_400_R5.jpg",
+                "alt": "维也纳酒店(山南洛扎店)实拍 4",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1p12000t9617hxB153_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1p12000t9617hxB153_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc2a12000t95x7r22020_R_600_400_R5.jpg",
+                "alt": "维也纳酒店(山南洛扎店)实拍 5",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc2a12000t95x7r22020_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2a12000t95x7r22020_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d4",
+      "label": "D4",
+      "title": "洛扎县 → 冲巴雍错 → 多情措 → 卓木拉日雪山 → 岗巴镇",
+      "stops": [
+        "洛扎县",
+        "冲巴雍错",
+        "多情措",
+        "卓木拉日雪山",
+        "岗巴镇"
+      ],
+      "stay": "住宿：君悦豪廷富氧酒店",
+      "breakfast": "酒店含早",
+      "chips": [
+        {
+          "text": "冲巴雍错"
+        },
+        {
+          "text": "多情措"
+        },
+        {
+          "text": "卓木拉日雪山",
+          "hi": true
+        }
+      ],
+      "desc": "离开洛扎，沿边境公路经冲巴雍错与多情措，两湖相邻、颜色各异。途中远观卓木拉日雪山，傍晚到岗巴镇入住富氧酒店。",
+      "overview": {
+        "segment": "洛扎 → 双湖 → 岗巴",
+        "stay": "君悦豪廷富氧酒店",
+        "altitude": "约 4700 m",
+        "keyword": "冲巴雍错 · 多情措 · 卓木拉日"
+      },
+      "highlights": [
+        {
+          "title": "冲巴雍错",
+          "category": "高原湖泊",
+          "description": "洛扎至岗巴沿线的高原湖泊，湖水清澈，与多情措相邻。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/ChongBaYongCuo/%E5%86%B2%E5%B7%B4%E9%9B%8D%E9%94%99%20%E5%B4%87%E5%B7%B4%E9%9B%8D%E9%94%99-1.jpeg",
+            "alt": "冲巴雍错高原湖泊实拍（封面）",
+            "width": 1080,
+            "height": 1620,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ChongBaYongCuo/%E5%86%B2%E5%B7%B4%E9%9B%8D%E9%94%99%20%E5%B4%87%E5%B7%B4%E9%9B%8D%E9%94%99-1.jpeg",
+              "alt": "冲巴雍错高原湖泊实拍（封面）",
+              "width": 1080,
+              "height": 1620,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ChongBaYongCuo/%E5%86%B2%E5%B7%B4%E9%9B%8D%E9%94%99%20%E5%B4%87%E5%B7%B4%E9%9B%8D%E9%94%99-2.jpeg",
+              "alt": "冲巴雍错湖畔实拍二",
+              "width": 1442,
+              "height": 961,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ChongBaYongCuo/%E5%86%B2%E5%B7%B4%E9%9B%8D%E9%94%99%20%E5%B4%87%E5%B7%B4%E9%9B%8D%E9%94%99-9.jpeg",
+              "alt": "冲巴雍错湖畔实拍三",
+              "width": 1620,
+              "height": 1080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "多情措",
+          "category": "高原湖泊",
+          "description": "与冲巴雍错一路之隔的湖泊，两湖色彩对比明显，是沿途经典的观景点。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/DuoQingCuo/%E5%A4%9A%E6%83%85%E6%8E%AA%EF%BD%9C%E5%83%8F%E6%B2%B3%E6%B5%81%E4%B8%80%E6%A0%B7%E9%80%94%E5%BE%84%EF%BC%8C%E6%88%90%E4%B8%BA%E5%B1%B1%E8%84%89%E7%9A%84%E7%9C%BC%E7%9D%9B-1.jpeg",
+            "alt": "多情措如河流般嵌在山脉间的高原湖泊（封面）",
+            "width": 2730,
+            "height": 4096,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/DuoQingCuo/%E5%A4%9A%E6%83%85%E6%8E%AA%EF%BD%9C%E5%83%8F%E6%B2%B3%E6%B5%81%E4%B8%80%E6%A0%B7%E9%80%94%E5%BE%84%EF%BC%8C%E6%88%90%E4%B8%BA%E5%B1%B1%E8%84%89%E7%9A%84%E7%9C%BC%E7%9D%9B-1.jpeg",
+              "alt": "多情措如河流般嵌在山脉间的高原湖泊（封面）",
+              "width": 2730,
+              "height": 4096,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/DuoQingCuo/%E5%A4%9A%E6%83%85%E6%8E%AA%EF%BD%9C%E5%83%8F%E6%B2%B3%E6%B5%81%E4%B8%80%E6%A0%B7%E9%80%94%E5%BE%84%EF%BC%8C%E6%88%90%E4%B8%BA%E5%B1%B1%E8%84%89%E7%9A%84%E7%9C%BC%E7%9D%9B-2.jpeg",
+              "alt": "多情措湖泊实拍二",
+              "width": 2725,
+              "height": 4096,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/DuoQingCuo/%E5%A4%9A%E6%83%85%E6%8E%AA%EF%BD%9C%E5%83%8F%E6%B2%B3%E6%B5%81%E4%B8%80%E6%A0%B7%E9%80%94%E5%BE%84%EF%BC%8C%E6%88%90%E4%B8%BA%E5%B1%B1%E8%84%89%E7%9A%84%E7%9C%BC%E7%9D%9B-3.jpeg",
+              "alt": "多情措湖泊实拍三",
+              "width": 2730,
+              "height": 4096,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/DuoQingCuo/%E5%A4%9A%E6%83%85%E6%8E%AA%EF%BD%9C%E5%83%8F%E6%B2%B3%E6%B5%81%E4%B8%80%E6%A0%B7%E9%80%94%E5%BE%84%EF%BC%8C%E6%88%90%E4%B8%BA%E5%B1%B1%E8%84%89%E7%9A%84%E7%9C%BC%E7%9D%9B-4.jpeg",
+              "alt": "多情措湖泊实拍四",
+              "width": 6000,
+              "height": 3992,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/DuoQingCuo/%E5%A4%9A%E6%83%85%E6%8E%AA%EF%BD%9C%E5%83%8F%E6%B2%B3%E6%B5%81%E4%B8%80%E6%A0%B7%E9%80%94%E5%BE%84%EF%BC%8C%E6%88%90%E4%B8%BA%E5%B1%B1%E8%84%89%E7%9A%84%E7%9C%BC%E7%9D%9B-5.jpeg",
+              "alt": "多情措湖泊实拍五",
+              "width": 6000,
+              "height": 3992,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "卓木拉日雪山",
+          "category": "雪山",
+          "description": "喜马拉雅山脉的名峰之一，公路旁可远观雪山连绵的棋盘状山脊。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/ZhuoMuLaRi/%E4%B8%AD%E5%9B%BD%E5%92%8C%E4%B8%8D%E4%B8%B9%E7%9A%84%E7%95%8C%E5%B1%B1%EF%BD%9C%E5%8D%93%E6%9C%A8%E6%8B%89%E6%97%A5-1.jpeg",
+            "alt": "卓木拉日雪山与边境公路实拍（封面）",
+            "width": 1440,
+            "height": 2160,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoMuLaRi/%E4%B8%AD%E5%9B%BD%E5%92%8C%E4%B8%8D%E4%B8%B9%E7%9A%84%E7%95%8C%E5%B1%B1%EF%BD%9C%E5%8D%93%E6%9C%A8%E6%8B%89%E6%97%A5-1.jpeg",
+              "alt": "卓木拉日雪山与边境公路实拍（封面）",
+              "width": 1440,
+              "height": 2160,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoMuLaRi/%E4%B8%AD%E5%9B%BD%E5%92%8C%E4%B8%8D%E4%B8%B9%E7%9A%84%E7%95%8C%E5%B1%B1%EF%BD%9C%E5%8D%93%E6%9C%A8%E6%8B%89%E6%97%A5-3.jpeg",
+              "alt": "卓木拉日雪山实拍二",
+              "width": 1440,
+              "height": 960,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoMuLaRi/%E4%B8%AD%E5%9B%BD%E5%92%8C%E4%B8%8D%E4%B8%B9%E7%9A%84%E7%95%8C%E5%B1%B1%EF%BD%9C%E5%8D%93%E6%9C%A8%E6%8B%89%E6%97%A5-4.jpeg",
+              "alt": "卓木拉日雪山实拍三",
+              "width": 1440,
+              "height": 2160,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoMuLaRi/%E4%B8%AD%E5%9B%BD%E5%92%8C%E4%B8%8D%E4%B8%B9%E7%9A%84%E7%95%8C%E5%B1%B1%EF%BD%9C%E5%8D%93%E6%9C%A8%E6%8B%89%E6%97%A5-5.jpeg",
+              "alt": "卓木拉日雪山实拍四",
+              "width": 1440,
+              "height": 2160,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoMuLaRi/%E4%B8%AD%E5%9B%BD%E5%92%8C%E4%B8%8D%E4%B8%B9%E7%9A%84%E7%95%8C%E5%B1%B1%EF%BD%9C%E5%8D%93%E6%9C%A8%E6%8B%89%E6%97%A5-6.jpeg",
+              "alt": "卓木拉日雪山实拍五",
+              "width": 1440,
+              "height": 2160,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：洛扎县 → 冲巴雍错 → 多情措 → 卓木拉日雪山 → 岗巴镇"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 4700 m"
+        ],
+        "highlights": [
+          {
+            "title": "君悦豪廷富氧酒店",
+            "category": "经济型",
+            "description": "岗巴镇住宿，酒店配富氧，缓解高海拔夜休不适。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg",
+              "alt": "君悦豪廷富氧酒店实拍 1",
+              "width": 600,
+              "height": 400,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg",
+                "alt": "君悦豪廷富氧酒店实拍 1",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0202w12000nm7hv7x1074_R_600_400_R5.jpg",
+                "alt": "君悦豪廷富氧酒店实拍 2",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0202w12000nm7hv7x1074_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0202w12000nm7hv7x1074_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc1z12000sq3eg9s9859_R_600_400_R5.jpg",
+                "alt": "君悦豪廷富氧酒店实拍 3",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1z12000sq3eg9s9859_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1z12000sq3eg9s9859_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d5",
+      "label": "D5",
+      "title": "岗巴 → 阿玛直米 → 宗措 → 十万个沙丘 → 珠峰 → 扎西宗乡",
+      "stops": [
+        "岗巴",
+        "阿玛直米",
+        "宗措",
+        "十万个沙丘",
+        "珠峰",
+        "扎西宗乡"
+      ],
+      "stay": "住宿：山之极酒店(扎西宗乡珠峰小镇店)",
+      "breakfast": "含早",
+      "chips": [
+        {
+          "text": "阿玛直米"
+        },
+        {
+          "text": "十万个沙丘"
+        },
+        {
+          "text": "珠峰",
+          "hi": true
+        }
+      ],
+      "desc": "从岗巴出发，经阿玛直米雪山与宗措，一路地貌从湖泊过渡到戈壁沙丘。穿过十万个沙丘地带后抵达珠峰脚下，入住扎西宗乡珠峰小镇。",
+      "overview": {
+        "segment": "岗巴 → 珠峰 → 扎西宗",
+        "stay": "山之极酒店(珠峰小镇店)",
+        "altitude": "约 5000 m",
+        "keyword": "阿玛直米 · 十万个沙丘 · 珠峰"
+      },
+      "highlights": [
+        {
+          "title": "阿玛直米",
+          "category": "雪山",
+          "description": "喜马拉雅山脉的雪山群，沿途可远观雪峰连绵的山体。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E9%98%BF%E7%8E%9B%E7%9B%B4%E7%B1%B3%EF%BD%9C%E5%9C%A8%E8%A5%BF%E8%97%8F%E4%B8%80%E5%A4%A9%E7%9C%8B%E4%BA%86%E4%B8%A4%E5%9C%BA%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1-1.jpeg",
+            "alt": "阿玛直米日照金山实拍（封面）",
+            "width": 1707,
+            "height": 2560,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E9%98%BF%E7%8E%9B%E7%9B%B4%E7%B1%B3%EF%BD%9C%E5%9C%A8%E8%A5%BF%E8%97%8F%E4%B8%80%E5%A4%A9%E7%9C%8B%E4%BA%86%E4%B8%A4%E5%9C%BA%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1-1.jpeg",
+              "alt": "阿玛直米日照金山实拍（封面）",
+              "width": 1707,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E9%98%BF%E7%8E%9B%E7%9B%B4%E7%B1%B3%EF%BD%9C%E5%9C%A8%E8%A5%BF%E8%97%8F%E4%B8%80%E5%A4%A9%E7%9C%8B%E4%BA%86%E4%B8%A4%E5%9C%BA%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1-2.jpeg",
+              "alt": "阿玛直米日照金山实拍二",
+              "width": 1706,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E9%98%BF%E7%8E%9B%E7%9B%B4%E7%B1%B3%EF%BD%9C%E5%9C%A8%E8%A5%BF%E8%97%8F%E4%B8%80%E5%A4%A9%E7%9C%8B%E4%BA%86%E4%B8%A4%E5%9C%BA%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1-3.jpeg",
+              "alt": "阿玛直米日照金山实拍三",
+              "width": 1707,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E9%98%BF%E7%8E%9B%E7%9B%B4%E7%B1%B3%EF%BD%9C%E5%9C%A8%E8%A5%BF%E8%97%8F%E4%B8%80%E5%A4%A9%E7%9C%8B%E4%BA%86%E4%B8%A4%E5%9C%BA%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1-4.jpeg",
+              "alt": "阿玛直米日照金山实拍四",
+              "width": 1707,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E9%98%BF%E7%8E%9B%E7%9B%B4%E7%B1%B3%EF%BD%9C%E5%9C%A8%E8%A5%BF%E8%97%8F%E4%B8%80%E5%A4%A9%E7%9C%8B%E4%BA%86%E4%B8%A4%E5%9C%BA%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1-6.jpeg",
+              "alt": "阿玛直米日照金山实拍五",
+              "width": 3992,
+              "height": 6000,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "宗措",
+          "category": "高原湖泊",
+          "description": "岗巴至珠峰沿线的高原湖泊，湖面平静，与雪山相映。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E4%B8%8D%E6%8C%A4%E4%BA%BA%EF%BC%81%E8%97%8F%E5%8D%97%E8%BE%B9%E5%A2%83%E7%8E%AF%E7%BA%BF%EF%BC%8C%E6%B9%96%E6%B3%8A%E4%B8%8E%E9%87%91%E5%B1%B1%E5%90%8C%E6%A1%86-1.jpeg",
+            "alt": "宗措湖水与金山同框实拍（封面）",
+            "width": 1440,
+            "height": 2160,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E4%B8%8D%E6%8C%A4%E4%BA%BA%EF%BC%81%E8%97%8F%E5%8D%97%E8%BE%B9%E5%A2%83%E7%8E%AF%E7%BA%BF%EF%BC%8C%E6%B9%96%E6%B3%8A%E4%B8%8E%E9%87%91%E5%B1%B1%E5%90%8C%E6%A1%86-1.jpeg",
+              "alt": "宗措湖水与金山同框实拍（封面）",
+              "width": 1440,
+              "height": 2160,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E4%B8%8D%E6%8C%A4%E4%BA%BA%EF%BC%81%E8%97%8F%E5%8D%97%E8%BE%B9%E5%A2%83%E7%8E%AF%E7%BA%BF%EF%BC%8C%E6%B9%96%E6%B3%8A%E4%B8%8E%E9%87%91%E5%B1%B1%E5%90%8C%E6%A1%86-4.jpeg",
+              "alt": "宗措湖实拍二",
+              "width": 1440,
+              "height": 960,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E4%B8%8D%E6%8C%A4%E4%BA%BA%EF%BC%81%E8%97%8F%E5%8D%97%E8%BE%B9%E5%A2%83%E7%8E%AF%E7%BA%BF%EF%BC%8C%E6%B9%96%E6%B3%8A%E4%B8%8E%E9%87%91%E5%B1%B1%E5%90%8C%E6%A1%86-5.jpeg",
+              "alt": "宗措湖实拍三",
+              "width": 1440,
+              "height": 1862,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/AMaZhiMi/%E4%B8%8D%E6%8C%A4%E4%BA%BA%EF%BC%81%E8%97%8F%E5%8D%97%E8%BE%B9%E5%A2%83%E7%8E%AF%E7%BA%BF%EF%BC%8C%E6%B9%96%E6%B3%8A%E4%B8%8E%E9%87%91%E5%B1%B1%E5%90%8C%E6%A1%86-9.jpeg",
+              "alt": "宗措湖实拍四",
+              "width": 1440,
+              "height": 960,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "十万个沙丘",
+          "category": "戈壁沙丘",
+          "description": "珠峰方向的连片沙丘地貌，是进入珠峰前的独特景观。",
+          "kind": "sight",
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/%E5%AE%9A%E7%BB%93%E4%B8%A8%E9%81%87%E8%A7%81%E7%8F%A0%E5%B3%B0%E4%B9%8B%E5%8D%81%E4%B8%87%E4%B8%AA%E6%B2%99%E4%B8%98-1.jpeg",
+            "alt": "定结途中遇见的十万个沙丘（封面）",
+            "width": 1080,
+            "height": 1440,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E5%AE%9A%E7%BB%93%E4%B8%A8%E9%81%87%E8%A7%81%E7%8F%A0%E5%B3%B0%E4%B9%8B%E5%8D%81%E4%B8%87%E4%B8%AA%E6%B2%99%E4%B8%98-1.jpeg",
+              "alt": "定结途中遇见的十万个沙丘（封面）",
+              "width": 1080,
+              "height": 1440,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        },
+        {
+          "title": "珠峰",
+          "category": "雪山",
+          "description": "世界最高峰，抵达其脚下区域，天气允许时可远观峰体与旗云。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuFeng/%E5%9C%A8%E8%A5%BF%E8%97%8F%20%E6%88%91%E7%9C%8B%E5%88%B0%E4%BA%86%E7%8F%A0%E7%A9%86%E6%9C%97%E7%8E%9B%E5%B3%B0%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1%F0%9F%8F%94%EF%B8%8F-3.jpeg",
+              "alt": "珠峰日照金山实拍（封面）",
+              "width": 3024,
+              "height": 4032,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuFeng/%E5%9C%A8%E8%A5%BF%E8%97%8F%20%E6%88%91%E7%9C%8B%E5%88%B0%E4%BA%86%E7%8F%A0%E7%A9%86%E6%9C%97%E7%8E%9B%E5%B3%B0%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1%F0%9F%8F%94%EF%B8%8F-1.jpeg",
+              "alt": "珠峰实拍二",
+              "width": 3072,
+              "height": 4080,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuFeng/%E5%9C%A8%E8%A5%BF%E8%97%8F%20%E6%88%91%E7%9C%8B%E5%88%B0%E4%BA%86%E7%8F%A0%E7%A9%86%E6%9C%97%E7%8E%9B%E5%B3%B0%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1%F0%9F%8F%94%EF%B8%8F-4.jpeg",
+              "alt": "珠峰实拍三",
+              "width": 1276,
+              "height": 1701,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuFeng/%E5%9C%A8%E8%A5%BF%E8%97%8F%20%E6%88%91%E7%9C%8B%E5%88%B0%E4%BA%86%E7%8F%A0%E7%A9%86%E6%9C%97%E7%8E%9B%E5%B3%B0%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1%F0%9F%8F%94%EF%B8%8F-9.jpeg",
+              "alt": "珠峰实拍四",
+              "width": 4284,
+              "height": 5712,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/ZhuFeng/%E5%9C%A8%E8%A5%BF%E8%97%8F%20%E6%88%91%E7%9C%8B%E5%88%B0%E4%BA%86%E7%8F%A0%E7%A9%86%E6%9C%97%E7%8E%9B%E5%B3%B0%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1%F0%9F%8F%94%EF%B8%8F-3.jpeg",
+            "alt": "珠峰日照金山实拍（封面）",
+            "width": 3024,
+            "height": 4032,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：岗巴 → 阿玛直米 → 宗措 → 十万个沙丘 → 珠峰 → 扎西宗乡"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 5000 m"
+        ],
+        "highlights": [
+          {
+            "title": "山之极酒店(扎西宗乡珠峰小镇店)",
+            "category": "豪华型",
+            "description": "扎西宗乡珠峰小镇住宿，为次日翻越喜马拉雅山口做休整。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg",
+              "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 1",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg",
+                "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 1",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0204g12000shj49a6CD1B_R_600_400_R5.jpg",
+                "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 2",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0204g12000shj49a6CD1B_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0204g12000shj49a6CD1B_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5t12000sinuq7iD038_R_600_400_R5.jpg",
+                "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 3",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5t12000sinuq7iD038_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5t12000sinuq7iD038_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0206b12000shj5mq40779_R_600_400_R5.jpg",
+                "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 4",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0206b12000shj5mq40779_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0206b12000shj5mq40779_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5312000si66gs5045C_R_400_200_R5.jpg",
+                "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 5",
+                "width": 400,
+                "height": 200,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5312000si66gs5045C_R_400_200_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5312000si66gs5045C_R_400_200_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5r12000si68m1o8119_R_600_400_R5.jpg",
+                "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 6",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5r12000si68m1o8119_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5r12000si68m1o8119_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc2p12000ui19ono674B_R_600_400_R5.jpg",
+                "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍 7",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc2p12000ui19ono674B_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2p12000ui19ono674B_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d6",
+      "label": "D6",
+      "title": "扎西宗乡 → 卓奥友峰 → 乔拉藏雪山 → 娘觉宗玛冰川 → 岗嘎镇",
+      "stops": [
+        "扎西宗乡",
+        "卓奥友峰",
+        "乔拉藏雪山",
+        "娘觉宗玛冰川",
+        "岗嘎镇"
+      ],
+      "stay": "住宿：望山酒店",
+      "breakfast": "酒店含早",
+      "chips": [
+        {
+          "text": "卓奥友峰",
+          "hi": true
+        },
+        {
+          "text": "娘觉宗玛冰川"
+        },
+        {
+          "text": "岗嘎镇"
+        }
+      ],
+      "desc": "沿喜马拉雅山口继续西行，远观卓奥友峰与乔拉藏雪山，并到娘觉宗玛冰川前停留。傍晚抵达岗嘎镇入住，正对希夏邦马方向。",
+      "overview": {
+        "segment": "扎西宗 → 冰川 → 岗嘎",
+        "stay": "望山酒店",
+        "altitude": "约 4300 m",
+        "keyword": "卓奥友峰 · 娘觉宗玛冰川"
+      },
+      "highlights": [
+        {
+          "title": "卓奥友峰",
+          "category": "雪山",
+          "description": "喜马拉雅山脉的高峰之一，沿途多个角度可远观峰体。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoAoYouFeng/%E6%99%AE%E5%A3%AB%E6%8B%89%C2%B7%E5%8D%93%E5%A5%A5%E5%8F%8B%E5%B3%B0%C2%B7%E4%B9%94%E6%8B%89%E8%97%8F%E5%B3%B0-1.jpeg",
+              "alt": "卓奥友峰日照金山实拍（封面）",
+              "width": 2833,
+              "height": 4250,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoAoYouFeng/%E6%99%AE%E5%A3%AB%E6%8B%89%C2%B7%E5%8D%93%E5%A5%A5%E5%8F%8B%E5%B3%B0%C2%B7%E4%B9%94%E6%8B%89%E8%97%8F%E5%B3%B0-2.jpeg",
+              "alt": "卓奥友峰实拍二",
+              "width": 4425,
+              "height": 2948,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoAoYouFeng/%E6%99%AE%E5%A3%AB%E6%8B%89%C2%B7%E5%8D%93%E5%A5%A5%E5%8F%8B%E5%B3%B0%C2%B7%E4%B9%94%E6%8B%89%E8%97%8F%E5%B3%B0-4.jpeg",
+              "alt": "卓奥友峰实拍三",
+              "width": 2918,
+              "height": 4377,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoAoYouFeng/%E6%99%AE%E5%A3%AB%E6%8B%89%C2%B7%E5%8D%93%E5%A5%A5%E5%8F%8B%E5%B3%B0%C2%B7%E4%B9%94%E6%8B%89%E8%97%8F%E5%B3%B0-5.jpeg",
+              "alt": "卓奥友峰实拍四",
+              "width": 4530,
+              "height": 2545,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoAoYouFeng/%E6%99%AE%E5%A3%AB%E6%8B%89%C2%B7%E5%8D%93%E5%A5%A5%E5%8F%8B%E5%B3%B0%C2%B7%E4%B9%94%E6%8B%89%E8%97%8F%E5%B3%B0-6.jpeg",
+              "alt": "卓奥友峰实拍五",
+              "width": 2905,
+              "height": 4358,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/ZhuoAoYouFeng/%E6%99%AE%E5%A3%AB%E6%8B%89%C2%B7%E5%8D%93%E5%A5%A5%E5%8F%8B%E5%B3%B0%C2%B7%E4%B9%94%E6%8B%89%E8%97%8F%E5%B3%B0-7.jpeg",
+              "alt": "卓奥友峰实拍六",
+              "width": 4481,
+              "height": 2987,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/ZhuoAoYouFeng/%E6%99%AE%E5%A3%AB%E6%8B%89%C2%B7%E5%8D%93%E5%A5%A5%E5%8F%8B%E5%B3%B0%C2%B7%E4%B9%94%E6%8B%89%E8%97%8F%E5%B3%B0-1.jpeg",
+            "alt": "卓奥友峰日照金山实拍（封面）",
+            "width": 2833,
+            "height": 4250,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        },
+        {
+          "title": "娘觉宗玛冰川",
+          "category": "冰川",
+          "description": "喜马拉雅山区的山谷冰川，可在安全距离外观看冰川与冰舌。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-10.jpeg",
+              "alt": "娘觉宗玛冰川实拍（封面）",
+              "width": 4032,
+              "height": 3024,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-1.jpeg",
+              "alt": "边境线冰川与雪山实拍二",
+              "width": 2762,
+              "height": 4599,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-2.jpeg",
+              "alt": "边境线冰川与雪山实拍三",
+              "width": 6000,
+              "height": 4500,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-3.jpeg",
+              "alt": "边境线冰川与雪山实拍四",
+              "width": 6000,
+              "height": 4000,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-9.jpeg",
+              "alt": "边境线冰川与雪山实拍五",
+              "width": 4032,
+              "height": 3024,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-10.jpeg",
+            "alt": "娘觉宗玛冰川实拍（封面）",
+            "width": 4032,
+            "height": 3024,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        },
+        {
+          "title": "娘觉宗玛冰川皮划艇",
+          "nodeTitle": "娘觉宗玛冰川皮划艇",
+          "category": "湖泊体验",
+          "description": "在娘觉宗玛冰川前的湖面体验轻量皮划艇，近距离感受冰川与雪山环绕的高原水域。是否成行视当日天气、风力与水位，由领队现场决定。",
+          "kind": "activity",
+          "stats": [
+            {
+              "k": "体验形式",
+              "v": "轻量皮划艇"
+            },
+            {
+              "k": "前提",
+              "v": "天气与水位允许"
+            }
+          ],
+          "notes": [
+            "穿着防风外套，注意高原防晒与保暖。",
+            "不会游泳也可参加基础体验，听从现场指导。",
+            "条件不宜时改为冰川前观景，不勉强下水。"
+          ],
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261122113005_222_458.jpg",
+              "alt": "娘觉宗玛冰川前的湖面皮划艇实拍（封面）",
+              "width": 1280,
+              "height": 2275,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261122113012_223_458.jpg",
+              "alt": "冰川冰舌下的皮划艇实拍",
+              "width": 1280,
+              "height": 2275,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261122113005_222_458.jpg",
+            "alt": "娘觉宗玛冰川前的湖面皮划艇实拍（封面）",
+            "width": 1280,
+            "height": 2275,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        },
+        {
+          "title": "乔拉藏雪山",
+          "category": "雪山",
+          "description": "沿线的雪山山体，与卓奥友峰一带共同构成连绵的雪峰景观。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-1.jpeg",
+              "alt": "乔拉藏雪山实拍（封面）",
+              "width": 2762,
+              "height": 4599,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-10.jpeg",
+              "alt": "边境线雪山与冰川实拍二",
+              "width": 4032,
+              "height": 3024,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-2.jpeg",
+              "alt": "边境线雪山与冰川实拍三",
+              "width": 6000,
+              "height": 4500,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-3.jpeg",
+              "alt": "边境线雪山与冰川实拍四",
+              "width": 6000,
+              "height": 4000,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-9.jpeg",
+              "alt": "边境线雪山与冰川实拍五",
+              "width": 4032,
+              "height": 3024,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-1.jpeg",
+            "alt": "乔拉藏雪山实拍（封面）",
+            "width": 2762,
+            "height": 4599,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：扎西宗乡 → 卓奥友峰 → 乔拉藏雪山 → 娘觉宗玛冰川 → 岗嘎镇"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 4300 m"
+        ],
+        "highlights": [
+          {
+            "title": "望山酒店",
+            "category": "舒适型",
+            "description": "岗嘎镇住宿，正对希夏邦马方向，便于次日观景。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg",
+              "alt": "望山酒店实拍 1",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg",
+                "alt": "望山酒店实拍 1",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc2212000f1g1oge0DD3_R_600_400_R5.jpg",
+                "alt": "望山酒店实拍 2",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc2212000f1g1oge0DD3_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2212000f1g1oge0DD3_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc4s12000f0wn7hw996D_R_600_400_R5.jpg",
+                "alt": "望山酒店实拍 3",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4s12000f0wn7hw996D_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4s12000f0wn7hw996D_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc3q12000q4kqoip4D25_R_600_400_R5.jpg",
+                "alt": "望山酒店实拍 4",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3q12000q4kqoip4D25_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3q12000q4kqoip4D25_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc4012000q4kqp1rB0B1_R_600_400_R5.jpg",
+                "alt": "望山酒店实拍 5",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc4012000q4kqp1rB0B1_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4012000q4kqp1rB0B1_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc3x12000q4kqrlyA566_R_600_400_R5.jpg",
+                "alt": "望山酒店实拍 6",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc3x12000q4kqrlyA566_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3x12000q4kqrlyA566_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d7",
+      "label": "D7",
+      "title": "岗嘎镇 → 希夏邦马峰 → 佩枯措 → 定日县",
+      "stops": [
+        "岗嘎镇",
+        "希夏邦马峰",
+        "佩枯措",
+        "定日县"
+      ],
+      "stay": "住宿：山之极酒店(定日县政府店)",
+      "breakfast": "酒店含早",
+      "chips": [
+        {
+          "text": "希夏邦马峰",
+          "hi": true
+        },
+        {
+          "text": "佩枯措"
+        },
+        {
+          "text": "定日县"
+        }
+      ],
+      "desc": "天气好时在岗嘎一带远观希夏邦马峰，随后经佩枯措——一座背靠雪山的高原湖。之后海拔回落，抵达定日县城入住休整。",
+      "overview": {
+        "segment": "岗嘎 → 希夏邦马 → 定日",
+        "stay": "山之极酒店(定日县政府店)",
+        "altitude": "约 4300 m",
+        "keyword": "希夏邦马峰 · 佩枯措"
+      },
+      "highlights": [
+        {
+          "title": "希夏邦马峰",
+          "category": "雪山",
+          "description": "唯一完全位于中国境内的 8000 米级高峰，在岗嘎一带可远观其雪山群。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%EF%BC%8C%E5%8E%BB%E8%90%A8%E5%98%8E%E8%B7%AF%E4%B8%8A%E5%88%AB%E9%94%99%E8%BF%87-1.jpeg",
+              "alt": "希夏邦马峰与彩循措日照金山实拍（封面）",
+              "width": 1920,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E5%8F%A4%E6%8E%AA%E9%81%A5%E6%9C%9B%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0-1.jpeg",
+              "alt": "彩古措遥望希夏邦马峰",
+              "width": 1170,
+              "height": 1561,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%EF%BC%8C%E5%8E%BB%E8%90%A8%E5%98%8E%E8%B7%AF%E4%B8%8A%E5%88%AB%E9%94%99%E8%BF%87-2.jpeg",
+              "alt": "彩循措与希夏邦马峰实拍二",
+              "width": 1920,
+              "height": 1440,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%EF%BC%8C%E5%8E%BB%E8%90%A8%E5%98%8E%E8%B7%AF%E4%B8%8A%E5%88%AB%E9%94%99%E8%BF%87-3.jpeg",
+              "alt": "彩循措与希夏邦马峰实拍三",
+              "width": 1920,
+              "height": 1440,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%EF%BC%8C%E5%8E%BB%E8%90%A8%E5%98%8E%E8%B7%AF%E4%B8%8A%E5%88%AB%E9%94%99%E8%BF%87-4.jpeg",
+              "alt": "彩循措与希夏邦马峰实拍四",
+              "width": 1920,
+              "height": 1280,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%EF%BC%8C%E5%8E%BB%E8%90%A8%E5%98%8E%E8%B7%AF%E4%B8%8A%E5%88%AB%E9%94%99%E8%BF%87-5.jpeg",
+              "alt": "彩循措与希夏邦马峰实拍五",
+              "width": 1920,
+              "height": 1280,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%EF%BC%8C%E5%8E%BB%E8%90%A8%E5%98%8E%E8%B7%AF%E4%B8%8A%E5%88%AB%E9%94%99%E8%BF%87-6.jpeg",
+              "alt": "彩循措与希夏邦马峰实拍六",
+              "width": 1920,
+              "height": 1440,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0%EF%BC%8C%E5%8E%BB%E8%90%A8%E5%98%8E%E8%B7%AF%E4%B8%8A%E5%88%AB%E9%94%99%E8%BF%87-1.jpeg",
+            "alt": "希夏邦马峰与彩循措日照金山实拍（封面）",
+            "width": 1920,
+            "height": 2560,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        },
+        {
+          "title": "佩枯措",
+          "category": "高原湖泊",
+          "description": "背靠希夏邦马雪山的高原湖泊，湖水与雪峰同框，是沿线经典观景点。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E5%88%AB%E5%8F%AA%E5%81%9C%E5%9B%BD%E9%81%93%EF%BC%81%E6%8B%89%E6%99%AE%E6%9D%91%E6%89%8D%E6%98%AF%E4%BD%A9%E6%9E%AF%E6%8E%AA%E5%B0%8F%E4%BC%97%E7%82%B9%E4%BD%8D-1.jpeg",
+              "alt": "佩枯措湖与拉普村小众机位实拍（封面）",
+              "width": 1920,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E5%88%AB%E5%8F%AA%E5%81%9C%E5%9B%BD%E9%81%93%EF%BC%81%E6%8B%89%E6%99%AE%E6%9D%91%E6%89%8D%E6%98%AF%E4%BD%A9%E6%9E%AF%E6%8E%AA%E5%B0%8F%E4%BC%97%E7%82%B9%E4%BD%8D-12.jpeg",
+              "alt": "佩枯措实拍二",
+              "width": 2560,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E5%88%AB%E5%8F%AA%E5%81%9C%E5%9B%BD%E9%81%93%EF%BC%81%E6%8B%89%E6%99%AE%E6%9D%91%E6%89%8D%E6%98%AF%E4%BD%A9%E6%9E%AF%E6%8E%AA%E5%B0%8F%E4%BC%97%E7%82%B9%E4%BD%8D-6.jpeg",
+              "alt": "佩枯措实拍三",
+              "width": 2560,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E5%88%AB%E5%8F%AA%E5%81%9C%E5%9B%BD%E9%81%93%EF%BC%81%E6%8B%89%E6%99%AE%E6%9D%91%E6%89%8D%E6%98%AF%E4%BD%A9%E6%9E%AF%E6%8E%AA%E5%B0%8F%E4%BC%97%E7%82%B9%E4%BD%8D-7.jpeg",
+              "alt": "佩枯措实拍四",
+              "width": 2560,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/xixabangmafeng/%E5%88%AB%E5%8F%AA%E5%81%9C%E5%9B%BD%E9%81%93%EF%BC%81%E6%8B%89%E6%99%AE%E6%9D%91%E6%89%8D%E6%98%AF%E4%BD%A9%E6%9E%AF%E6%8E%AA%E5%B0%8F%E4%BC%97%E7%82%B9%E4%BD%8D-1.jpeg",
+            "alt": "佩枯措湖与拉普村小众机位实拍（封面）",
+            "width": 1920,
+            "height": 2560,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：岗嘎镇 → 希夏邦马峰 → 佩枯措 → 定日县"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 4300 m"
+        ],
+        "highlights": [
+          {
+            "title": "山之极酒店(定日县政府店)",
+            "category": "高档型",
+            "description": "定日县城住宿，海拔较珠峰小镇回落，适合恢复体力。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg",
+              "alt": "山之极酒店(定日县政府店)实拍 1",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 1",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc0y12000mdj53ib3690_R_600_400_R5.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 2",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0y12000mdj53ib3690_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0y12000mdj53ib3690_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc5k12000mdk4py7A3C3_R_600_400_R5.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 3",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc5k12000mdk4py7A3C3_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5k12000mdk4py7A3C3_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc6p12000mdkc5deDD91_R_600_400_R5.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 4",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc6p12000mdkc5deDD91_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6p12000mdkc5deDD91_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc0h12000mdj5x794E59_R_600_400_R5.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 5",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0h12000mdj5x794E59_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0h12000mdj5x794E59_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc1w12000mdj5sa959CC_R_600_400_R5.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 6",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc1w12000mdj5sa959CC_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1w12000mdj5sa959CC_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc7312000mdjvr9fAB37_R_600_400_R5.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 7",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc7312000mdjvr9fAB37_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc7312000mdjvr9fAB37_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/1mc0m12000mdjv8r7FF25_R_600_400_R5.jpg",
+                "alt": "山之极酒店(定日县政府店)实拍 8",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/1mc0m12000mdjv8r7FF25_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0m12000mdjv8r7FF25_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d8",
+      "label": "D8",
+      "title": "定日县 → 嘉措拉山 → 扎什伦布寺 → 日喀则市",
+      "stops": [
+        "定日县",
+        "嘉措拉山",
+        "扎什伦布寺",
+        "日喀则市"
+      ],
+      "stay": "住宿：日喀则扎什伦布寺步行街亚朵酒店",
+      "breakfast": "酒店含早",
+      "chips": [
+        {
+          "text": "嘉措拉山"
+        },
+        {
+          "text": "扎什伦布寺",
+          "hi": true
+        },
+        {
+          "text": "日喀则"
+        }
+      ],
+      "desc": "翻越嘉措拉山口回到日喀则方向，下午参观扎什伦布寺——历代班禅驻锡地，红白相间的建筑群依山而建。当晚住日喀则市区。",
+      "overview": {
+        "segment": "定日 → 扎什伦布寺 → 日喀则",
+        "stay": "日喀则扎什伦布寺步行街亚朵酒店",
+        "altitude": "约 3840 m",
+        "keyword": "嘉措拉山 · 扎什伦布寺"
+      },
+      "highlights": [
+        {
+          "title": "扎什伦布寺",
+          "category": "寺院",
+          "description": "日喀则的格鲁派寺院，历代班禅驻锡地，殿宇依山而建，规模宏大。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E6%89%8E%E4%BB%80%E4%BC%A6%E5%B8%83%E5%AF%BA%EF%BC%8C%E7%BA%A2%E5%A2%99%E9%87%91%E9%A1%B6%E4%B8%8B%E7%9A%84%E4%B8%80%E5%9C%BA%E6%B2%BB%E6%84%88-1.jpeg",
+              "alt": "扎什伦布寺红墙金顶实拍（封面）",
+              "width": 3072,
+              "height": 4020,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E6%89%8E%E4%BB%80%E4%BC%A6%E5%B8%83%E5%AF%BA%EF%BC%8C%E7%BA%A2%E5%A2%99%E9%87%91%E9%A1%B6%E4%B8%8B%E7%9A%84%E4%B8%80%E5%9C%BA%E6%B2%BB%E6%84%88-12.jpeg",
+              "alt": "扎什伦布寺实拍二",
+              "width": 1792,
+              "height": 2560,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E6%89%8E%E4%BB%80%E4%BC%A6%E5%B8%83%E5%AF%BA%EF%BC%8C%E7%BA%A2%E5%A2%99%E9%87%91%E9%A1%B6%E4%B8%8B%E7%9A%84%E4%B8%80%E5%9C%BA%E6%B2%BB%E6%84%88-5.jpeg",
+              "alt": "扎什伦布寺实拍三",
+              "width": 3072,
+              "height": 4056,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E6%89%8E%E4%BB%80%E4%BC%A6%E5%B8%83%E5%AF%BA%EF%BC%8C%E7%BA%A2%E5%A2%99%E9%87%91%E9%A1%B6%E4%B8%8B%E7%9A%84%E4%B8%80%E5%9C%BA%E6%B2%BB%E6%84%88-6.jpeg",
+              "alt": "扎什伦布寺实拍四",
+              "width": 3072,
+              "height": 4078,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/%E6%89%8E%E4%BB%80%E4%BC%A6%E5%B8%83%E5%AF%BA%EF%BC%8C%E7%BA%A2%E5%A2%99%E9%87%91%E9%A1%B6%E4%B8%8B%E7%9A%84%E4%B8%80%E5%9C%BA%E6%B2%BB%E6%84%88-1.jpeg",
+            "alt": "扎什伦布寺红墙金顶实拍（封面）",
+            "width": 3072,
+            "height": 4020,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：定日县 → 嘉措拉山 → 扎什伦布寺 → 日喀则市"
+        ]
+      },
+      "ending": {
+        "kind": "stay",
+        "title": "住宿",
+        "lines": [
+          "夜宿海拔：约 3840 m"
+        ],
+        "highlights": [
+          {
+            "title": "日喀则扎什伦布寺步行街亚朵酒店",
+            "category": "高档型",
+            "description": "日喀则市区住宿，紧邻扎什伦布寺步行街，返程前最后一晚。",
+            "kind": "stay",
+            "image": {
+              "src": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg",
+              "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍 1",
+              "width": 1280,
+              "height": 853,
+              "author": "携程旅行网",
+              "source": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg",
+              "license": "仅作住宿参考",
+              "licenseUrl": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg"
+            },
+            "gallery": [
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg",
+                "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍 1",
+                "width": 1280,
+                "height": 853,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0202f12000ev270v88BB7_R_600_400_R5.jpg",
+                "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍 2",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0202f12000ev270v88BB7_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0202f12000ev270v88BB7_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0205312000ev279ab16A4_R_600_400_R5.jpg",
+                "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍 3",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0205312000ev279ab16A4_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0205312000ev279ab16A4_R_600_400_R5.jpg"
+              },
+              {
+                "src": "https://dimg04.c-ctrip.com/images/0205u12000ev27kef9C8A_R_600_400_R5.jpg",
+                "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍 4",
+                "width": 600,
+                "height": 400,
+                "author": "携程旅行网",
+                "source": "https://dimg04.c-ctrip.com/images/0205u12000ev27kef9C8A_R_600_400_R5.jpg",
+                "license": "仅作住宿参考",
+                "licenseUrl": "https://dimg04.c-ctrip.com/images/0205u12000ev27kef9C8A_R_600_400_R5.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "d9",
+      "label": "D9",
+      "title": "日喀则 → 卡若拉冰川 → 鲁日啦观景台 → 喀庆拉观景台 → 拉萨",
+      "stops": [
+        "日喀则",
+        "卡若拉冰川",
+        "鲁日啦观景台",
+        "喀庆拉观景台",
+        "拉萨"
+      ],
+      "stay": "当日无住宿",
+      "breakfast": "酒店含早",
+      "chips": [
+        {
+          "text": "卡若拉冰川"
+        },
+        {
+          "text": "喀庆拉",
+          "hi": true
+        },
+        {
+          "text": "拉萨散团"
+        }
+      ],
+      "desc": "离开日喀则沿路北上，经卡若拉冰川、鲁日啦与喀庆拉观景台，再次俯瞰羊卓雍措。下午回到拉萨市区散团，行程结束。",
+      "overview": {
+        "segment": "日喀则 → 拉萨",
+        "stay": "无",
+        "altitude": "3650 m",
+        "keyword": "卡若拉冰川 · 喀庆拉 · 拉萨散团"
+      },
+      "highlights": [
+        {
+          "title": "卡若拉冰川",
+          "category": "冰川",
+          "description": "位于日喀则至拉萨沿线的冰川，冰舌临近公路，可近距离观看。",
+          "kind": "sight",
+          "gallery": [
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E5%8D%A1%E8%8B%A5%E6%8B%89%E5%86%B0%E5%B7%9D%20_%20%E9%81%BF%E9%9B%B7%EF%BC%81%E8%B0%81%E8%BF%98%E5%9C%A8%E7%88%AC%E6%A0%88%E9%81%93-1.jpeg",
+              "alt": "卡若拉冰川实拍（封面）",
+              "width": 2728,
+              "height": 3637,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E5%8D%A1%E8%8B%A5%E6%8B%89%E5%86%B0%E5%B7%9D%20_%20%E9%81%BF%E9%9B%B7%EF%BC%81%E8%B0%81%E8%BF%98%E5%9C%A8%E7%88%AC%E6%A0%88%E9%81%93-2.jpeg",
+              "alt": "卡若拉冰川实拍二",
+              "width": 3000,
+              "height": 4000,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E5%8D%A1%E8%8B%A5%E6%8B%89%E5%86%B0%E5%B7%9D%20_%20%E9%81%BF%E9%9B%B7%EF%BC%81%E8%B0%81%E8%BF%98%E5%9C%A8%E7%88%AC%E6%A0%88%E9%81%93-3.jpeg",
+              "alt": "卡若拉冰川实拍三",
+              "width": 3000,
+              "height": 4000,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "https://static.aboutmeking.cn/common/linshi/%E5%8D%A1%E8%8B%A5%E6%8B%89%E5%86%B0%E5%B7%9D%20_%20%E9%81%BF%E9%9B%B7%EF%BC%81%E8%B0%81%E8%BF%98%E5%9C%A8%E7%88%AC%E6%A0%88%E9%81%93-4.jpeg",
+              "alt": "卡若拉冰川实拍四",
+              "width": 3000,
+              "height": 4000,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ],
+          "image": {
+            "src": "https://static.aboutmeking.cn/common/linshi/%E5%8D%A1%E8%8B%A5%E6%8B%89%E5%86%B0%E5%B7%9D%20_%20%E9%81%BF%E9%9B%B7%EF%BC%81%E8%B0%81%E8%BF%98%E5%9C%A8%E7%88%AC%E6%A0%88%E9%81%93-1.jpeg",
+            "alt": "卡若拉冰川实拍（封面）",
+            "width": 2728,
+            "height": 3637,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          }
+        },
+        {
+          "title": "喀庆拉观景台",
+          "category": "观景台",
+          "description": "俯瞰羊卓雍措湖面与远处雪山的位置，是返程路上的经典观景点。",
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/kaqingla-1.webp",
+            "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+            "width": 1455,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/kaqingla-1.webp",
+              "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+              "width": 1455,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "kind": "car",
+        "title": "用车",
+        "lines": [
+          "参考用车：越野车（3 人 1 车）",
+          "当日路线：日喀则 → 卡若拉冰川 → 鲁日啦观景台 → 喀庆拉观景台 → 拉萨"
+        ]
+      },
+      "ending": {
+        "kind": "finish",
+        "title": "解散",
+        "lines": [
+          "解散地点：拉萨市区",
+          "期待下次同行。"
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "交通",
+      "lines": [
+        "全程车辆使用（3 人 1 车）",
+        "过路费、停车费、油费"
+      ]
+    },
+    {
+      "label": "住宿",
+      "lines": [
+        "8 晚住宿：拉萨 1 晚、措玉 1 晚、洛扎 1 晚、岗巴 1 晚、珠峰小镇 1 晚、岗嘎 1 晚、定日 1 晚、日喀则 1 晚；双人标间为主"
+      ]
+    },
+    {
+      "label": "餐食",
+      "lines": [
+        "酒店早餐",
+        "随车饮用水"
+      ]
+    },
+    {
+      "label": "门票 / 体验",
+      "lines": [
+        "扎什伦布寺门票",
+        "沿途观景点与湖泊停留"
+      ]
+    },
+    {
+      "label": "司导服务",
+      "lines": [
+        "专业领队全程服务",
+        "白马林措轻徒步带队"
+      ]
+    },
+    {
+      "label": "保险",
+      "lines": [
+        "旅游意外保险"
+      ]
+    },
+    {
+      "label": "装备体验",
+      "lines": [
+        "随车医用氧气",
+        "登山杖（按需借用）"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "餐饮",
+      "lines": [
+        "正餐丰俭由人，领队推荐当地餐馆，费用自理或同行 AA。"
+      ]
+    },
+    {
+      "label": "个人消费",
+      "lines": [
+        "除上述包含项目外的其他个人消费。"
+      ]
+    },
+    {
+      "label": "单房差",
+      "lines": [
+        "默认双人标间；如需单住需补单房差，按出发日期核算。"
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "路虎揽运",
+      "en": "Range Rover Sport",
+      "rows": [
+        [
+          "定位",
+          "公路 + 轻度越野"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "舒适优先"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/rangerover-sport.webp",
+        "alt": "路虎揽胜运动版",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    },
+    {
+      "cn": "路虎发现 4",
+      "en": "Discovery 4",
+      "rows": [
+        [
+          "定位",
+          "硬派穿越"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "复杂路况"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/discovery-4.webp",
+        "alt": "路虎发现 4",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    },
+    {
+      "cn": "坦克500",
+      "en": "Tank 500",
+      "rows": [
+        [
+          "定位",
+          "硬派越野"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "重装穿越"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/tank-500.webp",
+        "alt": "坦克500",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    },
+    {
+      "cn": "坦克400",
+      "en": "Tank 400",
+      "rows": [
+        [
+          "定位",
+          "硬派越野 + 混动"
+        ],
+        [
+          "乘坐",
+          "3 人 / 车"
+        ],
+        [
+          "适合",
+          "长途穿越与油耗兼顾"
+        ]
+      ],
+      "image": {
+        "src": "/assets/img/vehicles/tank-400.webp",
+        "alt": "坦克400",
+        "width": 1920,
+        "height": 1080,
+        "author": "生成素材",
+        "source": "",
+        "license": "项目素材",
+        "licenseUrl": ""
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "这条线海拔高吗？容易高反吗？",
+      "a": "从 3650 米的拉萨出发，措玉约 4000 米、岗巴约 4700 米，珠峰小镇一带约 5000 米为全程高点，之后逐步回落。<b>整体是缓升后回落的节奏</b>。第一晚不洗澡、不饮酒、早睡，是适应高海拔最有效的办法。"
+    },
+    {
+      "q": "需要办边防证吗？",
+      "a": "本行程沿中尼边境与珠峰区域行进，部分地区涉及边境管理，<b>通常需要办理边防证</b>。出发前领队会统一说明办理方式与所需材料，身份证请全程随身携带。"
+    },
+    {
+      "q": "白马林措徒步难不难？",
+      "a": "白马林措为轻徒步，强度适中，适合有基础体能的旅行者；<b>膝盖有伤或严重高反史请提前说明</b>，领队会视情况调整。"
+    },
+    {
+      "q": "能看到珠峰和日照金山吗？",
+      "a": "珠峰与库拉岗日的观景都依赖天气，<b>云层厚时可能看不到峰体或日照金山</b>。领队会根据现场天气调整停留时间，安全优先。"
+    },
+    {
+      "q": "住宿标准如何？",
+      "a": "沿途以舒适型酒店为主，珠峰小镇为山之极酒店（豪华型），岗巴住富氧酒店。<b>默认双人标间</b>，单住需补单房差；高海拔地区住宿条件与城市有差距，请理解。"
+    }
+  ],
+  "tips": [
+    {
+      "title": "高原适应",
+      "text": "第一晚住拉萨 3650 米，抵达后不洗澡、不饮酒、不剧烈运动，早睡。随后海拔逐步升高，不适及时告知领队。"
+    },
+    {
+      "title": "证件与边防",
+      "text": "身份证全程随身携带。珠峰与边境一带通常需边防证，出发前按领队说明提前办理。"
+    },
+    {
+      "title": "徒步装备",
+      "text": "防滑徒步鞋、防风外套、登山杖、手套、防晒、饮用水。白马林措日轻装出行。"
+    },
+    {
+      "title": "天气与路况",
+      "text": "山口与戈壁路段可能遇大风、降温或沙尘；恶劣天气时领队有权调整观景与徒步安排。"
+    },
+    {
+      "title": "最佳窗口",
+      "text": "5—6 月、9—10 月较佳：能见度与路况相对友好。冬季气温低，部分路段可能积雪结冰。"
+    }
+  ],
+  "footer": {
+    "headline": "九天，沿喜马拉雅走到珠峰脚下。",
+    "meta": [
+      {
+        "k": "行程天数",
+        "v": "9 天 8 晚"
+      },
+      {
+        "k": "起止城市",
+        "v": "拉萨 → 拉萨"
+      },
+      {
+        "k": "核心体验",
+        "v": "羊湖 · 库拉岗日 · 珠峰 · 希夏邦马"
+      }
+    ],
+    "fine": "本行程含高海拔路段与轻徒步，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。含项与不含项以本页「费用说明」为准；住宿为双人标间，单房差另计。"
+  },
+  "whyCards": [
+    {
+      "num": "01",
+      "title": "不是只去珠峰",
+      "desc": "从羊湖东南岸、普莫雍错一路南下，把库拉岗日、白马林措先走一遍，再往珠峰去。"
+    },
+    {
+      "num": "02",
+      "title": "沿边境公路一直没有回头路",
+      "desc": "洛扎双湖、卓木拉日、岗巴、珠峰、卓奥友、希夏邦马，一条线由东向西串起整条喜马拉雅。"
+    },
+    {
+      "num": "03",
+      "title": "湖泊、沙丘与冰川同框",
+      "desc": "一天之内从高原湖泊走到十万个沙丘，再到珠峰脚下的冰川，地貌变化是这条线最过瘾的地方。"
+    }
+  ],
+  "images": [
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg",
+      "alt": "拉萨城际酒店实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6a12000mdj2bl14B7A_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc4n12000mdjb1pgBC44_W_1280_853_R5_Q70.jpg",
+      "alt": "拉萨城际酒店实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4n12000mdjb1pgBC44_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4n12000mdjb1pgBC44_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc3y12000mdj5yirF1CA_W_1280_853_R5_Q70.jpg",
+      "alt": "拉萨城际酒店实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc3y12000mdj5yirF1CA_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3y12000mdj5yirF1CA_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc4k12000mdkncxt7EF2_R_600_400_R5.jpg",
+      "alt": "拉萨城际酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4k12000mdkncxt7EF2_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4k12000mdkncxt7EF2_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc4512000mdkn4woD2F5_R_600_400_R5.jpg",
+      "alt": "拉萨城际酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4512000mdkn4woD2F5_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4512000mdkn4woD2F5_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5b12000m8vswnj07D5_R_600_400_R5.jpg",
+      "alt": "拉萨城际酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5b12000m8vswnj07D5_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5b12000m8vswnj07D5_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc1k12000mdknbg2318B_R_600_400_R5.jpg",
+      "alt": "拉萨城际酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1k12000mdknbg2318B_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1k12000mdknbg2318B_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg",
+      "alt": "措玉酒店(洛扎措玉村店)实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1712000u34142x1E55_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc4o12000u38skc54367_R_600_400_R5.jpg",
+      "alt": "措玉酒店(洛扎措玉村店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4o12000u38skc54367_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4o12000u38skc54367_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5i12000u341a08AAE2_R_600_400_R5.jpg",
+      "alt": "措玉酒店(洛扎措玉村店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5i12000u341a08AAE2_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5i12000u341a08AAE2_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc4112000ugabd0e2675_R_600_400_R5.jpg",
+      "alt": "措玉酒店(洛扎措玉村店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4112000ugabd0e2675_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4112000ugabd0e2675_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5012000ugab8vqFD90_R_600_400_R5.jpg",
+      "alt": "措玉酒店(洛扎措玉村店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5012000ugab8vqFD90_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5012000ugab8vqFD90_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc6b12000t0ogaaa4AD5_R_600_400_R5.jpg",
+      "alt": "措玉酒店(洛扎措玉村店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc6b12000t0ogaaa4AD5_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6b12000t0ogaaa4AD5_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5212000ugabh4e9E41_R_600_400_R5.jpg",
+      "alt": "措玉酒店(洛扎措玉村店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5212000ugabh4e9E41_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5212000ugabh4e9E41_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg",
+      "alt": "维也纳酒店(山南洛扎店)实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0205p12000t7s5r0vB6D3_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0201512000t7s7fbu3449_W_1280_853_R5_Q70.jpg",
+      "alt": "维也纳酒店(山南洛扎店)实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0201512000t7s7fbu3449_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0201512000t7s7fbu3449_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc1212000t962fd5FBFB_R_600_400_R5.jpg",
+      "alt": "维也纳酒店(山南洛扎店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1212000t962fd5FBFB_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1212000t962fd5FBFB_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc1p12000t9617hxB153_R_600_400_R5.jpg",
+      "alt": "维也纳酒店(山南洛扎店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1p12000t9617hxB153_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1p12000t9617hxB153_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc2a12000t95x7r22020_R_600_400_R5.jpg",
+      "alt": "维也纳酒店(山南洛扎店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc2a12000t95x7r22020_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2a12000t95x7r22020_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg",
+      "alt": "君悦豪廷富氧酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1p12000ohe1k0e57FC_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0202w12000nm7hv7x1074_R_600_400_R5.jpg",
+      "alt": "君悦豪廷富氧酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0202w12000nm7hv7x1074_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0202w12000nm7hv7x1074_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc1z12000sq3eg9s9859_R_600_400_R5.jpg",
+      "alt": "君悦豪廷富氧酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1z12000sq3eg9s9859_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1z12000sq3eg9s9859_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg",
+      "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0200g12000shj4q9zD15E_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0204g12000shj49a6CD1B_R_600_400_R5.jpg",
+      "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0204g12000shj49a6CD1B_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0204g12000shj49a6CD1B_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5t12000sinuq7iD038_R_600_400_R5.jpg",
+      "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5t12000sinuq7iD038_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5t12000sinuq7iD038_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0206b12000shj5mq40779_R_600_400_R5.jpg",
+      "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0206b12000shj5mq40779_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0206b12000shj5mq40779_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5312000si66gs5045C_R_400_200_R5.jpg",
+      "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍",
+      "width": 400,
+      "height": 200,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5312000si66gs5045C_R_400_200_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5312000si66gs5045C_R_400_200_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5r12000si68m1o8119_R_600_400_R5.jpg",
+      "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5r12000si68m1o8119_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5r12000si68m1o8119_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc2p12000ui19ono674B_R_600_400_R5.jpg",
+      "alt": "山之极酒店(扎西宗乡珠峰小镇店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc2p12000ui19ono674B_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2p12000ui19ono674B_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg",
+      "alt": "望山酒店实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3012000q4kycs55CFA_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc2212000f1g1oge0DD3_R_600_400_R5.jpg",
+      "alt": "望山酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc2212000f1g1oge0DD3_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc2212000f1g1oge0DD3_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc4s12000f0wn7hw996D_R_600_400_R5.jpg",
+      "alt": "望山酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4s12000f0wn7hw996D_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4s12000f0wn7hw996D_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc3q12000q4kqoip4D25_R_600_400_R5.jpg",
+      "alt": "望山酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc3q12000q4kqoip4D25_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3q12000q4kqoip4D25_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc4012000q4kqp1rB0B1_R_600_400_R5.jpg",
+      "alt": "望山酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc4012000q4kqp1rB0B1_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc4012000q4kqp1rB0B1_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc3x12000q4kqrlyA566_R_600_400_R5.jpg",
+      "alt": "望山酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc3x12000q4kqrlyA566_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc3x12000q4kqrlyA566_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5412000mdjooi7C9A6_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc0y12000mdj53ib3690_R_600_400_R5.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc0y12000mdj53ib3690_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0y12000mdj53ib3690_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc5k12000mdk4py7A3C3_R_600_400_R5.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc5k12000mdk4py7A3C3_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc5k12000mdk4py7A3C3_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc6p12000mdkc5deDD91_R_600_400_R5.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc6p12000mdkc5deDD91_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc6p12000mdkc5deDD91_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc0h12000mdj5x794E59_R_600_400_R5.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc0h12000mdj5x794E59_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0h12000mdj5x794E59_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc1w12000mdj5sa959CC_R_600_400_R5.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc1w12000mdj5sa959CC_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc1w12000mdj5sa959CC_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc7312000mdjvr9fAB37_R_600_400_R5.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc7312000mdjvr9fAB37_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc7312000mdjvr9fAB37_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/1mc0m12000mdjv8r7FF25_R_600_400_R5.jpg",
+      "alt": "山之极酒店(定日县政府店)实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/1mc0m12000mdjv8r7FF25_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/1mc0m12000mdjv8r7FF25_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg",
+      "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍",
+      "width": 1280,
+      "height": 853,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0203412000ettp1cs9061_W_1280_853_R5_Q70.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0202f12000ev270v88BB7_R_600_400_R5.jpg",
+      "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0202f12000ev270v88BB7_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0202f12000ev270v88BB7_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0205312000ev279ab16A4_R_600_400_R5.jpg",
+      "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0205312000ev279ab16A4_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0205312000ev279ab16A4_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://dimg04.c-ctrip.com/images/0205u12000ev27kef9C8A_R_600_400_R5.jpg",
+      "alt": "日喀则扎什伦布寺步行街亚朵酒店实拍",
+      "width": 600,
+      "height": 400,
+      "author": "携程旅行网",
+      "source": "https://dimg04.c-ctrip.com/images/0205u12000ev27kef9C8A_R_600_400_R5.jpg",
+      "license": "仅作住宿参考",
+      "licenseUrl": "https://dimg04.c-ctrip.com/images/0205u12000ev27kef9C8A_R_600_400_R5.jpg"
+    },
+    {
+      "src": "https://static.aboutmeking.cn/common/linshi/YangHu/%E8%87%AA%E9%A9%BE318%E5%B7%9D%E8%97%8F%E5%8D%97%E7%BA%BF__%E7%BE%8A%E6%B9%96%E6%89%93%E5%8D%A1%E6%9D%8E%E7%8E%B0%E5%90%8C%E6%AC%BE%E6%9C%BA%E4%BD%8D.jpg",
+      "alt": "羊湖（羊卓雍措）雪山湖泊打卡实拍",
+      "width": 3442,
+      "height": 4590,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kulagangri-3.webp",
+      "alt": "库拉岗日金字塔形雪峰前的拍摄者剪影",
+      "width": 1440,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kulagangri-4.webp",
+      "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+      "width": 1440,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/kaqingla-1.webp",
+      "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+      "width": 1455,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    }
+  ],
+  "presentation": {
+    "heroBrand": "珠峰环线 · 喜马拉雅 9 日",
+    "navBrand": [
+      "珠峰环线",
+      "喜马拉雅 9 日"
+    ],
+    "heroLine": {
+      "before": "沿喜马拉雅，",
+      "emphasis": "走到珠峰",
+      "after": "脚下"
+    },
+    "routeTitle": "九天的喜马拉雅",
+    "whyTitle": {
+      "before": "这条线的三个",
+      "emphasis": "非常规",
+      "after": "时刻"
+    },
+    "vehicleSubtitle": "越野车队",
+    "vehicleIntro": "边境公路、山口与戈壁路段提供路虎揽运、路虎发现 4、坦克500、坦克400 多种越野车，3 人 1 车，按出发批次安排具体车型，保证后排独立座位与行李空间。",
+    "costNote": "报价按 3 人 1 车核算；如需 2 人 1 车或单独包车，另行核算。",
+    "costBasis": "3 人 1 车",
+    "footerLine": {
+      "before": "九天，",
+      "emphasis": "把整条喜马拉雅",
+      "after": "连成一条线。"
+    }
+  },
+  "refund": [
+    {
+      "condition": "集合日前11天及之前退订",
+      "policy": "收取旅游费用总额1%的违约金"
+    },
+    {
+      "condition": "集合日前10-8天退订",
+      "policy": "收取旅游费用总额10%的违约金"
+    },
+    {
+      "condition": "集合日前7-5天退订",
+      "policy": "收取旅游费用总额30%的违约金"
+    },
+    {
+      "condition": "集合日前4-2天退订",
+      "policy": "收取旅游费用总额50%的违约金"
+    },
+    {
+      "condition": "集合日前1天退订",
+      "policy": "收取旅游费用总额70%的违约金"
+    },
+    {
+      "condition": "集合日当日退订",
+      "policy": "只能退还还未发生的景区门票费用"
+    }
+  ]
+}

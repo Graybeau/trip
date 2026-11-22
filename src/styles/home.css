@@ -55,8 +55,10 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .header-link:hover{color:#fff;}
 .home-page .is-stuck .header-link{color:var(--ink-2);}
 .home-page .is-stuck .header-link:hover{color:var(--ink);}
-.home-page .header-consult{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--sp-4);border-radius:var(--radius-pill);background:var(--accent);color:#fff;font-size:14px;font-weight:600;letter-spacing:.08em;text-decoration:none;white-space:nowrap;transition:background var(--dur-calm) var(--ease-calm);}
-.home-page .header-consult:hover{background:var(--accent-deep);}
+/* 关于我们：与「旅行路线」同族的安静文字入口，不抢主 CTA；首次输入时不换行 */
+.home-page .header-about{background:none;border:0;padding-inline:0;font:inherit;cursor:pointer;}
+.home-page .header-about:hover{color:#fff;}
+.home-page .is-stuck .header-about:hover{color:var(--ink);}
 .home-page .header-icon{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:10px;background:none;border:0;color:inherit;}
 .home-page .header-icon svg{width:22px;height:22px;}
 
@@ -66,50 +68,52 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .hero-backdrop,.home-page .hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;}
 .home-page .hero-backdrop{overflow:hidden;}
 .home-page .hero-cover{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;}
-.home-page .hero-shade{background:linear-gradient(90deg,rgba(17,15,12,.68),rgba(17,15,12,.34) 46%,rgba(17,15,12,.12)),linear-gradient(180deg,rgba(17,15,12,.34),transparent 26%,transparent 50%,rgba(17,15,12,.66));}
+.home-page .hero-shade{background:linear-gradient(90deg,rgba(17,15,12,.72),rgba(17,15,12,.38) 46%,rgba(17,15,12,.14)),linear-gradient(180deg,rgba(17,15,12,.34),transparent 26%,transparent 46%,rgba(17,15,12,.72));}
 .home-page .hero--no-cover{background:linear-gradient(130deg,#4a4339,var(--dark-bg));}
-.home-page .hero-content{align-self:end;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:end;gap:clamp(24px,4vw,56px);padding-bottom:var(--sp-8);}
+.home-page .hero-content{align-self:end;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:end;gap:clamp(48px,6vw,88px);padding-bottom:var(--sp-10);}
 .home-page .hero-copy{min-width:0;max-width:640px;}
-.home-page .hero-eyebrow{margin:0 0 16px;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.18em;line-height:1.6;text-transform:uppercase;}
-.home-page .hero h1{margin:0;font-size:clamp(40px,4.6vw,64px);line-height:1.16;letter-spacing:.02em;text-shadow:0 2px 24px rgba(0,0,0,.18);word-break:normal;}
+.home-page .hero-eyebrow{margin:0 0 22px;color:rgba(255,255,255,.88);font-size:13px;letter-spacing:.18em;line-height:1.6;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.42);}
+.home-page .hero h1{margin:0;font-size:clamp(40px,4.6vw,64px);line-height:1.16;letter-spacing:.02em;text-shadow:0 2px 24px rgba(0,0,0,.3);word-break:normal;}
 /* 首页 Hero 是全幅照片轮播：不要 DS 纸色 Hero 的纹理 / 底部渐隐伪元素 */
 .home-page .hero::before,.home-page .hero::after{content:none;}
 .home-page .hero-title-line{display:block;white-space:nowrap;}
-.home-page .hero-lede{max-width:30em;margin:18px 0 0;color:rgba(255,255,255,.88);font-size:var(--fs-body-l);line-height:1.8;}
-.home-page .hero-facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:22px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.22);list-style:none;color:rgba(255,255,255,.86);font-size:13px;letter-spacing:.02em;}
-.home-page .hero-facts li{position:relative;margin:0;}
-.home-page .hero-facts li+li::before{content:"";position:absolute;top:50%;left:-10px;width:3px;height:3px;border-radius:var(--radius-full);background:rgba(255,255,255,.48);transform:translateY(-50%);}
+.home-page .hero-lede{max-width:30em;margin:24px 0 0;color:rgba(255,255,255,.96);font-size:var(--fs-body-l);line-height:1.9;text-shadow:0 1px 10px rgba(0,0,0,.42);}
 
 /* 右侧：当前风景 + 竖卡队列 + 控制条 */
 .home-page .hero-carousel{display:flex;flex-direction:column;gap:14px;min-width:0;border-radius:var(--radius-sm);}
 .home-page .hero-discovery{display:flex;flex-direction:column;gap:14px;min-width:0;}
-.home-page .hero-scene{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0;margin:0;}
-.home-page .hero-scene-meta{font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.7);}
-.home-page .hero-scene strong{min-width:0;overflow:hidden;color:#fff;font-family:var(--font-serif);font-size:18px;font-weight:600;line-height:1.5;text-overflow:ellipsis;white-space:nowrap;}
+/* 当前风景：赭红引导线把它标为轮播区的「当前项」，与下方 NEXT LANDSCAPES 形成「当前→接下来」层级 */
+.home-page .hero-scene{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0;margin:0;padding-left:12px;border-left:2px solid var(--dark-accent);}
+.home-page .hero-scene-meta{font-size:13px;letter-spacing:.12em;color:rgba(255,255,255,.86);text-shadow:0 1px 8px rgba(0,0,0,.42);}
+.home-page .hero-scene strong{min-width:0;overflow:hidden;color:#fff;font-family:var(--font-serif);font-size:18px;font-weight:600;line-height:1.5;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.4);}
 /* P2.1：.hero 前缀把特异度抬到 0,3,0，压过 base.css 正文链接 p a:not(.btn):not(.chip)（赭红下划线） */
 .home-page .hero .scene-action{display:inline-flex;align-items:center;gap:4px;min-height:32px;color:rgba(255,255,255,.72);font-size:12px;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:color var(--dur-calm) var(--ease-calm);}
 .home-page .scene-action:hover{color:#fff;}
-.home-page .hero-rail-heading{display:flex;align-items:center;gap:12px;margin:2px 0 0;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.18em;line-height:1.6;text-transform:uppercase;}
+.home-page .hero-rail-heading{display:flex;align-items:center;gap:12px;margin:2px 0 0;padding-left:12px;color:rgba(255,255,255,.8);font-size:11px;letter-spacing:.16em;line-height:1.6;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4);}
 .home-page .hero-rail-viewport{min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 52px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 52px),transparent 100%);}
 .home-page .hero-rail{position:relative;display:flex;gap:12px;min-width:0;}
 .home-page .hero-route-card{position:relative;display:block;flex:0 0 160px;width:160px;height:196px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#3a3630;color:#fff;font:inherit;text-align:left;isolation:isolate;}
 .home-page .hero-route-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--ease-cinematic);}
 .home-page .hero-route-card:hover .hero-route-card-image{transform:scale(1.05);}
 .home-page .hero-route-card-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,15,12,.42),rgba(17,15,12,.04) 34%,rgba(17,15,12,.82));}
-.home-page .hero-route-card-top{position:absolute;top:10px;left:12px;display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.78);font-size:10px;letter-spacing:.16em;line-height:1.5;}
+.home-page .hero-route-card-top{position:absolute;top:10px;left:12px;display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.82);font-size:11px;letter-spacing:.14em;line-height:1.5;}
 /* P2-3：路线归属 pill——与 NOTES D* 浅色 pill 同族（纸色半透明底 + 墨色字） */
 .home-page .hero-route-card-route{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--radius-pill);background:rgba(250,247,242,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:.08em;line-height:1;white-space:nowrap;}
 .home-page .hero-route-card-copy{position:absolute;right:12px;bottom:12px;left:12px;display:flex;flex-direction:column;gap:2px;}
 .home-page .card-rule{display:block;width:16px;height:1px;margin-bottom:6px;background:rgba(255,255,255,.55);}
-.home-page .hero-route-card-region{color:rgba(255,255,255,.86);font-size:10px;letter-spacing:.1em;line-height:1.5;}
+.home-page .hero-route-card-region{color:rgba(255,255,255,.9);font-size:11px;letter-spacing:.08em;line-height:1.5;}
 .home-page .hero-route-card-copy strong{overflow:hidden;font-family:var(--font-serif);font-size:15px;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap;}
-.home-page .hero-route-card-meta{overflow:hidden;color:rgba(255,255,255,.7);font-size:9px;letter-spacing:.12em;line-height:1.5;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap;}
+.home-page .hero-route-card-meta{overflow:hidden;color:rgba(255,255,255,.76);font-size:10px;letter-spacing:.1em;line-height:1.5;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap;}
 .home-page .hero-route-card:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 .home-page .hero-controls{display:flex;align-items:center;gap:16px;min-height:44px;}
 .home-page .hero-arrows{display:flex;flex:none;gap:6px;}
 .home-page .hero-arrows button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:var(--radius-full);background:rgba(27,26,23,.16);color:#fff;transition:background var(--dur-calm) var(--ease-calm),border-color var(--dur-calm) var(--ease-calm);}
 .home-page .hero-arrows button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6);}
 .home-page .hero-arrows svg{width:17px;height:17px;}
+/* 轮播播放 / 暂停：与箭头同族圆形控件，默认静止时可清楚看出「还没开始自动播放」 */
+.home-page .hero-play{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:var(--radius-full);background:rgba(27,26,23,.16);color:#fff;transition:background var(--dur-calm) var(--ease-calm),border-color var(--dur-calm) var(--ease-calm);}
+.home-page .hero-play:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6);}
+.home-page .hero-play svg{width:16px;height:16px;}
 /* 唯一一条进度条：当前位置 / 总数 */
 .home-page .hero-progress{position:relative;flex:1;height:2px;background:rgba(255,255,255,.26);}
 .home-page .hero-progress span{display:block;width:100%;height:100%;background:#fff;transform-origin:left;transition:transform .9s var(--ease-cinematic);}
@@ -117,15 +121,10 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .hero-pagination strong{font-size:13px;font-weight:600;color:#fff;}
 .home-page .hero-pagination>span{font-size:12px;color:rgba(255,255,255,.66);}
 
-/* 底栏：向下探索 ｜ 合集说明 ｜ 照片来源 */
-.home-page .hero-bottom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px;min-height:64px;padding:8px 0 12px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.84);font-size:13px;}
-.home-page .hero-scroll{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;white-space:nowrap;opacity:.78;transition:opacity 400ms var(--ease-calm);}
-.home-page .hero-scroll:hover{opacity:1;}
-.home-page .hero-scroll>span:first-child{font-size:16px;}
-.home-page .hero-scroll-line{display:block;width:42px;height:1px;background:rgba(255,255,255,.45);transform-origin:left;transition:transform var(--dur-hover) var(--ease-soft);}
-.home-page .hero-scroll:hover .hero-scroll-line{transform:scaleX(1.4);}
-.home-page .hero-collection{min-width:0;margin:0;overflow:hidden;color:rgba(255,255,255,.62);font-size:11px;letter-spacing:.16em;line-height:1.6;text-align:right;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap;}
-.home-page .hero-collection span{color:rgba(255,255,255,.4);letter-spacing:.08em;}
+/* 底栏：合集说明 ｜ 照片来源；左侧不再放「向下探索」，用留白承接首屏 */
+.home-page .hero-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;min-height:64px;padding:8px 0 16px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.84);font-size:13px;}
+.home-page .hero-collection{min-width:0;margin:0;overflow:hidden;color:rgba(255,255,255,.72);font-size:12px;letter-spacing:.14em;line-height:1.6;text-align:right;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap;}
+.home-page .hero-collection span{color:rgba(255,255,255,.52);letter-spacing:.08em;}
 .home-page .hero-credit{position:relative;flex:none;}
 .home-page .hero-credit summary{cursor:pointer;list-style:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:8px;}
 .home-page .hero-credit summary::-webkit-details-marker{display:none;}
@@ -136,7 +135,7 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .hero-image-failure{display:inline-flex;align-items:center;gap:8px;margin:0;padding:4px 10px;border-radius:var(--radius-pill);background:rgba(27,26,23,.55);color:rgba(255,255,255,.92);font-size:13px;line-height:1.5;white-space:nowrap;}
 .home-page .hero-image-failure span{display:grid;place-items:center;width:18px;height:18px;border-radius:var(--radius-full);background:var(--dark-accent);color:var(--ink);font-size:12px;font-weight:600;}
 /* 首屏结束标记：贴在首屏底边、上移一个导航高——首屏底边碰到导航底的那一刻切吸顶条 */
-.home-page .hero-end{position:relative;top:calc(var(--nav-h) * -1);height:1px;margin-bottom:calc(var(--section-pad) - 1px);pointer-events:none;}
+.home-page .hero-end{position:relative;top:calc(var(--nav-h) * -1);height:1px;margin-bottom:calc(var(--sp-24) - 1px);pointer-events:none;}
 .home-page .hero-cover-enter-active{transition:opacity 1.2s var(--ease-calm),transform 1.8s var(--ease-cinematic);}
 .home-page .hero-cover-leave-active{transition:opacity 1.2s var(--ease-calm);}
 .home-page .hero-cover-enter-from{opacity:0;transform:scale(1.04);}
@@ -186,6 +185,19 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .dialog-route{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:16px;font-size:15px;font-weight:600;color:var(--accent);text-decoration:none;}
 .home-page .dialog-route:hover{text-decoration:underline;text-underline-offset:5px;}
 
+/* 关于我们提示弹层：与搜索弹层同族的纸色卡片，居中轻量，衬线标题 + 路书气质 */
+.home-page .about-dialog{position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));max-height:82svh;border:0;border-radius:var(--radius-md);background:var(--paper);color:var(--ink);padding:0;box-shadow:var(--shadow-2);}
+.home-page .about-dialog::backdrop{background:rgba(27,26,23,.55);backdrop-filter:blur(5px);}
+.home-page .about-dialog[open]{animation:home-dialog-in 200ms var(--ease-out) both;}
+.home-page .about-dialog[open]::backdrop{animation:home-backdrop-in 200ms var(--ease-out) both;}
+.home-page .about-dialog-content{position:relative;display:grid;justify-items:start;padding:var(--sp-10) var(--sp-8) var(--sp-8);}
+.home-page .about-dialog-content .dialog-close{position:absolute;top:var(--sp-3);right:var(--sp-3);}
+.home-page .about-dialog-mark{color:var(--accent);font-family:var(--font-sans);font-size:var(--fs-micro);font-weight:var(--fw-semibold);letter-spacing:var(--ls-eyebrow);}
+.home-page .about-dialog-title{margin:var(--sp-3) 0 var(--sp-3);font-size:clamp(24px,3vw,30px);line-height:1.3;}
+.home-page .about-dialog-text{margin:0;max-width:32em;color:var(--ink-2);font-size:var(--fs-body);line-height:var(--lh-relaxed);}
+.home-page .about-dialog-ok{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:var(--sp-8);padding:0 var(--sp-8);border:0;border-radius:var(--radius-pill);background:var(--accent);color:#fff;font-size:var(--fs-body-s);font-weight:var(--fw-semibold);letter-spacing:.04em;cursor:pointer;transition:background var(--dur-calm) var(--ease-calm);}
+.home-page .about-dialog-ok:hover{background:var(--accent-deep);}
+
 /* ---------- 首屏之后（Apple 式：大留白、清晰层级、细线 + 柔和深度、只做淡入） ---------- */
 /* 节奏：深色首屏 → 128 留白 → 主推路线卡（唯一决策点）→ 128 → 安静的三张风景笔记 → 页脚 */
 /* .eyebrow 颜色 / 字号 / 字重 / 字距 / 大写来自 DS；首页只收紧下距与行高 */
@@ -206,44 +218,62 @@ html:has(.home-page){scroll-behavior:smooth;}
 /* .section-head 弹性布局来自 DS；首页加大下距，且窄屏仍保持 flex（DS ≤900 会改 block） */
 .home-page .section-head{display:flex;margin-bottom:var(--sp-12);}
 .home-page .section-head-note{margin:0;color:var(--ink-3);font-size:var(--fs-caption);letter-spacing:var(--ls-label);white-space:nowrap;}
+/* 路线类别切换：安静的下划线 tab，只用字色与 2px 下划线区分层级，不抢主卡视线 */
+.home-page .category-tabs{display:flex;align-items:center;gap:var(--sp-8);margin:-4px 0 var(--sp-10);border-bottom:1px solid var(--line-soft);}
+.home-page .category-tab{position:relative;min-height:46px;padding:0 2px;border:0;background:none;color:var(--ink-3);font-family:var(--font-serif);font-size:clamp(17px,1.6vw,20px);font-weight:600;letter-spacing:var(--ls-heading);cursor:pointer;transition:color var(--dur-calm) var(--ease-calm);}
+.home-page .category-tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-calm) var(--ease-calm);}
+.home-page .category-tab:hover{color:var(--ink);}
+.home-page .category-tab.is-active{color:var(--ink);}
+.home-page .category-tab.is-active::after{transform:scaleX(1);}
+/* 冬游西藏空态：雪季主题留白卡片，不虚构路线 */
+.home-page .winter-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;padding:var(--sp-16) var(--sp-8);text-align:center;border:1px dashed var(--line);border-radius:var(--radius-lg);background:linear-gradient(180deg,var(--paper-2),var(--paper));}
+.home-page .winter-empty-icon{width:56px;height:56px;margin-bottom:var(--sp-5);color:var(--ink-4);}
+.home-page .winter-empty-title{margin:0 0 var(--sp-3);color:var(--ink);font-family:var(--font-serif);font-size:var(--fs-h4);font-weight:600;letter-spacing:var(--ls-heading);}
+.home-page .winter-empty-desc{margin:0;max-width:30em;color:var(--ink-3);font-size:var(--fs-body-s);line-height:var(--lh-relaxed);}
 /* 路线卡：所有路线同一版式——同图栏比例、同高度（grid-auto-rows:1fr 取最高者）、同留白；
    整卡即链接，无按钮；价格位永远保留。阴影只两档：静止 shadow-1 / 悬停 shadow-2 */
-.home-page .trip-list{display:grid;grid-auto-rows:1fr;gap:var(--sp-8);}
-.home-page .trip-card{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:420px;overflow:hidden;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);transition:box-shadow var(--dur-hover) var(--ease-calm);}
-.home-page .trip-card:hover{box-shadow:var(--shadow-2);}
+.home-page .trip-list{display:grid;grid-auto-rows:1fr;gap:var(--sp-10);animation:trip-list-in 420ms var(--ease-soft) both;}
+@keyframes trip-list-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.home-page .trip-card{position:relative;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);min-height:248px;overflow:hidden;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);transition:box-shadow var(--dur-hover) var(--ease-calm),transform var(--dur-hover) var(--ease-calm);}
+.home-page .trip-card:hover{box-shadow:var(--shadow-2);transform:translateY(-4px);}
 .home-page .trip-card:has(.trip-card-link:focus-visible){outline:3px solid var(--accent);outline-offset:4px;}
 .home-page .trip-card-media{position:relative;background:var(--paper-2);overflow:hidden;}
-.home-page .trip-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.home-page .trip-card-copy{display:flex;flex-direction:column;gap:var(--sp-4);padding:clamp(28px,3.4vw,52px);}
+.home-page .trip-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-cinematic);}
+.home-page .trip-card:hover .trip-card-media img,.home-page .trip-card:focus-within .trip-card-media img{transform:scale(1.05);}
+.home-page .trip-card-copy{display:flex;flex-direction:column;gap:var(--sp-4);padding:clamp(24px,2.8vw,40px);}
 .home-page .trip-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);}
-.home-page .trip-card-eyebrow{margin:0;color:var(--ink-3);font-size:var(--fs-caption);letter-spacing:var(--ls-label);}
+.home-page .trip-card-eyebrow{margin:0;color:var(--ink-4);font-size:var(--fs-caption);letter-spacing:.16em;}
 .home-page .trip-status{display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-1) var(--sp-3);border-radius:var(--radius-pill);background:var(--jade-soft);color:var(--jade);font-size:var(--fs-micro);font-weight:var(--fw-semibold);letter-spacing:.08em;}
 .home-page .trip-status i{display:inline-block;width:6px;height:6px;background:var(--jade);border-radius:var(--radius-full);}
 /* P1-1：无报价路线「接受意向咨询」不使用 jade（jade 仅表示可直接出发） */
 .home-page .trip-status.is-inquiry{background:var(--paper-2);color:var(--ink-2);}
 .home-page .trip-status.is-inquiry i{background:var(--ink-3);}
-.home-page .trip-card h3{margin:var(--sp-2) 0 0;font-size:clamp(20px,2.3vw,32px);line-height:1.25;letter-spacing:var(--ls-heading);text-wrap:balance;}
+.home-page .trip-card h3{margin:0;font-size:clamp(19px,2vw,27px);line-height:1.3;letter-spacing:.01em;text-wrap:balance;}
 .home-page .trip-card-link{color:inherit;text-decoration:none;transition:color var(--dur-hover) var(--ease-calm);}
 .home-page .trip-card-link::after{content:"";position:absolute;inset:0;z-index:1;}
 .home-page .trip-card-link:focus-visible{outline:none;}
 .home-page .trip-card:hover .trip-card-link{color:var(--accent);}
+/* 同一产品的走法切换：卡内切换，不跳路由。z-index 必须高于整卡链接的 ::after(1)，否则点不到 */
+.home-page .trip-card-variants{position:relative;z-index:2;display:inline-flex;align-self:flex-start;align-items:center;gap:2px;max-width:100%;padding:3px;border:1px solid var(--line-soft);border-radius:var(--radius-pill);background:var(--paper-2);}
+.home-page .trip-card-variant{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:4px 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-3);font-family:inherit;font-size:var(--fs-body-s);line-height:1;white-space:nowrap;cursor:pointer;transition:background var(--dur-hover) var(--ease-calm),color var(--dur-hover) var(--ease-calm);}
+.home-page .trip-card-variant b{font-weight:var(--fw-semibold);}
+.home-page .trip-card-variant span{opacity:.85;}
+.home-page .trip-card-variant:hover{color:var(--accent);}
+.home-page .trip-card-variant.is-active{background:var(--surface);color:var(--accent);box-shadow:var(--shadow-1);}
+.home-page .trip-card-variant:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 /* 描述统一 3 行节奏：不足 3 行也占位，超出截断——两张卡的价格行落在同一水平线 */
-.home-page .trip-card-desc{--desc-lh:1.75;max-width:30em;min-height:calc(3em * var(--desc-lh));margin:0;color:var(--ink-2);font-size:var(--fs-body);line-height:var(--desc-lh);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.home-page .trip-card-desc{--desc-lh:1.85;max-width:30em;min-height:calc(3em * var(--desc-lh));margin:0;color:var(--ink-2);font-size:var(--fs-body);line-height:var(--desc-lh);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .home-page .trip-card-meta{display:flex;flex-wrap:wrap;margin:0;padding:0;list-style:none;color:var(--ink-3);font-size:var(--fs-body-s);}
 .home-page .trip-card-meta li+li::before{content:"";display:inline-block;width:1px;height:.9em;margin:0 var(--sp-3);vertical-align:-.1em;background:var(--line);}
-.home-page .trip-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-4) var(--sp-6);margin-top:auto;padding-top:var(--sp-6);}
+.home-page .trip-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-4) var(--sp-6);margin-top:auto;padding-top:var(--sp-3);}
 /* 价格位：有价 / 价格待定 同字号、同基线、同高度 */
-.home-page .trip-card-price{display:flex;flex-direction:column;gap:6px;min-height:calc(clamp(28px,2.6vw,34px) + 6px + 1.4em);margin:0;color:var(--ink-3);font-size:var(--fs-caption);line-height:1.4;}
-.home-page .trip-card-price strong{color:var(--ink);font-family:var(--font-serif);font-size:clamp(28px,2.6vw,34px);font-weight:600;line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;}
+.home-page .trip-card-price{display:flex;flex-direction:column;gap:4px;margin:0;color:var(--ink-3);font-size:var(--fs-caption);line-height:1.4;}
+.home-page .trip-card-price strong{color:var(--ink);font-family:var(--font-serif);font-size:clamp(24px,2.2vw,30px);font-weight:600;line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;}
+.home-page .trip-card-price small{color:var(--ink-3);font-size:var(--fs-caption);font-weight:400;}
 .home-page .trip-card-price.is-pending strong{color:var(--ink-2);}
 .home-page .trip-card-price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;}
 .home-page .trip-card-price.is-promo strong{color:var(--accent);}
 .home-page .trip-card-price-was{color:var(--ink-3);font-size:var(--fs-body-s);font-variant-numeric:tabular-nums;text-decoration-thickness:1px;}
-/* 唯一次要动作：安静文字链，浮在整卡覆盖层之上，44px 触控高度 */
-.home-page .trip-card-consult{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);font-size:var(--fs-body-s);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;white-space:nowrap;transition:color var(--dur-hover) var(--ease-calm),text-decoration-color var(--dur-hover) var(--ease-calm);}
-.home-page .trip-card-consult:hover{color:var(--accent);text-decoration-color:currentColor;}
-.home-page .trip-card-consult:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
-
 /* 风景笔记：次要层级——去掉卡片底与边框，图 + 文的安静画廊，不与主推卡争视线 */
 .home-page .notes-section{grid-template-columns:minmax(0,1fr);gap:var(--sp-10);padding:var(--section-pad) 0;background:linear-gradient(90deg,transparent,var(--line-soft) 18%,var(--line-soft) 82%,transparent) top/100% 1px no-repeat;}
 .home-page .notes-heading h2{font-size:clamp(26px,2.8vw,36px);line-height:var(--lh-snug);}
@@ -304,38 +334,46 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .hero-content{grid-template-columns:1fr;gap:26px;padding-bottom:var(--sp-6);}
 .home-page .hero-copy{max-width:none;}
 
-.home-page .trip-card{grid-template-columns:1fr;min-height:0;}
-.home-page .trip-card-media{aspect-ratio:16/10;}
+.home-page .trip-card{display:flex;flex-direction:column;min-height:0;}
+.home-page .trip-card-media{flex:none;aspect-ratio:auto;height:clamp(180px,48vw,240px);}
+.home-page .trip-card-copy{flex:1;padding-top:var(--sp-4);}
 .home-page .site-footer-inner{grid-template-columns:1fr;}
 .home-page .footer-credits[open]{grid-row:auto;}
 }
 @media(max-width:760px){
 .home-page{--gutter:20px;--section-pad:var(--sp-20);}
+.home-page .hero-end{margin-bottom:calc(var(--sp-20) - 1px);}
+.home-page .trip-list{gap:var(--sp-10);}
 .home-page .site-header-inner{height:68px;gap:12px;}
 .home-page .header-nav{gap:12px;}
 .home-page .hero{padding-top:92px;}
 .home-page .hero-shade{background:linear-gradient(90deg,rgba(17,15,12,.56),rgba(17,15,12,.24)),linear-gradient(180deg,rgba(17,15,12,.4),rgba(17,15,12,.12) 24%,rgba(17,15,12,.26) 52%,rgba(17,15,12,.78));}
-.home-page .hero-content{padding-bottom:var(--sp-5);}
+/* 主张区与轮播区靠留白分组；去掉事实条与按钮后，上下呼吸更明显 */
+.home-page .hero-content{gap:40px;padding-bottom:var(--sp-8);}
 .home-page .hero h1{font-size:clamp(30px,7.5vw,34px);}
-.home-page .hero-lede{margin-top:14px;font-size:var(--fs-body);}
-.home-page .hero-facts{gap:4px 16px;margin-top:18px;padding-top:12px;font-size:12px;}
-/* 手机：竖卡队列改为原生横滑 + scroll-snap；风景名与动作压在一行 */
-.home-page .hero-rail-viewport{overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;-webkit-mask-image:none;mask-image:none;}
+.home-page .hero-lede{margin-top:18px;font-size:var(--fs-body);}
+/* 手机：竖卡队列改为原生横滑 + scroll-snap；保留右侧渐隐，提示「还有更多」可滑动 */
+.home-page .hero-rail-viewport{overflow-x:auto;overflow-y:hidden;padding-bottom:2px;padding-right:18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);}
 .home-page .hero-route-card{flex-basis:148px;width:148px;height:168px;scroll-snap-align:start;}
 .home-page .hero-scene{flex-wrap:nowrap;gap:8px;overflow:hidden;}
 .home-page .hero-scene strong{flex:1 1 auto;font-size:16px;}
 .home-page .hero-scene .scene-action{flex:none;}
 .home-page .hero-controls{gap:12px;min-height:40px;}
+.home-page .hero-play{width:38px;height:38px;}
 .home-page .hero-arrows button{width:38px;height:38px;}
-.home-page .hero-bottom{display:flex;flex-wrap:wrap;gap:0 12px;padding:4px 0 8px;}
+.home-page .hero-bottom{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 0 8px;margin-top:6px;}
 .home-page .hero-collection{order:3;flex:1 1 100%;margin:6px 0 0;font-size:10px;text-align:left;}
 .home-page .hero-credit{margin-left:auto;}
-.home-page .hero-scroll-line{width:28px;}
 .home-page .hero-credit-panel{width:min(320px,calc(100vw - 40px));}
 .home-page .explore-dialog-content{padding:var(--sp-6);}
 .home-page .explore-dialog h2{font-size:23px;}
-.home-page .section-head{margin-bottom:var(--sp-8);}
-.home-page .trip-card-copy{gap:var(--sp-3);padding:var(--sp-6) var(--sp-5);}
+.home-page .section-head{margin-bottom:var(--sp-6);}
+.home-page .category-tabs{gap:var(--sp-6);margin-bottom:var(--sp-8);}
+.home-page .category-tab{font-size:18px;}
+.home-page .winter-empty{min-height:300px;padding:var(--sp-12) var(--sp-6);}
+.home-page .trip-card-copy{gap:var(--sp-3);padding:var(--sp-4) var(--sp-5) var(--sp-5);}
+.home-page .trip-card-variants{display:flex;align-self:stretch;}
+.home-page .trip-card-variant{flex:1 1 0;min-width:0;padding:6px 4px;}
 .home-page .trip-card-meta{gap:2px 16px;}
 .home-page .trip-card-meta li+li::before{content:none;}
 .home-page .trip-card-foot{padding-top:var(--sp-4);}
@@ -344,13 +382,12 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .note-grid{grid-template-columns:1fr;gap:var(--sp-10);}
 .home-page .site-footer-inner{padding:var(--sp-6) 0 var(--sp-8);}
 }
-/* P1-3 手机首屏密度：390×844 首屏需完整看到主张 + 事实条 + 当前风景名；竖卡轨道允许出屏 */
+/* 手机首屏：只保留主张 + 当前风景名，竖卡轨道允许出屏；上下留白比旧版更宽松 */
 @media(max-width:640px){
 .home-page .hero{padding-top:80px;}
-.home-page .hero-lede{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-top:10px;line-height:1.7;}
-.home-page .hero-facts{margin-top:14px;padding-top:10px;}
-/* ≤760 为 var(--sp-5)=20px，再减 8 */
-.home-page .hero-content{padding-bottom:calc(var(--sp-5) - 8px);}
+.home-page .hero-eyebrow{margin-bottom:16px;}
+.home-page .hero-lede{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-top:16px;line-height:1.75;}
+.home-page .hero-content{gap:28px;padding-bottom:var(--sp-6);}
 }
 /* 矮屏手机：去掉底栏合集句，竖卡 168 → 140 */
 @media(max-width:640px) and (max-height:700px){
@@ -358,13 +395,16 @@ html:has(.home-page){scroll-behavior:smooth;}
 .home-page .hero-route-card{height:140px;}
 }
 @media(max-width:480px){
-.home-page .header-link{display:none;}
+/* 取消底部「向下探索」后，窄屏保留顶部「旅行路线」直达；隐藏次要的「关于我们」让顶栏单行 */
+.home-page .header-about{display:none;}
+.home-page .header-nav{gap:10px;}
+.home-page .header-link{font-size:14px;white-space:nowrap;}
 .home-page .hero-pagination{display:none;}
 }
 @media(max-width:360px){
 .home-page{--gutter:16px;}
 .home-page .site-header .brandmark-word{letter-spacing:.18em;}
-.home-page .header-consult{padding:0 14px;}
+.home-page .header-nav{gap:8px;}
 }
 @media(max-height:720px) and (min-width:861px){
 .home-page .hero{padding-top:96px;}

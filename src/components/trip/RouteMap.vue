@@ -48,7 +48,7 @@ function onSelect(event: MouseEvent, label: string) {
     <!-- 区域标签与分界线 -->
     <text v-for="region in regions" :key="`region-${region.id}`" :x="region.x" y="56" font-size="11" letter-spacing="4" :fill="region.color" font-family="sans-serif">{{ region.label }}</text>
     <line v-for="(region, index) in regions" :key="`region-line-${region.id}`" :x1="region.x" y1="70" :x2="region.endX" y2="70" :stroke="region.color" :stroke-opacity="index === 0 ? 0.18 : 0.2" stroke-width="1" />
-    <line v-for="boundary in boundaries" :key="boundary" :x1="boundary" y1="84" :x2="boundary" y2="292" stroke="#8b8378" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 5" />
+    <line v-for="boundary in boundaries" :key="boundary" :x1="boundary" y1="84" :x2="boundary" y2="292" stroke="#8b8378" stroke-opacity="0.35" stroke-width="1" />
 
     <!-- 引线 -->
     <g fill="none">

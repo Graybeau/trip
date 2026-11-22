@@ -51,11 +51,11 @@ const model = computed({
   font-size: 16px; /* 避免 iOS 聚焦时自动放大 */
   border: 0;
 }
-.locale-switcher__select option { color: #1b1a17; }
+.locale-switcher__select option { color: #1b1a17; background: var(--surface); }
 .locale-switcher:focus-within {
   outline: 2px solid currentColor;
   outline-offset: -4px;
-  border-radius: 8px;
+  border-radius: 999px;
 }
 .sr-only {
   position: absolute;

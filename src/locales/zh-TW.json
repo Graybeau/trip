@@ -27,8 +27,11 @@
     "saveImage": "儲存圖片",
     "longPressTip": "手機上長按圖片即可儲存或傳送給好友",
     "daysNights": "{days} 天 {nights} 晚",
+    "daysShort": "{days} 天",
+    "gatherAt": "{city} 集合",
     "fromTo": "{start} → {end}",
     "perPerson": "元 / 人",
+    "perPersonBar": "元 / 人",
     "maxAltitude": "最高 {altitude} m",
     "imageCredits": "圖片來源",
     "originalWork": "原作品",
@@ -50,6 +53,7 @@
     "entryBook": "預約諮詢",
     "entryAsk": "諮詢行程",
     "actionCopy": "複製諮詢資訊",
+    "actionCopyShort": "複製諮詢",
     "actionBook": "諮詢 / 預約名額",
     "actionBookLong": "立即諮詢 / 預約名額",
     "short": "諮詢",
@@ -63,6 +67,17 @@
   "home": {
     "navAria": "首頁導航",
     "routes": "旅行路線",
+    "categoryEnter": "進藏",
+    "categoryAll": "全部",
+    "categoryWinter": "冬遊西藏",
+    "categoryAria": "路線類別",
+    "winterEmptyTitle": "冬遊西藏 · 即將開啟",
+    "winterEmptyDesc": "雪季線路正在踩線，確認後會第一時間在這裡發布。",
+    "about": "關於我們",
+    "aboutTitle": "關於我們",
+    "aboutText": "這一頁還在路上。我們正把路上的故事整理成冊，很快與你見面。",
+    "aboutOk": "知道了",
+    "closeAbout": "關閉關於我們",
     "search": "搜尋路線與風景",
     "closeSearch": "關閉搜尋",
     "searchSr": "搜尋路線、風景、地區或第幾天",
@@ -84,6 +99,8 @@
     "carouselStage": "沿途風景輪播",
     "previousScene": "上一個景觀",
     "nextScene": "下一個景觀",
+    "playCarousel": "播放風景輪播",
+    "pauseCarousel": "暫停風景輪播",
     "progressAria": "景觀瀏覽進度",
     "imageFailed": "背景圖暫時無法載入，不影響檢視行程。",
     "nextLandscapes": "接下來的風景",
@@ -113,17 +130,29 @@
       "tips": "提示"
     },
     "priceAria": "價格",
+    "routeVariant": "選擇走法",
+    "routeVariantSwitched": "已切換到 {label} · {note}",
+    "routeVariantCurrent": "目前",
+    "routeVariantSwitch": "換一條線",
+    "routeVariantChoose": "選擇路線",
+    "routeVariantClose": "關閉",
+    "routeVariantDays": "{n} 天",
+    "routeVariantTriggerAria": "當前 {label} · {note}，換一條線",
     "seeCost": "看費用",
     "poster": "產生海報",
     "qr": "QR Code",
     "missingTitle": "路線不存在或尚未收錄",
     "missingLede": "請返回首頁選擇已收錄的路線。",
     "missingBack": "返回路線首頁 →",
-    "backToList": "返回路線列表",
+    "backToList": "返回路線列表 ›",
     "copyShare": "複製分享連結",
     "shareCopied": "已複製分享連結",
     "shareFailed": "無法自動複製，請手動複製下方連結",
-    "shareUrlAria": "分享連結"
+    "shareUrlAria": "分享連結",
+    "heroCarousel": "{title} 圖片輪播",
+    "heroSlide": "第 {n} 張，共 {total} 張",
+    "heroPrev": "上一張",
+    "heroNext": "下一張"
   },
   "cost": {
     "title": "費用說明",
@@ -133,6 +162,9 @@
     "cities": "起止城市",
     "included": "費用包含",
     "excluded": "費用不含"
+  },
+  "refund": {
+    "title": "退改規則"
   },
   "poster": {
     "title": "分享海報",
@@ -156,21 +188,34 @@
     "localWarn": "目前是本地地址，手機掃碼無法開啟；請在部署後的線上地址或區域網 IP 下重新產生。",
     "exportFailed": "QR Code 匯出失敗"
   },
+  "group": {
+    "entry": "包團",
+    "title": "關於包團",
+    "subtitle": "在申請前你必須知道的事兒",
+    "intro": "如果小夥伴喜歡這條路線，且希望和自己的朋友同事獨享這次旅行，就可以選擇包團出行啦，包團出行需符合以下規則：",
+    "ageLabel": "年齡限制：",
+    "ageText": "16週歲（含）至 55週歲（含）之間",
+    "sizeLabel": "人數&價格：",
+    "sizeLarge": "17人及以上：與網頁價格一致",
+    "sizeSmall": "16人及以下根據具體路線報價（*節假日期間價格有所上浮）",
+    "timeLabel": "行程&時間：",
+    "timeText": "行程標準與網頁一致（可微調），時間可以自行選擇，giver會根據人數調整",
+    "close": "關閉"
+  },
   "itinerary": {
     "title": "每日行程",
     "expand": "展開",
     "collapse": "收起",
-    "instruction": "點選展開，檢視當日安排",
     "previewLabel": "當日亮點",
     "timelineLabel": "當日行程時間軸",
     "gather": "集合",
-    "car": "用車",
+    "car": "交通",
     "sight": "景點",
     "activity": "體驗",
     "info": "當日安排",
     "stay": "住宿",
     "finish": "散團",
-    "note": "出行提示",
+    "food": "餐飲",
     "credits": "圖片來源與許可",
     "creditsNote": "照片為歷史實景，僅作景觀參考，不代表出行當日外觀。已縮小並轉為 WebP；卡片內以固定比例展示。",
     "source": "原作品",
@@ -183,20 +228,14 @@
     "staySr": "住宿",
     "keywordSr": "關鍵字",
     "highlightDefaultAlt": "{title}預設圖片",
-    "highlightGallery": "檢視{title}的{count}張圖片"
+    "highlightGallery": "檢視{title}的{count}張圖片",
+    "descriptionLabel": "說明："
   },
   "story": {
-    "title": "一路手帳",
+    "title": "圖文詳情",
     "stopsAria": "手帳沿途",
-    "raw": "新視窗檢視原圖 ↗",
-    "expand": "展開完整手帳 ↓",
-    "collapse": "收起手帳 ↑",
-    "fullscreen": "全螢幕檢視",
-    "viewerAria": "{title} 手帳長圖全螢幕檢視",
-    "viewerTitle": "{title} · 手帳長圖",
-    "fitWidth": "適應寬度",
-    "zoomIn": "放大檢視",
-    "scrollAria": "手帳長圖，可上下捲動瀏覽"
+    "expand": "載入全部",
+    "collapse": "收起"
   },
   "overview": {
     "subtitle": "／ {days} 天全程總覽",
@@ -217,7 +256,7 @@
     "chartPointAria": "{day} 夜宿海拔 {altitude} 米：檢視當天行程"
   },
   "faq": {
-    "title": "出發前最常被問到的"
+    "title": "Q&A"
   },
   "tips": {
     "title": "出行提示",
@@ -225,7 +264,6 @@
   },
   "vehicle": {
     "title": "用車",
-    "shared": "所有車型統一：{line}",
     "viewLarge": "檢視 {name} 大圖",
     "galleryTitle": "車型圖片"
   },

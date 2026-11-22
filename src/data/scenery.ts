@@ -1,7 +1,7 @@
 import { reactive, watch } from 'vue'
 import { currentLocale, t, type AppLocale } from '@/i18n'
 import { assignDeep, cloneContent, mergeOverlay } from '@/i18n/content'
-import { routeCards, type HeroPresentation, type TripSummary } from './home'
+import { localizeHomeContent, routeCards, type HeroPresentation, type TripSummary } from './home'
 import scenes from './scenes.json'
 
 /**
@@ -67,20 +67,33 @@ export const sceneryContentSource = {
   slides: Object.fromEntries(staticSlides.map(slide => [slide.id, { presentation: slide.presentation }])) as Record<string, { presentation: HeroPresentation }>,
 }
 
-/** overlay 只覆盖文案字段；region / 图片 / 归属路线沿用源骨架。 */
+/**
+ * overlay 只覆盖文案字段；图片 / 归属路线沿用源骨架。
+ * region 与 facts 里带路线名与「天」，必须在切换语言时一起换掉——它们来自 home 的路线摘要，
+ * 而 toSlide 只在模块初始化时执行一次，直接读 route.hero.region 会永远停在简中。
+ */
 function buildOverlay(locale: AppLocale): { slides: Record<string, { presentation: Partial<HeroPresentation> }> } {
   const slides: Record<string, { presentation: Partial<HeroPresentation> }> = {}
+  const localized = localizeHomeContent(locale) as { routes: Record<string, TripSummary> }
   for (const slide of staticSlides) {
+    const route = localized.routes?.[slide.route.slug] ?? slide.route
+    const region = route.hero?.region ?? slide.presentation.region
+    const facts = [route.title, `${slide.dayLabel} · ${route.days} ${locale === 'en' ? 'days' : '天'}`]
     const translated = (sceneById.get(slide.id) as (SceneEntry & { i18n?: SceneI18n }) | undefined)?.i18n?.[locale]
-    if (!translated) continue
+    if (!translated) {
+      slides[slide.id] = { presentation: { region, facts } }
+      continue
+    }
     slides[slide.id] = {
       presentation: {
         titleLines: [translated.title, translated.category],
         lede: translated.description,
+        region,
+        facts,
         cover: {
           ...slide.presentation.cover,
           alt: translated.title,
-          caption: `${translated.title} · ${slide.route.shortLabel}`,
+          caption: `${translated.title} · ${route.shortLabel}`,
         },
       },
     }

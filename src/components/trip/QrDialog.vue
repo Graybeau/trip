@@ -1,18 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { currentPageUrl, drawTripQr, isLocalHost, usePoster } from '@/composables/usePoster'
+import { drawTripQr, isLocalHost, tripShareUrl, usePoster } from '@/composables/usePoster'
 import { prefersReducedMotion } from '@/composables/useScroll'
 import { useTripData } from '@/composables/useTripData'
 import { t } from '@/i18n'
+import ShareLink from '@/components/trip/ShareLink.vue'
 
 /** 轻量二维码弹层：只出当前详情页二维码图（不含封面 / 价格），复用海报的绘制与缓存逻辑 */
 const { trip } = useTripData()
 const { status, imageUrl, error, generate } = usePoster(drawTripQr)
 
 const dialog = ref<HTMLDialogElement | null>(null)
+const shareLink = ref<InstanceType<typeof ShareLink> | null>(null)
 const shown = ref(false)
-const pageUrl = ref('')
 const localOnly = ref(false)
+/** 二维码指向的地址由当前路线 slug 显式生成：A/B 线各定位到自己的详情页 */
+const pageUrl = computed(() => tripShareUrl(trip.value.slug))
 const fileName = computed(() => `${trip.value.slug}-qrcode.png`)
 const CLOSE_MS = 200
 let closeTimer = 0
@@ -21,8 +24,8 @@ function open() {
   const el = dialog.value
   if (!el) return
   window.clearTimeout(closeTimer)
-  pageUrl.value = currentPageUrl()
   localOnly.value = isLocalHost()
+  shareLink.value?.reset()
   if (!el.open) el.showModal()
   requestAnimationFrame(() => { shown.value = true })
   void generate({ trip: trip.value, url: pageUrl.value })
@@ -69,7 +72,6 @@ defineExpose({ open })
     <div class="poster-panel">
       <header class="poster-head">
         <div>
-          <p class="poster-eyebrow">QR CODE</p>
           <h2 id="qr-dialog-title">{{ t('qr.title') }}</h2>
         </div>
         <button class="poster-close" type="button" :aria-label="t('qr.close')" @click="close">×</button>
@@ -98,6 +100,7 @@ defineExpose({ open })
           :aria-disabled="status !== 'ready'"
         >{{ t('common.saveImage') }}</a>
       </div>
+      <ShareLink ref="shareLink" :url="pageUrl" />
     </div>
   </dialog>
 </template>

@@ -1,0 +1,218 @@
+/*
+ * 详情页首屏 v2：全宽轮播（HeroCarousel.vue，样式 scoped）+ 下方全宽内容区（顶部圆角轻压图片底边）。
+ * 由 TripHero.vue 引入；trip.css 里旧的左文右图 / 图注 / .topbar / .hero-price / .hero-meta 规则已删除，首屏样式只看这里。
+ * 价格 / 事实行沿用 .hero-price__* / .hero-meta .hm .v 类名（verify-trip-data 的 SSR 断言按这些类名取值），
+ * 统一挂在 .trip-page .trip-hero 下。
+ */
+
+/* ---------- 左上角返回条（叠在图片上） ---------- */
+.trip-page .trip-hero__back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.trip-page .trip-hero__back .back-btn {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  color: var(--ink);
+}
+/* 视觉圆环缩到 30px 与 14px 品牌字协调，40px 触控区由外层按钮保留 */
+.trip-page .trip-hero__back .back-btn .ring {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: rgba(255, 255, 255, .9);
+}
+.trip-page .trip-hero__back .back-btn .ring svg {
+  width: 12px;
+  height: 12px;
+}
+.trip-page .trip-hero__back .back-btn:hover .ring {
+  background: #fff;
+}
+.trip-page .trip-hero__brand {
+  overflow: hidden;
+  min-width: 0;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 内容区（全宽） ----------
+   与页面同底色、无描边/阴影；顶部大圆角（PC 20 / ≤640 16）轻压图片底边（PC 24 / ≤640 16，
+   与 HeroCarousel 的 --hero-card-overlap 一致）。全宽铺满，文字左右与 .wrap 主栏对齐。 */
+.trip-page .trip-hero__card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin: -24px 0 0;
+  padding: 32px max(var(--wrap-gutter, 24px), calc((100% - var(--container)) / 2)) 0;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--bg-page, var(--paper));
+  box-shadow: none;
+}
+.trip-page .trip-hero__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px;
+}
+.trip-page .trip-hero__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-54);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  letter-spacing: .02em;
+}
+.trip-page .trip-hero__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.trip-page .trip-hero__intro {
+  max-width: 640px;
+  margin: 16px 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-16);
+  font-weight: 400;
+  line-height: 1.7;
+}
+.trip-page .trip-hero__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+.trip-page .trip-hero .hero-price__num {
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: var(--fs-36);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* 促销：不显示角标，只保留划线原价，放在现价左边、基线对齐、间距 8（容器 gap 6 + margin 2） */
+.trip-page .trip-hero .hero-price__was {
+  margin-right: 2px;
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+.trip-page .trip-hero .hero-price__unit {
+  color: var(--ink-2);
+  font-size: var(--fs-14);
+  font-weight: 400;
+}
+.trip-page .trip-hero .hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font-size: var(--fs-16);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 内容区底到下一个区块：hero 本身不留底边距（#hero-end 紧贴内容区底边），
+   间距由下一个 section 的默认 padding-top 承担（PC 72 / ≤640 48）；路线选择卡自身的 margin-top 在首屏后归零 */
+.trip-page .trip-hero {
+  padding-bottom: 0;
+  overflow: visible;
+}
+.trip-page .trip-hero ~ .overview .route-variant-wrap:first-child {
+  margin-top: 0;
+}
+.trip-page .trip-hero .hm .v {
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* 无 cover 的兜底：返回条放在纸底上，卡片不压图 */
+.trip-page .trip-hero__plain-top {
+  width: min(calc(100% - 48px), var(--container));
+  margin: 0 auto;
+  padding: 24px 0 16px;
+}
+.trip-page .trip-hero__back.is-plain .back-btn .ring {
+  border: 1px solid var(--line);
+}
+.trip-page .trip-hero__back.is-plain .trip-hero__brand {
+  color: var(--ink-2);
+  text-shadow: none;
+}
+.trip-page .trip-hero__card.is-flat {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .trip-page .trip-hero__card {
+    margin-top: -16px;
+    padding: 24px var(--wrap-gutter, 18px) 0;
+    border-radius: 16px 16px 0 0;
+  }
+  .trip-page .trip-hero__head {
+    display: block;
+  }
+  /* 内容区变全宽后不再有卡片内边距 + 描边：390 下可用 354，32×10.2≈326，恢复锁定的 --fs-m-h1 */
+  .trip-page .trip-hero__title {
+    font-size: var(--fs-m-h1);
+    word-break: keep-all;
+  }
+  .trip-page .trip-hero__intro {
+    max-width: none;
+    margin-top: 12px;
+    font-size: var(--fs-m-15);
+  }
+  .trip-page .trip-hero__price {
+    justify-content: flex-start;
+    margin-top: 20px;
+  }
+  .trip-page .trip-hero .hero-price__num {
+    font-size: var(--fs-m-32);
+  }
+  .trip-page .trip-hero__plain-top {
+    width: auto;
+    margin: 0 var(--wrap-gutter, 18px);
+    padding-top: 16px;
+  }
+  .trip-page .trip-hero__card.is-flat {
+    margin-top: 0;
+  }
+  .trip-page .trip-hero .hm .v {
+    font-size: var(--fs-m-15);
+  }
+  .trip-page .trip-hero .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    margin-top: 22px;
+    font-size: var(--fs-m-15);
+  }
+}
+
+/* ≤380：沿用 trip.css 原有的锁定字号（h1 28） */
+@media (max-width: 380px) {
+  .trip-page .trip-hero__title {
+    font-size: var(--fs-m-28);
+  }
+}

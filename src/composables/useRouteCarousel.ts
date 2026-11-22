@@ -13,7 +13,8 @@ export function useRouteCarousel(slides: ScenerySlide[]) {
   }))
   const progress = computed(() => slides.length ? (activeIndex.value + 1) / slides.length : 0)
   const elapsedProgress = ref(0)
-  const playing = ref(canNavigate.value)
+  /** 默认不自动播放：由用户主动开启，避免首屏文案在 4 条路线之间无提示地跳变（WCAG 2.2.2）。 */
+  const playing = ref(false)
   /** 用户手动暂停（WCAG 2.2.2）；与 hover / 焦点 / 弹层等临时暂停分开记录。 */
   const userPaused = ref(false)
   /** 临时暂停原因的数量，供界面判断「正在自动播放」 */
@@ -41,10 +42,14 @@ export function useRouteCarousel(slides: ScenerySlide[]) {
     else reasons.delete(reason)
     holdCount.value = reasons.size
   }
-  /** 播放 / 暂停按钮：减少动态效果时默认不播放，用户主动点播放才开始。 */
+  /** 播放 / 暂停按钮：默认静止，用户主动点播放才开始；减少动态效果时仍允许手动播放。 */
   function togglePlay() {
     if (!canNavigate.value) return
     if (autoPlaying.value) { userPaused.value = true; return }
+    // 用户主动点「播放」时清掉悬停 / 焦点带来的临时暂停，否则按钮点了却不会动。
+    reasons.delete('hover')
+    reasons.delete('focus')
+    holdCount.value = reasons.size
     userPaused.value = false
     playing.value = true
   }
@@ -157,7 +162,7 @@ export function useRouteCarousel(slides: ScenerySlide[]) {
     frame = requestAnimationFrame(tick)
   }
   const visibilityChanged = () => setPaused('visibility', document.hidden)
-  const motionChanged = () => { playing.value = canNavigate.value && !motion?.matches; if (motion?.matches) userPaused.value = false }
+  const motionChanged = () => { if (motion?.matches) { playing.value = false; userPaused.value = false } }
   onMounted(() => {
     motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (motion.matches) playing.value = false

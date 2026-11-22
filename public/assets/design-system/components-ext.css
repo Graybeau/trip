@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Trip Design System · Layer 2b — Components Extended（v1.1 新增）
+   --------------------------------------------------------------------------
+   补齐 v1.0 缺失的组件族：表单 / 浮层反馈 / 状态 / 导航辅助 / 分段控件。
+   与 components.css 并列引入（在其之后），只新增类、不改原有类。
+   禁止写死色值 / 字号 / 间距 —— 一律引用 tokens.css。
+   每个组件声明：默认 / hover / focus / active / disabled / 状态变体。
+   ========================================================================== */
+
+/* ==========================================================================
+   V. FORM — 表单控件
+   ========================================================================== */
+
+/* 字段容器：标签 + 控件 + 帮助/错误信息 */
+.field { display: flex; flex-direction: column; gap: var(--field-gap); margin-bottom: var(--sp-5); }
+.field__label {
+  color: var(--ink);
+  font-size: var(--fs-body-s);
+  font-weight: var(--fw-semibold);
+}
+.field__label .req { margin-left: var(--sp-1); color: var(--danger); }
+.field__hint { color: var(--ink-3); font-size: var(--fs-caption); line-height: var(--lh-dense); }
+.field__error {
+  display: none;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--danger);
+  font-size: var(--fs-caption);
+}
+.field.is-error .field__error { display: flex; }
+.field.is-error .field__hint { display: none; }
+
+/* 文本类输入统一基线 */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: var(--field-h);
+  padding: var(--sp-2) var(--field-px);
+  border: var(--border-w) solid var(--field-line);
+  border-radius: var(--field-radius);
+  background: var(--field-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-dense);
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+  appearance: none;
+}
+.input:hover:not(:disabled),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled) { border-color: var(--ink-4); }
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--field-line-focus);
+  box-shadow: var(--ring-focus);
+}
+.input::placeholder,
+.textarea::placeholder { color: var(--field-placeholder); }
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  background: var(--field-bg-disabled);
+  color: var(--ink-4);
+  cursor: not-allowed;
+}
+.field.is-error .input,
+.field.is-error .select,
+.field.is-error .textarea { border-color: var(--danger); }
+.field.is-error .input:focus,
+.field.is-error .select:focus,
+.field.is-error .textarea:focus { box-shadow: 0 0 0 3px var(--danger-soft); }
+
+.textarea { min-height: 120px; resize: vertical; line-height: var(--lh-body); }
+
+/* 下拉：自带箭头（线性图标 inline svg via background） */
+.select {
+  padding-right: var(--sp-10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f675e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--sp-4) center;
+}
+.select:disabled { background-image: none; }
+
+/* 输入框附加图标 */
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap .input { padding-left: var(--sp-10); }
+.input-wrap__icon {
+  position: absolute;
+  left: var(--sp-4);
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+/* 复选框 / 单选框：隐藏原生控件，用 ::before 绘制，保留 focus 环 */
+.check,
+.radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-height: var(--touch-min);
+  padding-block: var(--sp-1);
+  color: var(--ink);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-dense);
+  cursor: pointer;
+}
+.check input,
+.radio input {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+}
+.check__box,
+.radio__dot {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 20px; height: 20px;
+  margin-top: 2px;
+  border: var(--border-w-2) solid var(--field-line);
+  border-radius: var(--radius-xs);
+  background: var(--field-bg);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+.radio__dot { border-radius: var(--radius-full); }
+.check input:checked + .check__box,
+.radio input:checked + .radio__dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.check__box::after {
+  content: "";
+  width: 10px; height: 5px;
+  border-left: var(--border-w-2) solid var(--paper);
+  border-bottom: var(--border-w-2) solid var(--paper);
+  transform: rotate(-45deg) translateY(-1px);
+  opacity: 0;
+}
+.check input:checked + .check__box::after { opacity: 1; }
+.radio__dot::after {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--paper);
+  transform: scale(0);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+.radio input:checked + .radio__dot::after { transform: scale(1); }
+.check input:focus-visible + .check__box,
+.radio input:focus-visible + .radio__dot { outline: var(--border-w-2) solid var(--accent); outline-offset: 3px; }
+.check input:disabled + .check__box,
+.radio input:disabled + .radio__dot { background: var(--field-bg-disabled); border-color: var(--line); cursor: not-allowed; }
+.check:hover input:not(:disabled) + .check__box,
+.radio:hover input:not(:disabled) + .radio__dot { border-color: var(--accent); }
+
+/* 开关 */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--touch-min);
+  cursor: pointer;
+  font-size: var(--fs-body-s);
+}
+.switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.switch__track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px; height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  transition: background-color var(--dur-base) var(--ease-standard);
+}
+.switch__track::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+.switch input:checked + .switch__track { background: var(--accent); }
+.switch input:checked + .switch__track::after { transform: translateX(20px); }
+.switch input:focus-visible + .switch__track { outline: var(--border-w-2) solid var(--accent); outline-offset: 3px; }
+.switch input:disabled + .switch__track { background: var(--surface-sunk); cursor: not-allowed; }
+
+/* ==========================================================================
+   W. SEGMENTED / TABS — 分段控件与选项卡
+   ========================================================================== */
+.segmented {
+  display: inline-flex;
+  padding: var(--sp-1);
+  border: var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  gap: var(--sp-1);
+}
+.segmented__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--control-h-sm);
+  padding: var(--sp-1) var(--sp-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
+}
+.segmented__item:hover { color: var(--ink); }
+.segmented__item[aria-pressed="true"],
+.segmented__item.is-active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-1);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--sp-6);
+  border-bottom: var(--hairline);
+}
+.tabs__item {
+  position: relative;
+  padding: var(--sp-3) 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: var(--fs-body-s);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.tabs__item:hover { color: var(--ink); }
+.tabs__item[aria-selected="true"],
+.tabs__item.is-active { color: var(--accent); }
+.tabs__item[aria-selected="true"]::after,
+.tabs__item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: var(--border-w-2);
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   X. OVERLAY — 模态框 / 抽屉 / 遮罩
+   结构：.overlay > .overlay__scrim + .modal
+   JS 负责切换 [hidden] / aria-hidden，组件层只管视觉与过渡。
+   ========================================================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+}
+.overlay[hidden] { display: none; }
+.overlay__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: ds-fade-in var(--dur-enter) var(--ease-enter) both;
+}
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: var(--modal-w);
+  max-height: calc(100dvh - var(--sp-8));
+  overflow-y: auto;
+  border: var(--hairline);
+  border-radius: var(--modal-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  animation: ds-modal-in var(--dur-enter) var(--ease-enter) both;
+}
+.modal--sm { max-width: var(--modal-w-sm); }
+.modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
+  border-bottom: var(--hairline);
+}
+.modal__title { margin: 0; font-size: var(--fs-h4); }
+.modal__body { padding: var(--sp-6); color: var(--ink-2); font-size: var(--fs-body-s); line-height: var(--lh-body); }
+.modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-6);
+  border-top: var(--hairline);
+  background: var(--paper);
+}
+@keyframes ds-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 抽屉：从右侧滑入 */
+.drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: var(--z-overlay);
+  width: min(420px, 92vw);
+  overflow-y: auto;
+  border-left: var(--hairline);
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  animation: ds-drawer-in var(--dur-enter) var(--ease-enter) both;
+}
+.drawer[hidden] { display: none; }
+@keyframes ds-drawer-in { from { transform: translateX(100%); } to { transform: none; } }
+
+/* ==========================================================================
+   Y. TOAST / TOOLTIP — 轻反馈
+   ========================================================================== */
+.toast-region {
+  position: fixed;
+  z-index: var(--z-overlay);
+  bottom: calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: max-content;
+  max-width: calc(100vw - var(--sp-8));
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-width: 240px;
+  max-width: var(--toast-max-w);
+  padding: var(--sp-3) var(--sp-5);
+  border: var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--ink);
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-dense);
+  pointer-events: auto;
+  animation: ds-toast-in var(--dur-enter) var(--ease-spring) both;
+}
+.toast__icon { flex: 0 0 auto; color: var(--jade); }
+.toast--error .toast__icon { color: var(--danger); }
+.toast--warning .toast__icon { color: var(--warning); }
+.toast--info .toast__icon { color: var(--info); }
+@keyframes ds-toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Tooltip：纯 CSS，data-tip 提供文案，hover/focus 显示 */
+.tooltip { position: relative; display: inline-flex; }
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--sp-2));
+  transform: translateX(-50%) translateY(4px);
+  z-index: var(--z-float);
+  width: max-content;
+  max-width: 240px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-dense);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+.tooltip:hover::after,
+.tooltip:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==========================================================================
+   Z. STATE — 加载 / 骨架屏 / 空状态 / 进度
+   ========================================================================== */
+.spinner {
+  display: inline-block;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  border: var(--border-w-2) solid var(--progress-track);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-full);
+  animation: ds-spin var(--spin-dur) linear infinite;
+}
+.spinner--sm { width: var(--icon-sm); height: var(--icon-sm); }
+.spinner--lg { width: var(--icon-xl); height: var(--icon-xl); }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+.loading-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-height: var(--sp-24);
+  color: var(--ink-3);
+  font-size: var(--fs-caption);
+}
+
+.skeleton {
+  display: block;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-sheen) 37%, var(--skeleton-base) 63%);
+  background-size: 400% 100%;
+  animation: ds-shimmer 1.4s var(--ease-linear) infinite;
+}
+.skeleton--text { height: 1em; margin-block: var(--sp-2); }
+.skeleton--title { height: 1.6em; width: 60%; }
+.skeleton--avatar { width: 48px; height: 48px; border-radius: var(--radius-full); }
+@keyframes ds-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-16) var(--sp-6);
+  text-align: center;
+}
+.empty-state__icon { color: var(--ink-4); }
+.empty-state__title { margin: 0; font-size: var(--fs-h4); }
+.empty-state__text { margin: 0; max-width: 44ch; color: var(--ink-3); font-size: var(--fs-body-s); }
+
+.progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--progress-track);
+  overflow: hidden;
+}
+.progress__bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--progress-fill);
+  transition: width var(--dur-slow) var(--ease-standard);
+}
+
+/* ==========================================================================
+   AA. BADGE / AVATAR — 徽标与头像
+   ========================================================================== */
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: var(--sp-1);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--paper);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.badge--jade { background: var(--jade); }
+.badge--muted { background: var(--surface-sunk); color: var(--ink-2); }
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px; height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body-s);
+  font-weight: var(--fw-semibold);
+}
+.avatar--sm { width: 28px; height: 28px; font-size: var(--fs-micro); }
+.avatar--lg { width: 56px; height: 56px; font-size: var(--fs-h4); }
+
+/* ==========================================================================
+   AB. BREADCRUMB — 面包屑
+   ========================================================================== */
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-caption); color: var(--ink-3); }
+.breadcrumb a { color: var(--ink-2); }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb__sep { color: var(--ink-4); }
+.breadcrumb [aria-current="page"] { color: var(--ink); font-weight: var(--fw-semibold); }
+
+/* ==========================================================================
+   AC. REDUCED MOTION — 扩展组件的统一降级
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .overlay__scrim,
+  .modal,
+  .drawer,
+  .toast { animation: none !important; }
+  .spinner { animation-duration: 1.6s !important; }
+  .skeleton { animation: none !important; background: var(--skeleton-base) !important; }
+  .radio__dot::after { transition: none !important; }
+}

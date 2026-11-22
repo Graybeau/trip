@@ -5,3 +5,7 @@
 dist
 k44mt7f_
 node_modules
+server/.venv/
+server/.env
+__pycache__/
+*.pyc

@@ -4,8 +4,6 @@ import { scrollToId } from './useScroll'
 import { usePromotion } from './usePromotion'
 import { useTripData } from './useTripData'
 
-/** 费用区咨询按钮的锚点；Hero 主按钮、吸顶栏、底栏与页脚的咨询入口都会落到这里。 */
-export const CONSULT_ID = 'consult'
 
 /**
  * P0-1 咨询闭环：只有配置了真实渠道（presentation.consultHref / TripSummary.consultHref）时才使用「预约」字样；
@@ -20,10 +18,15 @@ export function consultEntryLabel(href?: string | null) {
   return normalizeConsultHref(href) ? t('consult.entryBook') : t('consult.entryAsk')
 }
 
-/** 详情页转化入口（Hero 主按钮 / 页脚 / 底栏进入费用区后）；long 用于费用汇总卡 */
-export function consultActionLabel(href?: string | null, long = false) {
-  if (!normalizeConsultHref(href)) return t('consult.actionCopy')
-  return long ? t('consult.actionBookLong') : t('consult.actionBook')
+/** 详情页转化入口（Hero 主按钮 / 页脚 / 底栏进入费用区后）。 */
+export function consultActionLabel(href?: string | null) {
+if (!normalizeConsultHref(href)) return t('consult.actionCopy')
+return t('consult.actionBook')
+}
+
+/** 窄屏底栏用的短文案：只有「复制咨询信息」态有短写法，外链态沿用原文案（返回 null） */
+export function consultActionShortLabel(href?: string | null) {
+  return normalizeConsultHref(href) ? null : t('consult.actionCopyShort')
 }
 
 /** 复制结果提示（随语言切换），由费用区汇总卡展示 */
@@ -82,11 +85,10 @@ export async function copyConsultMessage(slug: string, message: string) {
   return next
 }
 
-/** 滚到费用区并把焦点交给咨询按钮 */
+/** 滚到费用区显示咨询复制结果 */
 export function scrollToConsult() {
-  history.replaceState(history.state, '', '#cost')
-  scrollToId('cost')
-  document.getElementById(CONSULT_ID)?.focus({ preventScroll: true })
+history.replaceState(history.state, '', '#cost')
+scrollToId('cost')
 }
 
 /** 详情页咨询逻辑：渠道、文案、状态与统一入口 */
