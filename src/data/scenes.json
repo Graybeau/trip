@@ -598,5 +598,125 @@
         "description": "日喀則的格魯派寺院，歷代班禪駐錫地，殿宇依山而建，規模宏大。"
       }
     }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "库拉岗日",
+    "category": "雪山",
+    "description": "喜马拉雅山脉的名峰之一，主峰终年积雪，是山南最经典的雪山观景地。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/KuLaGangRi/ogfVtW7HBfDep0xEVlFpaIALJ0A3QgF0kxAQ5A~tplv-dy-aweme-images_q75.webp",
+      "alt": "库拉岗日金字塔形雪峰日照金山实拍",
+      "width": 2160,
+      "height": 3840,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Kula Kangri",
+        "category": "Snow peak",
+        "description": "One of the notable peaks of the Himalayas, snow-capped year-round and a classic snow-peak viewing spot in Shannan."
+      },
+      "zh-TW": {
+        "title": "庫拉崗日",
+        "category": "雪山",
+        "description": "喜馬拉雅山脈的名峰之一，主峰終年積雪，是山南最經典的雪山觀景地。"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "普莫雍措",
+    "category": "高原湖泊",
+    "description": "海拔约 5000 米的高原湖泊，被雪山环绕，日落时分湖面色彩变化丰富。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/pumorongcuo/1040g3k831shaog195s704bupnqelgub1p66e2mg.jpeg",
+      "alt": "普莫雍措雪山湖泊与持灯人物实拍（封面）",
+      "width": 1536,
+      "height": 2048,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Pumo Yumco",
+        "category": "Alpine lake",
+        "description": "An alpine lake at about 5,000 m ringed by snow peaks, with richly changing colors at sunset."
+      },
+      "zh-TW": {
+        "title": "普莫雍措",
+        "category": "高原湖泊",
+        "description": "海拔約 5000 米的高原湖泊，被雪山環繞，日落時分湖面色彩變化豐富。"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "娘宗玛觉冰川",
+    "category": "冰川",
+    "description": "位于边境一带的山谷冰川，冰川与雪山相连，适合远观与拍照。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/NiangZongMaJue/%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85%E8%BE%B9%E5%A2%83%E7%BA%BF%EF%BD%9C%E5%A8%98%E5%AE%97%E7%8E%9B%E8%A7%89%E5%86%B0%E5%B7%9D%E3%80%81%E4%B9%94%E6%8B%89%E8%97%8F%E9%9B%AA%E5%B1%B1-10.jpeg",
+      "alt": "娘觉宗玛冰川实拍（封面）",
+      "width": 4032,
+      "height": 3024,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Niangzong Majue Glacier",
+        "category": "Glacier",
+        "description": "A valley glacier in the border area joined to snow peaks, suited to distant viewing and photography."
+      },
+      "zh-TW": {
+        "title": "娘宗瑪覺冰川",
+        "category": "冰川",
+        "description": "位於邊境一帶的山谷冰川，冰川與雪山相連，適合遠觀與拍照。"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d8",
+    "dayLabel": "D8",
+    "title": "卡若拉冰川",
+    "category": "冰川",
+    "description": "位于日喀则至拉萨沿线的大型冰川，冰川末端紧邻公路，是返程路上的经典观景点。",
+    "image": {
+      "src": "https://static.aboutmeking.cn/common/linshi/%E5%8D%A1%E8%8B%A5%E6%8B%89%E5%86%B0%E5%B7%9D%20_%20%E9%81%BF%E9%9B%B7%EF%BC%81%E8%B0%81%E8%BF%98%E5%9C%A8%E7%88%AC%E6%A0%88%E9%81%93-1.jpeg",
+      "alt": "卡若拉冰川实拍（封面）",
+      "width": 2728,
+      "height": 3637,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    "i18n": {
+      "en": {
+        "title": "Karuola Glacier",
+        "category": "Glacier",
+        "description": "A large glacier along the Shigatse–Lhasa route whose terminus lies beside the road, a classic sightseeing stop on the way back."
+      },
+      "zh-TW": {
+        "title": "卡若拉冰川",
+        "category": "冰川",
+        "description": "位於日喀則至拉薩沿線的大型冰川，冰川末端緊鄰公路，是返程路上的經典觀景點。"
+      }
+    }
   }
 ]

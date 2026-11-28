@@ -279,6 +279,14 @@
     "ctrip": "携程旅行网",
     "dingtalk": "钉钉"
   },
+  "departure": {
+    "aria": "团期信息",
+    "title": "团期选择",
+    "all": "全部团期",
+    "earlyBird": "早鸟价",
+    "placeholder": "3 人成行 · 具体出发日期与余位请咨询旅行顾问",
+    "badge": "日期待确认"
+  },
   "promo": {
     "eyebrow": "Limited Offer",
     "sectionAria": "特价团期",
@@ -296,5 +304,22 @@
     "metaSeats": "{n} 人",
     "metaCar": "1 车",
     "costNote": "{label}按 {basis} 核算；原价 {original} 元 / 人按 {regular} 核算。"
+  },
+  "flashDemo": {
+    "demoTag": "演示",
+    "demoNote": "以下为版式演示数据，非真实报价",
+    "seckill": "限时秒杀",
+    "priceAfter": "秒杀券后",
+    "sold": "已售 {n}+",
+    "saved": "共省 ¥{n}",
+    "grabbing": "疯抢中",
+    "endsIn": "距结束",
+    "coupon": "商家券",
+    "couponOff": "满 {threshold} 减 {off}",
+    "viewCoupon": "查看优惠券",
+    "aria": "限时秒杀活动（演示）",
+    "priceAria": "秒杀券后 {price} 元，原价 {original} 元（演示数据）",
+    "countdownAria": "活动剩余时间（演示）",
+    "progressAria": "已售 {sold} / 共 {total} 份（演示数据）"
   }
 }

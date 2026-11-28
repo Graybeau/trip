@@ -212,6 +212,8 @@ export interface TripPromotion {
   id: string
   /** 角标，如「限时特价」 */
   label: string
+  /** 团期主题名，作为卡片顶部书签角标，如「圣诞」「元旦」；缺省时回退到早鸟价图标 */
+  theme?: string
   title: string
   desc: string
   /** 特价（元 / 人），必须小于 info.price */
@@ -222,12 +224,16 @@ export interface TripPromotion {
   departureEnd: string
   /** 可选：开始公开展示特价的时刻（含）；缺省即日起展示，直到团期结束 */
   publishAt?: string
+  /** 可选：早鸟价提前报名天数——距集合日不足 N 天时早鸟价失效（价格恢复原价、隐藏早鸟标识）。不填则无此限制，如限时特价 */
+  earlyBirdCutoffDays?: number
   /** 展示团期日期用的 IANA 时区，如 Asia/Shanghai */
   timeZone: string
   /** 团期规则，逐条渲染 */
   terms?: string[]
   /** 可选：特价按几人 1 车核算（与原价口径不同时填写）；生效期内首页卡 / Hero / 费用区 / 咨询文案改用此口径 */
   seatsPerCar?: number
+  /** 是否渲染详情页顶部活动卡；缺省 true。信息已在团期块与价格位展示时可设为 false */
+  showCard?: boolean
   /**
    * 剩余名额，来自后端 Redis（`GET /api/routes/:slug` 注入），**不写在 JSON 里**。
    * 缺省表示该团期未配置余位（不限量），界面不要显示「仅剩 N 位」。

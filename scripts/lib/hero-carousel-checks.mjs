@@ -7,7 +7,7 @@
  */
 import assert from 'node:assert/strict'
 
-export const EXPECTED_SLIDES = { 'cangdong-12d': 5, 'cangdong-12d-b': 21, 'cuomei-2d': 2, 'zangnan-6d': 5 }
+export const EXPECTED_SLIDES = { 'cangdong-12d': 5, 'cangdong-12d-b': 21, 'cuomei-2d': 2, 'zangnan-6d': 5, 'himalaya-border-8d': 5, 'himalaya-border-10d-b': 5 }
 
 const frames = 'new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))'
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -38,9 +38,12 @@ export async function checkHeroCarousel({ send, evaluate, waitFor, sessionId, ba
     cardRadius:[getComputedStyle(card).borderTopLeftRadius,getComputedStyle(card).borderTopRightRadius,getComputedStyle(card).borderBottomLeftRadius].join(' '),
     cardBg:getComputedStyle(card).backgroundColor,pageBg:getComputedStyle(document.querySelector('.trip-page')).backgroundColor,
     titleL:Math.round(document.querySelector('.trip-hero__title').getBoundingClientRect().left),
-    wrapL:(()=>{const w=document.querySelector('#overview .wrap')||document.querySelector('.trip-page main .wrap')||document.querySelector('.trip-page .wrap'),r=w.getBoundingClientRect();return Math.round(r.left+parseFloat(getComputedStyle(w).paddingLeft))})(),
-    wrapR:(()=>{const w=document.querySelector('#overview .wrap')||document.querySelector('.trip-page main .wrap')||document.querySelector('.trip-page .wrap'),r=w.getBoundingClientRect();return Math.round(innerWidth-r.right+parseFloat(getComputedStyle(w).paddingRight))})(),
+    // 红券的 .wrap 现在是全宽定位壳，不能拿它当正文主栏基准
+    wrapL:(()=>{const w=document.querySelector('#overview .wrap')||[...document.querySelectorAll('.trip-page main .wrap')].find(el=>!el.closest('.flash-demo'))||document.querySelector('.trip-page .wrap'),r=w.getBoundingClientRect();return Math.round(r.left+parseFloat(getComputedStyle(w).paddingLeft))})(),
+    wrapR:(()=>{const w=document.querySelector('#overview .wrap')||[...document.querySelectorAll('.trip-page main .wrap')].find(el=>!el.closest('.flash-demo'))||document.querySelector('.trip-page .wrap'),r=w.getBoundingClientRect();return Math.round(innerWidth-r.right+parseFloat(getComputedStyle(w).paddingRight))})(),
     dotsGap:(()=>{const d=c.querySelector('.hero-carousel__dot span');return d?Math.round(k.top-d.getBoundingClientRect().bottom):null})(),
+    // 有活动券时信息卡下移，圆点仍按轮播自身底边定位；单列断言改看这个值
+    dotsVsCarousel:(()=>{const d=c.querySelector('.hero-carousel__dot span');return d?Math.round(r.bottom-d.getBoundingClientRect().bottom):null})(),
   }})()`)
 
   // 1) 桌面 1280×800：轮播全宽、高度按视口定、图片 contain 居中留白，信息卡全宽、圆角轻压 24
@@ -63,14 +66,23 @@ export async function checkHeroCarousel({ send, evaluate, waitFor, sessionId, ba
     const fold = await evaluate(`(()=>{const m=document.querySelector('.trip-hero .hero-meta').getBoundingClientRect(),p=document.querySelector('.trip-hero__price').getBoundingClientRect();return Math.round(Math.max(m.bottom,p.bottom)+scrollY)})()`)
     assert.ok(fold > s.height, `${slug} 事实行应在轮播下方（底边 ${fold}，画布高 ${s.height}）`)
     console.log(`[hero] ${slug} 1280 画布 ${s.width}×${s.height} 全宽，事实行底边 ${fold}`)
-    assert.equal(s.overlap, 24, `${slug} 信息区顶部应轻压图片底边 24`)
-    assert.equal(s.cardBorder, '0px', `${slug} 内容区无描边`)
-    assert.equal(s.cardShadow, 'none', `${slug} 内容区无阴影`)
-    assert.equal(s.cardRadius, '20px 20px 0px', `${slug} 内容区只有顶部 20 圆角`)
-    assert.equal(s.cardBg, s.pageBg, `${slug} 内容区底色应与页面同色`)
-    assert.equal(s.titleL, s.wrapL, `${slug} 标题应与主栏 .wrap 左对齐`)
+    // 活动板块（DEMO）贴住轮播底边，信息卡反压券底：overlap<0 只表示卡片排在券之后
+    const hasFlash = await evaluate(`!!document.querySelector('.flash-demo')`)
+    if (hasFlash) assert.ok(s.overlap < 0, `${slug} 有活动券时信息卡应排在券之后（实际 ${s.overlap}）`)
+    else assert.equal(s.overlap, 24, `${slug} 无活动板块时信息区顶部应轻压图片底边 24`)
+    // 信息区始终与下方页面同色、连成一体；有活动券时只是多压住红券下缘
+    assert.equal(s.cardBorder, '0px', `${slug} 内容区不应有独立描边`)
+    assert.equal(s.cardShadow, 'none', `${slug} 内容区不应有独立阴影`)
+    if (hasFlash) assert.equal(s.cardRadius, '28px 28px 0px', `${slug} 有活动券时信息区顶部圆角应为 28px，露出红券两角`)
+    else assert.equal(s.cardRadius, '20px 20px 0px', `${slug} 内容区应只有上方 20px 圆角`)
+    assert.equal(s.cardBg, s.pageBg, `${slug} 信息区应与下方页面同色、连成一体`)
+    // 底座无描边，内容左缘应与 .wrap 严格对齐
+    assert.ok(Math.abs(s.titleL - s.wrapL) <= 1, `${slug} 标题应与主栏 .wrap 左对齐（实际 ${s.titleL} vs ${s.wrapL}）`)
     assert.equal(await evaluate(`(()=>{const card=document.querySelector('.trip-hero__card');return card.querySelectorAll('hr').length===0&&![...card.children].some(el=>getComputedStyle(el,'::before').borderTopWidth!=='0px'||getComputedStyle(el,'::after').borderTopWidth!=='0px')})()`), true, `${slug} 首屏信息区不应有分隔线`)
-    if (expected > 1) assert.equal(s.dotsGap, 16, `${slug} 圆点应在图片底边上方 16（实际 ${s.dotsGap}）`)
+    if (expected > 1) {
+      if (hasFlash) assert.equal(s.dotsVsCarousel, 40, `${slug} 有活动券时圆点仍应距轮播底边 40（实际 ${s.dotsVsCarousel}）`)
+      else assert.equal(s.dotsGap, 16, `${slug} 圆点应在信息卡上沿上方 16（实际 ${s.dotsGap}）`)
+    }
     assert.equal([s.firstLoading, s.firstPriority].join(), 'eager,high', `${slug} 首图 eager + fetchpriority=high`)
     assert.equal(s.lazyRest, true, `${slug} 其余图片 lazy`)
     assert.equal(s.imageFit, 'contain', `${slug} 图片应 contain 居中留白，不裁切不拉伸`)
@@ -202,9 +214,15 @@ export async function checkHeroCarousel({ send, evaluate, waitFor, sessionId, ba
   await open('cangdong-12d')
   s = await state()
   assert.equal(s.height, Math.round(390 * 4 / 3), '390 下全宽 3:4 画布高应≈520')
-  assert.equal(s.overlap, 16, '390 下内容区轻压图片 16')
-  assert.equal(s.cardRadius, '16px 16px 0px', '390 下内容区顶部圆角 16')
-  assert.equal(s.dotsGap, 16, `390 下圆点在可见底边上方 16（实际 ${s.dotsGap}）`)
+  // 活动券贴住轮播底边、信息卡压住券底；overlap<0 只表示卡片排在券之后
+  const flash390 = await evaluate(`!!document.querySelector('.flash-demo')`)
+  if (flash390) assert.ok(s.overlap < 0, `390 下有活动券时信息卡应排在券之后（实际 ${s.overlap}）`)
+  else assert.equal(s.overlap, 16, '390 下内容区轻压图片 16')
+  if (flash390) assert.equal(s.cardRadius, '20px 20px 0px', '390 下有活动券时信息区顶部圆角应为 20px')
+  else assert.equal(s.cardRadius, '16px 16px 0px', '390 下内容区只保留上方 16px 底座圆角')
+  assert.equal(s.cardBg, s.pageBg, '390 下信息区应与下方页面同色、连成一体')
+  if (flash390) assert.equal(s.dotsVsCarousel, 32, `390 下有活动券时圆点应距轮播底边 32（实际 ${s.dotsVsCarousel}）`)
+  else assert.equal(s.dotsGap, 16, `390 下圆点在信息卡上沿上方 16（实际 ${s.dotsGap}）`)
   // 内容区全宽；里面的文字左右与容器 .wrap 内容区对齐（≤640 读 --wrap-gutter：18；≤380 为 15）
   for (const width of [390, 360]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true }, sessionId)
@@ -212,8 +230,9 @@ export async function checkHeroCarousel({ send, evaluate, waitFor, sessionId, ba
     const e = await state()
     const gutter = width <= 380 ? 15 : 18
     assert.deepEqual([e.cardL, e.cardR], [0, 0], `${width} 内容区应全宽`)
-    assert.equal(e.titleL, gutter, `${width} 内容区文字左边距应为 ${gutter}`)
-    assert.deepEqual([e.titleL, e.wrapL], [gutter, gutter], `${width} 内容区文字应与 .wrap 内容区左对齐`)
+    // 玻璃卡 1px 描边使文字左边距 +1px，允许 ±1px
+    assert.ok(Math.abs(e.titleL - gutter) <= 1, `${width} 内容区文字左边距应≈${gutter}（实际 ${e.titleL}）`)
+    assert.ok(Math.abs(e.titleL - e.wrapL) <= 1, `${width} 内容区文字应与 .wrap 内容区左对齐（实际 ${e.titleL} vs ${e.wrapL}）`)
     assert.equal(e.wrapR, gutter, `${width} 主栏 .wrap 右边距应为 ${gutter}`)
     assert.equal(await evaluate(`(()=>{const card=document.querySelector('.trip-hero__card');return card.querySelectorAll('hr').length===0&&![...card.children].some(el=>getComputedStyle(el,'::before').borderTopWidth!=='0px'||getComputedStyle(el,'::after').borderTopWidth!=='0px')})()`), true, `${width} 内容区不应有分隔线`)
     const h1 = await evaluate(`(()=>{const t=document.querySelector('.trip-hero__title');return {fs:getComputedStyle(t).fontSize,fits:t.scrollWidth<=t.clientWidth+1}})()`)
@@ -229,4 +248,63 @@ export async function checkHeroCarousel({ send, evaluate, waitFor, sessionId, ba
   const cardBottom = await evaluate('Math.round(document.querySelector(".trip-hero__card").getBoundingClientRect().bottom+scrollY)')
   const heroEnd = await evaluate('Math.round(document.querySelector("#hero-end").getBoundingClientRect().top+scrollY)')
   assert.ok(Math.abs(cardBottom - heroEnd) <= 1, `#hero-end 应在信息卡底边（card=${cardBottom} heroEnd=${heroEnd}）`)
+
+  // 9) 实际命中测试：不仅测半径，还确认拐角处渲染的是正确的那层。
+  // ?forceSquircle=1 强制走旧版浏览器的全站圆角兜底，曾把信息层的 z-index 改成 0。
+  // 边缘取样要排除浏览器滚动条，否则刚滚动完会命中右侧滚动条。
+  await send('Emulation.setScrollbarsHidden', { hidden: true }, sessionId)
+  for (const [width, height, mobile] of [[1280, 800, false], [390, 844, true]]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }, sessionId)
+    for (const query of ['', '?forceSquircle=1']) {
+      // 查询参数由模块初始化读取，必须用新的文档进入测试页。
+      await send('Page.navigate', { url: 'about:blank' }, sessionId)
+      await open('zangnan-6d', query)
+      if (query) await waitFor('document.querySelector(".itinerary-card.sq-fallback")')
+      // 活动层由 flashDemo.enabled 决定，这里按 DOM 实际层数验证两种结构。
+      const seams = await evaluate(`(async()=>{
+        const names = ['image', 'coupon', 'card']
+        const els = names.map(name => document.querySelector('.trip-hero__layer--'+name)).filter(Boolean)
+        const [image, card] = [document.querySelector('.trip-hero__layer--image'), document.querySelector('.trip-hero__layer--card')]
+        const coupon = document.querySelector('.trip-hero__layer--coupon')
+        const styles = els.map(el => getComputedStyle(el))
+        const radius = parseFloat(getComputedStyle(card).borderTopLeftRadius)
+        const couponBottom = coupon ? [parseFloat(getComputedStyle(coupon).borderBottomLeftRadius), parseFloat(getComputedStyle(coupon).borderBottomRightRadius)] : null
+        const anchor = coupon || card
+        window.scrollTo({top: scrollY + anchor.getBoundingClientRect().top - 88, behavior: 'instant'})
+        await ${frames}
+        const c = coupon?.getBoundingClientRect(), i = card.getBoundingClientRect()
+        const hit = (x, y) => { const el = document.elementFromPoint(x,y)?.closest('.trip-hero__layer'); return el === image ? 1 : el === coupon ? 2 : el === card ? 3 : 0 }
+        const sample = (r, y) => [r.left + 2, (r.left + r.right) / 2, r.right - 2].map(x => hit(x, y))
+        return {
+          layers: styles.map(s => s.zIndex),
+          hasCoupon: !!coupon,
+          infoRadius: radius,
+          couponBottom,
+          carouselBottom: sample({left:i.left,right:i.right}, i.top - radius - 2),
+          imageBottom: c ? sample(c, c.top - 2) : null,
+          couponTop: c ? sample(c, c.top + 2) : null,
+          cardTop: sample(i, i.top + 2),
+          belowCorners: sample(i, i.top + radius + 2),
+          fallbackActive: document.querySelector('.itinerary-card').classList.contains('sq-fallback'),
+          cardDecorated: card.classList.contains('sq-fallback')
+        }
+      })()`)
+      const label = `${width}px ${query || '默认圆角路径'}`
+      assert.deepEqual(seams.layers, seams.hasCoupon ? ['1', '2', '3'] : ['1', '3'], `${label} 图层 z-index 应按是否启用活动层正确分层`)
+      if (seams.hasCoupon) {
+        // 活动卡片底部两角收圆，与信息层上圆角同心嵌套（下缘露出的红弧线）
+        assert.deepEqual(seams.couponBottom, [seams.infoRadius, seams.infoRadius], `${label} 活动层底部两角应与信息层上圆角一致`)
+        assert.deepEqual(seams.imageBottom, [1, 1, 1], `${label} 轮播底边需完整铺满`)
+        assert.deepEqual(seams.couponTop, [2, 2, 2], `${label} 活动上缘两侧不能露出底色`)
+        assert.deepEqual(seams.cardTop, [2, 3, 2], `${label} 信息顶部中间盖住活动层、两角露出渐变`)
+      } else {
+        assert.deepEqual(seams.carouselBottom, [1, 1, 1], `${label} 无活动层时轮播底边需完整铺满`)
+        assert.deepEqual(seams.cardTop, [1, 3, 1], `${label} 无活动层时信息层两角应露出轮播、中间盖住`)
+      }
+      assert.deepEqual(seams.belowCorners, [3, 3, 3], `${label} 圆角以下必须完整接成内容底座`)
+      if (query) assert.equal(seams.fallbackActive, true, `${label} 必须确认 CSS 圆角兜底已在独立卡片上启动`)
+      assert.equal(seams.cardDecorated, false, `${label} 全站圆角兜底不得接管信息层`)
+    }
+  }
+  await send('Emulation.setScrollbarsHidden', { hidden: false }, sessionId)
 }

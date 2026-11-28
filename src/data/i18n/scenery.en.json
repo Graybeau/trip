@@ -189,7 +189,7 @@
         "region": "Tibet · Shannan",
         "lede": "Over Kamba La, Yamdrok Tso spreads out below. The Kaqingla viewpoint frames the lake, its shoreline and the distant snow peaks together.",
         "facts": [
-          "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+          "Tsome, Southern Tibet · Gurula Tso Light Hiking",
           "D1 · 2 days"
         ],
         "cover": {
@@ -207,7 +207,7 @@
         "region": "Tibet · Shannan",
         "lede": "A heart-shaped lake hidden among snow peaks, seen whole only once you cross the pass. Its colour shifts with the light, and it is completely ringed by snow peaks.",
         "facts": [
-          "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+          "Tsome, Southern Tibet · Gurula Tso Light Hiking",
           "D2 · 2 days"
         ],
         "cover": {
@@ -225,7 +225,7 @@
         "region": "Tibet · Shannan",
         "lede": "A small monastery on the southwest shore of Yamdrok Tso, surrounded by water on three sides with a single road in. Small, but in a rare spot — lake, monastery and snow peaks in one frame.",
         "facts": [
-          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "Tsome, Southern Tibet · Kula Kangri Light Hiking",
           "D2 · 6 days"
         ],
         "cover": {
@@ -243,7 +243,7 @@
         "region": "Tibet · Shannan",
         "lede": "A monastery stop on the way south from Tsome — a short visit to pay respects before continuing to Lhakang.",
         "facts": [
-          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "Tsome, Southern Tibet · Kula Kangri Light Hiking",
           "D3 · 6 days"
         ],
         "cover": {
@@ -261,7 +261,7 @@
         "region": "Tibet · Shannan",
         "lede": "An alpine lake on the way from Lhakang to Cuoyu, wide open with dramatic shifts of light — the centrepiece of the day's kayaking and lakeside stop.",
         "facts": [
-          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "Tsome, Southern Tibet · Kula Kangri Light Hiking",
           "D4 · 6 days"
         ],
         "cover": {
@@ -279,7 +279,7 @@
         "region": "Tibet · Shannan",
         "lede": "We wait at a good viewpoint for the sunrise to climb the snow face of Kula Kangri. Whether the golden sunrise appears depends on the weather; the leader adjusts the departure time to the clouds.",
         "facts": [
-          "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+          "Tsome, Southern Tibet · Kula Kangri Light Hiking",
           "D5 · 6 days"
         ],
         "cover": {
@@ -357,6 +357,78 @@
         "cover": {
           "alt": "Tashilhunpo Monastery",
           "caption": "Tashilhunpo Monastery · Qomolangma"
+        }
+      }
+    },
+    "himalaya-border-8d-d4-21": {
+      "presentation": {
+        "titleLines": [
+          "Pumo Yumco",
+          "Alpine lake"
+        ],
+        "region": "Tibet · Shannan — Shigatse",
+        "lede": "An alpine lake at about 5,000 m ringed by snow peaks, with richly changing colors at sunset.",
+        "facts": [
+          "Himalayan Border Route · Everest South Face",
+          "D4 · 8 days"
+        ],
+        "cover": {
+          "alt": "Pumo Yumco alpine lake and snow peaks with a traveler holding a lamp (cover)",
+          "caption": "Pumo Yumco · Border route"
+        }
+      }
+    },
+    "himalaya-border-8d-d6-22": {
+      "presentation": {
+        "titleLines": [
+          "Niangzong Majue Glacier",
+          "Glacier"
+        ],
+        "region": "Tibet · Shannan — Shigatse",
+        "lede": "A valley glacier in the border area joined to snow peaks, suited to distant viewing and photography.",
+        "facts": [
+          "Himalayan Border Route · Everest South Face",
+          "D6 · 8 days"
+        ],
+        "cover": {
+          "alt": "Niangzong Majue Glacier photo (cover)",
+          "caption": "Niangzong Majue Glacier · Border route"
+        }
+      }
+    },
+    "himalaya-border-8d-d8-23": {
+      "presentation": {
+        "titleLines": [
+          "Karuola Glacier",
+          "Glacier"
+        ],
+        "region": "Tibet · Shannan — Shigatse",
+        "lede": "A large glacier along the Shigatse–Lhasa route whose terminus lies beside the road, a classic sightseeing stop on the way back.",
+        "facts": [
+          "Himalayan Border Route · Everest South Face",
+          "D8 · 8 days"
+        ],
+        "cover": {
+          "alt": "Karuola Glacier photo (cover)",
+          "caption": "Karuola Glacier · Border route"
+        }
+      }
+    },
+    "himalaya-border-8d-d3-20": {
+      "presentation": {
+        "titleLines": [
+          "Kula Kangri",
+          "Snow peak"
+        ],
+        "region": "Tibet · Shannan — Shigatse",
+        "lede": "One of the notable peaks of the Himalayas, snow-capped year-round and a classic snow-peak viewing spot in Shannan.",
+        "facts": [
+          "Himalayan Border Route · Everest South Face",
+          "D3 · 8 days"
+        ],
+        "cover": {
+          "alt": "Kula Kangri pyramid-shaped snow peak at golden sunrise",
+          "caption": "Kula Kangri · Border route"
         }
       }
     }

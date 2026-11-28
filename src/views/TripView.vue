@@ -8,6 +8,7 @@ import BottomNavbar from '@/components/trip/BottomNavbar.vue'
 import CostSection from '@/components/trip/CostSection.vue'
 import RefundSection from '@/components/trip/RefundSection.vue'
 import DaySection from '@/components/trip/DaySection.vue'
+import DepartureSection from '@/components/trip/DepartureSection.vue'
 import RouteStorySection from '@/components/trip/RouteStorySection.vue'
 import PromotionSection from '@/components/trip/PromotionSection.vue'
 import FaqSection from '@/components/trip/FaqSection.vue'
@@ -51,6 +52,7 @@ watch(() => props.detail?.info.slug, (slug, previousSlug) => {
       <!-- 限时活动卡紧跟首屏；全部过期时组件自身不渲染 -->
       <PromotionSection v-if="detail.promotions?.length" />
       <TripOverview />
+      <DepartureSection />
       <DaySection />
       <RouteStorySection />
       <CostSection />

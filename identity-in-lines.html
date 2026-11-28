@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Identity, in lines.</title>
+<style>
+  :root{
+    --paper:#faf9f6; --ink:#202220; --muted:#6d6b65; --hair:#d9d6cf;
+    --sans: Arial, Helvetica, "Helvetica Neue", sans-serif;
+    --serif: Georgia, "Times New Roman", Times, serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink)}
+  body{font-family:var(--sans);-webkit-font-smoothing:antialiased;padding:0 clamp(18px,5vw,56px) 64px}
+  .wrap{max-width:1200px;margin:0 auto}
+
+  /* masthead */
+  .masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:26px 0 18px;border-bottom:1px solid var(--hair)}
+  .brandline{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .brandline span{font-weight:400;color:var(--muted);letter-spacing:.16em}
+  .motion{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;
+    border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);
+    font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .motion .dot{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+  .motion[aria-pressed="false"] .dot{background:transparent;border:1px solid var(--ink)}
+  .motion:focus-visible,.reveal:focus-visible,.close:focus-visible,.card:focus-visible{outline:2px solid #267dff;outline-offset:3px}
+
+  /* headings */
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,57px);
+    line-height:1.06;letter-spacing:-.02em;margin:46px 0 14px}
+  .intro{font-family:var(--serif);font-size:clamp(16px,2vw,20px);color:var(--muted);
+    margin:0 0 40px;max-width:46ch;line-height:1.5}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;align-items:start}
+  .card{position:relative;aspect-ratio:0.70;min-height:460px;outline:none}
+  .plate{position:absolute;inset:0;border:1px solid rgba(32,34,32,.12);opacity:.7;
+    transform:translateY(6px);transition:transform 300ms ease-out,opacity 300ms ease-out;pointer-events:none}
+  .face{position:absolute;inset:0;border:1px solid rgba(32,34,32,.08);border-radius:17px;
+    overflow:hidden;transform:translateY(0);transition:transform 300ms ease-out}
+  .plate{border-radius:17px}
+  .card:hover .face,.card:focus-visible .face{transform:translateY(-4px)}
+  .card:hover .plate,.card:focus-visible .plate{transform:translateY(12px);opacity:1}
+  .face canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .brandname{position:absolute;left:76px;top:26px;font-size:13px;letter-spacing:.2em;
+    text-transform:uppercase;font-weight:700;pointer-events:none}
+  .status{position:absolute;left:76px;top:46px;font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;opacity:.62;pointer-events:none}
+  .caption{position:absolute;left:24px;right:24px;bottom:24px;pointer-events:none}
+  .slogan{font-size:clamp(27px,2.7vw,37px);line-height:1.06;letter-spacing:-.02em;
+    font-weight:700;margin:0 0 18px;max-width:11ch}
+  .reveal{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;
+    border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;
+    font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .reveal:hover{background:rgba(127,127,127,.16)}
+  .card[data-brand="apple"] .face{background:#eeeeeb;color:#202220}
+  .card[data-brand="apple"] .plate{background:#cdcdcb}
+  .card[data-brand="google"] .face{background:#2152e7;color:#f4f7ff}
+  .card[data-brand="google"] .plate{background:#5e81ec}
+  .card[data-brand="tesla"] .face{background:#111212;color:#f6f4f2}
+  .card[data-brand="tesla"] .plate{background:#525352}
+
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;
+    margin-top:44px;padding-top:18px;border-top:1px solid var(--hair);
+    font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  footer p{margin:0}
+
+  dialog{border:1px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);
+    max-width:min(720px,92vw);width:100%;padding:24px}
+  dialog::backdrop{background:rgba(20,20,18,.42)}
+  dialog h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 6px}
+  dialog .meta{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 16px;text-transform:uppercase}
+  dialog pre{margin:0 0 18px;padding:16px;background:#fff;border:1px solid var(--hair);border-radius:8px;
+    white-space:pre-wrap;word-break:break-all;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace}
+  .close{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);
+    background:var(--ink);color:#fff;font-family:var(--sans);font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+
+  .fallback{margin:40px 0;padding:18px;border:1px solid var(--hair);border-radius:8px;color:var(--muted)}
+
+  @media (max-width:650px){
+    .cards{grid-template-columns:1fr;gap:26px}
+    .card{aspect-ratio:0.70;min-height:0;width:100%}
+    h1{margin-top:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brandline">StyleKit <span>/ Visual studies</span></div>
+    <button id="motion" class="motion" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span class="mlabel">Motion · On</span></button>
+  </header>
+
+  <main>
+    <h1>Identity, in lines.</h1>
+    <p class="intro">Move through a familiar mark. Find the structure beneath the surface.</p>
+
+    <noscript><p class="fallback">This visual study needs JavaScript to draw the line fields.</p></noscript>
+
+    <section class="cards" id="cards" aria-label="Three brand line studies"></section>
+  </main>
+
+  <footer>
+    <p>A study of recognition and reconstruction.</p>
+    <p>One path. A field of light. Four line weights.</p>
+  </footer>
+</div>
+
+<dialog id="source" aria-labelledby="source-title">
+  <h2 id="source-title">Source path</h2>
+  <p class="meta" id="source-meta">Apple · 24 × 24 · scale 0.82</p>
+  <pre id="source-path"></pre>
+  <button class="close" type="button" id="source-close">Close</button>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------------------
+     Brand data — exact Path2D strings, seeds, scales, colours and slogans.
+  --------------------------------------------------------------------------- */
+  var BRANDS = [
+    {
+      key: 'apple', name: 'Apple', seed: 3, scale: 0.82,
+      bg: '#eeeeeb', ink: '#202220', detect: '#267dff',
+      slogan: 'Think different.',
+      path: 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'
+    },
+    {
+      key: 'google', name: 'Google', seed: 29, scale: 0.79,
+      bg: '#2152e7', ink: '#c2dcff', detect: '#91dcff',
+      slogan: 'Find your next possibility.',
+      path: 'M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z'
+    },
+    {
+      key: 'tesla', name: 'Tesla', seed: 51, scale: 0.81,
+      bg: '#111212', ink: '#ec353e', detect: '#4eaeff',
+      slogan: 'Accelerate the future.',
+      path: 'M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z'
+    }
+  ];
+
+  var GRID = 60, SS = 5, TMP = GRID * SS;      // 60 cells × 5 supersample px = 300
+  var COLS = 60, SEGS = 30;                     // 60 columns, 30 segments each
+  var WIDTHS = [0.38, 1.12, 2.28, 3.80];
+  var ALPHAS = [0.15, 0.64, 0.93, 1];
+  var THRESH = [0.12, 0.42, 0.89];
+
+  /* ---------------------------------------------------------------------------
+     Capability check — fail soft, no uncaught exceptions.
+  --------------------------------------------------------------------------- */
+  function supported() {
+    try {
+      if (typeof Path2D === 'undefined') return false;
+      var c = document.createElement('canvas');
+      return !!c.getContext && !!c.getContext('2d');
+    } catch (e) { return false; }
+  }
+  if (!supported()) {
+    var note = document.createElement('p');
+    note.className = 'fallback';
+    note.textContent = 'This study needs Canvas 2D and Path2D, which this browser does not provide.';
+    document.getElementById('cards').appendChild(note);
+    return;
+  }
+
+  /* ---------------------------------------------------------------------------
+     ONE-TIME path sampling. Each brand: its own detached 300×300 canvas,
+     opaque black fill, white Path2D fill, ONE getImageData, 60×60 Rec.709
+     average → Float32Array(3600). Then the canvas / ctx / pixels go away.
+     Never re-sampled — including on resize or DPR changes.
+  --------------------------------------------------------------------------- */
+  var sampleCount = 0;
+  function samplePath(def) {
+    var canvas = document.createElement('canvas');
+    canvas.width = TMP; canvas.height = TMP;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, TMP, TMP);
+
+    var s = TMP * def.scale / 24;
+    ctx.setTransform(s, 0, 0, s, TMP / 2, TMP / 2);
+    ctx.translate(-12, -12);
+    ctx.fillStyle = '#fff';
+    ctx.fill(new Path2D(def.path));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+    var data = ctx.getImageData(0, 0, TMP, TMP).data;
+    var lum = new Float32Array(GRID * GRID);
+    for (var gy = 0; gy < GRID; gy++) {
+      for (var gx = 0; gx < GRID; gx++) {
+        var sum = 0;
+        for (var sy = 0; sy < SS; sy++) {
+          for (var sx = 0; sx < SS; sx++) {
+            var px = gx * SS + sx, py = gy * SS + sy;
+            var i = (py * TMP + px) * 4;
+            sum += 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+          }
+        }
+        lum[gy * GRID + gx] = sum / (SS * SS * 255);
+      }
+    }
+    sampleCount++;
+    canvas.width = 0; canvas.height = 0;   // release backing store
+    ctx = null; data = null; canvas = null;
+    return lum;                            // only the table + metadata survive
+  }
+
+  var TABLES = BRANDS.map(samplePath);       // exactly three samples, ever
+
+  /* ---------------------------------------------------------------------------
+     Deterministic flowing noise — xorshift32 seed 7319, 128×128 lattice,
+     smooth bilinear value noise. No Math.random anywhere in the animation.
+  --------------------------------------------------------------------------- */
+  var NS = 128;
+  var NOISE = new Float32Array(NS * NS);
+  var rng = 7319 >>> 0;
+  function xorshift() {
+    rng ^= rng << 13; rng >>>= 0;
+    rng ^= rng >>> 17; rng >>>= 0;
+    rng ^= rng << 5;  rng >>>= 0;
+    return rng;
+  }
+  for (var n = 0; n < NS * NS; n++) NOISE[n] = (xorshift() / 4294967295) * 2 - 1;
+
+  function noiseAt(x, y) {
+    var xi = Math.floor(x), yi = Math.floor(y);
+    var tx = x - xi, ty = y - yi;
+    var sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+    var x0 = xi & 127, x1 = (xi + 1) & 127, y0 = yi & 127, y1 = (yi + 1) & 127;
+    var a = NOISE[y0 * NS + x0], b = NOISE[y0 * NS + x1];
+    var c = NOISE[y1 * NS + x0], d = NOISE[y1 * NS + x1];
+    var top = a + (b - a) * sx, bot = c + (d - c) * sx;
+    return top + (bot - top) * sy;
+  }
+  function adjust(lum, noise) { return lum * 0.94 + noise * 0.12 * (0.25 + lum * 0.75); }
+  function quantize(v) { return v < THRESH[0] ? 0 : v < THRESH[1] ? 1 : v < THRESH[2] ? 2 : 3; }
+
+  /* ---------------------------------------------------------------------------
+     DOM cards.
+  --------------------------------------------------------------------------- */
+  var cardsRoot = document.getElementById('cards');
+  var cards = BRANDS.map(function (def, i) {
+    var art = document.createElement('article');
+    art.className = 'card'; art.dataset.brand = def.key; art.tabIndex = 0;
+    art.setAttribute('aria-label', def.name + ' — line-field study. Focus to reveal detection.');
+    art.innerHTML =
+      '<div class="plate" aria-hidden="true"></div>' +
+      '<div class="face">' +
+        '<canvas aria-hidden="true"></canvas>' +
+        '<div class="brandname">' + def.name + '</div>' +
+        '<div class="status" data-status>IDLE</div>' +
+        '<div class="caption"><p class="slogan">' + def.slogan + '</p>' +
+        '<button class="reveal" type="button">Reveal the source →</button></div>' +
+      '</div>';
+    cardsRoot.appendChild(art);
+
+    var canvas = art.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
+    var st = {
+      def: def, table: TABLES[i], el: art, canvas: canvas, ctx: ctx,
+      dpr: 0, cssW: 0, cssH: 0,
+      // spring segment state
+      ox: new Float32Array(COLS * SEGS), oy: new Float32Array(COLS * SEGS),
+      vx: new Float32Array(COLS * SEGS), vy: new Float32Array(COLS * SEGS),
+      // pointer
+      pendingClient: null, px: 0, py: 0, hasPointer: false,
+      pulse: 0, pulseX: 0, pulseY: 0, lastPulseX: 0, lastPulseY: 0, pulseArmed: false,
+      // detection
+      field: new Float32Array(GRID * GRID),
+      integral: new Float32Array((GRID + 1) * (GRID + 1)),
+      slots: [], nextId: 1, lastScan: -1e9,
+      status: 'IDLE', statusEl: art.querySelector('[data-status]'),
+      focused: false, visible: true,
+      // geometry (CSS px, relative to canvas)
+      fieldRect: { x: 0, y: 0, w: 0, h: 0 }
+    };
+    wireCard(st);
+    return st;
+  });
+
+  function setStatus(st, value) {
+    if (st.status !== value) { st.status = value; st.statusEl.textContent = value; }
+  }
+
+  /* ---------------------------------------------------------------------------
+     Pointer / touch: store the latest client coords, read bounds once per frame.
+     Pulse re-arms on enter, touch, or >1.5px accumulated travel.
+  --------------------------------------------------------------------------- */
+  function armPulse(st, x, y) {
+    st.pulse = 1; st.pulseX = x; st.pulseY = y;
+    st.lastPulseX = x; st.lastPulseY = y; st.pulseArmed = true;
+  }
+  function wireCard(st) {
+    var el = st.el;
+    function local(clientX, clientY) {
+      var r = st.canvas.getBoundingClientRect();
+      return { x: clientX - r.left, y: clientY - r.top };
+    }
+    el.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      st.pendingClient = { x: e.clientX, y: e.clientY, enter: true };
+    });
+    el.addEventListener('pointermove', function (e) {
+      st.pendingClient = { x: e.clientX, y: e.clientY, enter: false, touch: e.pointerType === 'touch' };
+    });
+    el.addEventListener('pointerleave', function () {
+      st.pendingClient = null; st.hasPointer = false; st.pulseArmed = false;
+    });
+    el.addEventListener('touchstart', function (e) {
+      if (!e.touches.length) return;
+      st.pendingClient = { x: e.touches[0].clientX, y: e.touches[0].clientY, touch: true, enter: true };
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!e.touches.length) return;
+      st.pendingClient = { x: e.touches[0].clientX, y: e.touches[0].clientY, touch: true, enter: false };
+    }, { passive: true });
+    el.addEventListener('touchend', function () { st.pendingClient = null; st.hasPointer = false; }, { passive: true });
+    el.addEventListener('focus', function () { st.focused = true; });
+    el.addEventListener('blur', function () { st.focused = false; });
+    el.querySelector('.reveal').addEventListener('click', function () { openSource(st.def, this); });
+  }
+
+  function consumePointer(st) {
+    var p = st.pendingClient;
+    if (!p) return;
+    st.pendingClient = null;
+    var q = localPoint(st, p.x, p.y);
+    var moved = Math.hypot(q.x - st.lastPulseX, q.y - st.lastPulseY);
+    if (p.enter || p.touch || !st.pulseArmed || moved > 1.5) armPulse(st, q.x, q.y);
+    st.px = q.x; st.py = q.y; st.hasPointer = true;
+  }
+  function localPoint(st, clientX, clientY) {
+    var r = st.canvas.getBoundingClientRect();
+    return { x: clientX - r.left, y: clientY - r.top };
+  }
+
+  /* ---------------------------------------------------------------------------
+     Sizing — backing store = CSS size × DPR (rounded). Always compare current
+     DPR before drawing; ResizeObserver and resolution changes also update it.
+     This never touches the sampled tables.
+  --------------------------------------------------------------------------- */
+  function resizeCard(st) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = st.canvas.clientWidth, h = st.canvas.clientHeight;
+    if (!w || !h) return;
+    if (st.cssW === w && st.cssH === h && st.dpr === dpr) return;
+    st.cssW = w; st.cssH = h; st.dpr = dpr;
+    st.canvas.width = Math.round(w * dpr);
+    st.canvas.height = Math.round(h * dpr);
+    st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var padX = Math.max(18, w * 0.062);
+    st.fieldRect = {
+      x: padX, y: Math.max(86, h * 0.155),
+      w: w - padX * 2, h: Math.max(120, h - Math.max(86, h * 0.155) - h * 0.29)
+    };
+    if (!running) drawStatic(st);   // paused: repaint a stable frame
+  }
+  var ro = new ResizeObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      var st = cards.filter(function (c) { return c.el === entries[i].target; })[0];
+      if (st) resizeCard(st);
+    }
+  });
+  cards.forEach(function (st) { ro.observe(st.el); });
+
+  var resolutionMQ = null;
+  function watchDPR() {
+    if (resolutionMQ) { try { resolutionMQ.removeEventListener('change', onDPR); } catch (e) {} }
+    resolutionMQ = window.matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)');
+    try { resolutionMQ.addEventListener('change', onDPR); } catch (e) {}
+  }
+  function onDPR() {
+    cards.forEach(resizeCard);   // explicit DPR comparison inside
+    watchDPR();
+    if (!running) cards.forEach(drawStatic);
+  }
+  watchDPR();
+
+  /* ---------------------------------------------------------------------------
+     Field drawing. 60 columns × 30 segments, each segment spanning two grid
+     rows, 0.7px gap, butt caps, grouped by weight (one stroke per group).
+     The small top-left mark is drawn from the SAME table via the same routine.
+  --------------------------------------------------------------------------- */
+  function drawField(st, rect, cols, segs, t, withPointer) {
+    var ctx = st.ctx, tab = st.table;
+    var cellW = rect.w / GRID, cellH = rect.h / GRID;
+    var base = cellW / 5.25;
+    var groups = [[], [], [], []];
+    var radius = rect.w / 4;
+    var k = 145, damp = 19;
+    var segH = cellH * 2 - 0.7;
+
+    for (var c = 0; c < cols; c++) {
+      var lumX = c * (GRID / cols);
+      for (var r = 0; r < segs; r++) {
+        var lumY = r * (GRID / segs) * 2; // two grid rows per segment
+        var gx0 = Math.min(GRID - 1, Math.floor(lumX));
+        var gy0 = Math.min(GRID - 1, Math.floor(lumY));
+        var gy1 = Math.min(GRID - 1, gy0 + 1);
+        var lum = (tab[gy0 * GRID + gx0] + tab[gy1 * GRID + gx0]) * 0.5;
+
+        var nv = noiseAt(c * 0.15 + st.def.seed, r * 0.16 - t * 0.17);
+        var adjusted = adjust(lum, nv);
+        var bucket = quantize(adjusted);
+
+        var idx = r * cols + c;
+        var bx = rect.x + (c + 0.5) * cellW;
+        var by = rect.y + (r + 1) * cellH * 2; // centre across two grid rows
+        // segments laid out with two grid rows each
+        by = rect.y + (r * 2 + 1) * cellH;
+
+        if (withPointer && st.pulse > 0.001 && st.hasPointer) {
+          var dx = bx + st.ox[idx] - st.pulseX;
+          var dy = by + st.oy[idx] - st.pulseY;
+          var dist = Math.sqrt(dx * dx + dy * dy) || 0.0001;
+          if (dist < radius) {
+            var infl = Math.pow(1 - dist / radius, 2) * st.pulse * 25;
+            var tx = (dx / dist) * infl, ty = (dy / dist) * infl * 0.58;
+            st.vx[idx] += (k * (tx - st.ox[idx]) - damp * st.vx[idx]) * (1 / 30);
+            st.vy[idx] += (k * (ty - st.oy[idx]) - damp * st.vy[idx]) * (1 / 30);
+          } else {
+            st.vx[idx] += (k * (0 - st.ox[idx]) - damp * st.vx[idx]) * (1 / 30);
+            st.vy[idx] += (k * (0 - st.oy[idx]) - damp * st.vy[idx]) * (1 / 30);
+          }
+        }
+        // integrate spring (substep ≤ 1/30)
+        st.ox[idx] += st.vx[idx] * (1 / 30);
+        st.oy[idx] += st.vy[idx] * (1 / 30);
+
+        if (bucket > 0) {
+          groups[bucket].push(
+            bx + st.ox[idx], by + st.oy[idx] - segH / 2,
+            bx + st.ox[idx], by + st.oy[idx] + segH / 2
+          );
+        }
+      }
+    }
+
+    ctx.lineCap = 'butt';
+    for (var g = 1; g < 4; g++) {
+      var arr = groups[g];
+      if (!arr.length) continue;
+      ctx.beginPath();
+      for (var a = 0; a < arr.length; a += 4) {
+        ctx.moveTo(arr[a], arr[a + 1]);
+        ctx.lineTo(arr[a + 2], arr[a + 3]);
+      }
+      ctx.lineWidth = WIDTHS[g] * base;
+      ctx.globalAlpha = ALPHAS[g];
+      ctx.strokeStyle = st.def.ink;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawMark(st, t) {
+    var ctx = st.ctx, w = st.cssW;
+    var size = Math.max(34, Math.min(48, w * 0.12));
+    drawField(st, { x: Math.max(18, w * 0.062), y: 22, w: size, h: size }, 20, 10, t, false);
+  }
+
+  /* ---------------------------------------------------------------------------
+     Detection field — from the CURRENT numeric line field, never the pixels.
+     Bilinear-accumulate each visible segment into its two grid rows, then
+     integral image → 7×7 means → external expansion → NMS → identity matching
+     → integer snap → critically-damped display spring → fades → connectors.
+  --------------------------------------------------------------------------- */
+  function scanField(st, t) {
+    var f = st.field, I = st.integral;
+    f.fill(0);
+    var rect = st.fieldRect;
+    var cellW = rect.w / GRID, cellH = rect.h / GRID;
+    var segH = cellH * 2 - 0.7;
+
+    for (var c = 0; c < COLS; c++) {
+      for (var r = 0; r < SEGS; r++) {
+        var idx = r * COLS + c;
+        var lumX = c, lumY = r * 2;
+        var lum = (st.table[lumY * GRID + lumX] + st.table[Math.min(GRID - 1, lumY + 1) * GRID + lumX]) * 0.5;
+        var nv = noiseAt(c * 0.15 + st.def.seed, r * 0.16 - t * 0.17);
+        var adj = adjust(lum, nv);
+        if (quantize(adj) === 0) continue;
+
+        var bx = rect.x + (c + 0.5) * cellW + st.ox[idx];
+        var by = rect.y + (r * 2 + 1) * cellH + st.oy[idx];
+        // normalize into grid space, then split across the segment's two rows
+        var gxf = (bx - rect.x) / cellW - 0.5;
+        var rowLo = r * 2, rowHi = Math.min(GRID - 1, r * 2 + 1);
+        var c0 = Math.max(0, Math.min(GRID - 1, Math.floor(gxf)));
+        var c1 = Math.min(GRID - 1, c0 + 1);
+        var wx = Math.max(0, Math.min(1, gxf - c0));
+        var wyCentre = Math.max(0, Math.min(1, ((by - rect.y) / cellH) - rowLo));
+        // weight to the two rows by where the segment centre sits
+        var wLo = 1 - wyCentre * 0.5, wHi = 0.25 + wyCentre * 0.5;
+        f[rowLo * GRID + c0] += adj * (1 - wx) * wLo;
+        f[rowLo * GRID + c1] += adj * wx * wLo;
+        f[rowHi * GRID + c0] += adj * (1 - wx) * wHi;
+        f[rowHi * GRID + c1] += adj * wx * wHi;
+      }
+    }
+
+    // integral image (1-based)
+    I.fill(0);
+    for (var y = 1; y <= GRID; y++) {
+      var rowSum = 0;
+      for (var x = 1; x <= GRID; x++) {
+        rowSum += f[(y - 1) * GRID + (x - 1)];
+        I[y * (GRID + 1) + x] = I[(y - 1) * (GRID + 1) + x] + rowSum;
+      }
+    }
+    function windowMean(cx, cy) {
+      var x0 = cx - 3, x1 = cx + 4, y0 = cy - 3, y1 = cy + 4;
+      var sum = I[y1 * (GRID + 1) + x1] - I[y0 * (GRID + 1) + x1]
+              - I[y1 * (GRID + 1) + x0] + I[y0 * (GRID + 1) + x0];
+      return sum / 49;
+    }
+
+    var best = 0, bestX = 0, bestY = 0;
+    var means = [];
+    for (var cy = 3; cy < GRID - 3; cy++) {
+      for (var cx = 3; cx < GRID - 3; cx++) {
+        var m = windowMean(cx, cy);
+        means.push({ x: cx, y: cy, m: m });
+        if (m > best) { best = m; bestX = cx; bestY = cy; }
+      }
+    }
+    if (best < 0.04) { st.slots.forEach(function (s) { s.active = false; }); return; }
+
+    var prev = st.slots.filter(function (s) { return s.active; }).slice(-1)[0];
+    var cands = means.filter(function (o) { return o.m >= best * 0.48; });
+    cands.forEach(function (o) {
+      o.score = o.m + 0.025 * Math.exp(-(Math.pow(o.x - (prev ? prev.tx : bestX), 2)
+                                        + Math.pow(o.y - (prev ? prev.ty : bestY), 2)) / 128);
+    });
+    cands.sort(function (a, b) { return b.score - a.score; });
+
+    var picked = [], minDist = 16;
+    for (var pass = 0; pass < 2 && picked.length < 2; pass++, minDist = 12) {
+      picked = [];
+      for (var ci2 = 0; ci2 < cands.length && picked.length < 3; ci2++) {
+        var ok = true;
+        for (var pj = 0; pj < picked.length; pj++) {
+          if (Math.hypot(cands[ci2].x - picked[pj].x, cands[ci2].y - picked[pj].y) < minDist) { ok = false; break; }
+        }
+        if (ok) picked.push(cands[ci2]);
+      }
+    }
+    picked = picked.slice(0, 3);
+
+    // match to existing slots within 12 cells; preserve id / velocity / order
+    var used = {};
+    picked.forEach(function (o, order) {
+      var tx = Math.round(o.x), ty = Math.round(o.y);
+      var match = null, bestD = 13;
+      st.slots.forEach(function (s) {
+        if (used[s.id]) return;
+        var d = Math.hypot(s.tx - tx, s.ty - ty);
+        if (d < bestD) { bestD = d; match = s; }
+      });
+      if (!match) { match = { id: st.nextId++, tx: tx, ty: ty, sx: tx, sy: ty, vx: 0, vy: 0, alpha: 0, active: true, order: order }; st.slots.push(match); }
+      used[match.id] = true;
+      match.tx = tx; match.ty = ty; match.active = true; match.order = order;
+    });
+    st.slots.forEach(function (s) { if (!used[s.id]) s.active = false; });
+    st.slots.sort(function (a, b) { return a.order - b.order; });
+  }
+
+  function stepDetections(st, dt) {
+    var sub = Math.min(dt, 1 / 120);
+    // Detection overlay is only visible while a pointer is in the card or it has
+    // keyboard focus; otherwise fade it out. The numeric scan still runs so a
+    // box is ready to reappear the moment focus/pointer returns.
+    var showBox = st.focused || st.hasPointer;
+    st.slots.forEach(function (s) {
+      // critically damped display spring, substeps ≤ 1/120
+      var remain = dt;
+      while (remain > 0) {
+        var h = Math.min(sub, remain); remain -= h;
+        var ax = 144 * (s.tx - s.sx) - 24 * s.vx;
+        var ay = 144 * (s.ty - s.sy) - 24 * s.vy;
+        s.vx += ax * h; s.vy += ay * h;
+        s.sx += s.vx * h; s.sy += s.vy * h;
+      }
+      var target = (s.active && showBox) ? 1 : 0;
+      s.alpha += (target - s.alpha) * (1 - Math.exp(-dt * 16));
+    });
+    // retire faded-out slots so a new target can take the place
+    st.slots = st.slots.filter(function (s) { return s.active || s.alpha > 0.04; });
+    if (st.slots.length > 3) st.slots = st.slots.slice(-3);
+  }
+
+  function drawDetections(st) {
+    var ctx = st.ctx, rect = st.fieldRect;
+    var cellW = rect.w / GRID, cellH = rect.h / GRID;
+    var live = st.slots.filter(function (s) { return s.alpha > 0.04; });
+    if (!live.length) return;
+
+    // connectors follow the LOWER alpha of the two endpoints
+    for (var i = 1; i < live.length; i++) {
+      var a = live[i - 1], b = live[i];
+      var al = Math.min(a.alpha, b.alpha) * 0.5;
+      ctx.globalAlpha = al; ctx.strokeStyle = st.def.detect; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(rect.x + (a.sx + 0.5) * cellW, rect.y + (a.sy + 0.5) * cellH);
+      ctx.lineTo(rect.x + (b.sx + 0.5) * cellW, rect.y + (b.sy + 0.5) * cellH);
+      ctx.stroke();
+    }
+
+    live.forEach(function (s) {
+      var settled = Math.abs(s.sx - s.tx) < 0.05 && Math.abs(s.sy - s.ty) < 0.05;
+      var cx = settled ? s.tx : Math.round(s.sx * 10) / 10;
+      var cy = settled ? s.ty : Math.round(s.sy * 10) / 10;
+      var x = rect.x + (cx - 4.5) * cellW, y = rect.y + (cy - 4.5) * cellH;
+      var bw = 9 * cellW, bh = 9 * cellH;
+      ctx.globalAlpha = s.alpha;
+      ctx.fillStyle = st.def.detect; ctx.globalAlpha = s.alpha * 0.10;
+      ctx.fillRect(x, y, bw, bh);
+      ctx.globalAlpha = s.alpha; ctx.strokeStyle = st.def.detect; ctx.lineWidth = 1.25;
+      ctx.strokeRect(x + 0.5, y + 0.5, bw - 1, bh - 1);
+      // corner ticks
+      var tick = Math.max(6, Math.min(12, cellW * 1.6));
+      ctx.lineWidth = 2.5; ctx.beginPath();
+      ctx.moveTo(x, y + tick); ctx.lineTo(x, y); ctx.lineTo(x + tick, y);
+      ctx.moveTo(x + bw - tick, y); ctx.lineTo(x + bw, y); ctx.lineTo(x + bw, y + tick);
+      ctx.moveTo(x + bw, y + bh - tick); ctx.lineTo(x + bw, y + bh); ctx.lineTo(x + bw - tick, y + bh);
+      ctx.moveTo(x + tick, y + bh); ctx.lineTo(x, y + bh); ctx.lineTo(x, y + bh - tick);
+      ctx.stroke();
+      // coordinates
+      ctx.globalAlpha = s.alpha * 0.95;
+      ctx.fillStyle = st.def.detect;
+      ctx.font = '10px Arial, Helvetica, sans-serif';
+      ctx.fillText(String(Math.round(cx)).padStart(2, '0') + ',' + String(Math.round(cy)).padStart(2, '0'), x + 2, y - 5);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------------------------------------------------------------------------
+     Frame / static painting.
+  --------------------------------------------------------------------------- */
+  function paint(st, t, animate) {
+    var ctx = st.ctx;
+    ctx.clearRect(0, 0, st.cssW, st.cssH);
+    drawField(st, st.fieldRect, COLS, SEGS, t, animate);
+    drawMark(st, t);
+    drawDetections(st);
+  }
+
+  function drawStatic(st) {
+    resizeCard(st);
+    if (!st.cssW) return;
+    var showBox = st.focused || st.hasPointer;
+    scanField(st, 0);
+    st.slots.forEach(function (s) {
+      s.sx = s.tx; s.sy = s.ty; s.vx = 0; s.vy = 0;
+      s.alpha = s.active && showBox ? 1 : 0;
+    });
+    setStatus(st, showBox ? 'LOCKED' : 'IDLE');
+    paint(st, 0, false);
+  }
+  cards.forEach(drawStatic);
+
+  /* ---------------------------------------------------------------------------
+     Animation scheduler. Pauses on hidden page, offscreen cards, open dialog,
+     and the motion toggle. Resets the time base when resuming.
+  --------------------------------------------------------------------------- */
+  var motionOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var running = false, rafId = 0, lastTime = 0, elapsed = 0;
+  var dialogOpen = false, pageHidden = document.hidden;
+
+  var motionBtn = document.getElementById('motion');
+  var motionLabel = motionBtn.querySelector('.mlabel');
+  function syncMotionUI() {
+    motionBtn.setAttribute('aria-pressed', motionOn ? 'true' : 'false');
+    motionLabel.textContent = 'Motion · ' + (motionOn ? 'On' : 'Off');
+  }
+  syncMotionUI();
+
+  function activeCards() {
+    return cards.filter(function (st) { return st.visible; });
+  }
+  function shouldRun() { return motionOn && !dialogOpen && !pageHidden && activeCards().length > 0; }
+
+  function frame(now) {
+    if (!shouldRun()) { running = false; rafId = 0; return; }
+    if (!lastTime) lastTime = now;
+    var dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now; elapsed += dt;
+
+    var any = false;
+    cards.forEach(function (st) {
+      resizeCard(st);
+      if (!st.cssW) return;
+      if (!st.visible) { return; } // offscreen: keep last stable frame, no work
+      any = true;
+      consumePointer(st);
+      st.pulse *= Math.exp(-dt * 5.5);
+      if (!st.hasPointer && !st.focused) st.pulseArmed = false;
+
+      if (now - st.lastScan >= 100) { scanField(st, elapsed); st.lastScan = now; }
+      stepDetections(st, dt);
+      setStatus(st, st.pulse > 0.08 ? 'TRACKING' : (st.focused ? 'LOCKED' : 'IDLE'));
+      paint(st, elapsed, true);
+    });
+
+    if (any) rafId = requestAnimationFrame(frame);
+    else { running = false; rafId = 0; }
+  }
+  function start() {
+    if (running || !shouldRun()) return;
+    running = true; lastTime = 0; rafId = requestAnimationFrame(frame);
+  }
+  function stop() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0; lastTime = 0;
+    cards.forEach(function (st) { if (!st.visible) return; drawStatic(st); });
+  }
+  function reevaluate() { if (shouldRun()) start(); else stop(); }
+
+  motionBtn.addEventListener('click', function () { motionOn = !motionOn; syncMotionUI(); reevaluate(); });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var st = cards.filter(function (c) { return c.el === e.target; })[0];
+      if (!st) return;
+      st.visible = e.isIntersecting;
+      if (!st.visible) { st.pendingClient = null; st.hasPointer = false; }
+    });
+    reevaluate();
+  }, { threshold: 0.01 });
+  cards.forEach(function (st) { io.observe(st.el); });
+
+  document.addEventListener('visibilitychange', function () { pageHidden = document.hidden; reevaluate(); });
+
+  /* source dialog — pausing while open */
+  var dialog = document.getElementById('source');
+  var sourcePath = document.getElementById('source-path');
+  var sourceMeta = document.getElementById('source-meta');
+  var closeBtn = document.getElementById('source-close');
+  var lastTrigger = null;
+  function openSource(def, trigger) {
+    lastTrigger = trigger;
+    sourceMeta.textContent = def.name + ' · 24 × 24 · scale ' + def.scale.toFixed(2);
+    sourcePath.textContent = def.path;
+    if (!dialog.open) dialog.showModal();
+    dialogOpen = true; closeBtn.focus(); reevaluate();
+  }
+  function closeSource() {
+    if (dialog.open) dialog.close();
+    dialogOpen = false; reevaluate();
+    if (lastTrigger) lastTrigger.focus();
+  }
+  closeBtn.addEventListener('click', closeSource);
+  dialog.addEventListener('cancel', function (e) { e.preventDefault(); closeSource(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) closeSource(); });
+
+  /* resolution change while paused still repaints a static frame */
+  window.addEventListener('resize', function () {
+    cards.forEach(resizeCard);
+    if (!running) cards.forEach(drawStatic);
+  }, { passive: true });
+
+  reevaluate();
+
+  /* ---------------------------------------------------------------------------
+     Read-only debug surface for verification. Does not affect behaviour.
+  --------------------------------------------------------------------------- */
+  window.__identityDebug = {
+    get sampleCount() { return sampleCount; },
+    tableSizes: TABLES.map(function (t) { return t.length; }),
+    brandCount: BRANDS.length,
+    paths: BRANDS.map(function (b) { return b.path; }),
+    get motionOn() { return motionOn; },
+    get running() { return running; },
+    cardInfo: function (i) {
+      var s = cards[i];
+      return {
+        dpr: s.dpr, css: [s.cssW, s.cssH],
+        backing: [s.canvas.width, s.canvas.height],
+        segments: COLS * SEGS, columns: COLS, segs: SEGS,
+        slots: s.slots.length, pulse: s.pulse, status: s.status,
+        boxAlpha: s.slots.reduce(function(m,x){return Math.max(m,x.alpha)},0)
+      };
+    },
+    resample: function () { return sampleCount; }
+  };
+})();
+</script>
+</body>
+</html>

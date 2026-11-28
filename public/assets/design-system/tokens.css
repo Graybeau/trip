@@ -8,6 +8,30 @@
    载入顺序：tokens.css → base.css → components.css → 页面样式
    ========================================================================== */
 
+/* Inter（latin 子集，本地自托管）：玻璃拟态规范要求全站唯一西文字体。
+   400/500/600 三档；中文由 font-family 后续的中文字体兜底，不下载庞大 CJK 字形。 */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+
 :root {
   --bg-page: #FAF7F2;
   /* ======================================================================
@@ -75,7 +99,10 @@
   --dark-2:      #a8a094;   /*  6.7:1 AA  */
   --dark-3:      #8b8378;   /*  4.7:1 AA  */
   --dark-accent: #e08363;   /*  6.3:1 AA  */
-  --dark-line:   rgba(243, 236, 225, .15);
+  /* 深色面上的 1px 线：同一墨色的三档强度，页脚细线 / 图标按钮描边 / hover 描边统一取自这里 */
+  --dark-line:        rgba(243, 236, 225, .15);
+  --dark-line-medium: rgba(243, 236, 225, .3);
+  --dark-line-hover:  rgba(243, 236, 225, .5);
 
   /* ======================================================================
      7. TYPOGRAPHY — FONT FAMILY
@@ -83,7 +110,7 @@
      ====================================================================== */
   --font-serif: "Songti SC", "Source Han Serif SC", "Noto Serif SC",
                 "STSong", Georgia, "Times New Roman", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
                "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue",
                Arial, sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas,
@@ -103,6 +130,19 @@
   --fs-body-s: .9375rem;  /* 15  密集正文 */
   --fs-caption: .8125rem; /* 13  说明 / 表头 */
   --fs-micro: .75rem;     /* 12  eyebrow / 角标 */
+
+  /* —— 规范 type scale（玻璃拟态 / Inter）：语义别名，clamp 响应式，上限贴合规范字号 —— */
+  --text-display: clamp(2.5rem, 6vw, 4rem);      /* 40 → 64  display */
+  --text-heading: clamp(1.75rem, 3.4vw, 2.5rem); /* 28 → 40  heading */
+  --text-subheading: 1.5rem;                     /* 24 */
+  --text-body-lg: 1rem;                          /* 16 */
+  --text-body: .875rem;                          /* 14 */
+  --text-label: .75rem;                          /* 12 */
+  --leading-display: 1.05;
+  --leading-heading: 1.15;
+  --tracking-display: -.02em;
+  --tracking-heading: -.01em;
+  --tracking-label: .14em;
 
   /* —— 行高 —— */
   --lh-tight: 1.2;      /* Display / H1 */
@@ -154,6 +194,19 @@
   --gutter-sm: var(--sp-4);     /* 窄屏容器内边距 16 */
   --stack: var(--sp-4);         /* 同组元素的默认纵向间距 */
 
+  /* —— 规范 spacing scale（8pt 基准）别名，映射到本产品 4pt 栅格 —— */
+  --spacing-8: var(--sp-2);     /* 8 */
+  --spacing-16: var(--sp-4);    /* 16 */
+  --spacing-24: var(--sp-6);    /* 24 */
+  --spacing-32: var(--sp-8);    /* 32 */
+  --spacing-48: var(--sp-12);   /* 48 */
+  --spacing-64: var(--sp-16);   /* 64 */
+  --spacing-96: var(--sp-24);   /* 96 */
+  --spacing-128: 8rem;          /* 128 */
+  --section-gap: var(--spacing-128);
+  --card-padding: var(--spacing-32);
+  --element-gap: var(--spacing-16);
+
   /* ======================================================================
      10. RADIUS — 本产品以直角为主，圆角只出现在「可点」元素上
      ====================================================================== */
@@ -202,6 +255,7 @@
   /* ======================================================================
      14. LAYOUT — 容器与栅格
      ====================================================================== */
+  --page-max-width: 1280px;   /* 规范页面上限 */
   --container-wide: 1280px;   /* 宽版（≥ --container） */
   --container: 1200px;        /* 统一阅读 / 内容宽度：首页与详情页共用（P2.1 起取代页面私有 --content-max） */
   --container-narrow: 720px;  /* 长文 / FAQ */
@@ -429,4 +483,102 @@
   --skeleton-base: #2b2823;
   --skeleton-sheen: rgba(255, 255, 255, .08);
   --progress-track: var(--surface-sunk);
+}
+
+/* Night glass theme used by the home and trip surfaces. */
+:root {
+  --color-night-deep: #060a13;
+  --color-night: #0b1322;
+  --color-night-steel: #16233a;
+  --color-moon-steel: #33517a;
+  --color-moonlight: #7c9cc4;
+  --color-champagne: #e4b863;
+  --surface-glass: rgba(255, 255, 255, .08);
+  --surface-glass-raised: rgba(255, 255, 255, .14);
+  --border-glass: rgba(255, 255, 255, .15);
+  --border-glass-hover: rgba(255, 255, 255, .3);
+  --shadow-glass: 0 16px 40px rgba(3, 7, 18, .5), inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(2, 6, 16, .35);
+  --shadow-glass-hover: 0 24px 64px rgba(3, 7, 18, .6), inset 0 1px 0 rgba(255, 255, 255, .32), inset 0 -1px 0 rgba(2, 6, 16, .35);
+  --blur-glass: blur(40px) saturate(180%);
+  --font-glass: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-glass-card: 24px;
+  --radius-glass-panel: 32px;
+  --radius-glass-button: 16px;
+  --radius-glass-panel-mobile: 20px;
+  --radius-glass-card-mobile: 20px;
+  /* 连续曲率：Apple 式 squircle，曲率从直边连续过渡到角落（非圆弧突变）。
+     CSS superellipse() 的数字参数越大越方、会渲染成近直角，故统一用 squircle 关键字（计算值 superellipse(2)）。
+     原生 corner-shape 支持时作用于所有卡片；不支持时由 useSquircleClip 生成同轮廓 clip-path 兜底。 */
+  --corner-card: squircle;
+  --ease-glass: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------- 全站连续曲率 ----------
+   原生 corner-shape（Chrome 139+）直接作用于所有卡片；选择器与
+   src/composables/useSquircleClip.ts 的兜底目标保持一致。
+   pill / 圆形图标 / 导航条刻意不在其列。 */
+@supports (corner-shape: squircle) {
+  .home-page .trip-card-plate,
+  .home-page .trip-card-face,
+  .home-page .note-card-media,
+  .home-page .note-card--placeholder,
+  .home-page .trip-empty,
+  .home-page .winter-empty,
+  .home-page .explore-dialog,
+  .home-page .about-dialog,
+  .home-page .hero-route-card,
+  .trip-page .itinerary-card,
+  .trip-page .cost-panel,
+  .trip-page .refund-card,
+  .trip-page .trip-faq,
+  .trip-page .tip,
+  .trip-page .promo-card,
+  .trip-page .poster-panel,
+  .trip-page .poster-stage,
+  .trip-page .gallery-panel,
+  .trip-page .gallery-stage,
+  .trip-page .group-dialog,
+  .trip-page .group-dialog-content,
+  .trip-page .highlight-gallery,
+  .trip-page .qr-dialog,
+  .trip-page .route-variant__item,
+  .trip-page .variant-menu,
+  .trip-page .car,
+  .trip-page .itinerary-highlight,
+  .trip-page .highlight-visual,
+  .trip-page .highlight-stats,
+  .trip-page .story-figure,
+  .trip-page .day-badge {
+    corner-shape: var(--corner-card);
+  }
+}
+
+/* 不支持原生 corner-shape 时，JS 给卡片插入 sq-bg / sq-shadow 两层，
+   用数学 n≈4 超椭圆 clip-path 画出 Apple 式连续曲率（与原生 squircle 对齐）；
+   阴影层保持普通圆角，模糊后差异不可见。 */
+.sq-fallback > .sq-bg,
+.sq-fallback > .sq-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--sq-radius);
+}
+.sq-fallback > .sq-bg {
+  z-index: -1;
+  -webkit-clip-path: var(--sq-clip);
+  clip-path: var(--sq-clip);
+  background-color: var(--sq-bg);
+  background-image: var(--sq-bg-image);
+  border: var(--sq-border);
+  -webkit-backdrop-filter: var(--sq-blur);
+  backdrop-filter: var(--sq-blur);
+}
+.sq-fallback > .sq-shadow {
+  z-index: -2;
+  box-shadow: var(--sq-shadow);
+}
+/* 卡片本体（含满铺图、溢出隐藏或无外投影卡片）直接裁剪自身，确保图片与内部元素完全获得连续曲率 */
+.sq-fallback.sq-clip-self {
+  -webkit-clip-path: var(--sq-clip);
+  clip-path: var(--sq-clip);
 }

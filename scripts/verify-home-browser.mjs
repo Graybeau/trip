@@ -57,18 +57,42 @@ try {
   // 首屏默认不自动播放，提供明确的播放 / 暂停按钮；只保留一条进度条
   assert.equal(await evaluate('document.querySelector(".hero-play") !== null'), true, '首屏应有轮播播放 / 暂停按钮')
   assert.equal(await evaluate('document.querySelector(".hero-time-progress") === null && document.querySelectorAll("[role=progressbar]").length === 1'), true)
-  // 首屏：路线主张只保留眉题 / 标题 / 一句话，事实条与主 CTA 已移除；保留足够呼吸感
-  const claim = await evaluate('document.querySelector("#hero-title").textContent')
-  for (const text of ['藏东秘境', '川藏中线']) assert.ok(claim.includes(text), `首屏应包含 ${text}`)
-  assert.equal(await evaluate('document.querySelector(".hero-actions,.hero-facts,.hero-cta,.hero-copy .btn") === null'), true, '首屏不应再有事实条、主 CTA 或旧按钮组')
-  assert.equal(await evaluate('document.querySelector(".hero-eyebrow") !== null && document.querySelector(".hero-lede") !== null'), true, '首屏应保留路线眉题与引导语')
-  assert.ok(await evaluate('parseFloat(getComputedStyle(document.querySelector(".hero-content")).columnGap) >= 48'), '主张区与轮播区应保留足够横向呼吸')
+  // 首屏主张区已整体移除：只留沉浸式夜景 + 风景轮播 + 控制条，无标题 / 眉题 / 引导语 / 主 CTA
+  assert.equal(await evaluate('document.querySelector("#hero-title,.hero-eyebrow,.hero-lede,.hero-actions,.hero-facts,.hero-cta") === null'), true, '首屏不应再有主张区文字 / 事实条 / 主 CTA')
+  assert.equal(await evaluate('document.querySelector(".hero-content > .hero-carousel") !== null'), true, '首屏应只保留风景轮播')
+  // 仅首屏轮播区贴右：宽屏下轮播内容右缘应贴视口右侧 gutter（留白≤44px），左侧让给风景照
+  assert.ok(await evaluate(`(()=>{const c=document.querySelector('.hero-carousel');if(!c)return false;return innerWidth-c.getBoundingClientRect().right<=44})()`), true, '首屏轮播区应贴右缘（右侧留白≤44px），不受 container 居中影响')
+  // 首屏底栏（合集说明/照片来源）不设横向分割线——用留白承接首屏
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.hero-bottom')).borderTopWidth`), '0px', '首屏底栏不应有横向分割线')
+  assert.ok(await evaluate('parseFloat(getComputedStyle(document.querySelector("#route-list-title")).fontSize) <= 52'), '章节标题字号应受响应式令牌约束（≤52px）')
+  // 玻璃拟态首屏背景：香槟金进度线 + 夜景底 + 双柔光斑
+  const glass = await evaluate(`(()=>{const bg=getComputedStyle(document.querySelector('.hero')),p=getComputedStyle(document.querySelector('.hero-progress span')),b=getComputedStyle(document.querySelector('.hero-backdrop'),'::before');return {heroTint:bg.backgroundColor,progress:p.backgroundColor,spot:b.content}})()`)
+  assert.equal(glass.progress, 'rgb(228, 184, 99)', '进度线应为香槟金 #e4b863')
+  assert.notEqual(glass.spot, 'none', '背景应有柔光斑伪元素')
+  // 连续曲率：全站卡片用 squircle（计算值 superellipse(2)；原生不支持则 composable 用 clip-path 兜底）
+  const cardCorners = await evaluate(`(()=>{const sels=['.trip-card-face','.note-card-media','.note-card--placeholder','.hero-route-card','.trip-empty','.winter-empty'];return sels.map(s=>{const e=document.querySelector(s);return e?getComputedStyle(e).cornerShape:'missing'}).filter(v=>v!=='missing')})()`)
+  assert.ok(cardCorners.length > 0 && cardCorners.every(c => c === 'superellipse(2)'), `卡片应为连续曲率 squircle 圆角（实际 ${JSON.stringify(cardCorners)}）`)
+  // 交互增强护栏：导航下划线 / 风景卡标题抬升 / 按钮按压反馈（均为非图片反馈）
+  const interactionRules = await evaluate(`(()=>{
+    const rules=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}});
+    const has=sel=>rules.some(r=>r.selectorText&&r.selectorText.includes(sel));
+    return has('.header-link:hover::after')&&has('.hero-route-card:hover .hero-route-card-copy strong')&&has('.hero-play:active');
+  })()`)
+  assert.equal(interactionRules, true, '首页应有导航下划线、风景卡标题抬升、按钮按压等交互反馈')
+  // 卡片 hover 时图片必须保持静止（用户明确不要图片跟着放大）
+  const imgZoomRules = await evaluate(`(()=>{
+    const rules=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}});
+    return rules.filter(r=>r.selectorText&&/hover|focus-within/.test(r.selectorText)&&/img|route-card-image/.test(r.selectorText)&&/scale\\(/.test(r.style?.transform||'')).map(r=>r.selectorText);
+  })()`)
+  assert.deepEqual(imgZoomRules, [], `卡片 hover 不应有图片放大规则（实际：${imgZoomRules.join('; ')}）`)
   // 照片在首屏盒底边干净收口
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero")).overflow'), 'hidden')
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero"),"::after").content'), 'none')
-  // H-P0-10：main 可编程聚焦，hero 不再同时有 aria-label 与 aria-labelledby
+  // H-P0-10：main 可编程聚焦；标题移除后 hero 用 aria-label 提供可访问名称（不再同时用 labelledby）
   assert.equal(await evaluate('document.querySelector("main").getAttribute("tabindex")'), '-1')
-  assert.equal(await evaluate('document.querySelector(".hero").hasAttribute("aria-label")'), false)
+  assert.equal(await evaluate('document.querySelector(".hero").hasAttribute("aria-labelledby")'), false)
+  const heroAriaLabel = await evaluate('document.querySelector(".hero").getAttribute("aria-label") || ""')
+  assert.ok(heroAriaLabel.length > 0, '首屏应有 aria-label 可访问名称')
   // 头部：移除「咨询行程」，新增「关于我们」入口，点击弹出「这一页还在路上」提示
   assert.equal(await evaluate('document.querySelector(".header-consult") === null'), true, '头部不应再有「咨询行程」入口')
   assert.ok((await evaluate('document.querySelector(".header-about")?.textContent')).includes('关于我们'), '头部应有「关于我们」入口')
@@ -133,19 +157,50 @@ try {
   assert.ok(!(await evaluate('document.querySelector("#route-list").textContent')).includes('看行程'), '路线卡不应再有「看行程」按钮')
   assert.equal(await evaluate('document.querySelector("#route-list .btn") === null'), true, '路线卡不应有胖按钮')
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".trip-card-link"),"::after").position'), 'absolute', '整卡仍应由标题链接的 ::after 覆盖可点')
-  // 路线类别切换：全部（默认 4 张）/ 进藏（藏东 A+B 合 1 张）/ 冬游西藏（措美+库拉岗日+珠峰 3 张）
+  // 编辑式视觉语言：无底板层（底部干净无露边）、face 层、序号眉题、无投影无模糊
+  assert.equal(await evaluate('document.querySelector(".trip-card-plate") === null'), true, '不应有底板层（底部露边已移除）')
+  assert.equal(await evaluate('document.querySelector(".trip-card-face") !== null'), true, '应有 face 层')
+  const hasIndexRule = await evaluate(`[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}}).some(r=>r.selectorText&&r.selectorText.includes('.trip-card-index::before')&&/counter\\(/.test(r.style?.content||''))`)
+  assert.equal(hasIndexRule, true, '眉题应有 counter 序号')
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".trip-card-face")).boxShadow'), 'none', 'face 不应有投影')
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".trip-card-variants")).backdropFilter'), 'none', '走法切换不应有模糊')
+  // 连续曲率圆角：face 用 squircle（计算值 superellipse(2)）
+  assert.ok(await evaluate(`/superellipse\\(2\\)/.test(getComputedStyle(document.querySelector('.trip-card-face')).cornerShape)`), 'face 应为连续曲率 squircle(superellipse(2))')
+  // 半径必须是产品卡自己的 30px，不能被玻璃拟态的 --radius-glass-card(24px) 覆盖
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.trip-card')).getPropertyValue('--radius-card').trim()`), '30px', '产品卡圆角半径应为 30px，不被玻璃样式覆盖')
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.trip-card-face')).borderTopLeftRadius`), '30px', 'face 圆角半径应为 30px')
+  // 不支持 corner-shape 的 WebView 由 useSquircleClip 生成超椭圆 clip-path 兜底
+  assert.ok(await evaluate(`typeof window.CSS !== 'undefined' && CSS.supports('corner-shape','squircle')`), '回归环境应支持原生 corner-shape（否则由 composable 兜底）')
+  // 路线类别切换：全部（默认 5 张）/ 进藏（藏东 A+B 合 1 张）/ 冬游西藏（措美+库拉岗日+珠峰+边境线 4 张）
   assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".category-tab")).map(b=>b.textContent.trim())'), ['全部', '进藏', '冬游西藏'], '应有全部 / 进藏 / 冬游西藏三个类别 tab')
   assert.equal(await evaluate('document.querySelector(".category-tab.is-active").textContent.trim()'), '全部', '默认展示全部')
-  assert.equal(await evaluate('document.querySelectorAll(".trip-card").length'), 4, '全部应展示 4 张真实路线卡')
+  assert.equal(await evaluate('document.querySelectorAll(".trip-card").length'), 5, '全部应展示 5 张真实路线卡')
   await evaluate('Array.from(document.querySelectorAll(".category-tab")).find(b=>b.textContent.trim()==="进藏").click()')
   await waitFor('document.querySelectorAll(".trip-card").length===1')
   assert.ok((await evaluate('document.querySelector(".trip-card h3").textContent')).includes('藏东'), '进藏只展示藏东（A/B 合一张）')
   await evaluate('Array.from(document.querySelectorAll(".category-tab")).find(b=>b.textContent.trim()==="冬游西藏").click()')
-  await waitFor('document.querySelectorAll(".trip-card").length===3')
-  assert.equal(await evaluate('document.querySelector(".winter-empty") === null'), true, '冬游西藏应有 3 张真实路线卡，不再显示空态')
-  assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".trip-card h3")).map(h=>h.textContent.trim())'), ['藏南措美 · 古如拉措轻越野', '藏南措美 · 库拉岗日轻越野', '珠峰环线 · 喜马拉雅 9 日'], '冬游西藏应为措美 / 库拉岗日 / 珠峰三条')
-  await evaluate('Array.from(document.querySelectorAll(".category-tab")).find(b=>b.textContent.trim()==="全部").click()')
   await waitFor('document.querySelectorAll(".trip-card").length===4')
+  assert.equal(await evaluate('document.querySelector(".winter-empty") === null'), true, '冬游西藏应有 4 张真实路线卡，不再显示空态')
+  assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".trip-card h3")).map(h=>h.textContent.trim())'), ['藏南措美 · 古如拉措轻徒步', '藏南措美 · 库拉岗日轻徒步', '珠峰环线 · 喜马拉雅 9 日', '喜马拉雅边境线 · 珠峰南麓'], '冬游西藏应为措美 / 库拉岗日 / 珠峰 / 边境线四条')
+  await evaluate('Array.from(document.querySelectorAll(".category-tab")).find(b=>b.textContent.trim()==="全部").click()')
+  await waitFor('document.querySelectorAll(".trip-card").length===5')
+  // 边境线 A/B：合并为一张产品卡，卡内切换；B 线显示自己的路线名、10 天、独立报价 ¥10,880、指向独立短码
+  const borderCard = 'article[aria-labelledby="trip-himalaya-border-8d-title"]'
+  assert.equal(await evaluate(`document.querySelectorAll('${borderCard} .trip-card-variant').length`), 2, '边境线产品卡应有 A/B 两个走法按钮')
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('${borderCard} .trip-card-variant b')].map(b=>b.textContent.trim())`), ['A 线', 'B 线'], '走法按钮应为 A 线 / B 线')
+  // 早鸟价提前 10 天截止：1/1 团期在 12/22 00:00 失效；在此之前首页卡显示优惠价
+  const borderEarlyBirdActive = Date.now() < Date.parse('2026-12-22T00:00:00+08:00')
+  assert.equal(await evaluate(`document.querySelector('${borderCard} .trip-card-price strong').textContent.trim()`), borderEarlyBirdActive ? '¥7,000' : '¥7,880', 'A 线首页卡显示早鸟价或恢复原价')
+  assert.equal(await evaluate(`document.querySelector('${borderCard} .trip-card-price-was')?.textContent.trim() ?? null`), borderEarlyBirdActive ? '¥7,880' : null, 'A 线早鸟期应划线原价')
+  await evaluate(`document.querySelectorAll('${borderCard} .trip-card-variant')[1].click()`)
+  await waitFor(`document.querySelector('${borderCard} .trip-card-link').textContent.includes('B 线')`)
+  assert.ok((await evaluate(`document.querySelector('${borderCard} .trip-card-link').getAttribute('href')`)).includes('/hb10'), 'B 线卡片应指向 /hb10')
+  assert.equal(await evaluate(`document.querySelector('${borderCard} .trip-card-price strong').textContent.trim()`), borderEarlyBirdActive ? '¥10,000' : '¥10,880', 'B 线首页卡显示早鸟价或恢复原价')
+  assert.equal(await evaluate(`document.querySelector('${borderCard} .trip-card-price-was')?.textContent.trim() ?? null`), borderEarlyBirdActive ? '¥10,880' : null, 'B 线早鸟期应划线原价')
+  assert.ok((await evaluate(`document.querySelector('${borderCard} .trip-card-eyebrow').textContent`)).includes('10'), 'B 线眉题应显示 10 天')
+  await evaluate(`document.querySelectorAll('${borderCard} .trip-card-variant')[0].click()`)
+  await waitFor(`document.querySelector('${borderCard} .trip-card-link').getAttribute('href').includes('/hb8')`)
+  assert.equal(await evaluate(`document.querySelector('${borderCard} .trip-card-price-was')?.textContent.trim() ?? null`), borderEarlyBirdActive ? '¥7,880' : null, '切回 A 线后划线应同步为 A 线原价')
   // 卡片精简：只有眉标/标题/走法/价格/咨询，无描述段、海拔用车、状态胶囊、核算说明；卡片更矮
   assert.equal(await evaluate('document.querySelector(".trip-card-desc, .trip-card-meta, .trip-status") === null'), true, '卡片不应有描述段/海拔用车/状态胶囊等冗余文字')
   assert.ok((await evaluate('document.querySelector(".trip-card").getBoundingClientRect().height')) <= 280, '路线卡应紧凑，高度不超过 280px')
@@ -191,8 +246,8 @@ try {
   await waitFor('document.querySelector(".site-header").classList.contains("is-stuck")')
   await evaluate('scrollTo(0,0)')
   await waitFor('!document.querySelector(".site-header").classList.contains("is-stuck")')
-  assert.ok((await evaluate('document.querySelector(".scene-action").textContent')).includes('看 D'), '风景动作应写明「看 Dn 安排」')
-  // 当前风景用赭红左边线归属到轮播区，与「接下来」形成层级（UI/UX 改善）
+  assert.equal(await evaluate('document.querySelector(".scene-action") === null'), true, '风景区不应再有「看 Dn 安排」跳转链接')
+  // 当前风景用香槟金左边线归属到轮播区，与「接下来」形成层级（UI/UX 改善）
   assert.ok(await evaluate('getComputedStyle(document.querySelector(".hero-scene")).borderLeftWidth !== "0px"'), '当前风景应有赭红引导线')
   // H-P1-14：首屏 grid 布局，高度封顶 900px；背景图提供 srcset/sizes
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false }, sessionId)
@@ -205,15 +260,16 @@ try {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width < 600 }, sessionId)
     await waitFor('!document.querySelector(".hero-copy-enter-active,.hero-copy-leave-active,.hero-card-move,.hero-card-leave-active,.hero-cover-enter-active,.hero-cover-leave-active")')
     await evaluate('new Promise(requestAnimationFrame)')
-    const layout = await evaluate(`(()=>{const b=s=>document.querySelector(s).getBoundingClientRect();return {noOverflow:document.documentElement.scrollWidth<=innerWidth+1,headerBottom:b('.site-header').bottom,titleTop:b('.hero-copy').top,cardsBottom:b('.hero-copy').bottom,controlsTop:b('.hero-bottom').top,titleRight:b('#hero-title').right,width:innerWidth}})()`)
+    const layout = await evaluate(`(()=>{const b=s=>document.querySelector(s).getBoundingClientRect(),c=b('.hero-carousel');return {noOverflow:document.documentElement.scrollWidth<=innerWidth+1,headerBottom:b('.site-header').bottom,carouselTop:c.top,carouselBottom:c.bottom,controlsTop:b('.hero-bottom').top,carouselRight:c.right,width:innerWidth}})()`)
     assert.ok(layout.noOverflow, `${width}px 不应横向溢出`)
-    assert.ok(layout.titleTop > layout.headerBottom, `${width}px 标题不能与导航重叠`)
-    assert.ok(layout.cardsBottom < layout.controlsTop, `${width}px 主张区不能与底栏重叠`)
+    assert.ok(layout.carouselTop > layout.headerBottom, `${width}px 轮播不能与导航重叠`)
+    assert.ok(layout.carouselBottom < layout.controlsTop, `${width}px 轮播不能与底栏重叠`)
     if (width === 390) {
       await screenshot('home-mobile')
-      // 窄屏卡片：封面图底与眉标之间只留正常内边距，不应有大块空白横条
-      const gap = await evaluate(`(()=>{const c=[...document.querySelectorAll('.trip-card')].find(x=>x.textContent.includes('珠峰')),m=c.querySelector('.trip-card-media').getBoundingClientRect(),e=c.querySelector('.trip-card-eyebrow').getBoundingClientRect();return Math.round(e.top-m.bottom)})()`)
-      assert.ok(gap >= 0 && gap <= 24, `窄屏封面图与眉标间距应≤24px，实际 ${gap}`)
+      // 窄屏卡片：大图铺底、文字叠字——眉标应落在图片区域内，且文字层不溢出卡片
+      const overlay = await evaluate(`(()=>{const c=[...document.querySelectorAll('.trip-card')].find(x=>x.textContent.includes('珠峰')),m=c.querySelector('.trip-card-media').getBoundingClientRect(),e=c.querySelector('.trip-card-eyebrow').getBoundingClientRect(),p=c.querySelector('.trip-card-price').getBoundingClientRect(),cr=c.getBoundingClientRect();return {eyebrowInImg:e.top>=m.top&&e.top<=m.bottom,priceInCard:p.bottom<=cr.bottom+1,textOverImg:Math.round(e.top-m.top)}})()`)
+      assert.equal(overlay.eyebrowInImg, true, '窄屏眉标应叠在封面图区域内')
+      assert.equal(overlay.priceInCard, true, '窄屏价格应完整落在卡片内')
     }
   }
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }, sessionId)
@@ -226,7 +282,7 @@ try {
   await evaluate('document.querySelector(".hero").dispatchEvent(new KeyboardEvent("keydown",{key:"End",bubbles:true}))')
   await waitFor(`document.querySelector(".hero")?.dataset.activeSlide === ${JSON.stringify(lastScene)}`)
   // 在首屏其他区域横滑仍可切换
-  await evaluate(`(()=>{const card=document.querySelector('.hero-copy');card.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',isPrimary:true,pointerId:2,button:0,clientX:200,clientY:550,bubbles:true}));card.dispatchEvent(new PointerEvent('pointerup',{pointerType:'touch',isPrimary:true,pointerId:2,button:0,clientX:80,clientY:550,bubbles:true}))})()`)
+  await evaluate(`(()=>{const card=document.querySelector('.hero');card.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',isPrimary:true,pointerId:2,button:0,clientX:200,clientY:550,bubbles:true}));card.dispatchEvent(new PointerEvent('pointerup',{pointerType:'touch',isPrimary:true,pointerId:2,button:0,clientX:80,clientY:550,bubbles:true}))})()`)
   await waitFor(`document.querySelector(".hero")?.dataset.activeSlide === ${JSON.stringify(firstScene)}`)
   await evaluate('new Promise(resolve=>setTimeout(resolve,500))')
   // 轮播默认静止（可访问性）；用户主动播放后按真实 8 秒计时切换，再点暂停即停止。
@@ -237,18 +293,22 @@ try {
   await evaluate('document.querySelector(".hero-play").click()')
   await waitFor(`document.querySelector(".hero")?.dataset.activeSlide === ${JSON.stringify(secondScene)}`)
   await waitFor('!document.querySelector(".hero-copy-enter-active,.hero-copy-leave-active")')
-  assert.ok((await evaluate('document.querySelector(".scene-action").getAttribute("href")')).endsWith(`#${sceneIndex[1].dayId}`))
   await evaluate('document.querySelector(".hero-play").click()')
   const pausedScene = await evaluate('document.querySelector(".hero").dataset.activeSlide')
   await evaluate('new Promise(resolve=>setTimeout(resolve,9000))')
   assert.equal(await evaluate('document.querySelector(".hero").dataset.activeSlide'), pausedScene, '暂停后不应继续切换')
   assert.equal(await evaluate('document.querySelector(".hero-play").getAttribute("aria-label")'), '播放风景轮播')
-  await evaluate('document.querySelector(".scene-action").click()')
-  await waitFor('document.querySelectorAll(".day").length===12')
-  assert.equal(await evaluate('location.hash'), `#${sceneIndex[1].dayId}`)
-  assert.equal(await evaluate('document.querySelector("#d12 .day-previews .highlight-caption").textContent.trim()'), '结斯沟')
+  // 兜底模式不能改掉卡片本体的定位：.trip-card-face 原本是 absolute + inset:0，
+  // 若被强制成 relative 会塌成 0 高，整张路线卡连带数据一起消失。
+  await send('Page.navigate', { url: `${baseUrl}/?forceSquircle=1` }, sessionId)
+  await waitFor('document.querySelector(".trip-card-face.sq-fallback")')
+  await evaluate('new Promise(requestAnimationFrame)')
+  const fallbackFace = await evaluate(`(()=>{const face=document.querySelector('.trip-card-face'),card=face.closest('.trip-card'),f=face.getBoundingClientRect(),c=card.getBoundingClientRect(),img=face.querySelector('img');return {position:getComputedStyle(face).position,h:Math.round(f.height),cardH:Math.round(c.height),imgH:img?Math.round(img.getBoundingClientRect().height):0}})()`)
+  assert.equal(fallbackFace.position, 'absolute', '兜底模式下路线卡 face 应保持 absolute 定位')
+  assert.ok(fallbackFace.h > 0 && Math.abs(fallbackFace.h - fallbackFace.cardH) <= 1, `兜底模式下路线卡不应塌高（face=${fallbackFace.h} card=${fallbackFace.cardH}）`)
+  assert.ok(fallbackFace.imgH > 0, '兜底模式下路线卡封面图应可见')
   assert.deepEqual(errors, [])
-  console.log('首页通过：头部（无咨询行程 + 关于我们弹层与焦点管理）、首屏（眉题+标题+一句话，无事实条/主 CTA/向下探索，留白更宽松，当前风景赭红引导线、风景小卡、照片在首屏底边收口、播放/暂停按钮）、七状态背景轮播、循环箭头、键盘、搜索（进详情日 / 首屏预览）、默认不自动播放与手动播放/暂停、无路线总览、路线锚点落点、吸顶切换点、同版式同尺寸路线卡、整卡可点无咨询链接、点名路线的三张带图笔记、纸色轻量页脚、grid 首屏、路线卡、手机横滑渐隐提示、320/375/390/768/1280布局和对应日期详情；无运行时异常。')
+  console.log('首页通过：头部（无咨询行程 + 关于我们弹层与焦点管理）、首屏（无主张区文字/CTA，沉浸式玻璃拟态夜景：香槟金引导线/进度线+柔光斑+风景轮播+播放/暂停）、七状态背景轮播、循环箭头、键盘、搜索（进详情日 / 首屏预览）、默认不自动播放与手动播放/暂停、无路线总览、路线锚点落点、吸顶切换点、同版式同尺寸路线卡、整卡可点无咨询链接、点名路线的三张带图笔记、纸色轻量页脚、grid 首屏、路线卡、手机横滑渐隐提示、320/375/390/768/1280布局和对应日期详情；无运行时异常。')
   console.log(`已保存7张桌面截图和移动端截图：${root}`)
 } finally {
   ws?.close()

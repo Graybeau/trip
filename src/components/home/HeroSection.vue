@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { dayTarget, featuredTrip, heroClaim, routeCards } from '@/data/home'
 import { scenerySlides, sceneryUi } from '@/data/scenery'
 import { useRouteCarousel } from '@/composables/useRouteCarousel'
 import HeroRouteCard from './HeroRouteCard.vue'
@@ -16,20 +15,6 @@ const nextButton = ref<HTMLButtonElement>()
 const railViewport = ref<HTMLElement>()
 /** 轮播默认静止，提供明确的播放 / 暂停入口，避免自动轮播无法停止。 */
 const playLabel = computed(() => t(autoPlaying.value ? 'home.pauseCarousel' : 'home.playCarousel'))
-/** 当前风景所属路线：主张、事实条与主行动按钮共用，切路线时同步更新。 */
-const heroRoute = computed(() => current.value?.route ?? featuredTrip)
-/** 首屏主张跟随当前风景所属的路线：同一条路线的多屏文案不变，切到另一条路线才换主张。 */
-const claim = computed(() => {
-  const route = heroRoute.value
-  const hero = route.hero
-  const index = Math.max(1, routeCards.findIndex(item => item.slug === route.slug) + 1)
-  return {
-    eyebrow: `ROUTE ${String(index).padStart(2, '0')} · ${hero?.region ?? ''}`,
-    titleLines: hero?.titleLines ?? heroClaim.titleLines,
-    lede: hero?.lede ?? heroClaim.lede,
-  }
-})
-
 // 切换风景后队列重排，手机横滑过的轨道回到起点，避免停在空白处。
 watch(activeIndex, () => {
   const rail = railViewport.value
@@ -57,23 +42,14 @@ defineExpose({ selectScene, setPaused })
 </script>
 <template>
   <!-- H-P1-16：没有风景时首屏仍保留路线主张与深色底，透明导航始终可读 -->
-  <section ref="stage" class="hero" :class="{ 'hero--no-cover': imageFailed || !current }" :data-active-slide="current?.id" aria-labelledby="hero-title"
+  <section ref="stage" class="hero" :class="{ 'hero--no-cover': imageFailed || !current }" :data-active-slide="current?.id" :aria-label="t('home.carouselStage')"
     @keydown="onKeydown" @pointerdown="onPointerdown" @pointerup="onPointerup" @pointercancel="cancelGesture" @lostpointercapture="cancelGesture" @click.capture="captureClick"
     @pointerenter="onPointerenter" @pointerleave="onPointerleave" @focusin="onFocusin" @focusout="onFocusout">
     <div class="hero-backdrop" aria-hidden="true"><Transition name="hero-cover"><img v-if="current && !imageFailed" :key="current.id" class="hero-cover" :src="current.presentation.cover.src" :srcset="current.presentation.cover.srcset" sizes="100vw" :width="current.presentation.cover.width" :height="current.presentation.cover.height" :style="{ objectPosition: current.presentation.cover.position }" alt="" fetchpriority="high" decoding="async" draggable="false" @error="imageFailed = true"/></Transition></div>
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="container hero-content">
-      <!-- 路线主张：跟随当前风景所属的路线；切到另一条路线时整组文案淡入淡出，不硬切 -->
-      <Transition name="hero-copy" mode="out-in">
-        <div :key="heroRoute.slug" class="hero-copy">
-          <p class="hero-eyebrow">{{ claim.eyebrow }}</p>
-          <h1 id="hero-title"><span v-for="(line, index) in claim.titleLines" :key="index" class="hero-title-line">{{ line }}</span></h1>
-          <p class="hero-lede">{{ claim.lede }}</p>
-        </div>
-      </Transition>
-
-      <!-- 次层：沿途风景轮播 -->
+      <!-- 沿途风景轮播（路线主张已移除，首屏只留沉浸式风景 + 控制条） -->
       <div v-if="current" ref="carousel" class="hero-carousel" role="group" :aria-roledescription="t('home.carousel')" :aria-label="sceneryUi.stageLabel" tabindex="0">
         <div class="hero-discovery">
           <!-- H-P1-16：图片失败提示放在风景区顶部的文档流里，不再与底栏相撞 -->
@@ -82,10 +58,9 @@ defineExpose({ selectScene, setPaused })
             <p :key="current.id" class="hero-scene">
               <span class="hero-scene-meta"><template v-if="current.dayId">{{ current.dayLabel }} · </template>{{ current.route.shortLabel }}</span>
               <strong>{{ current.presentation.titleLines.join(' · ') }}</strong>
-              <RouterLink class="scene-action" :to="dayTarget(current.dayId, current.route.slug)">{{ current.dayId ? t('home.seeDay', { day: current.dayId.toUpperCase() }) : t('home.seeFull') }} <span aria-hidden="true">→</span></RouterLink>
             </p>
           </Transition>
-          <p class="hero-rail-heading"><span>NEXT LANDSCAPES</span><span>{{ t('home.nextLandscapes') }}</span></p>
+          <p class="hero-rail-heading"><span>{{ t('home.nextLandscapes') }}</span></p>
           <div ref="railViewport" class="hero-rail-viewport"><TransitionGroup name="hero-card" tag="div" class="hero-rail" @before-leave="hideLeavingCard"><HeroRouteCard v-for="item in upcoming" :key="item.slide.id" :slide="item.slide" :index="item.index" @select="selectScene"/></TransitionGroup></div>
         </div>
         <div class="hero-controls" :aria-busy="loading">
@@ -105,7 +80,6 @@ defineExpose({ selectScene, setPaused })
     </div>
 
     <div class="container hero-bottom">
-      <p class="hero-collection">{{ sceneryUi.collection }} <span>{{ t('home.collectionCount', { routes: routeCards.length, scenes: scenerySlides.length }) }}</span></p>
       <details v-if="current && hasPublicCredit(current.presentation.cover.credit)" :key="current.id" class="hero-credit" @toggle="setPaused('credit', ($event.target as HTMLDetailsElement).open)"><summary>{{ t('home.photoCredit') }} <span aria-hidden="true">↗</span></summary><div class="hero-credit-panel"><p>{{ current.presentation.cover.caption }}</p><template v-if="current.presentation.cover.credit.sourceUrl"><p>{{ creditText(current.presentation.cover.credit.author) }} / Wikimedia Commons</p><p><a :href="current.presentation.cover.credit.sourceUrl" target="_blank" rel="noopener noreferrer">{{ t('common.originalWork') }}</a> · <a :href="current.presentation.cover.credit.licenseUrl" target="_blank" rel="noopener noreferrer">{{ creditText(current.presentation.cover.credit.license) }}</a></p></template><p v-else>{{ creditText(current.presentation.cover.credit.author) }} · {{ creditText(current.presentation.cover.credit.license) }}</p><p>{{ sceneryUi.imageProcessing }}</p></div></details>
     </div>
     <p v-if="current" class="sr-only" role="status" :aria-live="autoPlaying ? 'off' : 'polite'" aria-atomic="true">{{ activeIndex + 1 }} / {{ scenerySlides.length }} · {{ current.presentation.titleLines[0] }}</p>

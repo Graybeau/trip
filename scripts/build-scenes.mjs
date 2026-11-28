@@ -20,11 +20,18 @@ const LOCALES = ['en', 'zh-TW']
  * 不能只按文件名排序——`cangdong-12d-b.json` 的字典序在 `cangdong-12d.json` 之前，
  * 会让反向线抢占首屏，并且先占掉图片，导致 A 线的画面被换掉。
  */
-const ROUTE_ORDER = ['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d']
+const ROUTE_ORDER = ['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d', 'himalaya-border-8d']
+/**
+ * 同一产品的 A/B 变体不重复贡献首屏风景。
+ * 边境线 B 线 D1—D6 与 A 线逐字共用同一批实拍，纳入后只会让同一张湖 / 雪山照片出现两次，
+ * 并可能挤掉 A 线原本的选景；首页产品卡也已合并为一张（卡内切 A/B）。
+ * 藏东 B 线是反向走法、素材完全不同，因此仍在 ROUTE_ORDER 内参与选景。
+ */
+const SCENE_EXCLUDED_ROUTES = new Set(['himalaya-border-10d-b'])
 
 // 只取主文件（cangdong-12d.json）；.en.json / .zh-TW.json 是同一条路线的其它语言版本
 const files = (await readdir(routesDir))
-  .filter(file => file.endsWith('.json') && !file.slice(0, -5).includes('.'))
+  .filter(file => file.endsWith('.json') && !file.slice(0, -5).includes('.') && !SCENE_EXCLUDED_ROUTES.has(file.slice(0, -5)))
   .sort((a, b) => {
     const rank = name => {
       const index = ROUTE_ORDER.indexOf(name.replace(/\.json$/, ''))

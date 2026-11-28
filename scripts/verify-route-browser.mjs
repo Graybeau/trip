@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdtemp } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
 import { resolveDevServerUrl } from './lib/dev-server-url.mjs'
@@ -9,6 +10,8 @@ import { checkHeroCarousel } from './lib/hero-carousel-checks.mjs'
 // 首页轮播由 verify-home-browser.mjs 独立校验，本脚本专注真实路线详情。
 // 未指定 TRIP_TEST_URL 时自动在 127.0.0.1 / [::1] / localhost 间探测（Vite 在 macOS 常只监听 [::1]）。
 const baseUrl = await resolveDevServerUrl(process.env.TRIP_TEST_URL ?? process.env.HOME_URL)
+// 活动层是否开启由数据开关决定，回归断言跟随数据，不在脚本里写死
+const flashDemoEnabled = /\benabled\s*:\s*true\b/.test(readFileSync(path.resolve('src/data/flashDemo.ts'), 'utf8'))
 const root = path.resolve('node_modules/.perf')
 const profile = await mkdtemp(path.join(root, 'routes-'))
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
@@ -74,6 +77,29 @@ try {
   assert.equal(await evaluate('document.querySelector("#route-list .trip-card-link").getAttribute("href")'), '/cd1', '站内卡片链接应为短码，不暴露 slug')
   await evaluate('document.querySelector("#route-list .trip-card-link").click()')
   await waitFor('document.querySelectorAll(".day").length === 12')
+  // 活动层（视觉占位演示）：由 flashDemo.enabled 决定是否渲染。关闭时信息层直接轻压轮播底边。
+  const flashDemo = await evaluate(`(()=>{const s=document.querySelector('.flash-demo'),cd=s?.querySelector('.flash-demo__countdown b');const car=document.querySelector('.trip-hero .hero-carousel'),card=document.querySelector('.trip-hero__card');const main=s?.querySelector('.flash-demo__main');const mb=main?.getBoundingClientRect(),cb=car?.getBoundingClientRect(),ct=card?.getBoundingClientRect();const y=el=>Math.round(el+scrollY),note=s?.querySelector('.flash-demo__note'),nb=note?.getBoundingClientRect();return !!s?{mainFullWidth:Math.abs(mb.left)<=1&&Math.abs(innerWidth-mb.right)<=1,atImageBottom:Math.abs(y(mb.top)-y(cb.bottom))<=2,cardOverlaps:y(ct.top)<y(mb.bottom)-8&&y(ct.top)>y(mb.bottom)-40,noStore:!s.querySelector('.flash-demo__store'),noteHidden:!!nb&&nb.width<=1&&nb.height<=1,tag:s.querySelector('.flash-demo__tag')?.textContent.trim(),note:note?.textContent,countdown:cd?.textContent}:null})()`)
+  if (flashDemoEnabled) {
+    assert.ok(flashDemo && flashDemo.mainFullWidth, '开启时红橙秒杀券应撑满内容容器宽度，两侧不留 .wrap 空带')
+    assert.ok(flashDemo.atImageBottom, '开启时红橙秒杀券应贴住轮播图底边')
+    assert.ok(flashDemo.cardOverlaps, '开启时信息层应反压红橙券下缘')
+    assert.ok(flashDemo.noStore, '不应出现满减券条')
+    assert.ok(flashDemo.noteHidden, '演示标记不应出现在视觉上，只能供读屏读取')
+    assert.ok(flashDemo.tag && /演示|DEMO/i.test(flashDemo.tag) && /非真实报价|not a real quote/i.test(flashDemo.note), '活动板块必须明确标注为演示、非真实报价')
+    assert.ok(/^\d{2}:\d{2}:\d{2}$/.test(flashDemo.countdown), '活动板块应有倒计时')
+    await new Promise(r => setTimeout(r, 1200))
+    assert.notEqual(await evaluate(`document.querySelector('.flash-demo__countdown b')?.textContent`), flashDemo.countdown, '活动倒计时应逐秒递减')
+  } else {
+    assert.equal(flashDemo, null, 'flashDemo.enabled=false 时不应渲染活动层卡片')
+    const seam = await evaluate(`(()=>{const car=document.querySelector('.trip-hero .hero-carousel'),card=document.querySelector('.trip-hero__card');return Math.round(car.getBoundingClientRect().bottom-card.getBoundingClientRect().top)})()`)
+    assert.ok(seam >= 16 && seam <= 24, `活动层关闭时信息层应直接轻压轮播底边 24/16（实际 ${seam}）`)
+  }
+  // 用户明确：鼠标悬浮时图片不要变大。详情页所有 hover/focus-within 图片放大规则都禁止。
+  const detailImgZoomRules = await evaluate(`(()=>{
+    const rules=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules]}catch(e){return []}});
+    return rules.filter(r=>r.selectorText&&/hover|focus-within/.test(r.selectorText)&&/img/.test(r.selectorText)&&/scale\\(/.test(r.style?.transform||'')).map(r=>r.selectorText);
+  })()`)
+  assert.deepEqual(detailImgZoomRules, [], `详情页卡片 hover 不应有图片放大规则（实际：${detailImgZoomRules.join('; ')}）`)
   // 行程外卡不可使用胶囊圆角；手机端摘要占足宽度，缩略图不可被长文字撑高。
   for (const width of [320, 375, 390, 640, 641, 768, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width <= 640 }, sessionId)
@@ -99,7 +125,22 @@ try {
         previewRatio: preview.width / preview.height,
       }
     })()`)
-    assert.equal(layout.radius, '12px', `${width}px 行程面板保持 12px 卡片圆角`)
+    // 玻璃拟态全站化后行程面板用规范 card 圆角 24px（原纸感 12px）
+    assert.equal(layout.radius, '24px', `${width}px 行程面板保持玻璃卡片圆角 24px`)
+    // 独立卡片/面板继续用 squircle；首屏信息层是连续内容底座，边角由首屏测试单独校验。
+    const cornerStates = await evaluate(`(()=>['.itinerary-card','.cost-panel','.refund-card','.trip-faq','.tip','.route-variant__item','.car','.itinerary-highlight','.highlight-visual','.story-figure','.day-badge'].map(s=>{const el=document.querySelector(s);return el?[s,getComputedStyle(el).cornerShape]:null}).filter(Boolean))()`)
+    const wrongCorners = cornerStates.filter(([, value]) => value !== 'superellipse(2)')
+    assert.ok(cornerStates.length >= 6 && wrongCorners.length === 0, `${width}px 详情独立卡片应为连续曲率 squircle(superellipse(2))（异常：${JSON.stringify(wrongCorners)}）`)
+    // 天数跳转条设计成与行程卡一致的玻璃卡片（用户要求：不再用单独实色块）：
+    // 玻璃填充 8% 白 + backdrop-blur + 圆角 + 连续曲率，色调与右侧行程卡统一。
+    if (width >= 1100) {
+      const jumpCard = await evaluate(`(()=>{const cs=getComputedStyle(document.querySelector('.day-jump'));return {bg:cs.backgroundColor,filter:cs.backdropFilter,radius:cs.borderTopLeftRadius,corner:cs.cornerShape,shadow:cs.boxShadow}})()`)
+      assert.ok(jumpCard.bg === 'rgba(255, 255, 255, 0.08)', `${width}px 天数跳转条应为玻璃填充（实际 ${jumpCard.bg}）`)
+      assert.ok(jumpCard.filter.includes('blur('), `${width}px 天数跳转条应有 backdrop-blur（实际 ${jumpCard.filter}）`)
+      assert.ok(jumpCard.radius === '24px', `${width}px 天数跳转条应有 24px 圆角（实际 ${jumpCard.radius}）`)
+      assert.ok(jumpCard.shadow !== 'none', `${width}px 天数跳转条应有玻璃卡片阴影`)
+      assert.ok(jumpCard.corner === 'superellipse(2)', `${width}px 天数跳转条应为连续曲率 squircle（实际 ${jumpCard.corner}）`)
+    }
     assert.ok(layout.toggleBesideTitle && layout.toggleRightAligned && layout.cardStartsWithDay, `${width}px 全部展开按钮在标题行、与内容区右缘对齐，卡片从首日开始`)
     assert.ok(layout.fits, `${width}px 行程面板不溢出`)
     assert.equal(layout.titleHasNoMeta, true, `${width}px 日期卡不应显示海拔/住宿/关键词 meta 小字`)
@@ -130,6 +171,20 @@ try {
       return Math.abs((icon.top+icon.height/2)-(r.top+r.height/2))<=2;
     });
   })()`), true, '时间线所有节点应有可见标题，且图标与标题首行垂直居中')
+  // 展开态是行程卡内的连续内容：不另起带分隔线/底色的内层面板；末节点虚线延续到底；底部留白收敛
+  const panelLayer = await evaluate(`(()=>{
+    const panel=document.querySelector('#d1 .day-panel'),ps=getComputedStyle(panel);
+    const last=document.querySelector('#d1 .timeline-event:last-child'),ls=getComputedStyle(last,'::before');
+    const card=getComputedStyle(document.querySelector('.itinerary-card'));
+    return {border:ps.borderTopWidth,bg:ps.backgroundColor,padTop:parseFloat(ps.paddingTop),
+      lineDisplay:ls.display,lineBottom:ls.bottom,cardPadBottom:parseFloat(card.paddingBottom)}
+  })()`)
+  assert.equal(panelLayer.border, '0px', '展开态时间线不应再有顶部分隔线')
+  assert.equal(panelLayer.bg, 'rgba(0, 0, 0, 0)', '展开态时间线不应有独立底色')
+  assert.ok(panelLayer.padTop <= 12, `展开态时间线上边距应收敛（实际 ${panelLayer.padTop}）`)
+  assert.notEqual(panelLayer.lineDisplay, 'none', '末节点虚线应延续到底，不留空档')
+  assert.equal(panelLayer.lineBottom, '0px', '末节点虚线应止于内容底部（实际 bottom=${panelLayer.lineBottom}）')
+  assert.ok(panelLayer.cardPadBottom <= 20, `行程卡底部留白应收敛（实际 ${panelLayer.cardPadBottom}）`)
   // B 线 D3 达瓦神山：用户提供 8 张实拍，封面（第 1 张新图）+ 图库 8 张，图片资源可访问，图库可翻页
   await send('Page.navigate', { url: `${baseUrl}/trip/cangdong-12d-b` }, sessionId)
   await waitFor('document.querySelectorAll(".day").length === 12')
@@ -265,16 +320,16 @@ try {
   await send('Page.navigate', { url: `${baseUrl}/trip/cangdong-12d` }, sessionId)
   await waitFor('document.querySelectorAll(".day").length === 12')
   await checkGangyun('d4', 'A 线 D4')
-  // 左栏天数目录：不用圆点 / 通栏竖线，编号衬线体，当前项有淡底 + 赭红竖条强调
+  // 左栏天数目录：不用圆点 / 通栏竖线，编号走全站唯一字体 Inter（玻璃拟态规范），当前项有淡底 + 香槟金竖条强调
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId)
   assert.equal(await evaluate(`(()=>{
     const jump=document.querySelector('.day-jump'),list=jump.querySelector('.day-jump__list')
     const num=jump.querySelector('.day-jump__link b')
     const ls=getComputedStyle(list),first=getComputedStyle(jump.querySelector('.day-jump__link'))
     return jump.querySelector('[class*=dot]')===null && ls.borderLeftWidth==='0px' &&
-      getComputedStyle(num).fontFamily.includes('Serif') &&
+      getComputedStyle(num).fontFamily.includes('Inter') &&
       first.borderLeftWidth==='3px' && first.borderRadius!=='0px'
-  })()`), true, '1280 左栏目录应为无圆点、无通栏竖线、衬线编号、带竖条的目录项')
+  })()`), true, '1280 左栏目录应为无圆点、无通栏竖线、Inter 编号、带竖条的目录项')
   // TripNav（DS .nav）：章节按数据存在与否生成；藏东 12 日全量 6 个章节，且每个锚点都有对应区块
   assert.deepEqual(await evaluate('Array.from(document.querySelectorAll(".nav__links a")).map(el=>el.textContent.trim())'), ['行程', '手帐', '费用', '用车', 'FAQ', '提示'], '导航应为 6 项且没有「总览」')
   assert.equal(await evaluate('document.querySelectorAll(".nav-cta__btn").length'), 0, '吸顶导航不应有咨询按钮')
@@ -287,7 +342,8 @@ try {
   assert.equal(await evaluate('document.querySelector(".trip-page .overview-card, .trip-page .overview-figure, .trip-page .route-scroll, .trip-page .elev-scroll, .trip-page .map-hit") === null'), true, '详情页不应再渲染路线节点图 / 海拔图')
   // 费用区：包含 / 不含使用相同面板结构
   assert.equal(await evaluate('(()=>{const content=document.querySelector("#cost .cost-content"),panel=content?.querySelector(":scope > .cost-panel"),title=panel?.querySelector(":scope > .cost-panel__title"),items=title?.nextElementSibling;return !!panel&&!!title&&items?.matches(".cost-items")&&items.children.length>0&&Array.from(items.children).every(item=>item.matches(".cost-item")&&item.querySelector(":scope > h4.cost-item__label + p.cost-item__description"))})()'), true, '费用包含项应为面板标题与标签/说明配对的条目')
-  assert.equal(await evaluate('(()=>{const panel=document.querySelector("#cost .cost-panel"),style=getComputedStyle(panel),tokenColor=name=>{const probe=document.createElement("span");probe.style.color=`var(${name})`;panel.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color};return style.borderTopWidth==="1px"&&style.borderTopStyle==="solid"&&style.borderTopColor===tokenColor("--line")&&style.borderRadius==="12px"&&style.backgroundColor===tokenColor("--surface")&&style.boxShadow==="none"})()'), true, '费用面板应使用细边框、12px 圆角、surface 背景且无阴影')
+  // 玻璃拟态全站化后费用面板用玻璃规范：细玻璃描边、24px 圆角、玻璃填充、三层阴影
+  assert.equal(await evaluate('(()=>{const panel=document.querySelector("#cost .cost-panel"),style=getComputedStyle(panel),tokenColor=name=>{const probe=document.createElement("span");probe.style.color=`var(${name})`;panel.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color};return style.borderTopWidth==="1px"&&style.borderTopStyle==="solid"&&style.borderTopColor===tokenColor("--border-glass")&&style.borderRadius==="24px"&&style.backgroundColor===tokenColor("--surface-glass")&&style.boxShadow!=="none"})()'), true, '费用面板应使用玻璃描边、24px 圆角、玻璃填充与三层阴影')
   assert.equal(await evaluate('(()=>{const panels=[...document.querySelectorAll("#cost .cost-content > .cost-panel")];return panels.length===2&&panels.every(panel=>panel.querySelector(":scope > .cost-panel__title")&&Array.from(panel.querySelector(":scope > .cost-items")?.children??[]).every(item=>item.matches(".cost-item")&&item.querySelector(":scope > h4.cost-item__label + p.cost-item__description")))})()'), true, '费用不含项应复用第二个面板结构')
   assert.equal(await evaluate('document.querySelectorAll("#cost .cost-note, #cost .cost-feedback").length'), 0, '费用区不应有核算备注与复制反馈')
   assert.deepEqual(await evaluate(`(()=>{const s=document.querySelector('#refund');return s?[...s.querySelectorAll('.refund-row')].map(r=>[r.querySelector('.refund-row__when').textContent.trim(),r.querySelector('.refund-row__policy').textContent.trim()]):null})()`),
@@ -307,8 +363,18 @@ try {
   assert.equal(await evaluate(`(()=>{const idx=[...document.querySelectorAll('#faq .faq-q__index')].map(e=>e.textContent.trim());return JSON.stringify(idx)===JSON.stringify(idx.map((_,i)=>'Q'+(i+1)))&&idx.length>0})()`), true, 'FAQ 问题应带 Q1/Q2… 编号前缀')
   assert.equal(await evaluate(`(()=>{const btn=document.querySelector('#faq .faq-q button'),cs=getComputedStyle(btn,'::after');return cs.content==='""'&&cs.borderRightWidth!=='0px'&&!btn.textContent.includes('+')})()`), true, 'FAQ 箭头应为 chevron（非 + 字符）')
   assert.equal(await evaluate(`(()=>{const f=document.querySelector('#faq .trip-faq'),cs=getComputedStyle(f);return parseFloat(cs.borderRadius)>=12&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&!!document.querySelector('#faq .faq-q__text')})()`), true, 'FAQ 应为圆角淡底卡片且问题文本独立成列')
+  // Q&A 是一个整体卡片：每条问题透明无边框（仅最后一条无分隔线），不得再各自套独立药丸卡片
+  assert.equal(await evaluate(`(()=>{const items=[...document.querySelectorAll('#faq .faq-item')];if(!items.length)return false;return items.every((el,i)=>{const cs=getComputedStyle(el);const transparent=cs.backgroundColor==='rgba(0, 0, 0, 0)'||cs.backgroundColor==='transparent';const noPillBorder=parseFloat(cs.borderTopWidth)===0&&parseFloat(cs.borderLeftWidth)===0&&parseFloat(cs.borderRightWidth)===0;const divider=parseFloat(cs.borderBottomWidth);return transparent&&noPillBorder&&(i===items.length-1?divider===0:divider>0)})})()`), true, 'FAQ 各问题应为同一卡片内的分隔线行，不得各自成独立药丸卡片')
 assert.equal(await evaluate('document.querySelector(".hero-meta").innerText.includes("12 天") && document.querySelector(".hero-meta").innerText.includes("拉萨")'), true, 'Hero meta 仍保留起止城市与天数')
 assert.equal(await evaluate('document.querySelector(".hero-meta").innerText.includes("海拔 1100–4728 m")'), true, 'Hero meta 海拔范围使用无空格短连接号')
+// 首屏白色返回圆按钮：箭头必须是墨色、与浅色圆底有足够对比，不能白底白箭头泛白
+assert.equal(await evaluate(`(()=>{
+  const btn=document.querySelector('.trip-hero__back .back-btn');if(!btn)return false
+  const lum=c=>{const m=c.match(/[\\d.]+/g).map(Number);return .2126*m[0]+.7152*m[1]+.0722*m[2]}
+  const arrow=lum(getComputedStyle(btn).color)
+  const ring=lum(getComputedStyle(btn.querySelector('.ring')).backgroundColor)
+  return ring>180 && arrow<80
+})()`), true, '首屏返回圆按钮应为浅底 + 深色箭头（白底白箭头会泛白看不清）')
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId)
 assert.equal(await evaluate('(()=>{const items=[...document.querySelectorAll(".hero-meta .hm")],tops=items.map(item=>item.getBoundingClientRect().top),value=getComputedStyle(items[0].querySelector(".v"));return items.length===4&&tops.every(top=>Math.abs(top-tops[0])<1)&&value.fontSize==="16px"&&value.fontWeight==="600"})()'), true, '1280px Hero meta 四项单行且字号/字重正确')
 // 用车：标题不带「路虎车队」副标题；4 台车（含坦克500）桌面 2×2、有图、图源为项目素材
@@ -320,7 +386,7 @@ assert.deepEqual(await evaluate(`(()=>{const h=document.querySelector('#cars h2'
 assert.equal(await evaluate(`(async()=>{const r=await fetch('/assets/img/vehicles/tank-500.webp');return r.ok && (r.headers.get('content-type')||'').includes('image')})()`), true, '坦克500 图片资源应可加载')
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }, sessionId)
 assert.equal(await evaluate('(()=>{const items=[...document.querySelectorAll(".hero-meta .hm")],tops=items.map(item=>item.getBoundingClientRect().top),bottoms=items.map(item=>item.getBoundingClientRect().bottom);return items.length===4&&Math.abs(tops[0]-tops[1])<1&&Math.abs(tops[2]-tops[3])<1&&tops[2]>tops[0]&&Math.abs(tops[2]-bottoms[0]-12)<1})()'), true, '390px Hero meta 两列两行且行距为 12px（首屏信息卡规格）')
-assert.equal(await evaluate('(()=>{const a=document.querySelector(".day-jump__link");const r=a.getBoundingClientRect();const before=getComputedStyle(a,"::before");return Math.round(r.height)===36&&getComputedStyle(a).minHeight==="36px"&&before.content!=="none"&&before.top==="-4px"})()'), true, '390px 日期胶囊应紧凑（36px 高），触控区用伪元素补足到 44px')
+assert.equal(await evaluate('(()=>{const a=document.querySelector(".day-jump__link");const r=a.getBoundingClientRect();const before=getComputedStyle(a,"::before");return Math.round(r.height)===30&&getComputedStyle(a).minHeight==="30px"&&before.content!=="none"&&before.top==="-7px"})()'), true, '390px 日期胶囊应紧凑（30px 高），触控区用伪元素补足到 44px')
 assert.equal(await evaluate('(()=>{const h=document.querySelector(".days-heading");const j=document.querySelector(".day-jump");return getComputedStyle(h).marginBottom==="16px"&&getComputedStyle(j).marginTop==="12px"})()'), true, '390px 标题到日期条留白应收紧（heading mb 16 + jump mt 12）')
 assert.equal(await evaluate('(()=>{const j=document.querySelector(".day-jump");return getComputedStyle(j).borderBottomWidth==="0px"})()'), true, '390px 未吸顶时日期条不应有断层横线')
 assert.equal(await evaluate('(()=>{const secs=[...document.querySelectorAll(".trip-page main > section")].filter(s=>s.id);const pt=[...new Set(secs.map(s=>getComputedStyle(s).paddingTop))];const last=secs.at(-1);return pt.length===1&&pt[0]==="32px"&&secs.slice(0,-1).every(s=>getComputedStyle(s).paddingBottom==="0px")&&getComputedStyle(last).paddingBottom===pt[0]})()'), true, '390px 章节顶部间距统一 32px；仅页脚前最后章节保留同等底间距，其余不叠加')
@@ -451,7 +517,7 @@ assert.equal(await evaluate('/12 天\\s*11 晚/.test(document.querySelector("#co
   assert.equal(await evaluate('document.querySelector("#d1 .day-toggle").getAttribute("aria-expanded")'), 'true')
   assert.equal((await navigate('/trip/藏东川藏中线穿越12日.html')).path, '/cd1', '历史 HTML 链接应兼容重定向到短码')
   // 分享短链：直接打开 /<code> 渲染对应详情，地址栏保持短码（不跳长路径、不暴露 slug），canonical / og:url 也指向短码。
-  for (const [code, title] of [['/cd1', '藏东秘境'], ['/cd2', 'B 线'], ['/cm2', '措美'], ['/zn6', '藏南'], ['/zf9', '珠峰环线']]) {
+  for (const [code, title] of [['/cd1', '藏东秘境'], ['/cd2', 'B 线'], ['/cm2', '措美'], ['/zn6', '藏南'], ['/zf9', '珠峰环线'], ['/hb8', '喜马拉雅边境线'], ['/hb10', '珠峰南麓 B 线']]) {
     const short = await navigate(code)
     assert.equal(short.path, code, `${code} 打开后地址栏应保持短码，不跳 /trip/<slug>`)
     assert.ok(short.days > 0 && short.title.includes(title), `${code} 应渲染 ${title} 详情，实际标题 ${short.title}`)
@@ -463,6 +529,105 @@ assert.equal(await evaluate('/12 天\\s*11 晚/.test(document.querySelector("#co
     assert.equal(canonical.link, `${canonical.origin}${code}`, `${code} canonical 应指向短码规范地址`)
     assert.equal(canonical.og, canonical.link, `${code} og:url 应与 canonical 一致`)
   }
+  // 喜马拉雅边境线 D5：吉楚椎柯冰川 / 干城章嘉峰 新素材，封面按用户指定，图库 7 / 6 张，原始 CDN 链接直用。
+  await navigate('/hb8')
+  await waitFor('document.querySelectorAll(".day").length === 8')
+  await evaluate(`(()=>{const d=document.querySelector('#d5');if(!d.classList.contains('is-expanded'))d.querySelector('.day-heading').click();return 1})()`)
+  await waitFor('document.querySelector("#d5 .day-panel .itinerary-highlight img")')
+  for (const [title, file, count] of [
+    ['吉楚椎柯冰川', '1040g3k031hiv7uraja405o27e0k0br4ikvp1f7o.jpeg', 7],
+    ['干城章嘉峰', '1040g3k8327dqtjc3mq805p7f71914mec8mnlqdo.jpeg', 6],
+  ]) {
+    const card = `([...document.querySelectorAll('#d5 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes(${JSON.stringify(title)})))`
+    const src = await evaluate(`(()=>{const c=${card};return c?.querySelector('.highlight-visual img')?.getAttribute('src')})()`)
+    assert.ok(src?.includes('/qiancheng/') && src.includes(file), `${title} 封面应为指定图片且直接用原始 CDN 链接`)
+    await evaluate(`(()=>{const c=${card};c.click();return 1})()`)
+    await waitFor('document.querySelector("dialog.highlight-gallery[open]")')
+    assert.equal(await evaluate('document.querySelectorAll("dialog.highlight-gallery[open] .gallery-thumbs button").length'), count, `${title} 图库应 ${count} 张`)
+    assert.ok((await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-image").getAttribute("src")')).includes(file), `${title} 图库第一张应与封面一致`)
+    await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-close").click()')
+    await waitFor('!document.querySelector("dialog.highlight-gallery[open]")')
+  }
+  // 边境线 B 线：10 天 9 晚、D1—D6 与 A 线完全一致、D7 起经萨嘎 / 吉隆分叉，独立报价 ¥10,880，早鸟各减 ¥880
+  // 早鸟价提前 10 天截止：1/1 团期在 12/22 00:00 失效；在此之前至少一张卡仍享早鸟价，Hero / 首页 / 走法卡显示优惠价
+  const borderEarlyBirdActive = Date.now() < Date.parse('2026-12-22T00:00:00+08:00')
+  const hb8Titles = await evaluate(`[...document.querySelectorAll('.day h4')].map(el=>el.textContent.trim())`)
+  assert.equal(await evaluate('document.querySelector(".trip-hero__price .hero-price__num")?.textContent.trim() ?? ""'), borderEarlyBirdActive ? '7,000' : '7,880', 'A 线详情显示早鸟价或恢复原价')
+  assert.equal(await evaluate('document.querySelector(".promo-card") === null'), true, 'A 线早鸟团期不渲染顶部活动卡')
+  assert.equal(hb8Titles.length, 8, 'A 线仍为 8 天')
+  await navigate('/hb10')
+  await waitFor('document.querySelectorAll(".day").length === 10')
+  assert.ok((await evaluate('document.title')).includes('珠峰南麓 B 线'), '应进入边境线 B 线详情页')
+  const hb10Titles = await evaluate(`[...document.querySelectorAll('.day h4')].map(el=>el.textContent.trim())`)
+  assert.equal(hb10Titles.length, 10, 'B 线应为 10 天')
+  assert.deepEqual(hb10Titles.slice(0, 6), hb8Titles.slice(0, 6), 'B 线 D1—D6 与 A 线完全一致')
+  assert.ok(hb10Titles[6].includes('萨嘎县') && hb10Titles[6].includes('佩枯措'), 'D7 应改走萨嘎县')
+  assert.ok(hb10Titles[7].includes('国王峰') && hb10Titles[7].includes('吉隆镇'), 'D8 应翻孔塘拉姆到吉隆镇')
+  assert.ok(hb10Titles[8].includes('加乌拉山口') && hb10Titles[8].includes('定日'), 'D9 应经加乌拉山口回定日')
+  assert.ok(hb10Titles[9].includes('拉萨'), 'D10 应回拉萨散团')
+  assert.equal(await evaluate('document.querySelector(".trip-hero__price .hero-price__num")?.textContent.trim() ?? ""'), borderEarlyBirdActive ? '10,000' : '10,880', 'B 线详情显示早鸟价或恢复原价')
+  assert.equal(await evaluate('document.querySelector(".promo-card") === null'), true, 'B 线早鸟团期不渲染顶部活动卡')
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('#d7 .day-previews .highlight-caption')].map(e=>e.textContent.trim())`), ['希夏邦马峰', '佩枯措'], 'D7 收起态预览只保留希夏邦马峰 / 佩枯措两处景点（拉普村不单列）')
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('#d9 .day-previews .highlight-caption')].map(e=>e.textContent.trim())`), ['蓝塘里壤峰', '加乌拉山口', '珠峰'], 'D9 收起态预览不含「吉隆雪山群」')
+  assert.ok(!(await evaluate('document.body.textContent')).includes('吉隆雪山群'), 'B 线页面任何可见文案都不应再出现「吉隆雪山群」')
+  // B 线 D7「希夏邦马峰」复用项目已有 xixabangmafeng 素材 7 张，收起态不再显示占位图
+  await evaluate(`(()=>{const d=document.querySelector('#d7');if(!d.classList.contains('is-expanded'))d.querySelector('.day-heading').click();return 1})()`)
+  await waitFor('document.querySelector("#d7 .day-panel .itinerary-highlight img")')
+  {
+    const card = `([...document.querySelectorAll('#d7 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes('希夏邦马峰')))`
+    const src = await evaluate(`(()=>{const c=${card};return c?.querySelector('.highlight-visual img')?.getAttribute('src')})()`)
+    assert.ok(src?.includes('/xixabangmafeng/') && src.includes('%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0'), 'D7 希夏邦马峰应复用 A 线实拍素材，直接用原始 CDN 链接')
+    assert.ok(!src.includes('trip_scenic_placehoder'), 'D7 希夏邦马峰不应再显示占位图')
+    await evaluate(`(()=>{const c=${card};c.click();return 1})()`)
+    await waitFor('document.querySelector("dialog.highlight-gallery[open]")')
+    assert.equal(await evaluate('document.querySelectorAll("dialog.highlight-gallery[open] .gallery-thumbs button").length'), 7, 'D7 希夏邦马峰图库应 7 张')
+    assert.ok((await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-image").getAttribute("src")')).includes('%E4%BD%A9%E6%9E%AF%E6%8E%AA%E4%B8%8E%E5%B8%8C%E5%A4%8F%E9%82%A6%E9%A9%AC%E5%B3%B0'), 'D7 图库首图应与封面一致')
+    await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-close").click()')
+    await waitFor('!document.querySelector("dialog.highlight-gallery[open]")')
+  }
+  // B 线后段住宿：萨嘎汉庭 9 张 / 吉隆乔穆朗宗 9 张 / 定日沿用 A 线山之极 11 张，封面即图库首张
+  for (const [dayId, name, category, file, count] of [
+    ['d7', '汉庭酒店(日喀则萨嘎店)', '舒适型', '0202w12000rzittbp4D5C_W_1280_853_R5_Q70.jpg', 9],
+    ['d8', '吉隆乔穆朗宗酒店(吉隆镇帕巴寺店)', '高档型', '1mc4h12000siy0bdf9AC3_W_1280_853_R5_Q70.jpg', 9],
+    ['d9', '山之极酒店(定日县政府店)', '高档型', '1mc5412000mdjooi7C9A6_R_600_400_R5.jpg', 11],
+  ]) {
+    await evaluate(`(()=>{const d=document.querySelector('#${dayId}');if(!d.classList.contains('is-expanded'))d.querySelector('.day-heading').click();return 1})()`)
+    await waitFor(`document.querySelector('#${dayId} .day-panel .itinerary-highlight img')`)
+    const card = `([...document.querySelectorAll('#${dayId} .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes(${JSON.stringify(name)})))`
+    const src = await evaluate(`(()=>{const c=${card};return c?.querySelector('.highlight-visual img')?.getAttribute('src')})()`)
+    assert.ok(src?.includes('dimg04.c-ctrip.com') && src.includes(file), `${dayId} 住宿封面应直接用指定携程原始链接`)
+    assert.ok(await evaluate(`(()=>{const c=${card};return !!c && c.textContent.includes(${JSON.stringify(category)})})()`), `${dayId} 住宿应标注「${category}」`)
+    await evaluate(`(()=>{const c=${card};c.click();return 1})()`)
+    await waitFor('document.querySelector("dialog.highlight-gallery[open]")')
+    assert.equal(await evaluate('document.querySelectorAll("dialog.highlight-gallery[open] .gallery-thumbs button").length'), count, `${dayId} 住宿图库应 ${count} 张`)
+    assert.ok((await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-image").getAttribute("src")')).includes(file), `${dayId} 图库首图应与封面一致`)
+    await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-close").click()')
+    await waitFor('!document.querySelector("dialog.highlight-gallery[open]")')
+  }
+  const variantCards = await evaluate(`[...document.querySelectorAll('#overview .route-variant__item')].map(el=>({tag:el.tagName,href:el.getAttribute('href')??'',current:el.classList.contains('is-current'),text:el.textContent.trim(),price:el.querySelector('.route-variant__price strong')?.textContent.trim()??'',was:el.querySelector('.route-variant__price s')?.textContent.trim()??''}))`)
+  assert.equal(variantCards.length, 2, '总览应有 A/B 两张走法选择卡')
+  assert.equal(variantCards.filter(item => item.current).length, 1, '当前走法应只有一张卡且不可点')
+  assert.ok(variantCards.find(item => item.current)?.text.includes('B 线'), 'B 线详情页当前卡应为 B 线')
+  assert.ok(variantCards.find(item => !item.current)?.href.includes('/hb8'), '换回 A 线的链接应指向 A 线短码 /hb8')
+  assert.equal(variantCards.find(item => item.current)?.price, borderEarlyBirdActive ? '¥10,000' : '¥10,880', 'B 线走法卡显示早鸟价或恢复原价')
+  assert.equal(variantCards.find(item => item.current)?.was, borderEarlyBirdActive ? '¥10,880' : '', 'B 线走法卡早鸟期划线原价')
+  assert.equal(variantCards.find(item => !item.current)?.price, borderEarlyBirdActive ? '¥7,000' : '¥7,880', 'A 线走法卡显示早鸟价或恢复原价')
+  assert.equal(variantCards.find(item => !item.current)?.was, borderEarlyBirdActive ? '¥7,880' : '', 'A 线走法卡早鸟期划线原价')
+  const departureCards = await evaluate(`(()=>{const slots=[...document.querySelectorAll('#departure .departure-slot')],days=document.querySelector('#days');return {title:document.querySelector('#departure .departure-card__title')?.textContent.trim()??'',slots:slots.map(el=>({tag:el.querySelector('.departure-slot__tag')?.textContent.trim()??'',weekday:el.querySelector('.departure-slot__weekday')?.textContent.trim()??'',date:el.querySelector('.departure-slot__date')?.textContent.trim()??'',price:el.querySelector('.departure-slot__price strong')?.textContent.trim()??'',was:el.querySelector('.departure-slot__price s')?.textContent.trim()??'',status:el.querySelector('.departure-slot__status')?.textContent.trim()??'',earlyTag:el.querySelector('.departure-slot__early-tag')?.textContent.trim()??''})),all:document.querySelector('#departure .departure-all')?.textContent.trim()??'',beforeDays:slots.length>0&&!!days&&(slots[0].compareDocumentPosition(days)&Node.DOCUMENT_POSITION_FOLLOWING)>0}})()`)
+  assert.equal(departureCards.title, '团期选择', '团期块标题按参考图为「团期选择」')
+  assert.deepEqual(departureCards.slots.map(slot => slot.date), ['12/19', '01/01'], '团期卡片应显示 12/19 与 01/01 两个出发日期')
+  assert.deepEqual(departureCards.slots.map(slot => slot.weekday), ['周六', '周五'], '团期卡片按出发地时区显示星期')
+  assert.deepEqual(departureCards.slots.map(slot => slot.tag), ['圣诞', '元旦'], `角标按参考图显示主题名「圣诞 / 元旦」：${JSON.stringify(departureCards.slots)}`)
+  assert.ok(departureCards.slots.every(slot => slot.price === '¥10,000' && slot.was === '¥10,880' && slot.status === '报名中'), `每张卡显示优惠价、划线原价与报名中：${JSON.stringify(departureCards.slots)}`)
+  assert.ok(departureCards.slots.every(slot => slot.earlyTag === '早鸟价'), `价格区挂「早鸟价」小吊牌：${JSON.stringify(departureCards.slots)}`)
+  assert.ok(departureCards.all.includes('全部团期'), '右侧保留「全部团期」入口')
+  assert.equal(departureCards.beforeDays, true, '团期块应位于每日行程之前')
+  await evaluate('document.querySelector("#departure .departure-all").click()')
+  await waitFor('document.querySelector("#departure .departure-all").getAttribute("aria-expanded") === "true"')
+  assert.equal(await evaluate('document.querySelectorAll("#departure .departure-detail__item").length'), 2, '「全部团期」展开后显示两条团期详情')
+  assert.ok((await evaluate('document.querySelector("#departure .departure-detail").textContent')).includes('12月19日'), '团期详情写明 12月19日')
+  await evaluate('document.querySelector("#departure .departure-all").click()')
+  await waitFor('document.querySelector("#departure .departure-all").getAttribute("aria-expanded") === "false"')
   assert.equal((await navigate('/not-registered')).path, '/', '未登记短码应回首页，不得进入任意详情')
   // 一个产品多条路线（藏东 A/B 线）：B 线二维码 / 海报 / 复制地址必须定位到 B 线，不能落到 A 线。
   await navigate('/trip/cangdong-12d-b')
@@ -583,7 +748,7 @@ assert.deepEqual(await evaluate(`(()=>{const has=n=>[...document.querySelectorAl
   await evaluate(`[...document.querySelectorAll('.highlight-gallery')].find(d=>d.open).querySelector('.gallery-close').click()`)
   await waitFor(`![...document.querySelectorAll('.highlight-gallery')].some(d=>d.open)`)
   // B 线 D2 住宿：月栖山居 + 3 张用户提供的本地实拍（封面=第1张）
-  const d2Stay = await evaluate(`(()=>{const d2=document.querySelector('#d2');const h=[...d2.querySelectorAll('.day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.trim()==='月栖山居');if(!h)return null;return {name:h.querySelector('h5')?.textContent.trim(),category:h.querySelector('.highlight-category')?.textContent.trim(),img:h.querySelector('.highlight-visual img')?.getAttribute('src'),loaded:h.querySelector('.highlight-visual img')?.naturalWidth>0}})()`)
+  const d2Stay = await evaluate(`(async()=>{const d2=document.querySelector('#d2');const h=[...d2.querySelectorAll('.day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.trim()==='月栖山居');if(!h)return null;const img=h.querySelector('.highlight-visual img');if(img){img.loading='eager';await img.decode().catch(()=>{})}return {name:h.querySelector('h5')?.textContent.trim(),category:h.querySelector('.highlight-category')?.textContent.trim(),img:img?.getAttribute('src'),loaded:img?.naturalWidth>0}})()`)
   assert.deepEqual(d2Stay, { name: '月栖山居', category: '舒适型', img: '/assets/img/stay/yueqi-shanju-1.webp', loaded: true }, 'B 线 D2 应显示月栖山居及本地封面图')
   // 住宿卡与景点卡同版式：大卡片、1px 细边、方形缩略图、朴素分类（无药丸）、标题箭头
   assert.equal(await evaluate(`(()=>{const h=[...document.querySelectorAll('#d2 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.trim()==='月栖山居');const cat=h.querySelector('.highlight-category');const cs=getComputedStyle(cat);const v=h.querySelector('.highlight-visual').getBoundingClientRect();return h.classList.contains('is-sight-card')&&getComputedStyle(h).borderTopWidth==='1px'&&Math.abs(v.width-v.height)<=1&&cs.borderRadius==='0px'&&cs.backgroundColor==='rgba(0, 0, 0, 0)'&&!!h.querySelector('.highlight-chevron')})()`), true, '住宿卡应与景点卡同版式（暖白细边、方形缩略图、朴素分类、箭头）')
@@ -626,11 +791,13 @@ assert.deepEqual(await evaluate(`(()=>{const has=n=>[...document.querySelectorAl
     assert.equal(await evaluate(`(()=>{const p=document.querySelector('#d12 .day-previews'),track=p.querySelector('.day-previews-track');const cards=[...p.querySelectorAll('.itinerary-highlight')];return getComputedStyle(track).display==='flex'&&new Set(cards.map(c=>Math.round(c.getBoundingClientRect().top))).size===1})()`), true, `${width} 宽下 D12 三个景点预览应单行横向排列，不换行`)
     // 收起态预览图（横向滚动条）：移动端贴到卡片右缘（负 margin 抵消卡片 padding），滑到末尾最后一张也不留白边；PC 保留卡片 padding，不在此断言
     if (width === 390) {
-      assert.deepEqual(await evaluate(`(()=>{const p=document.querySelector('#d12 .day-previews'),card=p.closest('.itinerary-card'),pr=p.getBoundingClientRect(),cr=card.getBoundingClientRect();p.scrollLeft=p.scrollWidth;const imgs=[...p.querySelectorAll('.itinerary-highlight')],last=imgs.at(-1)?.getBoundingClientRect();const gap=last?Math.round(pr.right-last.right):null;p.scrollLeft=0;return {edge:Math.round(pr.right-cr.right),gap}})()`), { edge: 0, gap: 0 }, '移动端预览图应贴卡片右缘，无白边')
+      // 玻璃卡有 1px 描边，预览贴边允许 ±1px 误差（逻辑仍是贴右缘、无白边）
+      const previewEdge = await evaluate(`(()=>{const p=document.querySelector('#d12 .day-previews'),card=p.closest('.itinerary-card'),pr=p.getBoundingClientRect(),cr=card.getBoundingClientRect();p.scrollLeft=p.scrollWidth;const imgs=[...p.querySelectorAll('.itinerary-highlight')],last=imgs.at(-1)?.getBoundingClientRect();const gap=last?Math.round(pr.right-last.right):null;p.scrollLeft=0;return {edge:Math.round(pr.right-cr.right),gap}})()`)
+      assert.ok(Math.abs(previewEdge.edge) <= 1 && previewEdge.gap === 0, '移动端预览图应贴卡片右缘，无白边')
     }
     assert.equal(await evaluate(`(()=>{const fig=document.querySelector('.story-figure'),img=fig.querySelector('img'),diff=fig.getBoundingClientRect().height-img.getBoundingClientRect().height;return Math.abs(diff)<=2&&getComputedStyle(fig).maxHeight==='none'})()`), true, `${width} 宽下手帐长图应完整内联不裁剪且满铺`)
     assert.deepEqual(await evaluate(`(()=>{const panels=[...document.querySelectorAll('#cost .cost-panel')],panel=panels[0],grid=panel.querySelector('.cost-items'),items=[...grid.children],excluded=panels[1],rect=panel.getBoundingClientRect(),excludedRect=excluded.getBoundingClientRect(),style=getComputedStyle(panel),excludedStyle=getComputedStyle(excluded);return {padding:[style.paddingTop,style.paddingRight,style.paddingBottom,style.paddingLeft],sameStyle:style.backgroundColor===excludedStyle.backgroundColor&&style.border===excludedStyle.border&&style.borderRadius===excludedStyle.borderRadius&&style.padding===excludedStyle.padding,columns:new Set(items.map(item=>Math.round(item.getBoundingClientRect().left))).size,lastSpans:items.at(-1).getBoundingClientRect().width>=rect.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-2,gridColumn:[getComputedStyle(items.at(-1)).gridColumnStart,getComputedStyle(items.at(-1)).gridColumnEnd],excludedAligned:Math.abs(excludedRect.left-rect.left)<1,excludedGap:Math.round(excludedRect.top-rect.bottom),betweenPanels:Math.round(excludedRect.top-rect.bottom)}})()`), {
-      padding: width === 390 ? ['24px', '20px', '24px', '20px'] : ['40px', '40px', '40px', '40px'],
+      padding: width === 390 ? ['24px', '20px', '24px', '20px'] : ['32px', '32px', '32px', '32px'],
       columns: width === 390 ? 1 : 2,
       lastSpans: true, // 390 单列时末项天然撑满，真正的「不跨列」由 gridColumn auto/auto 断言
       gridColumn: width === 390 ? ['auto', 'auto'] : ['1', '-1'],
@@ -644,6 +811,20 @@ assert.deepEqual(await evaluate(`(()=>{const has=n=>[...document.querySelectorAl
   await navigate('/trip/zangnan-6d')
   await waitFor('document.querySelectorAll(".day").length === 6')
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 844, deviceScaleFactor: 1, mobile: false }, sessionId)
+  // 藏南 D2 已删「哲古草原」、D4 已删「措玉村」景点：展开卡片与预览都不得再出现
+  await evaluate(`(()=>{for(const id of ['d2','d4']){const d=document.querySelector('#'+id);if(!d.classList.contains('is-expanded'))d.querySelector('.day-heading').click()}return 1})()`)
+  await evaluate('new Promise(r=>setTimeout(r,200))')
+  assert.equal(await evaluate(`(()=>{const t=[...document.querySelectorAll('#d2 .day-panel .itinerary-highlight h5, #d4 .day-panel .itinerary-highlight h5')].map(e=>e.textContent);return !t.some(x=>/哲古草原|措玉村/.test(x))})()`), true, '藏南 D2/D4 不应再有哲古草原 / 措玉村景点卡')
+  // 藏南 D4 赛卡古托寺：用户提供的实拍素材应作为封面，单图无图库弹层
+  const sekhar = await evaluate(`(async()=>{
+    const card=[...document.querySelectorAll('#d4 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes('赛卡古托'));
+    const img=card?.querySelector('.highlight-visual img');
+    if(img){img.loading='eager';await img.decode().catch(()=>{})}
+    return {src:img?.getAttribute('src'),ok:img?.naturalWidth>0}
+  })()`)
+  assert.equal(sekhar.src, '/assets/img/itinerary/sekhar-temple-1.webp', '藏南 D4 赛卡古托寺封面应为用户提供的本地素材')
+  assert.equal(sekhar.ok, true, '赛卡古托寺封面图片应真实加载成功')
+  await evaluate(`(()=>{for(const id of ['d2','d4']){const d=document.querySelector('#'+id);if(d.classList.contains('is-expanded'))d.querySelector('.day-heading').click()}return 1})()`)
   // 藏南 D5 库拉岗日：新 CDN 图做封面（gallery 第一），旧 kulagangri-2/-3 保留在后续 → 图库 3 张
   await evaluate(`(()=>{const d=document.querySelector('#d5');if(!d.classList.contains('is-expanded'))d.querySelector('.day-heading').click();return 1})()`)
   const znKlg = await evaluate(`(()=>{const card=[...document.querySelectorAll('#d5 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes('库拉岗日'));const img=card?.querySelector('.highlight-visual img');return {src:img?.getAttribute('src'),title:card?.querySelector('h5')?.textContent.trim()}})()`)
@@ -654,6 +835,21 @@ assert.deepEqual(await evaluate(`(()=>{const has=n=>[...document.querySelectorAl
   assert.ok((await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-image").getAttribute("src")')).includes('/KuLaGangRi/ogfVtW7HBfDep0xEVlFpaIALJ0A3QgF0kxAQ5A~tplv-dy-aweme-images_q75.webp'), '图库第一张应为新封面')
   await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-close").click()')
   await waitFor('!document.querySelector("dialog.highlight-gallery[open]")')
+  // 藏南 D6 桑耶寺（5 图）/ 雍布拉康（4 图）：用户提供素材，封面=第一张，图库张数正确
+  await evaluate(`(()=>{const d=document.querySelector('#d6');if(!d.classList.contains('is-expanded'))d.querySelector('.day-heading').click();return 1})()`)
+  await evaluate('new Promise(r=>setTimeout(r,200))')
+  const d6imgs = await evaluate(`(()=>{const pick=k=>{const c=[...document.querySelectorAll('#d6 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes(k));const img=c?.querySelector('.highlight-visual img');return {src:img?.getAttribute('src'),ok:img?.naturalWidth>0}};return {samye:pick('桑耶寺'),yumbu:pick('雍布拉康')}})()`)
+  assert.equal(d6imgs.samye.src, '/assets/img/itinerary/samye-temple-1.webp', '桑耶寺封面应为第一张素材')
+  assert.equal(d6imgs.yumbu.src, '/assets/img/itinerary/yumbulagang-1.webp', '雍布拉康封面应为第一张素材')
+  assert.equal(d6imgs.samye.ok && d6imgs.yumbu.ok, true, 'D6 两景点封面图应真实加载')
+  for (const [name, n] of [['桑耶寺', 5], ['雍布拉康', 4]]) {
+    await evaluate(`(()=>{const c=[...document.querySelectorAll('#d6 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes('${name}'));c.click();return 1})()`)
+    await waitFor('document.querySelector("dialog.highlight-gallery[open]")')
+    assert.equal(await evaluate('document.querySelectorAll("dialog.highlight-gallery[open] .gallery-thumbs button").length'), n, `${name}图库应为 ${n} 张`)
+    await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-close").click()')
+    await waitFor('!document.querySelector("dialog.highlight-gallery[open]")')
+  }
+  await evaluate(`(()=>{const d=document.querySelector('#d6');if(d.classList.contains('is-expanded'))d.querySelector('.day-heading').click();return 1})()`)
   assert.equal(await evaluate(`(()=>{const panel=document.querySelectorAll('#cost .cost-panel')[1],items=[...panel.querySelectorAll('.cost-item')],last=items.at(-1),rect=panel.getBoundingClientRect(),style=getComputedStyle(panel);return items.length===3&&getComputedStyle(last).gridColumnStart==='1'&&getComputedStyle(last).gridColumnEnd==='-1'&&last.getBoundingClientRect().width>=rect.width-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-2})()`), true, '藏南三项不含的末项在桌面跨两列')
   // 吸顶导航 / 底栏卡住回归：按 scrollY > 首屏底部 - 导航高 现算，不能依赖 IntersectionObserver 的跨越事件。
   // 1280×800 下首屏底部标记在视口外（Hero 高 803），瞬时回顶时 IO 不触发 → 两条栏曾卡在已显示。
@@ -734,6 +930,15 @@ assert.deepEqual(await evaluate(`(()=>{const has=n=>[...document.querySelectorAl
   const pathBeforeMenu = await evaluate('location.pathname')
   assert.equal(pathBeforeMenu, '/trip/cangdong-12d')
 
+  // 换线菜单必须用不透明实底挡住底层（天数导航/行程卡正文），否则 8% 玻璃填充会让文字透出、与选项叠成一团
+  await evaluate(`document.querySelector('[data-variant-trigger]').click()`)
+  await waitFor('document.querySelector(".variant-menu")')
+  const menuStyle = await evaluate(`(()=>{const m=document.querySelector('.variant-menu'),cs=getComputedStyle(m);return {bg:cs.backgroundColor,blur:cs.webkitBackdropFilter||cs.backdropFilter,shadow:cs.boxShadow}})()`)
+  assert.ok(menuStyle.bg === 'rgb(11, 19, 34)', `换线菜单应为不透明深墨底、不透出底层文字（实际 ${menuStyle.bg}）`)
+  assert.ok(menuStyle.blur.includes('blur(') && menuStyle.shadow !== 'none', '换线菜单应有玻璃模糊与阴影')
+  await evaluate(`document.querySelector('[data-variant-trigger]').click()`)
+  await waitFor('!document.querySelector(".variant-menu")')
+
   // 第四条路线 zhufeng-9d：9 天 8 晚珠峰环线，住宿图用携程原始链接、封面与轮播均用景点图、报价 ¥11800
   await send('Page.navigate', { url: `${baseUrl}/trip/zhufeng-9d` }, sessionId)
   await waitFor('document.querySelectorAll(".day").length === 9')
@@ -764,18 +969,18 @@ assert.deepEqual(await evaluate(`(()=>{const has=n=>[...document.querySelectorAl
   assert.ok((await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-image").getAttribute("src")')).includes('1mc6a12000mdj2bl14B7A'), '图库第一张应与封面一致')
   await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-close").click()')
   await waitFor('!document.querySelector("dialog.highlight-gallery[open]")')
-  // D2 普莫雍错：5 张用户素材、指定第 3 张 (3) 做封面、图库第一张与封面一致；原始 CDN 链接直用不落地
+  // D2 普莫雍错：6 张用户素材、指定第 4 张 (shaog195s704) 做封面、图库第一张与封面一致；原始 CDN 链接直用不落地
   await evaluate(`(()=>{const d=document.querySelector('#d2');if(!d.classList.contains('is-expanded'))d.querySelector('.day-heading').click();return 1})()`)
   await waitFor('document.querySelector("#d2 .day-panel .itinerary-highlight img")')
   const pm = await evaluate(`(()=>{const card=[...document.querySelectorAll('#d2 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes('普莫雍错'));const img=card?.querySelector('.highlight-visual img');return {exists:!!card,src:img?.getAttribute('src'),nw:img?.naturalWidth}})()`)
   assert.equal(pm.exists, true, 'D2 普莫雍错景点卡应存在')
-  assert.ok(pm.src?.includes('static.aboutmeking.cn/common/linshi/PuMoYongCuo/') && pm.src.includes('%283%29.webp'), '普莫雍错封面应为指定第 3 张 (3)，且直接用原始 CDN 链接')
+  assert.ok(pm.src?.includes('static.aboutmeking.cn/common/linshi/pumorongcuo/') && pm.src.includes('1040g3k831shaog195s704bupnqelgub1p66e2mg.jpeg'), '普莫雍错封面应为指定第 4 张 (shaog195s704)，且直接用原始 CDN 链接')
   // 外链图片加载较慢：等解码完成再确认可用，避免即时读 naturalWidth 为 0
-  assert.equal(await evaluate(`(async()=>{const img=[...document.querySelectorAll('#d2 .day-panel .itinerary-highlight img')].find(i=>i.getAttribute('src')?.includes('PuMoYongCuo'));if(!img)return false;if(img.complete&&img.naturalWidth)return true;return await new Promise(r=>{img.addEventListener('load',()=>r(img.naturalWidth>0),{once:true});img.addEventListener('error',()=>r(false),{once:true});setTimeout(()=>r(img.naturalWidth>0),8000)})})()`), true, '普莫雍错封面应能加载（外链直用）')
+  assert.equal(await evaluate(`(async()=>{const img=[...document.querySelectorAll('#d2 .day-panel .itinerary-highlight img')].find(i=>i.getAttribute('src')?.includes('pumorongcuo/1040g3k831shaog195s704'));if(!img)return false;if(img.complete&&img.naturalWidth)return true;return await new Promise(r=>{img.addEventListener('load',()=>r(img.naturalWidth>0),{once:true});img.addEventListener('error',()=>r(false),{once:true});setTimeout(()=>r(img.naturalWidth>0),8000)})})()`), true, '普莫雍错封面应能加载（外链直用）')
   await evaluate(`(()=>{const card=[...document.querySelectorAll('#d2 .day-panel .itinerary-highlight')].find(el=>el.querySelector('h5')?.textContent.includes('普莫雍错'));card.click();return 1})()`)
   await waitFor('document.querySelector("dialog.highlight-gallery[open]")')
-  assert.equal(await evaluate('document.querySelectorAll("dialog.highlight-gallery[open] .gallery-thumbs button").length'), 5, '普莫雍错图库应 5 张')
-  assert.ok((await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-image").getAttribute("src")')).includes('%283%29.webp'), '图库第一张应与封面同为第 3 张')
+  assert.equal(await evaluate('document.querySelectorAll("dialog.highlight-gallery[open] .gallery-thumbs button").length'), 6, '普莫雍错图库应 6 张')
+  assert.ok((await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-image").getAttribute("src")')).includes('1040g3k831shaog195s704bupnqelgub1p66e2mg.jpeg'), '图库第一张应与封面同为第 4 张')
   await evaluate('document.querySelector("dialog.highlight-gallery[open] .gallery-close").click()')
   await waitFor('!document.querySelector("dialog.highlight-gallery[open]")')
   // D3 库拉岗日：与藏南同步，新 CDN 图做封面，旧 kulagangri-3 保留 → 图库 2 张

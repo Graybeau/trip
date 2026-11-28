@@ -13,6 +13,10 @@ const tripLoaders: Record<string, () => Promise<TripDetail>> = {
   'zangnan-6d': () => import('./routes/zangnan-6d.json').then(module => module.default as unknown as TripDetail),
   // 珠峰环线：拉萨起止 9 天，沿喜马拉雅走到珠峰脚下
   'zhufeng-9d': () => import('./routes/zhufeng-9d.json').then(module => module.default as unknown as TripDetail),
+  // 喜马拉雅边境线：拉萨起止 8 天，经山南、亚东、定结走到珠峰南麓
+  'himalaya-border-8d': () => import('./routes/himalaya-border-8d.json').then(module => module.default as unknown as TripDetail),
+  // 边境线 B 线：前 6 天同 A 线，D7 起经萨嘎、吉隆沟到定日，10 天 9 晚
+  'himalaya-border-10d-b': () => import('./routes/himalaya-border-10d-b.json').then(module => module.default as unknown as TripDetail),
 }
 
 /**

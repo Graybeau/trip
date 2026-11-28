@@ -25,7 +25,6 @@ const cards = computed(() => {
 <template>
   <section v-if="hasRoutes && !failed" class="notes-section" aria-labelledby="notes-title">
     <div v-reveal class="notes-heading">
-      <p class="eyebrow">{{ notes.eyebrow }}</p>
       <h2 id="notes-title">{{ notes.titleLines[0] }}<span>{{ notes.titleLines[1] }}</span></h2>
     </div>
     <div class="note-grid" :aria-busy="!cards.length">

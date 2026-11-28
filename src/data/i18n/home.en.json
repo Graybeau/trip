@@ -67,7 +67,7 @@
       "end": "Lhasa",
       "vehicleLabel": "Off-road convoy · Small groups",
       "priceBasis": "3 guests per car",
-      "title": "Tsome, Southern Tibet · Gurula Tso Light Off-Road",
+      "title": "Tsome, Southern Tibet · Gurula Tso Light Hiking",
       "shortLabel": "Tsome",
       "desc": "Cross Kamba La to see Yamdrok Tso, detour to Rito Monastery and cross the Zhegu Grassland to stay in Tsome; on day two, walk 5 km into the valley to a heart-shaped lake embraced by snow peaks.",
       "hero": {
@@ -93,7 +93,7 @@
       "end": "Lhasa",
       "vehicleLabel": "Off-road convoy · Small groups",
       "priceBasis": "3 guests per car",
-      "title": "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+      "title": "Tsome, Southern Tibet · Kula Kangri Light Hiking",
       "shortLabel": "S. Tibet",
       "desc": "Via Kaqingla above Yamdrok Tso, Rito Monastery and the Zhegu Grassland into Tsome, then Gurula Tso to Lhakang; after kayaking on Gongga Tso, stay in Cuoyu for golden sunrise on Kula Kangri and Pema Ling Tso, returning to Lhasa via Samye and Yumbulagang.",
       "hero": {
@@ -137,6 +137,68 @@
         "cover": {
           "alt": "Yamdrok Tso lake and snow peaks photo spot",
           "caption": "Yamdrok Tso · Shannan, Tibet"
+        }
+      }
+    },
+    "himalaya-border-8d": {
+      "start": "Lhasa",
+      "end": "Lhasa",
+      "vehicleLabel": "Off-road convoy · 3 guests minimum",
+      "priceBasis": "3 guests minimum · 3-4 per vehicle",
+      "title": "Himalayan Border Route · Everest South Face",
+      "shortLabel": "Border",
+      "desc": "South from Lhasa along the border road through Kula Kangri and Kajiu Monastery to Yadong, past Kanchenjunga and Chomo Lhari, then on to Dingri at the foot of Everest and back to Lhasa via Shigatse.",
+      "hero": {
+        "titleLines": [
+          "Along the border route,",
+          "to Everest’s south face"
+        ],
+        "region": "Tibet · Shannan — Shigatse",
+        "lede": "Eight days joining the snow peaks, lakes and glaciers of the Himalayan south face into one border route.",
+        "facts": [
+          "8 days, 7 nights",
+          "Lhasa round trip",
+          "Max ~5,200 m"
+        ],
+        "cover": {
+          "alt": "Kula Kangri snow peak and lake photo",
+          "caption": "Kula Kangri · Shannan, Tibet"
+        }
+      },
+      "variant": {
+        "label": "Line A",
+        "note": "8 days · direct to Dingri",
+        "summary": "Gangga → Dingri · straight to Everest’s south face via Gyawula Pass"
+      }
+    },
+    "himalaya-border-10d-b": {
+      "start": "Lhasa",
+      "end": "Lhasa",
+      "vehicleLabel": "Off-road convoy · 3 guests minimum",
+      "priceBasis": "3 guests minimum · 3-4 per vehicle",
+      "title": "Himalayan Border Route · Everest South Face, Line B",
+      "shortLabel": "Border B",
+      "desc": "The first six days follow Line A, then from Gangga head west via Paiku Tso to Saga, cross Kongtanglam Pass into the Gyirong Valley for sunrise at Guowang Peak, and return through Gyawula Pass to Dingri, Shigatse and Lhasa.",
+      "variant": {
+        "label": "Line B",
+        "note": "10 days · via Gyirong Valley",
+        "summary": "Gangga → Saga → Gyirong → Dingri · two extra days via Kongtanglam Pass and the Gyirong Valley"
+      },
+      "hero": {
+        "titleLines": [
+          "Along the border route,",
+          "to Everest’s south face"
+        ],
+        "region": "Tibet · Shannan — Shigatse",
+        "lede": "Ten days looping through Saga and the Gyirong Valley along the Himalayan south face, linking snow peaks, lakes, glaciers and border roads into one route.",
+        "facts": [
+          "10 days, 9 nights",
+          "Lhasa round trip",
+          "Max ~5,200 m"
+        ],
+        "cover": {
+          "alt": "Kula Kangri snow peak and lake photo",
+          "caption": "Kula Kangri · Shannan, Tibet"
         }
       }
     }

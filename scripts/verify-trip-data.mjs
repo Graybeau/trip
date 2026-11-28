@@ -25,7 +25,7 @@ const { loadTrip, validateTrip } = await server.ssrLoadModule('/src/data/trips.t
 // 对外地址一律走短码（/<code>），不暴露路线名与天数；长链接只做兼容。
 const { tripPath, tripShareUrl } = await server.ssrLoadModule('/src/composables/shareUrl.ts')
 const { SHORT_CODE_BY_SLUG, slugForShortCode, validateShortCodes } = await server.ssrLoadModule('/src/data/shortLinks.ts')
-validateShortCodes(['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d'])
+validateShortCodes(['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d', 'himalaya-border-8d', 'himalaya-border-10d-b'])
 assert.equal(tripPath('cangdong-12d'), '/cd1')
 assert.equal(tripPath('cangdong-12d-b'), '/cd2')
 assert.equal(tripPath('zhufeng-9d'), '/zf9')
@@ -36,9 +36,12 @@ assert.ok(!tripShareUrl('cangdong-12d-b').includes('cangdong-12d-b'), '分享地
 assert.equal(slugForShortCode('cd2'), 'cangdong-12d-b', '短码必须反查回本路线')
 assert.equal(slugForShortCode('notregistered'), '', '未登记短码不得回退到任意路线')
 assert.equal(slugForShortCode('cangdong-12d'), '', '长 slug 不是合法短码')
-assert.equal(Object.values(SHORT_CODE_BY_SLUG).length, 5, '每条真实路线都要有短码')
+assert.equal(Object.values(SHORT_CODE_BY_SLUG).length, 7, '每条真实路线都要有短码')
+assert.equal(tripPath('himalaya-border-8d'), '/hb8', '边境线 A 线短码')
+assert.equal(tripPath('himalaya-border-10d-b'), '/hb10', '边境线 B 线短码')
+assert.notEqual(tripPath('himalaya-border-8d'), tripPath('himalaya-border-10d-b'), '边境线 A/B 分享地址必须不同')
   const { setLocale } = await server.ssrLoadModule('/src/i18n/index.ts')
-  const { routeCards, assertRouteStatus, routeStatusFor, ROUTE_STATUS, assertShortLabel, showRouteChips } = await server.ssrLoadModule('/src/data/home.ts')
+  const { routeCards, assertRouteStatus, routeStatusFor, ROUTE_STATUS, assertShortLabel, showRouteChips, routeVariantGroup } = await server.ssrLoadModule('/src/data/home.ts')
   // P1-1 价格 × 状态矩阵：price>0 →「可直接出发」；price===0 →「接受意向咨询」，禁止「可直接出发 / 即刻成行」
   for (const card of routeCards) {
     assertRouteStatus(card)
@@ -66,6 +69,29 @@ assert.equal(Object.values(SHORT_CODE_BY_SLUG).length, 5, '每条真实路线都
   assert.equal(routeCards.find(card => card.slug === 'zangnan-6d')?.price, 6880)
   assert.equal(routeCards.find(card => card.slug === 'zangnan-6d')?.status, '可直接出发')
   assert.equal(showRouteChips, routeCards.length > 1)
+  // 边境线 A/B：同一产品卡的两个走法，同类不同价（A ¥7,880 / B ¥10,880）；D1—D6 逐字一致，D7 起分叉
+  {
+    const group = routeVariantGroup('himalaya-border-8d')
+    assert.deepEqual(group.map(card => card.slug), ['himalaya-border-8d', 'himalaya-border-10d-b'])
+    assert.deepEqual(group.map(card => card.variant?.label), ['A 线', 'B 线'])
+    assert.deepEqual(group.map(card => card.price), [7880, 10880], 'A 线 ¥7,880 / B 线 ¥10,880')
+    assert.equal(new Set(group.map(card => card.category)).size, 1, '同一产品卡的走法必须同类')
+    assert.deepEqual(group.map(card => card.days), [8, 10], 'A 线 8 天 / B 线 10 天')
+    assert.equal(routeVariantGroup('zhufeng-9d').length, 0, '单线路线不应有走法切换')
+    const sourceA = JSON.parse(readFileSync(new URL('../src/data/routes/himalaya-border-8d.json', import.meta.url), 'utf8'))
+    const sourceB = JSON.parse(readFileSync(new URL('../src/data/routes/himalaya-border-10d-b.json', import.meta.url), 'utf8'))
+    assert.deepEqual(sourceB.days.slice(1, 6), sourceA.days.slice(1, 6), 'B 线 D2—D6 与 A 线完全一致')
+    const d1A = structuredClone(sourceA.days[0]), d1B = structuredClone(sourceB.days[0])
+    assert.equal(d1B.highlights[1].description, d1A.highlights[1].description.replace('8 天路书', '10 天路书'), '集合日行前会议只改路书天数口径')
+    d1B.highlights[1].description = d1A.highlights[1].description
+    assert.deepEqual(d1B, d1A, 'B 线 D1 除行前会议天数口径外与 A 线一致')
+    assert.notDeepEqual(sourceB.days.slice(6), sourceA.days.slice(6), 'B 线 D7 起应独立成线')
+    assert.ok(sourceB.days.slice(6).every(day => day.highlights.length && day.ending), 'B 线后四天各有独立时间线')
+    assert.equal(sourceA.info.price, 7880, 'A 线详情报价 ¥7,880')
+    assert.equal(sourceB.info.price, 10880, 'B 线详情报价 ¥10,880')
+    assert.equal(group[0].price, sourceA.info.price, 'A 线首页摘要与详情同源')
+    assert.equal(group[1].price, sourceB.info.price, 'B 线首页摘要与详情同源')
+  }
   assert.throws(() => assertShortLabel({ slug: 'bad', shortLabel: '' }), /缺少 shortLabel/)
   assert.throws(() => assertShortLabel({ slug: 'bad', shortLabel: '藏东秘境线' }), /超过 4 字/)
   console.log('P2-3 shortLabel 通过（藏东 / 措美 / 藏南，≤4 字，缺省或超长会抛错）')
@@ -199,7 +225,7 @@ const renderPage = async detail => {
   {
     const { pickHeroImages, buildHeroSlides, validateHeroSlides, HERO_SLIDE_LIMIT, HERO_CONFIGURED_LIMIT } = await server.ssrLoadModule('/src/data/heroSlides.ts')
     // B 线手动按行程接入全部景点封面：封面 + 20 张 = 21；珠峰手动配 4 张景点图；其它路线仍是自动横图。
-    const expected = { 'cangdong-12d': 5, 'cangdong-12d-b': 21, 'cuomei-2d': 2, 'zangnan-6d': 5, 'zhufeng-9d': 4 }
+    const expected = { 'cangdong-12d': 5, 'cangdong-12d-b': 21, 'cuomei-2d': 2, 'zangnan-6d': 5, 'zhufeng-9d': 4, 'himalaya-border-8d': 5, 'himalaya-border-10d-b': 5 }
     for (const [slug, count] of Object.entries(expected)) {
       const detail = await loadTrip(slug)
       assert.deepEqual(validateHeroSlides(detail), [], `${slug} heroSlides 数据合法`)
@@ -233,12 +259,12 @@ const renderPage = async detail => {
     const manual = { ...cangdong, info: { ...cangdong.info, heroSlides: [{ src: '/assets/img/itinerary/sanse-red.webp', objectPosition: 'center 30%' }, '/assets/img/itinerary/baipulong-peak.webp'] } }
     assert.deepEqual(buildHeroSlides(manual).map(slide => [slide.src, slide.objectPosition]), [[cangdong.info.cover.src, 'center'], ['/assets/img/itinerary/sanse-red.webp', 'center 30%'], ['/assets/img/itinerary/baipulong-peak.webp', 'center']])
     assert.equal(validateHeroSlides({ ...manual, info: { ...manual.info, heroSlides: ['/assets/img/nope.webp'] } }).length, 1, 'heroSlides 引用不存在的图片应报错')
-    console.log('首屏轮播：藏东 A 5 张、B 21 张（每个景点封面）、措美 2 张、藏南 5 张、珠峰 4 张（全景点图）；封面第一、去重、单图无圆点、heroSlides 手动顺序与校验通过')
+    console.log('首屏轮播：藏东 A 5 张、B 21 张（每个景点封面）、措美 2 张、藏南 5 张、珠峰 4 张、边境线 A/B 各 5 张；封面第一、去重、单图无圆点、heroSlides 手动顺序与校验通过')
   }
 
   // ---------- 特价团期：藏东 12 天出发日期 2026-11-04～11-06（北京时间，团期而非下单时间）特价 6880，原价 13880 划线；即日起展示至团期结束 ----------
   {
-    const { promotionPhase, effectivePrice, displayedPromotion, validatePromotions, nextPromotionBoundary } = await server.ssrLoadModule('/src/data/promotion.ts')
+    const { promotionPhase, effectivePrice, displayedPromotion, validatePromotions, nextPromotionBoundary, isEarlyBirdWindow } = await server.ssrLoadModule('/src/data/promotion.ts')
     const { setPromotionNow } = await server.ssrLoadModule('/src/composables/usePromotion.ts')
     const cangdong = await loadTrip('cangdong-12d')
     assert.equal(cangdong.info.price, 13880, 'info.price 保持原价，不随活动改动')
@@ -291,6 +317,30 @@ const renderPage = async detail => {
     assert.ok(promo.terms.some(term => term.includes('4 人 1 车')) && !promo.terms.some(term => /特价按 3 人/.test(term)), '团期规则写明特价 4 人 1 车')
     assert.throws(() => validatePromotions([promo], 0, fail), /未定价/)
 
+    // 边境线 A/B：12月19日、1月1日两个早鸟团期，各减 ¥880；info.price 仍是原价
+    const hb8 = await loadTrip('himalaya-border-8d')
+    const hb10 = await loadTrip('himalaya-border-10d-b')
+    for (const [detail, original, discounted] of [[hb8, 7880, 7000], [hb10, 10880, 10000]]) {
+      assert.equal(detail.info.price, original, 'info.price 保持原价')
+      assert.equal(detail.promotions?.length, 2, '应有两条早鸟团期')
+      assert.deepEqual(detail.promotions.map(p => [p.id, p.price, p.departureStart, p.departureEnd, p.earlyBirdCutoffDays]), [
+        ['hb-earlybird-20261219', discounted, '2026-12-19T00:00:00+08:00', '2026-12-20T00:00:00+08:00', 10],
+        ['hb-earlybird-20270101', discounted, '2027-01-01T00:00:00+08:00', '2027-01-02T00:00:00+08:00', 10],
+      ], '两个出发日期与优惠价按 A/B 各自原价核算，均须提前 10 天报名')
+      assert.equal(effectivePrice(original, detail.promotions, at('2026-11-24T12:00:00+08:00')), discounted)
+      // 早鸟价规则：距集合日不足 10 天即失效（价格恢复原价、隐藏早鸟标识），但团期本身仍 active
+      const [first, second] = detail.promotions
+      assert.equal(promotionPhase(first, at('2026-12-10T12:00:00+08:00')), 'active', '临界期团期本身仍有效，卡片照常显示')
+      assert.equal(isEarlyBirdWindow(first, at('2026-12-08T23:59:59+08:00')), true, '提前满 10 天仍是早鸟价')
+      assert.equal(isEarlyBirdWindow(first, at('2026-12-09T00:00:00+08:00')), false, '距 12/19 集合日不足 10 天起早鸟价失效')
+      assert.equal(effectivePrice(original, [first], at('2026-12-10T12:00:00+08:00')), original, '早鸟价失效后恢复原价')
+      assert.equal(displayedPromotion([first], at('2026-12-10T12:00:00+08:00')), undefined, '早鸟价失效后不再展示优惠')
+      assert.equal(nextPromotionBoundary([first], at('2026-11-24T12:00:00+08:00')), at('2026-12-09T00:00:00+08:00'), '刷新边界含早鸟价截止时刻')
+      assert.equal(isEarlyBirdWindow(second, at('2026-12-20T00:00:00+08:00')), true, '1月1日团期此时仍在提前报名窗口内')
+      assert.equal(effectivePrice(original, detail.promotions, at('2026-12-20T00:00:00+08:00')), discounted, '首个团期早鸟价失效后第二个仍有效')
+      assert.equal(effectivePrice(original, detail.promotions, at('2027-01-02T00:00:00+08:00')), original, '全部团期结束恢复原价')
+      assert.ok(detail.promotions.every(p => p.showCard === false), '早鸟团期不渲染详情页顶部活动卡')
+    }
     const { buildConsultMessage } = await server.ssrLoadModule('/src/composables/useConsult.ts')
     const consultBase = { title: '藏东', days: 12, nights: 11, start: '拉萨', end: '成都', price: 13880 }
     assert.ok(buildConsultMessage({ ...consultBase, promo: { label: promo.label, price: promo.price } }).includes('限时特价 6,880 元 / 人（原价 13,880 元 / 人）'), '特价期咨询文案写明特价与原价')
@@ -350,6 +400,20 @@ const heroVehicle = html => html.match(/<div[^>]*data-role="vehicle"[^>]*>([\s\S
       setPromotionNow('2026-11-05T12:00:00+08:00')
       const cuomeiHtml = await renderPage(await loadTrip('cuomei-2d'))
       assert.ok(!cuomeiHtml.includes('promo-card') && !cuomeiHtml.includes('bb-was'))
+      // 边境线早鸟团期：提前报名窗口内价格生效，但顶部活动卡按数据开关关闭
+      setPromotionNow('2026-12-08T12:00:00+08:00')
+      for (const detail of [hb8, hb10]) {
+        const html = await renderPage(detail)
+        assert.ok(!html.includes('promo-card'), `${detail.info.slug} 不应渲染顶部活动卡`)
+        assert.ok(html.includes('hero-price__was'), `${detail.info.slug} Hero 早鸟窗口内仍应划线原价`)
+      }
+      // 两个团期都过了提前报名窗口（12/9 与 12/22）：早鸟价失效，Hero 恢复原价、不再划线
+      setPromotionNow('2026-12-25T12:00:00+08:00')
+      for (const [detail, original] of [[hb8, '7,880'], [hb10, '10,880']]) {
+        const html = await renderPage(detail)
+        assert.equal(heroPrice(html), original, `${detail.info.slug} 早鸟价失效后 Hero 恢复原价`)
+        assert.ok(!html.includes('hero-price__was'), `${detail.info.slug} 早鸟价失效后不再划线原价`)
+      }
 
       // ---------- 首页路线卡：与详情页同源（路线 JSON promotions），不手写首页特价；摘要 price 仍是原价 ----------
       const { routePromotions, tripCard: homeCangdong } = await server.ssrLoadModule('/src/data/home.ts')

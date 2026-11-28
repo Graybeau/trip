@@ -279,6 +279,14 @@
     "ctrip": "攜程旅行網",
     "dingtalk": "釘釘"
   },
+  "departure": {
+    "aria": "團期資訊",
+    "title": "團期選擇",
+    "all": "全部團期",
+    "earlyBird": "早鳥價",
+    "placeholder": "3 人成行 · 具體出發日期與餘位請諮詢旅行顧問",
+    "badge": "日期待確認"
+  },
   "promo": {
     "eyebrow": "Limited Offer",
     "sectionAria": "特價團期",
@@ -296,5 +304,22 @@
     "metaSeats": "{n} 人",
     "metaCar": "1 車",
     "costNote": "{label}按 {basis} 核算；原價 {original} 元 / 人按 {regular} 核算。"
+  },
+  "flashDemo": {
+    "demoTag": "演示",
+    "demoNote": "以下為版式演示數據，非真實報價",
+    "seckill": "限時秒殺",
+    "priceAfter": "秒殺券後",
+    "sold": "已售 {n}+",
+    "saved": "共省 ¥{n}",
+    "grabbing": "瘋搶中",
+    "endsIn": "距結束",
+    "coupon": "商家券",
+    "couponOff": "滿 {threshold} 減 {off}",
+    "viewCoupon": "查看優惠券",
+    "aria": "限時秒殺活動（演示）",
+    "priceAria": "秒殺券後 {price} 元，原價 {original} 元（演示數據）",
+    "countdownAria": "活動剩餘時間（演示）",
+    "progressAria": "已售 {sold} / 共 {total} 份（演示數據）"
   }
 }

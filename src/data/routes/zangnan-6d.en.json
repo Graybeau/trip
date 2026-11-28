@@ -1,6 +1,6 @@
 {
   "info": {
-    "title": "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+    "title": "Tsome, Southern Tibet · Kula Kangri Light Hiking",
     "subtitle": "Lhasa to Kula Kangri, 6 Days 5 Nights",
     "start": "Lhasa",
     "end": "Lhasa",
@@ -31,7 +31,7 @@
     ],
     "routeIntro": "All six days are within Shannan: south from Yamdrok Tso into Tsome, on to Lhakang and Gongga Tso, a base in Cuoyu Village for Kula Kangri, and back to Lhasa via Samye and Yumbulagang.",
     "elevationIntro": "We start in Lhasa at 3,650 m, cross Kamba La at about 4,900 m and spend the night in Tsome at about 4,100 m; the middle section around Lhakang and Cuoyu is roughly 4,000–4,800 m, and the Kula Kangri viewpoint and Pema Ling Tso hike reach about 5,000 m at the highest (approximate; see the elevation chart note).",
-    "whyIntro": "Not a two-day dash to Gurula Tso and back, but all the way south, linking Yamdrok Tso, the heart-shaped lake, Gongga Tso and Kula Kangri into one light off-road route.",
+    "whyIntro": "Not a two-day dash to Gurula Tso and back, but all the way south, linking Yamdrok Tso, the heart-shaped lake, Gongga Tso and Kula Kangri into one light hiking route.",
     "pull": "Kula Kangri isn't by the roadside —",
     "pullEm": "you only get close once you reach Cuoyu.",
     "cover": {
@@ -165,11 +165,6 @@
               "alt": "Rito Monastery with the surrounding lake and mountains"
             }
           ]
-        },
-        {
-          "title": "Zhegu Grassland",
-          "category": "Plateau grassland",
-          "description": "Open meadows in Tsome, with herds of yaks scattered across both sides of the valley. The road runs through the grassland — the most expansive stretch of the drive."
         }
       ],
       "opening": {
@@ -411,12 +406,15 @@
         {
           "title": "Sekhar Guthog Monastery",
           "category": "Monastery",
-          "description": "A monastery stop on the way — a short visit before continuing to Cuoyu Village."
-        },
-        {
-          "title": "Cuoyu Village",
-          "category": "Village base",
-          "description": "A village base on the Kula Kangri side, where we spend the night; the next day brings golden sunrise views and a light hike to Pema Ling Tso."
+          "description": "A monastery stop on the way — a short visit before continuing to Cuoyu Village.",
+          "image": {
+            "alt": "Sekhar Guthog Monastery: a white stone tower with a gilded, upturned roof and orange drapery under overcast skies"
+          },
+          "gallery": [
+            {
+              "alt": "Sekhar Guthog Monastery: a white stone tower with a gilded, upturned roof and orange drapery under overcast skies"
+            }
+          ]
         }
       ],
       "opening": {
@@ -622,12 +620,49 @@
         {
           "title": "Samye Monastery",
           "category": "Monastery",
-          "description": "An important monastery in Shannan with a unique layout. A visit on the way; time depends on road conditions and the group's pace."
+          "description": "An important monastery in Shannan with a unique layout. A visit on the way; time depends on road conditions and the group's pace.",
+          "image": {
+            "alt": "Samye Monastery: the ochre-red main hall above a row of white stupas, with visitors walking past"
+          },
+          "gallery": [
+            {
+              "alt": "Samye Monastery: the ochre-red main hall above a row of white stupas, with visitors walking past"
+            },
+            {
+              "alt": "The gilded-roof main hall of Samye Monastery, its painted facade and dharma-wheel emblem"
+            },
+            {
+              "alt": "Panorama of the Samye Monastery complex under blue skies, gilded roofs against white walls"
+            },
+            {
+              "alt": "The prayer-wheel corridor at Samye Monastery, a row of wheels along a stone path"
+            },
+            {
+              "alt": "The entrance gate of Samye Monastery with its painted facade and name plaque"
+            }
+          ]
         },
         {
           "title": "Yumbulagang",
           "category": "Palace / monastery",
-          "description": "Yumbulagang stands on a hilltop overlooking the Yarlung Valley. Take the mountain path and steps at your own pace."
+          "description": "Yumbulagang stands on a hilltop overlooking the Yarlung Valley. Take the mountain path and steps at your own pace.",
+          "image": {
+            "alt": "Yumbulagang perched on a hilltop overlooking the Yarlung valley and farmland"
+          },
+          "gallery": [
+            {
+              "alt": "Yumbulagang perched on a hilltop overlooking the Yarlung valley and farmland"
+            },
+            {
+              "alt": "Yumbulagang: white palace walls and a colourful prayer-flag pole, flowers by the steps"
+            },
+            {
+              "alt": "Looking up at Yumbulagang: white palace buildings rising along the hillside with gilded eaves"
+            },
+            {
+              "alt": "Yumbulagang: the gilded-roof white tower with the Yarlung valley beyond"
+            }
+          ]
         }
       ],
       "opening": {
@@ -916,10 +951,40 @@
     },
     {
       "alt": "Silhouette of a viewer on a rock pillar beside a frozen lake at sunset"
+    },
+    {
+      "alt": "Sekhar Guthog Monastery: a white stone tower with a gilded, upturned roof and orange drapery under overcast skies"
+    },
+    {
+      "alt": "Samye Monastery: the ochre-red main hall above a row of white stupas, with visitors walking past"
+    },
+    {
+      "alt": "The gilded-roof main hall of Samye Monastery, its painted facade and dharma-wheel emblem"
+    },
+    {
+      "alt": "Panorama of the Samye Monastery complex under blue skies, gilded roofs against white walls"
+    },
+    {
+      "alt": "The prayer-wheel corridor at Samye Monastery, a row of wheels along a stone path"
+    },
+    {
+      "alt": "The entrance gate of Samye Monastery with its painted facade and name plaque"
+    },
+    {
+      "alt": "Yumbulagang perched on a hilltop overlooking the Yarlung valley and farmland"
+    },
+    {
+      "alt": "Yumbulagang: white palace walls and a colourful prayer-flag pole, flowers by the steps"
+    },
+    {
+      "alt": "Looking up at Yumbulagang: white palace buildings rising along the hillside with gilded eaves"
+    },
+    {
+      "alt": "Yumbulagang: the gilded-roof white tower with the Yarlung valley beyond"
     }
   ],
   "presentation": {
-    "heroBrand": "Tsome, Southern Tibet · Kula Kangri Light Off-Road",
+    "heroBrand": "Tsome, Southern Tibet · Kula Kangri Light Hiking",
     "navBrand": [
       "Tsome, Southern Tibet",
       "Kula Kangri"

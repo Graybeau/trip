@@ -186,7 +186,10 @@ import './styles/home.css'          // 页面层：只写布局，值全部取�
 
 ## 6. 形状、层级与动效
 
-**圆角**：`none` 0（区块/图片）· `xs` 2px（表格/细线卡）· `sm` 4px（徽标/输入框/小图）· `md` 8px（首页内容卡片 / 弹层 / 浮层面板）· `lg` 12px（详情页大卡片；首页主推路线卡 `.trip-card` 与空状态）· `pill` 999px（按钮/Chip）· `full` 50%（日期节点/圆形控件）
+**圆角与连续曲率**：全站卡片与浮层统一遵循 **Apple 连续曲率**（G2 几何连续性，squircle）与同心圆角法则（Concentric Radius Hierarchy，外卡片 > 内卡片 > 缩略图）。原生支持浏览器走 CSS `corner-shape: squircle`（即 `superellipse(2)`）；Safari / iOS / 微信等通过 `useSquircleClip` 生成同轮廓 clip-path 兜底，图片与内容同步裁切（`.sq-clip-self`）。CSS `superellipse()` 的数字参数越大越方、会渲染成近直角，故全站统一用 `squircle` 关键字，不写数字参数。
+- **PC 桌面端**：弹窗与浮层面板 32px（`--radius-glass-panel`）· 路线大卡 30px（`--radius-card`）· 内容卡片 24px（`--radius-glass-card`，含行程/费用/退改/FAQ/用车/空态）· A/B 路线切换卡 18px · 内嵌亮点与主题卡 16px · 缩略图与舞台 12px~16px · 数据统计格 10px。
+- **H5 移动端**：浮层面板与底部抽屉 20px（`--radius-glass-panel-mobile`）· 内容卡片 20px · 路线切换卡 14px · 内嵌亮点卡 14px · 缩略图 10px，避免窄屏视觉笨重。
+- **直角与小控件**：`none` 0 · `pill` 999px（按钮/Chip）· `full` 50%（圆形控件）。小控件刻意不走超椭圆，避免形变。
 
 **深度**：优先 1px 细线（`--line` / `--line-soft`）表达层级；阴影只给真正浮起的元素（弹层 `--shadow-3`、卡片 hover `--shadow-2`）。首页主推路线卡常态 `--line-soft` + `--shadow-1`，hover 换 `--line` + `--shadow-2`；风景笔记无底无框，只有图片圆角；hover 不做位移，只换细线 / 阴影 / 透明度，图片最多 `scale(1.02)`。
 

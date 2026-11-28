@@ -8,6 +8,8 @@ import { t } from '@/i18n'
 const { trip } = useTripData()
 /** displayed：即日起至团期结束（含最后出发日）展示；团期结束后为空，整块不渲染 */
 const { displayed: promo, phase } = usePromotion()
+/** 价格与团期块已展示早鸟信息时，数据可关闭顶部活动卡；展示价逻辑不受影响 */
+const showCard = computed(() => !!promo.value && promo.value.showCard !== false)
 
 const windowText = computed(() => {
   const item = promo.value
@@ -21,7 +23,7 @@ const saving = computed(() => (promo.value ? trip.value.price - promo.value.pric
 
 <template>
   <section
-    v-if="promo"
+    v-if="showCard && promo"
     :id="`promo-${promo.id}`"
     class="promo"
     :class="`promo--${phase}`"

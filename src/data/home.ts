@@ -226,7 +226,7 @@ const cuomeiTripSource: TripSummary = defineRoute({
   vehicleLabel: '越野车队 · 小团出发',
   priceBasis: '3 人 1 车',
   maxAltitude: 4400,
-  title: '藏南措美 · 古如拉措轻越野',
+  title: '藏南措美 · 古如拉措轻徒步',
   shortLabel: '措美',
   desc: '翻岗巴拉山口看羊湖，绕到日托寺，穿过哲古草原住措美；第二天走 5 公里进沟，去看被雪山抱住的心形湖。',
   hero: {
@@ -265,7 +265,7 @@ const zangnanTripSource: TripSummary = defineRoute({
   vehicleLabel: '越野车队 · 小团出发',
   priceBasis: '3 人 1 车',
   maxAltitude: 5000,
-  title: '藏南措美 · 库拉岗日轻越野',
+  title: '藏南措美 · 库拉岗日轻徒步',
   shortLabel: '藏南',
   desc: '经羊湖喀庆拉、日托寺与哲古草原入措美，走古如拉措到拉康；贡嘎措皮划艇后住措玉，看库拉岗日日照金山与白马林措，经桑耶、雍布拉康回拉萨。',
   hero: {
@@ -328,8 +328,87 @@ const zhufengTripSource: TripSummary = defineRoute({
   },
 })
 
+/** 第五条真实路线：喜马拉雅边境线 8 天，拉萨起止，经山南、亚东、定结走到珠峰南麓。¥7880，3 人成行 / 每车 3-4 人。 */
+const himalayaBorderTripSource: TripSummary = defineRoute({
+  slug: 'himalaya-border-8d',
+  category: 'winter',
+  days: 8,
+  nights: 7,
+  price: 7880,
+  start: '拉萨',
+  end: '拉萨',
+  vehicleLabel: '越野车队 · 3 人成行',
+  priceBasis: '3 人成行 · 每车 3-4 人',
+  maxAltitude: 5200,
+  title: '喜马拉雅边境线 · 珠峰南麓',
+  shortLabel: '边境线',
+  desc: '从拉萨沿边境公路南下，经库拉岗日、卡久寺到亚东，看过干城章嘉与卓木拉日，再往珠峰脚下的定日，经日喀则回拉萨。',
+  variant: { group: 'himalaya-border', label: 'A 线', note: '8 天 · 定日直返', summary: '岗嘎 → 定日 · 经加乌拉山口直抵珠峰南麓' },
+  hero: {
+    titleLines: ['沿边境线', '走到珠峰南麓'],
+    region: '西藏 · 山南 — 日喀则',
+    lede: '八天，把喜马拉雅南麓的雪山、湖泊和冰川连成一条边境线。',
+    facts: ['8 天 7 晚', '拉萨往返', '最高 ~5,200 m'],
+    cover: {
+      src: 'https://static.aboutmeking.cn/common/linshi/KuLaGangRi/ogfVtW7HBfDep0xEVlFpaIALJ0A3QgF0kxAQ5A~tplv-dy-aweme-images_q75.webp',
+      width: 1440,
+      height: 2160,
+      alt: '库拉岗日雪山与湖泊实拍',
+      caption: '库拉岗日 · 西藏山南',
+      position: 'center 45%',
+      credit: {
+        author: '用户提供',
+        sourceUrl: '',
+        license: '项目素材',
+        licenseUrl: '',
+      },
+    },
+  },
+})
+
+/**
+ * 边境线 B 线：D1—D6 与 A 线完全相同，D7 起改走萨嘎、吉隆沟，D10 回拉萨。
+ * 与 A 线合并为同一张产品卡（variant.group），A 线 ¥7,880 / B 线 ¥10,880。
+ */
+const himalayaBorderTripSourceB: TripSummary = defineRoute({
+  slug: 'himalaya-border-10d-b',
+  category: 'winter',
+  days: 10,
+  nights: 9,
+  price: 10880,
+  start: '拉萨',
+  end: '拉萨',
+  vehicleLabel: '越野车队 · 3 人成行',
+  priceBasis: '3 人成行 · 每车 3-4 人',
+  maxAltitude: 5200,
+  title: '喜马拉雅边境线 · 珠峰南麓 B 线',
+  shortLabel: '边境B',
+  desc: '前六天与 A 线相同，从岗嘎往西经佩枯措到萨嘎，翻孔塘拉姆山口下到吉隆沟，看国王峰日出，再经加乌拉山口回定日、日喀则到拉萨。',
+  variant: { group: 'himalaya-border', label: 'B 线', note: '10 天 · 经吉隆沟', summary: '岗嘎 → 萨嘎 → 吉隆 → 定日 · 多两天经孔塘拉姆山口与吉隆沟' },
+  hero: {
+    titleLines: ['沿边境线', '走到珠峰南麓'],
+    region: '西藏 · 山南 — 日喀则',
+    lede: '十天，沿喜马拉雅南麓绕行萨嘎与吉隆沟，把雪山、湖泊、冰川和边境公路连成一条线。',
+    facts: ['10 天 9 晚', '拉萨往返', '最高 ~5,200 m'],
+    cover: {
+      src: 'https://static.aboutmeking.cn/common/linshi/KuLaGangRi/ogfVtW7HBfDep0xEVlFpaIALJ0A3QgF0kxAQ5A~tplv-dy-aweme-images_q75.webp',
+      width: 1440,
+      height: 2160,
+      alt: '库拉岗日雪山与湖泊实拍',
+      caption: '库拉岗日 · 西藏山南',
+      position: 'center 45%',
+      credit: {
+        author: '用户提供',
+        sourceUrl: '',
+        license: '项目素材',
+        licenseUrl: '',
+      },
+    },
+  },
+})
+
 /** 简体中文源摘要（只读）：loadTrip 用它与路线 JSON 源数据比对，不受界面语言影响。 */
-export const routeCardSources: readonly TripSummary[] = [tripCardSource, tripCardSourceB, cuomeiTripSource, zangnanTripSource, zhufengTripSource]
+export const routeCardSources: readonly TripSummary[] = [tripCardSource, tripCardSourceB, cuomeiTripSource, zangnanTripSource, zhufengTripSource, himalayaBorderTripSource, himalayaBorderTripSourceB]
 
 /** 首页其它可翻译文案的简中源（i18n overlay 与 verify-i18n 以它为骨架） */
 const homeCopySource = {
@@ -367,6 +446,8 @@ export const tripCardB: TripSummary = homeState.routes[tripCardSourceB.slug]!
 export const cuomeiTrip: TripSummary = homeState.routes[cuomeiTripSource.slug]!
 export const zangnanTrip: TripSummary = homeState.routes[zangnanTripSource.slug]!
 export const zhufengTrip: TripSummary = homeState.routes[zhufengTripSource.slug]!
+export const himalayaBorderTrip: TripSummary = homeState.routes[himalayaBorderTripSource.slug]!
+export const himalayaBorderTripB: TripSummary = homeState.routes[himalayaBorderTripSourceB.slug]!
 
 /** 每条路线一个独立摘要和 slug，不复制默认路线来制造其它路线。（随界面语言切换文字） */
 export const routeCards: TripSummary[] = routeCardSources.map(card => homeState.routes[card.slug]!)
@@ -399,7 +480,6 @@ export function dayTarget(dayId: string, slug: string = featuredTrip.slug) {
 
 /** H-P1-13：三张带图的「为什么走这条线」，文字取自路线 JSON 的 whyCards（按 num 对应），图片为对应日行程素材。 */
 export const notes = {
-  eyebrow: 'FIELD NOTES',
   /** 标题直接点名路线，不再用含糊的「这条线」（首页有两条路线）；路线名随内容语言切换 */
   get titleLines(): [string, string] {
     return [t('home.notesTitleLine1', { title: tripCard.title }), t('home.notesTitleLine2')]

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BackButton from '@/components/trip/BackButton.vue'
+import FlashDemoSection from '@/components/trip/FlashDemoSection.vue'
 import HeroCarousel from '@/components/trip/HeroCarousel.vue'
 import { formatPrice } from '@/composables/useConsult'
 import { usePromotion } from '@/composables/usePromotion'
 import { useTripData } from '@/composables/useTripData'
 import { buildHeroSlides } from '@/data/heroSlides'
+import { flashDemo } from '@/data/flashDemo'
 import { t } from '@/i18n'
 import '@/styles/trip-hero-carousel.css'
 
@@ -42,6 +44,7 @@ const heroSlides = computed(() => buildHeroSlides(detail.value))
   <header class="hero trip-hero">
     <HeroCarousel
       v-if="heroSlides.length"
+      class="trip-hero__layer trip-hero__layer--image"
       :slides="heroSlides"
       :label="t('trip.heroCarousel', { title: presentation.heroBrand })"
     >
@@ -60,7 +63,10 @@ const heroSlides = computed(() => buildHeroSlides(detail.value))
       </div>
     </div>
 
-    <div class="trip-hero__card" :class="{ 'is-flat': !heroSlides.length }">
+    <!-- 活动层由 flashDemo.enabled 数据开关决定；关闭时图片层直接接信息层。 -->
+    <FlashDemoSection v-if="flashDemo.enabled" class="trip-hero__layer trip-hero__layer--coupon" />
+
+    <div class="trip-hero__card trip-hero__layer trip-hero__layer--card" :class="{ 'is-flat': !heroSlides.length }">
       <div class="trip-hero__head">
         <div class="trip-hero__copy">
           <h1 id="trip-title" class="trip-hero__title">{{ trip.headline[0] }}<br>{{ presentation.heroLine.before }}<em>{{ presentation.heroLine.emphasis }}</em>{{ presentation.heroLine.after }}</h1>

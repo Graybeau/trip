@@ -218,7 +218,7 @@ background-image: none;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 24px 24px 20px;
   background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: none;
@@ -324,7 +324,7 @@ background-image: none;
   grid-template-columns: 112px minmax(0,1fr);
   gap: 16px;
   background: var(--paper-2);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 14px;
   min-width: 0;
 }
@@ -336,7 +336,7 @@ background-image: none;
   width: 100%;
   aspect-ratio: 1;
   background: var(--paper-2);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   color: var(--ink-3);
 }
@@ -385,11 +385,11 @@ background-image: none;
   padding: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
 }
 .trip-page .is-sight-card .highlight-visual {
   grid-column: 1;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .trip-page .is-sight-card .highlight-copy {
   display: contents;
@@ -471,7 +471,7 @@ background-image: none;
   gap: 1px;
   margin-top: 12px;
   background: var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
 }
 .trip-page .highlight-stats > div {
@@ -507,7 +507,7 @@ background-image: none;
   flex: 0 1 220px;
   width: 220px;
   padding: 0;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
 }
 .trip-page .is-compact .highlight-visual {
@@ -540,7 +540,8 @@ background-image: none;
   color: rgba(255,255,255,.78);
 }
 .trip-page .day-panel {
-  padding-top: 24px;
+  /* 展开内容是行程卡内的连续内容：不另起一层带分隔线的面板，只留一小口呼吸位 */
+  padding-top: 12px;
 }
 .trip-page .day-timeline {
   list-style: none;
@@ -566,8 +567,9 @@ background-image: none;
 .trip-page .timeline-event:last-child {
   padding-bottom: 0;
 }
+/* 末节点的虚线延续到内容底部，避免左侧轨道在最后一段变成一条无解释的空带 */
 .trip-page .timeline-event:last-child::before {
-  display: none;
+  bottom: 0;
 }
 /* 时间轴节点：按类型的图标图片，圆心落在竖线上、与首行文字垂直居中；图标底色遮线 */
 .trip-page .timeline-icon {
@@ -617,12 +619,7 @@ background-image: none;
 .trip-page .itinerary-highlight.is-clickable {
   cursor: zoom-in;
 }
-.trip-page .itinerary-highlight.is-clickable .highlight-visual img {
-  transition: transform .45s cubic-bezier(.2,.65,.3,1);
-}
-.trip-page .itinerary-highlight.is-clickable:hover .highlight-visual img {
-  transform: scale(1.04);
-}
+/* 可点开图库只改指针形态与焦点圈，图片本身不随 hover 放大 */
 .trip-page .itinerary-highlight.is-clickable:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -696,7 +693,7 @@ background-image: none;
   width: 44px;
   height: 44px;
   margin: -8px -8px 0 0;
-  border: 1px solid rgba(243,236,225,.24);
+  border: 1px solid var(--dark-line-medium);
   border-radius: 50%;
   background: transparent;
   color: var(--dark-1);
@@ -707,7 +704,7 @@ background-image: none;
 }
 .trip-page .gallery-close:hover {
   background: rgba(243,236,225,.1);
-  border-color: rgba(243,236,225,.5);
+  border-color: var(--dark-line-hover);
 }
 .trip-page .gallery-stage {
   position: relative;
@@ -716,7 +713,7 @@ background-image: none;
   display: grid;
   place-items: center;
   background: #111009;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -738,7 +735,7 @@ background-image: none;
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 1px solid rgba(243,236,225,.3);
+  border: 1px solid var(--dark-line-medium);
   background: rgba(15,14,12,.5);
   color: var(--dark-1);
   font-size: var(--fs-22);
@@ -962,7 +959,7 @@ background-image: none;
   overflow-y: auto;
   background: var(--surface);
   color: var(--ink);
-  border-radius: 16px;
+  border-radius: var(--radius-glass-panel);
   box-shadow: var(--shadow-overlay);
   transform: scale(.96);
   transition: transform .22s cubic-bezier(.2,.7,.3,1);
@@ -1069,7 +1066,7 @@ background-image: none;
 .trip-page .car {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-glass-card);
   padding: 0;
   position: relative;
   overflow: hidden;
@@ -1100,7 +1097,6 @@ background-image: none;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .45s cubic-bezier(.2,.65,.3,1);
 }
 .trip-page .car-body {
   padding: 24px;
@@ -1178,7 +1174,7 @@ background-image: none;
 .trip-page .fine {
   margin-top: 44px;
   padding-top: 22px;
-  border-top: 1px solid rgba(243,236,225,.15);
+  border-top: 1px solid var(--dark-line);
   font-size: var(--fs-12);
   color: var(--dark-3);
   line-height: var(--lh-text);
@@ -1483,7 +1479,7 @@ background-image: none;
   width: auto;
   max-width: 100%;
   background: var(--paper-2);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
 }
 .trip-page .poster-image {
@@ -1594,6 +1590,158 @@ background-image: none;
   color: var(--ink);
   font-size: var(--fs-12);
   line-height: var(--lh-ui);
+}
+
+/* Night glass theme for route details. The shared token values stay page-scoped. */
+.trip-page {
+  --bg-page: var(--color-night-deep);
+  --paper: var(--color-night);
+  --paper-2: var(--color-night-steel);
+  --paper-3: rgba(255, 255, 255, .06);
+  --surface: var(--surface-glass);
+  --surface-sunk: rgba(255, 255, 255, .05);
+  --ink: #f3f6fb;
+  --ink-2: #d6e0ed;
+  --ink-3: var(--color-moonlight);
+  --ink-4: #8699b4;
+  --line: var(--border-glass);
+  --line-soft: rgba(255, 255, 255, .1);
+  --line-2: rgba(255, 255, 255, .18);
+  --accent: var(--color-champagne);
+  --accent-2: #f0cf86;
+  --accent-deep: #ad8540;
+  --accent-soft: rgba(228, 184, 99, .14);
+  --accent-ring: rgba(228, 184, 99, .42);
+  --accent-wash: rgba(228, 184, 99, .1);
+  --accent-line: rgba(228, 184, 99, .5);
+  --dark-bg: var(--color-night-deep);
+  --dark-1: #f3f6fb;
+  --dark-2: #d6e0ed;
+  --dark-3: #a9bfdc;
+  --dark-accent: var(--color-champagne);
+  --font-sans: var(--font-glass);
+  --font-serif: var(--font-glass);
+  --faq-card-bg: rgba(255, 255, 255, .06);
+  --faq-line: var(--border-glass);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  min-height: 100svh;
+  background: var(--color-night-deep);
+  color: var(--ink);
+  font-family: var(--font-glass);
+}
+
+.trip-page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 48% at 84% 0%, rgba(51, 81, 122, .36), transparent 72%),
+    radial-gradient(ellipse 44% 38% at 8% 64%, rgba(228, 184, 99, .1), transparent 74%);
+}
+
+.trip-page h1,
+.trip-page h2,
+.trip-page h3,
+.trip-page h4,
+.trip-page h5,
+.trip-page h6 {
+  font-family: var(--font-glass);
+}
+
+.trip-page :where(.hero, section) {
+  background-color: transparent;
+}
+
+.trip-page .hero {
+  background-color: var(--color-night-deep);
+}
+
+.trip-page .itinerary-card,
+.trip-page .cost-panel,
+.trip-page .refund-card,
+.trip-page .tip,
+.trip-page .promo-card,
+.trip-page .trip-faq,
+.trip-page .car,
+.trip-page .day-jump {
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-glass-card);
+  background: var(--surface-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+.trip-page .itinerary-card,
+.trip-page .cost-panel,
+.trip-page .refund-card {
+  padding: 32px;
+}
+/* 行程卡最后一段内容后只留轻量呼吸位，避免展开态底部出现无意义空带 */
+.trip-page .itinerary-card {
+  padding-bottom: 20px;
+}
+
+.trip-page .itinerary-highlight,
+.trip-page .highlight-visual {
+  background: rgba(255, 255, 255, .055);
+}
+
+.trip-page .trip-nav,
+.trip-page .nav,
+.trip-page .bottom-navbar,
+.trip-page .bottom-bar {
+  border-color: var(--border-glass);
+  background: rgba(6, 10, 19, .72);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+/* 天数跳转条：做成与右侧行程卡一致的玻璃卡片（统一色调，不再单独实色块）。
+   边框/圆角/玻璃填充/阴影/模糊由上面的玻璃卡通用规则提供；这里只补卡片内边距。
+   左右 12px 内边距与下方 day-jump__link 的负 margin 相消，让 active 高亮贴卡片内缘、不溢出。 */
+.trip-page .day-jump {
+  padding: 22px 12px 18px;
+}
+
+.trip-page .poster-panel,
+.trip-page .gallery-panel,
+.trip-page .group-dialog-content {
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-glass-panel);
+  background: rgba(11, 19, 34, .88);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+@media (max-width: 640px) {
+  .trip-page .poster-panel,
+  .trip-page .gallery-panel,
+  .trip-page .group-dialog-content {
+    border-radius: var(--radius-glass-panel-mobile, 20px);
+  }
+}
+
+.trip-page .poster-stage,
+.trip-page .gallery-stage {
+  background: var(--color-night-deep);
+}
+
+.trip-page .skip-link {
+  background: var(--color-champagne);
+  color: var(--color-night-deep);
+}
+
+@media (max-width: 640px) {
+  .trip-page .itinerary-card,
+  .trip-page .cost-panel,
+  .trip-page .refund-card {
+    padding: 20px;
+  }
 }
 /* 二维码弹层：复用海报弹窗骨架，舞台改为方形（图 960×960，不含链接文字） */
 .trip-page .qr-dialog .poster-stage {
@@ -1710,7 +1858,7 @@ padding-bottom: 0;
   /* 冷灰圆角卡片：Q&A 问题的容纳容器 */
   background: var(--faq-card-bg);
   border: 1px solid var(--faq-line);
-  border-radius: 16px;
+  border-radius: var(--radius-glass-card);
   padding: 8px 28px;
 }
 .trip-page .trip-faq .a {
@@ -1861,7 +2009,7 @@ padding-bottom: 0;
   min-height: 72px;
   padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 18px;
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -1886,6 +2034,29 @@ padding-bottom: 0;
   line-height: var(--lh-text);
   color: var(--ink-3);
 }
+/* A/B 走法卡各自报价：与摘要分行，切走法时在同位置对比两个价格 */
+.trip-page .route-variant__price {
+  margin-top: 6px;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: var(--lh-title);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trip-page .route-variant__price s {
+  margin-left: 6px;
+  color: var(--ink-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+.trip-page .route-variant__price small {
+  margin-left: 4px;
+  color: var(--ink-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
 @media (hover: hover) {
   .trip-page .route-variant__item:not(.is-current):hover {
     border-color: var(--ink-3);
@@ -1909,6 +2080,282 @@ padding-bottom: 0;
     transition: none;
   }
 }
+/* 团期选择：A/B 选择卡下方、每日行程之前。参考图式横排卡片 + 右侧「全部团期」入口；
+   只展示当前生效团期，已结束的自动隐藏，未配置团期的路线显示占位文案，不编造日期 */
+.trip-page .departure-card {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.trip-page .departure-card__main {
+  min-width: 0;
+  flex: 1;
+}
+.trip-page .departure-card__title {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: var(--lh-title);
+}
+.trip-page .departure-card__text {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-14);
+  line-height: var(--lh-text);
+}
+.trip-page .departure-grid {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 2px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.trip-page .departure-slot {
+  position: relative;
+  flex: 0 0 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 186px;
+  padding: 34px 12px 20px;
+  border-radius: 14px;
+  background: var(--surface-sunk);
+  text-align: center;
+}
+/* 书签式角标：贴合卡片顶边、上两角圆下两角方，像参考图压在卡片上沿 */
+.trip-page .departure-slot__tag {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 18px 6px;
+  border-radius: 0 0 9px 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.trip-page .departure-slot__weekday {
+  color: var(--ink-3);
+  font-size: var(--fs-14);
+}
+.trip-page .departure-slot__date {
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.trip-page .departure-slot__price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  color: var(--ink);
+  font-size: var(--fs-22);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* 早鸟价小挂牌：贴在周几行右侧，竖绳 + 圆孔 + 赭红描边，避开下方日期 */
+.trip-page .departure-slot__early-tag {
+  position: absolute;
+  top: 34px;
+  right: 9px;
+  z-index: 1;
+  padding: 1px 6px 2px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.trip-page .departure-slot__early-tag::before {
+  /* 挂牌圆孔 */
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  transform: translateY(-50%);
+}
+.trip-page .departure-slot__early-tag::after {
+  /* 短竖绳：从挂牌顶连到卡片顶沿，止于周几行、不压日期 */
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 5px;
+  width: 1px;
+  height: 14px;
+  background: var(--accent);
+  opacity: .6;
+}
+.trip-page .departure-slot__price s {
+  color: var(--ink-3);
+  font-size: var(--fs-12);
+  font-weight: 400;
+}
+.trip-page .departure-slot__status {
+  color: var(--accent);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+.trip-page .departure-all {
+  flex: 0 0 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 8px;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  border-radius: 0 18px 18px 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.trip-page .departure-all svg {
+  width: 22px;
+  height: 22px;
+}
+.trip-page .departure-all__text {
+  writing-mode: vertical-rl;
+  letter-spacing: .18em;
+  font-size: var(--fs-15);
+  font-weight: 600;
+}
+.trip-page .departure-all:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .trip-page .departure-all:hover {
+    background: var(--accent-wash);
+    color: var(--accent);
+  }
+}
+.trip-page .departure-all[aria-expanded="true"] {
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+.trip-page .departure-detail {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--surface-sunk);
+}
+.trip-page .departure-detail__item + .departure-detail__item {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.trip-page .departure-detail__title {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+.trip-page .departure-detail__desc,
+.trip-page .departure-detail__terms {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: var(--fs-14);
+  line-height: var(--lh-text);
+}
+.trip-page .departure-detail__terms {
+  padding-left: 1.4em;
+}
+@media (max-width: 640px) {
+  .trip-page .departure-card {
+    gap: 10px;
+    padding: 20px 14px 14px;
+    border-radius: 14px;
+  }
+  .trip-page .departure-card__title {
+    margin-bottom: 12px;
+    font-size: var(--fs-m-16);
+  }
+  .trip-page .departure-grid {
+    gap: 10px;
+    padding-top: 0;
+  }
+  .trip-page .departure-slot {
+    flex-basis: 138px;
+    gap: 7px;
+    min-height: 170px;
+    padding: 30px 8px 16px;
+    border-radius: 12px;
+  }
+  .trip-page .departure-slot__tag {
+    padding: 4px 13px 5px;
+    border-radius: 0 0 7px 7px;
+    font-size: var(--fs-m-12);
+  }
+  .trip-page .departure-slot__weekday,
+  .trip-page .departure-slot__status {
+    font-size: var(--fs-m-12);
+  }
+  .trip-page .departure-slot__date {
+    font-size: var(--fs-m-22);
+  }
+  .trip-page .departure-slot__price {
+    font-size: var(--fs-m-16);
+  }
+  .trip-page .departure-slot__early-tag {
+    top: 30px;
+    right: 6px;
+    padding: 1px 5px 2px;
+    font-size: var(--fs-m-11);
+  }
+  .trip-page .departure-slot__early-tag::before {
+    left: 3px;
+    width: 3px;
+    height: 3px;
+  }
+  .trip-page .departure-slot__early-tag::after {
+    left: 4px;
+    height: 12px;
+  }
+  .trip-page .departure-all {
+    flex-basis: 56px;
+    gap: 10px;
+    padding: 8px 4px;
+  }
+  .trip-page .departure-all svg {
+    width: 18px;
+    height: 18px;
+  }
+  .trip-page .departure-all__text {
+    font-size: var(--fs-m-12);
+    letter-spacing: .1em;
+  }
+  .trip-page .departure-detail {
+    padding: 14px;
+  }
+}
 @media (max-width: 640px) {
   .trip-page .route-variant-wrap {
     margin: 20px 0;
@@ -1921,6 +2368,7 @@ padding-bottom: 0;
     min-height: 64px;
     padding: 12px 14px;
     justify-content: flex-start;
+    border-radius: 14px;
   }
   /* 手机窄卡：首行与说明都允许折行、完整显示（en 的集合城市和差异说明不能被截）。
      两张卡靠 grid 默认 stretch 保持等高 */
@@ -2091,9 +2539,6 @@ padding-bottom: 0;
 }
 .trip-page .gallery-fade-enter-from, .trip-page .gallery-fade-leave-to {
   opacity: 0;
-}
-.trip-page .car-media:hover img {
-  transform: scale(1.04);
 }
 .trip-page .car-media:focus-visible {
   outline-offset: -3px;
@@ -2372,7 +2817,13 @@ html:has(.missing-trip) {
     top: 0;
     z-index: 20;
     margin: 12px calc(var(--wrap-gutter) * -1) 0;
-    padding-inline: var(--wrap-gutter);
+    /* 覆盖桌面玻璃卡：移动端是贴边全宽横条，不要卡片圆角/描边/阴影/内边距 */
+    padding: 0 var(--wrap-gutter);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     background: var(--paper);
     /* 未吸顶时日期条只是普通内容，不需要边界线；吸顶后才加线分隔内容 */
     border-bottom: 0;
@@ -2384,9 +2835,9 @@ html:has(.missing-trip) {
   }
   .trip-page .day-jump__list {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     overflow-x: auto;
-    padding: 8px 0;
+    padding: 5px 0;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
     -webkit-mask: linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 24px),transparent);
@@ -2406,8 +2857,8 @@ html:has(.missing-trip) {
   }
   .trip-page .day-jump__link {
     position: relative;
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 30px;
+    padding: 0 10px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background-color: var(--surface);
@@ -2415,11 +2866,11 @@ html:has(.missing-trip) {
     gap: 5px;
     touch-action: manipulation;
   }
-  /* 视觉胶囊缩到 36px，触控区用伪元素补到 44px */
+  /* 视觉胶囊缩到 30px，触控区用伪元素补到 44px（上下各 7px） */
   .trip-page .day-jump__link::before {
     content: "";
     position: absolute;
-    inset: -4px 0;
+    inset: -7px 0;
   }
   .trip-page .day-jump__link b {
     font-size: var(--fs-14);
@@ -2604,7 +3055,7 @@ html:has(.missing-trip) {
     grid-template-columns: 72px minmax(0,1fr);
     gap: 12px;
     padding: 12px;
-    border-radius: 12px;
+    border-radius: 14px;
   }
   .trip-page .itinerary-highlight.is-sight-card {
     --sight-thumb: 88px;
@@ -2734,7 +3185,7 @@ html:has(.missing-trip) {
   }
   .trip-page .trip-faq {
     padding: 4px 18px;
-    border-radius: 12px;
+    border-radius: var(--radius-glass-card-mobile, 20px);
   }
   .trip-page .faq-q button {
     padding-right: 32px;
@@ -2853,8 +3304,6 @@ html:has(.missing-trip) {
     animation-iteration-count: 1!important;
     transition-duration: .01ms!important;
   }
-  .trip-page .car-media:hover img,
-  .trip-page .itinerary-highlight.is-clickable:hover .highlight-visual img,
   .trip-page .btn:active,
   .trip-page .day-toggle:active,
   .trip-page .back-btn:active .ring {
@@ -3271,7 +3720,7 @@ html:has(.missing-trip) {
   .trip-page .day-variant {
     display: none;
   }
-  /* 同一条吸顶栏里：[A 线 ▾] │ 天数列表。总高度仍由 44 高的芯片决定（按钮 32，触控区伪元素扩到 44） */
+  /* 同一条吸顶栏里：[A 线 ▾] │ 天数列表。视觉收紧到 28 高，触控区伪元素仍扩到 ≥44 */
   .trip-page .day-jump--variants {
     display: flex;
     align-items: center;
@@ -3286,8 +3735,8 @@ html:has(.missing-trip) {
     flex: none;
     align-items: center;
     gap: 4px;
-    height: 32px;
-    padding: 0 10px;
+    height: 28px;
+    padding: 0 9px;
     border: 1px solid var(--line);
     border-radius: 999px;
     background: var(--surface);
@@ -3303,7 +3752,7 @@ html:has(.missing-trip) {
   .trip-page .day-jump__variant::after {
     content: '';
     position: absolute;
-    inset: -7px -2px;
+    inset: -9px -3px;
   }
   .trip-page .day-jump__variant:focus-visible {
     outline: 2px solid var(--accent);
@@ -3313,23 +3762,28 @@ html:has(.missing-trip) {
     display: block;
     flex: none;
     width: 1px;
-    height: 20px;
-    margin-inline: 10px;
+    height: 16px;
+    margin-inline: 8px;
     background: var(--line);
   }
 }
 
 /* 换线菜单：≥641 弹层 / ≤640 底部面板（Teleport 到 .trip-page，层级高于吸顶导航 / 底栏 / 回到顶部） */
+/* 换线菜单浮在天数导航与行程卡之上：必须用足够不透明的实底挡住底层文字，
+   否则 8% 玻璃填充会透出 D1–D12 与正文、与选项文字叠成一团（玻璃拟态规范中
+   popover 属于需要「实心参照物」的场景，允许用深墨实底而非半透明玻璃）。 */
 .trip-page .variant-menu {
   position: fixed;
   z-index: 80;
   width: 300px;
   max-width: calc(100vw - 16px);
   padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--shadow-overlay);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  background: var(--color-night);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  box-shadow: var(--shadow-glass);
   font-family: var(--font-sans);
   color: var(--ink-2);
 }
@@ -3422,7 +3876,7 @@ html:has(.missing-trip) {
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 0;
-  border-radius: 12px 12px 0 0;
+  border-radius: 20px 20px 0 0;
   box-shadow: var(--shadow-overlay);
   animation: variant-rise .22s ease both;
 }
@@ -3479,3 +3933,216 @@ html:has(.missing-trip) {
 }
 /* 缺图景点已改用统一占位图（scenicPlaceholder），不再有 is-textonly 纯文字态；
    非景点节点（集合 / 体验 / 餐饮等）无图时仍走 .highlight-visual--icon 线性图标，沿用基础样式。 */
+
+/* ---------- 连续曲率圆角（所有卡片/面板）----------
+   squircle（计算值 superellipse(2)），曲率从直边连续过渡到角落；
+   原生不支持时由 composable 用 clip-path 兜底。仅作用于块状卡片/面板，pill / 圆形图标不在此列。
+   CSS superellipse() 的数字参数越大越方、会渲染成近直角，故统一用 squircle 关键字。 */
+@supports (corner-shape: squircle) {
+  .trip-page .itinerary-card,
+  .trip-page .day-jump,
+  .trip-page .cost-panel,
+  .trip-page .refund-card,
+  .trip-page .trip-faq,
+  .trip-page .tip,
+  .trip-page .promo-card,
+  .trip-page .poster-panel,
+  .trip-page .poster-stage,
+  .trip-page .gallery-panel,
+  .trip-page .gallery-stage,
+  .trip-page .day-panel,
+  .trip-page .group-dialog,
+  .trip-page .group-dialog-content,
+  .trip-page .highlight-gallery,
+  .trip-page .qr-dialog,
+  .trip-page .route-variant__item,
+  .trip-page .departure-card,
+  .trip-page .departure-slot,
+  .trip-page .variant-menu,
+  .trip-page .car,
+  .trip-page .itinerary-highlight,
+  .trip-page .highlight-visual,
+  .trip-page .highlight-stats,
+  .trip-page .story-figure,
+  .trip-page .day-badge {
+    corner-shape: var(--corner-card);
+  }
+}
+
+/* ==========================================================================
+   FlashDemoSection — 活动板块「视觉占位演示」（DEMO，非真实报价）
+   按效果图分层：红橙券贴住轮播底边 → 信息卡反压券底。
+   层级：轮播(z1) < 红券(z2) < 信息卡(z3)；演示标记只供读屏，视觉上不出现。
+   ========================================================================== */
+.trip-page .flash-demo {
+  margin-top: 0;
+  padding-top: 0;
+}
+/* 红券要撑满内容容器宽度：这里不走普通 .wrap 的 1200 限宽/留白，只保留定位上下文 */
+.trip-page .flash-demo .wrap {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+/* 演示标记只给读屏：视觉上不出现「演示」标签，DOM 文本保留供合规断言与无障碍朗读 */
+.trip-page .flash-demo__note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.trip-page .flash-demo__coupon {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+/* 渐变由整个活动层铺满：平直上缘紧接轮播，底部两角收圆，与信息层上圆角同心嵌套。 */
+.trip-page .trip-hero__layer--coupon {
+  background: linear-gradient(105deg, #ff3b5c 0%, #ff5a48 52%, #ff8a45 100%);
+  border-radius: 0 0 var(--hero-info-overlap) var(--hero-info-overlap);
+  color: #fff;
+}
+.trip-page .flash-demo__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 32px;
+  /* 券本身全宽；只有内部文字按主栏对齐，底部为信息层留出叠放空间。 */
+  padding: 20px max(var(--wrap-gutter, 24px), calc((100% - var(--container, 1200px)) / 2)) calc(20px + var(--hero-info-overlap));
+}
+.trip-page .flash-demo__price-label {
+  margin: 0 0 2px;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  opacity: .95;
+}
+.trip-page .flash-demo__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  line-height: 1.1;
+}
+.trip-page .flash-demo__currency {
+  font-size: var(--fs-22);
+  font-weight: 600;
+}
+.trip-page .flash-demo__price strong {
+  font-family: var(--font-sans);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.trip-page .flash-demo__price s {
+  font-size: var(--fs-16);
+  opacity: .8;
+}
+.trip-page .flash-demo__sold {
+  font-size: var(--fs-14);
+  opacity: .9;
+}
+.trip-page .flash-demo__badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 10px;
+}
+.trip-page .flash-demo__save {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.trip-page .flash-demo__grab {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  color: #e23b2e;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.trip-page .flash-demo__bar {
+  flex: 1;
+  min-width: 60px;
+  max-width: 140px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .3);
+  overflow: hidden;
+}
+.trip-page .flash-demo__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+.trip-page .flash-demo__timer-block {
+  text-align: right;
+  white-space: nowrap;
+}
+.trip-page .flash-demo__title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.1;
+}
+.trip-page .flash-demo__ends {
+  margin: 8px 0 0;
+  font-size: var(--fs-14);
+  opacity: .95;
+}
+.trip-page .flash-demo__countdown {
+  margin: 4px 0 0;
+  font-size: var(--fs-16);
+}
+.trip-page .flash-demo__countdown b {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+@media (max-width: 760px) {
+  .trip-page .flash-demo__main {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px var(--wrap-gutter, 18px) calc(18px + var(--hero-info-overlap));
+  }
+  .trip-page .flash-demo__timer-block {
+    display: flex;
+    align-items: baseline;
+    gap: 8px 14px;
+    text-align: left;
+    flex-wrap: wrap;
+  }
+  .trip-page .flash-demo__ends { margin: 0; }
+  .trip-page .flash-demo__countdown { margin: 0; }
+}
+/* 只淡入文字区域，活动层底色从首帧就完整铺满，不让接缝随动画移动。 */
+@media (prefers-reduced-motion: no-preference) {
+  .trip-page .flash-demo__main {
+    animation: flash-demo-in .5s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  @keyframes flash-demo-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

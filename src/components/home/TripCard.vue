@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { formatPrice } from '@/composables/useConsult'
+import { useSquircleClip } from '@/composables/useSquircleClip'
 import { tripHref } from '@/composables/shareUrl'
 import { useRoutePricing } from '@/composables/usePromotion'
 import { routeCards, type TripSummary } from '@/data/home'
@@ -67,6 +68,9 @@ const categories: { key: Category; labelKey: LabelKey }[] = [
 const visibleProducts = computed<TripProduct[]>(() =>
   category.value === 'all' ? products.value : products.value.filter(p => p.variants[0]!.category === category.value),
 )
+
+// 连续曲率圆角：原生 corner-shape 不支持时，自动用超椭圆 clip-path 兜底（含类别切换重建）。
+useSquircleClip(category)
 </script>
 
 <template>
@@ -74,7 +78,6 @@ const visibleProducts = computed<TripProduct[]>(() =>
     <div class="container">
       <div v-reveal class="section-head">
         <div>
-          <p class="eyebrow">ROUTES</p>
           <h2 id="route-list-title">{{ t('home.routes') }}</h2>
         </div>
         <p v-if="visibleProducts.length" class="section-head-note">{{ t('home.openCount', { count: visibleProducts.length }) }}</p>
@@ -114,6 +117,7 @@ const visibleProducts = computed<TripProduct[]>(() =>
            不与整卡链接嵌套；唯一次要动作是安静文字链。 -->
       <div v-else :key="category" class="trip-list">
         <article v-for="product in visibleProducts" :key="product.key" v-reveal="80" class="trip-card" :aria-labelledby="`trip-${product.variants[0].slug}-title`">
+          <div class="trip-card-face">
           <div class="trip-card-media">
             <img
               v-if="current(product).hero?.cover.src"
@@ -130,9 +134,9 @@ const visibleProducts = computed<TripProduct[]>(() =>
             />
           </div>
           <div class="trip-card-copy">
-            <p class="trip-card-eyebrow">{{ t('common.daysShort', { days: current(product).days }) }} · {{ t('common.gatherAt', { city: current(product).start }) }}</p>
+            <p class="trip-card-eyebrow"><span class="trip-card-index" aria-hidden="true"></span><span>{{ t('common.daysShort', { days: current(product).days }) }} · {{ t('common.gatherAt', { city: current(product).start }) }}</span></p>
             <h3 :id="`trip-${product.variants[0].slug}-title`">
-              <RouterLink class="trip-card-link" :to="tripHref(current(product).slug)">{{ product.variants[0].title }}</RouterLink>
+              <RouterLink class="trip-card-link" :to="tripHref(current(product).slug)">{{ current(product).title }}</RouterLink>
             </h3>
             <!-- 同一产品的走法切换：只改选中序号，整卡内容随之更新；不跳路由，所以还在首页 -->
             <div v-if="product.variants.length > 1" class="trip-card-variants" role="group" :aria-label="t('trip.routeVariant')">
@@ -160,6 +164,7 @@ const visibleProducts = computed<TripProduct[]>(() =>
                 </template>
               </p>
             </div>
+          </div>
           </div>
         </article>
       </div>

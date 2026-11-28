@@ -3,7 +3,7 @@
  *
  * 设计约束：
  * - 短码是稳定标识，一旦分享出去就不能改，否则旧链接失效。新增路线必须在此登记唯一短码。
- * - 五个 slug 与短码一一对应；解析失败一律返回 undefined，不回退到任意路线（避免串线）。
+ * - 每条真实路线与短码一一对应；解析失败一律返回 undefined，不回退到任意路线（避免串线）。
  * - 只做映射与校验，不依赖浏览器 / import.meta.env，便于 Node 回归脚本直接校验。
  */
 
@@ -14,6 +14,8 @@ export const SHORT_CODE_BY_SLUG: Readonly<Record<string, string>> = Object.freez
   'cuomei-2d': 'cm2',
   'zangnan-6d': 'zn6',
   'zhufeng-9d': 'zf9',
+  'himalaya-border-8d': 'hb8',
+  'himalaya-border-10d-b': 'hb10',
 })
 
 /** 短码 → slug（每次从上面的表反推，避免两份手写映射漂移） */

@@ -2,6 +2,9 @@
 .DS_Store
 .agents/
 .workbuddy-ai/
+.codex/
+.impeccable/
+.taste-skill/
 dist
 k44mt7f_
 node_modules

@@ -1,7 +1,7 @@
 {
   "info": {
     "slug": "zangnan-6d",
-    "title": "藏南措美 · 库拉岗日轻越野",
+    "title": "藏南措美 · 库拉岗日轻徒步",
     "subtitle": "拉萨—库拉岗日 6 天 5 晚",
     "days": 6,
     "nights": 5,
@@ -37,7 +37,7 @@
     ],
     "routeIntro": "六天都在山南境内：羊湖南下入措美，转拉康与贡嘎措，落脚措玉村看库拉岗日，最后经桑耶、雍布拉康回拉萨。",
     "elevationIntro": "从 3650 米的拉萨出发，翻岗巴拉山口约 4900 米，夜宿措美约 4100 米；中段拉康、措玉一带约 4000—4800 米；库拉岗日观景与白马林措徒步段参考最高约 5000 米（近似值，见海拔图 note）。",
-    "whyIntro": "不是两天打卡古如拉措就回，而是一路往南，把羊湖、心形湖、贡嘎措和库拉岗日连成一条轻越野线。",
+    "whyIntro": "不是两天打卡古如拉措就回，而是一路往南，把羊湖、心形湖、贡嘎措和库拉岗日连成一条轻徒步线。",
     "pull": "库拉岗日不在路边，",
     "pullEm": "要走到措玉才算靠近。",
     "cover": {
@@ -255,12 +255,6 @@
               "licenseUrl": ""
             }
           ]
-        },
-        {
-          "title": "哲古草原",
-          "category": "高原草原",
-          "description": "措美境内的开阔草甸，牦牛群散在河谷两侧。公路穿过草原，是这段路最舒展的一段。",
-          "kind": "sight"
         }
       ],
       "opening": {
@@ -662,13 +656,29 @@
           "title": "赛卡古托寺",
           "category": "寺院",
           "description": "途经的寺院节点，短暂停留后继续前往措玉村。",
-          "kind": "sight"
-        },
-        {
-          "title": "措玉村",
-          "category": "村落驻地",
-          "description": "靠近库拉岗日一侧的村落驻地，夜宿于此，次日观日照金山与白马林措轻徒步。",
-          "kind": "sight"
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/sekhar-temple-1.webp",
+            "alt": "赛卡古托寺白色石砌高塔，顶部金顶飞檐与橙色经幡在阴云下鲜明",
+            "width": 1080,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/sekhar-temple-1.webp",
+              "alt": "赛卡古托寺白色石砌高塔，顶部金顶飞檐与橙色经幡在阴云下鲜明",
+              "width": 1080,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
         }
       ],
       "opening": {
@@ -1038,13 +1048,127 @@
           "title": "桑耶寺",
           "category": "寺院",
           "description": "山南境内重要的寺院，建筑格局独特。作途经参观，时长视路况与团队节奏而定。",
-          "kind": "sight"
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/samye-temple-1.webp",
+            "alt": "桑耶寺赭红主殿外墙与成排白塔，墙下行人经过",
+            "width": 1280,
+            "height": 1920,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/samye-temple-1.webp",
+              "alt": "桑耶寺赭红主殿外墙与成排白塔，墙下行人经过",
+              "width": 1280,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/samye-temple-2.webp",
+              "alt": "桑耶寺金顶主殿正面，彩绘门楣与法轮装饰",
+              "width": 1280,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/samye-temple-3.webp",
+              "alt": "蓝天下桑耶寺建筑群全景，金顶与白墙相映",
+              "width": 1280,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/samye-temple-4.webp",
+              "alt": "桑耶寺转经廊，石板路上成一排转经筒",
+              "width": 1216,
+              "height": 1824,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/samye-temple-5.webp",
+              "alt": "桑耶寺山门与彩绘门楼，匾额书桑耶寺",
+              "width": 1216,
+              "height": 1824,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
         },
         {
           "title": "雍布拉康",
           "category": "古堡 / 寺院",
           "description": "矗立在山头的雍布拉康，可俯瞰雅砻河谷。山路与台阶需量力而行。",
-          "kind": "sight"
+          "kind": "sight",
+          "image": {
+            "src": "/assets/img/itinerary/yumbulagang-1.webp",
+            "alt": "雍布拉康矗立山巅俯瞰雅砻河谷与农田，背倚连绵群山",
+            "width": 1732,
+            "height": 1299,
+            "author": "用户提供",
+            "source": "",
+            "license": "项目素材",
+            "licenseUrl": ""
+          },
+          "gallery": [
+            {
+              "src": "/assets/img/itinerary/yumbulagang-1.webp",
+              "alt": "雍布拉康矗立山巅俯瞰雅砻河谷与农田，背倚连绵群山",
+              "width": 1732,
+              "height": 1299,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/yumbulagang-2.webp",
+              "alt": "雍布拉康白色宫墙与彩色经幡柱，台阶两侧鲜花",
+              "width": 1303,
+              "height": 1824,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/yumbulagang-3.webp",
+              "alt": "仰视雍布拉康白色宫殿依山而建，金色屋檐",
+              "width": 1472,
+              "height": 1920,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            },
+            {
+              "src": "/assets/img/itinerary/yumbulagang-4.webp",
+              "alt": "雍布拉康金顶白塔与远处的雅砻河谷",
+              "width": 1234,
+              "height": 1645,
+              "author": "用户提供",
+              "source": "",
+              "license": "项目素材",
+              "licenseUrl": ""
+            }
+          ]
         }
       ],
       "opening": {
@@ -1570,10 +1694,110 @@
       "source": "",
       "license": "项目素材",
       "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/sekhar-temple-1.webp",
+      "alt": "赛卡古托寺白色石砌高塔，顶部金顶飞檐与橙色经幡在阴云下鲜明",
+      "width": 1080,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/samye-temple-1.webp",
+      "alt": "桑耶寺赭红主殿外墙与成排白塔，墙下行人经过",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/samye-temple-2.webp",
+      "alt": "桑耶寺金顶主殿正面，彩绘门楣与法轮装饰",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/samye-temple-3.webp",
+      "alt": "蓝天下桑耶寺建筑群全景，金顶与白墙相映",
+      "width": 1280,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/samye-temple-4.webp",
+      "alt": "桑耶寺转经廊，石板路上成一排转经筒",
+      "width": 1216,
+      "height": 1824,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/samye-temple-5.webp",
+      "alt": "桑耶寺山门与彩绘门楼，匾额书桑耶寺",
+      "width": 1216,
+      "height": 1824,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yumbulagang-1.webp",
+      "alt": "雍布拉康矗立山巅俯瞰雅砻河谷与农田，背倚连绵群山",
+      "width": 1732,
+      "height": 1299,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yumbulagang-2.webp",
+      "alt": "雍布拉康白色宫墙与彩色经幡柱，台阶两侧鲜花",
+      "width": 1303,
+      "height": 1824,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yumbulagang-3.webp",
+      "alt": "仰视雍布拉康白色宫殿依山而建，金色屋檐",
+      "width": 1472,
+      "height": 1920,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
+    },
+    {
+      "src": "/assets/img/itinerary/yumbulagang-4.webp",
+      "alt": "雍布拉康金顶白塔与远处的雅砻河谷",
+      "width": 1234,
+      "height": 1645,
+      "author": "用户提供",
+      "source": "",
+      "license": "项目素材",
+      "licenseUrl": ""
     }
   ],
   "presentation": {
-    "heroBrand": "藏南措美 · 库拉岗日轻越野",
+    "heroBrand": "藏南措美 · 库拉岗日轻徒步",
     "navBrand": [
       "藏南措美",
       "库拉岗日"

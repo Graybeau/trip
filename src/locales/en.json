@@ -279,6 +279,14 @@
     "ctrip": "Trip.com (Ctrip)",
     "dingtalk": "DingTalk"
   },
+  "departure": {
+    "aria": "Departure information",
+    "title": "Choose a departure",
+    "all": "All departures",
+    "earlyBird": "Early-bird",
+    "placeholder": "3 travelers minimum · Ask your travel advisor for exact dates and availability",
+    "badge": "Dates to be confirmed"
+  },
   "promo": {
     "eyebrow": "Limited Offer",
     "sectionAria": "Special-price departures",
@@ -296,5 +304,22 @@
     "metaSeats": "{n} guests",
     "metaCar": "1 car",
     "costNote": "{label} assumes {basis}; the regular price of {original} CNY / person assumes {regular}."
+  },
+  "flashDemo": {
+    "demoTag": "DEMO",
+    "demoNote": "Layout preview data, not a real quote",
+    "seckill": "Flash Sale",
+    "priceAfter": "After coupon",
+    "sold": "{n}+ sold",
+    "saved": "Save ¥{n}",
+    "grabbing": "Selling fast",
+    "endsIn": "Ends in",
+    "coupon": "Store coupon",
+    "couponOff": "¥{off} off ¥{threshold}",
+    "viewCoupon": "View coupon",
+    "aria": "Flash sale event (demo)",
+    "priceAria": "After coupon {price}, original {original} (demo data)",
+    "countdownAria": "Time remaining (demo)",
+    "progressAria": "{sold} of {total} sold (demo data)"
   }
 }

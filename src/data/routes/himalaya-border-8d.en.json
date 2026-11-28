@@ -1,0 +1,1468 @@
+{
+  "info": {
+    "title": "Himalayan Border Route · Everest South Face",
+    "subtitle": "Lhasa — Yadong — Everest, 8 Days & 7 Nights",
+    "start": "Lhasa",
+    "end": "Lhasa",
+    "headline": [
+      "Himalayan Border Route",
+      "Reach Everest’s south face"
+    ],
+    "intro": "Starting in Lhasa, travel south along the Himalayan border through Shannan’s Kula Kangri, Yadong, Dingqing and Gangga, reach Dingri at the foot of Everest, and return to Lhasa via Shigatse. In eight days, snow peaks, lakes, glaciers and border roads are linked into one line.",
+    "meta": [
+      {
+        "k": "Start / End",
+        "v": "Lhasa",
+        "v2": "→ Lhasa"
+      },
+      {
+        "k": "Duration",
+        "v": "8 days",
+        "v2": "7 nights"
+      },
+      {
+        "k": "Vehicle",
+        "v": "3 guests minimum",
+        "v2": "3-4 per vehicle"
+      },
+      {
+        "k": "Altitude range"
+      }
+    ],
+    "routeIntro": "Over eight days, set out from Lhasa along border roads through Shannan, Yadong, Dingqing and Gangga to Dingri, then return to Lhasa, linking the snow peaks and lakes of the Himalayan south face into one line.",
+    "elevationIntro": "From Lhasa at 3,650 m the route rises and falls, passing mountain passes such as Kaqingla and Gyawula above 5,000 m, then drops back to around 2,900 m in Yadong; listed altitudes are approximate values for the overnight stops.",
+    "whyIntro": "More than a quick visit to Everest Base Camp, this route heads south from Shannan, linking Kula Kangri, Chomo Lhari, Kanchenjunga and Everest into a complete Himalayan border line.",
+    "pull": "More than one snow peak,",
+    "pullEm": "all seen along one border route.",
+    "cover": {
+      "alt": "Snow peaks and lakes along the Himalayan border",
+      "caption": "Himalaya · Shannan, Tibet"
+    }
+  },
+  "days": [
+    {
+      "title": "Lhasa meet-up",
+      "stops": [
+        "Lhasa"
+      ],
+      "suffix": " · Meet-up day",
+      "stay": "Accommodation: Atour Hotel Lhasa University",
+      "chips": [
+        {
+          "text": "Airport / station pickup"
+        },
+        {
+          "text": "Altitude acclimatization"
+        },
+        {
+          "text": "Pre-trip briefing"
+        }
+      ],
+      "desc": "Arrive in Lhasa at any time today; after airport or station pickup, check in at Atour Hotel Lhasa University. No long drive is planned on day one, leaving time to acclimatize and sort gear while the guide explains the roadbook and precautions.",
+      "overview": {
+        "segment": "Lhasa meet-up",
+        "stay": "Atour Hotel Lhasa University",
+        "keyword": "Pickup · Acclimatization · Briefing"
+      },
+      "highlights": [
+        {
+          "title": "Lhasa meet-up",
+          "category": "Meet-up",
+          "description": "On arrival in Lhasa, enjoy pickup service, check in to the hotel and acclimatize to the high plateau."
+        },
+        {
+          "nodeTitle": "Pre-trip briefing",
+          "title": "Pre-trip briefing",
+          "category": "Meet-up day topic",
+          "description": "A pre-trip briefing in the evening: the guide goes over the 8-day roadbook, vehicle and seating arrangements, documents and gear checklist, and border permit precautions."
+        }
+      ],
+      "opening": {
+        "title": "Meet-up",
+        "lines": [
+          "Meeting city: Lhasa",
+          "Airport / station pickup, check in at Atour Hotel Lhasa University"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: about 3,650 m"
+        ],
+        "highlights": [
+          {
+            "title": "Atour Hotel Lhasa University",
+            "category": "Upscale",
+            "description": "Atour Hotel Lhasa University, upscale accommodation, for itinerary reference.",
+            "image": {
+              "alt": "Atour Hotel Lhasa University photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Atour Hotel Lhasa University photo 1"
+              },
+              {
+                "alt": "Atour Hotel Lhasa University photo 2"
+              },
+              {
+                "alt": "Atour Hotel Lhasa University photo 3"
+              },
+              {
+                "alt": "Atour Hotel Lhasa University photo 4"
+              },
+              {
+                "alt": "Atour Hotel Lhasa University photo 5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lhasa → Kaqingla viewpoint → Kajiu Monastery → Lhakang",
+      "stops": [
+        "Lhasa",
+        "Kaqingla viewpoint",
+        "Kajiu Monastery",
+        "Lhakang"
+      ],
+      "stay": "Accommodation: Lhakang Hotel",
+      "breakfast": "Breakfast included at hotel",
+      "chips": [
+        {
+          "text": "Kaqingla viewpoint"
+        },
+        {
+          "text": "Kajiu Monastery"
+        },
+        {
+          "text": "Lhakang"
+        }
+      ],
+      "desc": "After breakfast, cross Kaqingla viewpoint overlooking the alpine lakes toward Yamdrok Tso, then head south along the border road past Kajiu Monastery, arriving in Lhakang in the evening.",
+      "overview": {
+        "segment": "Lhasa → Shannan → Lhakang",
+        "stay": "Lhakang Hotel",
+        "altitude": "about 4,100 m",
+        "keyword": "Kaqingla · Kajiu Monastery"
+      },
+      "highlights": [
+        {
+          "title": "Kaqingla viewpoint",
+          "category": "Mountain viewpoint",
+          "description": "From the pass, overlook the alpine lakes and rolling snow peaks toward Yamdrok Tso — a classic viewpoint on the way in and out of Shannan.",
+          "image": {
+            "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+          },
+          "gallery": [
+            {
+              "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+            }
+          ]
+        },
+        {
+          "title": "Kajiu Monastery",
+          "category": "Monastery",
+          "description": "An ancient monastery in a border valley of Shannan, surrounded by forest and mist — a quiet stop along the route.",
+          "image": {
+            "alt": "Kajiu Monasterygolden-roof shrine on clifftop，backed by dense forest and cliffs"
+          },
+          "gallery": [
+            {
+              "alt": "Kajiu Monasterygolden-roof shrine on clifftop，backed by dense forest and cliffs"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Reference vehicle: off-road vehicle (3 guests minimum, 3-4 per vehicle)",
+          "Today’s route: Lhasa → Kaqingla → Kajiu Monastery → Lhakang"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: about 4,100 m"
+        ],
+        "highlights": [
+          {
+            "title": "Lhakang Hotel",
+            "category": "Economy",
+            "description": "Lhakang Hotel, economy accommodation, for itinerary reference.",
+            "image": {
+              "alt": "Lhakang Hotel photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Lhakang Hotel photo 1"
+              },
+              {
+                "alt": "Lhakang Hotel photo 2"
+              },
+              {
+                "alt": "Lhakang Hotel photo 3"
+              },
+              {
+                "alt": "Lhakang Hotel photo 4"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lhakang → Gongga Tso → Kula Kangri → Lhozha",
+      "stops": [
+        "Lhakang",
+        "Gongga Tso",
+        "Kula Kangri",
+        "Lhozha"
+      ],
+      "stay": "Accommodation: Vienna Hotel (Shannan Lhozha)",
+      "breakfast": "Breakfast included",
+      "chips": [
+        {
+          "text": "Gongga Tso"
+        },
+        {
+          "text": "Kula Kangri"
+        },
+        {
+          "text": "Pema Ling Tso"
+        }
+      ],
+      "desc": "Continue south from Lhakang, first kayaking on Gongga Tso, then a light hike at Pema Ling Tso toward Kula Kangri; snow peaks and lakes line the way, with an evening check-in at Lhozha.",
+      "overview": {
+        "segment": "Lhakang → Kula Kangri → Lhozha",
+        "stay": "Vienna Hotel (Shannan Lhozha)",
+        "altitude": "about 4,500 m",
+        "keyword": "Gongga Tso kayaking · Pema Ling Tso light hike"
+      },
+      "highlights": [
+        {
+          "title": "Gongga Tso",
+          "category": "Alpine lake",
+          "description": "An alpine lake ringed by snow peaks with a broad surface, ideal for kayaking in good weather.",
+          "image": {
+            "alt": "Traveler in an orange jacket on the shore of Gongga Tso viewing snow peaks and the lake"
+          },
+          "gallery": [
+            {
+              "alt": "Traveler in an orange jacket on the shore of Gongga Tso viewing snow peaks and the lake"
+            }
+          ]
+        },
+        {
+          "title": "Gongga Tso kayaking",
+          "category": "Featured activity",
+          "description": "Kayaking on Gongga Tso is arranged when weather and water levels allow, with snow peaks reflected in the lake.",
+          "image": {
+            "alt": "A paddler in a yellow packraft facing the snow peak reflected in Gongga Tso (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "A paddler in a yellow packraft facing the snow peak reflected in Gongga Tso (cover)"
+            },
+            {
+              "alt": "Aerial view of packrafts on the deep blue water of Gongga Tso"
+            },
+            {
+              "alt": "Aerial view of a packraft and its reflection beside the mountain edge of Gongga Tso"
+            }
+          ]
+        },
+        {
+          "title": "Kula Kangri",
+          "category": "Snow peak",
+          "description": "One of the notable peaks of the Himalayas, snow-capped year-round and a classic snow-peak viewing spot in Shannan.",
+          "image": {
+            "alt": "Golden sunrise over the pyramid-shaped peak of Kula Kangri"
+          },
+          "gallery": [
+            {
+              "alt": "Golden sunrise over the pyramid-shaped peak of Kula Kangri"
+            }
+          ]
+        },
+        {
+          "title": "Pema Ling Tso light hike",
+          "category": "Featured activity",
+          "description": "A light hike around Pema Ling Tso, mostly gentle slopes and gravel, offering close views of snow peaks and the lake.",
+          "image": {
+            "alt": "Hiker with trekking poles facing the golden-lit snow peaks above Pema Ling Tso (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Hiker with trekking poles facing the golden-lit snow peaks above Pema Ling Tso (cover)"
+            },
+            {
+              "alt": "Hiker on a rocky ridge with golden snow peaks and the lake below"
+            },
+            {
+              "alt": "Backpacker looking toward a glacier-covered peak above the lake"
+            },
+            {
+              "alt": "Hiker on a ridge gazing at snow peaks and clouds"
+            },
+            {
+              "alt": "Hiker posing before snow peaks and twin lakes"
+            },
+            {
+              "alt": "Hiker on a ridge above the deep blue lake"
+            },
+            {
+              "alt": "Hiker in a yellow jacket raising a trekking pole before the snow peaks"
+            },
+            {
+              "alt": "Looking down on the lake and snow peaks from the ridge"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Reference vehicle: off-road vehicle (3 guests minimum, 3-4 per vehicle)",
+          "Today’s route: Lhakang → Gongga Tso → Kula Kangri → Lhozha"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: about 4,000 m"
+        ],
+        "highlights": [
+          {
+            "title": "Vienna Hotel (Shannan Lhozha)",
+            "category": "Comfortable",
+            "description": "Vienna Hotel (Shannan Lhozha), comfortable accommodation, for itinerary reference.",
+            "image": {
+              "alt": "Vienna Hotel (Shannan Luozha) — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 1"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 2"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 3"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 4"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Luozha) — real photo 5"
+              },
+              {
+                "alt": "Vienna Hotel (Shannan Lhozha) photo 6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lhozha → Pumo Yumco → Chongba Yumco → Chomo Lhari → Yadong",
+      "stops": [
+        "Lhozha",
+        "Pumo Yumco",
+        "Chongba Yumco",
+        "Chomo Lhari snow peak",
+        "Yadong"
+      ],
+      "stay": "Accommodation: Lawutabu Hotel (Yadong)",
+      "breakfast": "Breakfast included at hotel",
+      "chips": [
+        {
+          "text": "Pumo Yumco"
+        },
+        {
+          "text": "Chongba Yumco"
+        },
+        {
+          "text": "Chomo Lhari snow peak"
+        }
+      ],
+      "desc": "Head southwest along the border road past the alpine lakes Pumo Yumco and Chongba Yumco, view Chomo Lhari snow peak from afar, and check in at Yadong in the evening.",
+      "overview": {
+        "segment": "Lhozha → Twin lakes → Yadong",
+        "stay": "Lawutabu Hotel (Yadong)",
+        "altitude": "about 4,700 m",
+        "keyword": "Pumo Yumco · Chongba Yumco · Chomo Lhari"
+      },
+      "highlights": [
+        {
+          "title": "Pumo Yumco",
+          "category": "Alpine lake",
+          "description": "An alpine lake at about 5,000 m ringed by snow peaks, with richly changing colors at sunset.",
+          "image": {
+            "alt": "Pumo Yumco alpine lake and snow peaks with a traveler holding a lamp (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Pumo Yumco alpine lake and snow peaks with a traveler holding a lamp (cover)"
+            },
+            {
+              "alt": "Pumo Yumco snow peaks at dusk with a traveler on the lakeshore rocks"
+            },
+            {
+              "alt": "Pumo Yumco shoreline curve with a traveler sitting on the rocks"
+            },
+            {
+              "alt": "Pumo Yumco snow peaks reflected in the lake at dusk"
+            },
+            {
+              "alt": "Pumo Yumco snow peaks and a traveler by the lakeshore"
+            },
+            {
+              "alt": "Pumo Yumco golden sunset over the lake with a traveler on the shore"
+            }
+          ]
+        },
+        {
+          "title": "Chongba Yumco",
+          "category": "Alpine lake",
+          "description": "An alpine lake along the border with clear water set against snow peaks and meadows.",
+          "image": {
+            "alt": "Chongba Yumco alpine lake, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Chongba Yumco alpine lake, photo 1 (cover)"
+            }
+          ]
+        },
+        {
+          "title": "Chomo Lhari snow peak",
+          "category": "Snow peak",
+          "description": "One of the notable peaks of the Himalayas, with a checkerboard ridge visible from the roadside.",
+          "image": {
+            "alt": "Jomolhari snow peak and the border road, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Jomolhari snow peak and the border road, photo 1 (cover)"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Reference vehicle: off-road vehicle (3 guests minimum, 3-4 per vehicle)",
+          "Today’s route: Lhozha → Pumo Yumco → Chongba Yumco → Yadong"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: about 2,900 m"
+        ],
+        "highlights": [
+          {
+            "title": "Lawutabu Hotel (Yadong)",
+            "category": "Upscale",
+            "description": "Lawutabu Hotel (Yadong), upscale accommodation, for itinerary reference.",
+            "image": {
+              "alt": "Lawutabu Hotel (Yadong) photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Lawutabu Hotel (Yadong) photo 1"
+              },
+              {
+                "alt": "Lawutabu Hotel (Yadong) photo 2"
+              },
+              {
+                "alt": "Lawutabu Hotel (Yadong) photo 3"
+              },
+              {
+                "alt": "Lawutabu Hotel (Yadong) photo 4"
+              },
+              {
+                "alt": "Lawutabu Hotel (Yadong) photo 5"
+              },
+              {
+                "alt": "Lawutabu Hotel (Yadong) photo 6"
+              },
+              {
+                "alt": "Lawutabu Hotel (Yadong) photo 7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Yadong → Jichu Chuiko Glacier → Kanchenjunga → Dingqing",
+      "stops": [
+        "Yadong",
+        "Jichu Chuiko Glacier",
+        "Kanchenjunga",
+        "Dingqing"
+      ],
+      "stay": "Accommodation: Shangkeyoupin Hotel (G219 Dingqing County)",
+      "breakfast": "Breakfast included at hotel",
+      "chips": [
+        {
+          "text": "Jichu Chuiko Glacier"
+        },
+        {
+          "text": "Kanchenjunga"
+        },
+        {
+          "text": "Dingqing"
+        }
+      ],
+      "desc": "Continue along the border from Yadong, visit Jichu Chuiko Glacier, gaze at Kanchenjunga—the world’s third-highest peak—and check in at Dingqing in the evening.",
+      "overview": {
+        "segment": "Yadong → Dingqing",
+        "stay": "Shangkeyoupin Hotel (G219 Dingqing County)",
+        "altitude": "about 4,300 m",
+        "keyword": "Jichu Chuiko Glacier · Kanchenjunga"
+      },
+      "highlights": [
+        {
+          "title": "Jichu Chuiko Glacier",
+          "category": "Glacier",
+          "description": "A valley glacier in Yadong whose ice tongue reaches into the gorge, allowing close-up views of glacial landforms.",
+          "image": {
+            "alt": "Jichu Chuiko Glacier and its reflected ice lake (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Jichu Chuiko Glacier and its reflected ice lake (cover)"
+            },
+            {
+              "alt": "Jichu Chuiko Glacier ice tongue reflected in a turquoise lake"
+            },
+            {
+              "alt": "Jichu Chuiko Glacier snow peak with a traveler"
+            },
+            {
+              "alt": "Traveler before the snow peak at Jichu Chuiko Glacier"
+            },
+            {
+              "alt": "Jichu Chuiko Glacier snow peak with a traveler arms outstretched"
+            },
+            {
+              "alt": "Traveler gazing at the snow peak at Jichu Chuiko Glacier"
+            },
+            {
+              "alt": "Jichu Chuiko Glacier snow peak with a traveler in the foreground"
+            }
+          ]
+        },
+        {
+          "title": "Kanchenjunga",
+          "category": "Snow peak",
+          "description": "The world’s third-highest peak, on the China–Nepal border, visible from many open stretches along the route.",
+          "image": {
+            "alt": "Panoramic Kanchenjunga snow peaks in golden light (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Panoramic Kanchenjunga snow peaks in golden light (cover)"
+            },
+            {
+              "alt": "Kanchenjunga snow peaks glowing red at sunrise"
+            },
+            {
+              "alt": "Kanchenjunga snow peaks at sunset over highland meadow"
+            },
+            {
+              "alt": "Kanchenjunga snow peaks lit gold in morning light"
+            },
+            {
+              "alt": "Kanchenjunga sunset glow over a range of snow peaks"
+            },
+            {
+              "alt": "Kanchenjunga snowfield with a traveler"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Reference vehicle: off-road vehicle (3 guests minimum, 3-4 per vehicle)",
+          "Today’s route: Yadong → Jichu Chuiko Glacier → Kanchenjunga → Dingqing"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: about 4,300 m"
+        ],
+        "highlights": [
+          {
+            "title": "Shangkeyoupin Hotel (G219 Dingqing County)",
+            "category": "Comfortable",
+            "description": "Shangkeyoupin Hotel (G219 Dingqing County), comfortable accommodation, for itinerary reference.",
+            "image": {
+              "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 1"
+              },
+              {
+                "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 2"
+              },
+              {
+                "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 3"
+              },
+              {
+                "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 4"
+              },
+              {
+                "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 5"
+              },
+              {
+                "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dingqing → Ama Zhimi → Zong Tso → Niangzong Majue Glacier → Gangga",
+      "stops": [
+        "Dingqing",
+        "Ama Zhimi",
+        "Zong Tso",
+        "Niangzong Majue Glacier",
+        "Gangga"
+      ],
+      "stay": "Accommodation: Wangshan Hotel",
+      "breakfast": "Breakfast included at hotel",
+      "chips": [
+        {
+          "text": "Ama Zhimi"
+        },
+        {
+          "text": "Niangzong Majue Glacier"
+        },
+        {
+          "text": "Zong Tso"
+        }
+      ],
+      "desc": "Head north from Dingqing, view the Ama Zhimi snow peak, pass Zong Tso, visit Niangzong Majue Glacier, and reach Gangga in the evening.",
+      "overview": {
+        "segment": "Dingqing → Gangga",
+        "stay": "Wangshan Hotel",
+        "altitude": "about 4,500 m",
+        "keyword": "Ama Zhimi · Niangzong Majue Glacier"
+      },
+      "highlights": [
+        {
+          "title": "Ama Zhimi",
+          "category": "Snow peak",
+          "description": "A snow-peak group in the eastern Himalayas with vivid colors at golden sunrise, a classic snow-peak viewpoint along the route.",
+          "image": {
+            "alt": "Ama Zhimi golden sunrise in Tibet, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Ama Zhimi golden sunrise in Tibet, photo 1 (cover)"
+            }
+          ]
+        },
+        {
+          "title": "Zong Tso",
+          "category": "Alpine lake",
+          "description": "An alpine lake between Dingqing and Gangga, its water reflecting the Himalayan snow peaks, with clear mountain reflections on fine days.",
+          "image": {
+            "alt": "Zong Tso and golden mountain in one frame, photo 1 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Zong Tso and golden mountain in one frame, photo 1 (cover)"
+            },
+            {
+              "alt": "Zong Tso, photo 2"
+            },
+            {
+              "alt": "Zong Tso, photo 3"
+            },
+            {
+              "alt": "Zong Tso, photo 4"
+            }
+          ]
+        },
+        {
+          "title": "Niangzong Majue Glacier",
+          "category": "Glacier",
+          "description": "A valley glacier in the border area joined to snow peaks, suited to distant viewing and photography.",
+          "image": {
+            "alt": "Niangjue Zongma Glacier, photo 10 (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Niangjue Zongma Glacier, photo 10 (cover)"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Reference vehicle: off-road vehicle (3 guests minimum, 3-4 per vehicle)",
+          "Today’s route: Dingqing → Ama Zhimi → Zong Tso → Gangga"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: about 4,300 m"
+        ],
+        "highlights": [
+          {
+            "title": "Wangshan Hotel",
+            "category": "Comfortable",
+            "description": "Wangshan Hotel, comfortable accommodation, for itinerary reference.",
+            "image": {
+              "alt": "Wangshan Hotel — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Wangshan Hotel — real photo 1"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 2"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 3"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 4"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 5"
+              },
+              {
+                "alt": "Wangshan Hotel — real photo 6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Gangga → Paiku Tso → Lhapu Village → Gyawula Pass → Dingri",
+      "stops": [
+        "Gangga",
+        "Paiku Tso",
+        "Lhapu Village",
+        "Gyawula Pass",
+        "Dingri"
+      ],
+      "stay": "Accommodation: Shanzhiji Hotel (Dingri County)",
+      "breakfast": "Breakfast included at hotel",
+      "chips": [
+        {
+          "text": "Paiku Tso"
+        },
+        {
+          "text": "Gyawula Pass"
+        },
+        {
+          "text": "Everest"
+        }
+      ],
+      "desc": "Pass Paiku Tso and Lhapu Village, cross Gyawula Pass—where several 8,000-metre peaks can be seen at once—then check in at Dingri, ready to approach Everest the next day.",
+      "overview": {
+        "segment": "Gangga → Dingri",
+        "stay": "Shanzhiji Hotel (Dingri County)",
+        "altitude": "about 5,000 m",
+        "keyword": "Paiku Tso · Gyawula Pass · Everest"
+      },
+      "highlights": [
+        {
+          "title": "Shishapangma",
+          "category": "Snow peak",
+          "description": "The only 8,000 m peak entirely within China; its continuous snow-peak group can be seen from the Gangga–Peiku Tso stretch.",
+          "image": {
+            "alt": "Shishapangma golden sunrise above the lake (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Shishapangma golden sunrise above the lake (cover)"
+            },
+            {
+              "alt": "Shishapangma snow peak group above the lake, photo 2"
+            },
+            {
+              "alt": "Shishapangma, photo 3"
+            },
+            {
+              "alt": "Shishapangma, photo 4"
+            },
+            {
+              "alt": "Shishapangma, photo 5"
+            },
+            {
+              "alt": "Shishapangma, photo 6"
+            },
+            {
+              "alt": "Shishapangma, photo 7"
+            }
+          ]
+        },
+        {
+          "title": "Paiku Tso",
+          "category": "Alpine lake",
+          "description": "An alpine lake at the foot of Shishapangma with a broad surface, a classic stop on the way to Everest.",
+          "image": {
+            "alt": "Peiku Tso and Lhapu village viewpoint (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Peiku Tso and Lhapu village viewpoint (cover)"
+            }
+          ]
+        },
+        {
+          "title": "Everest",
+          "category": "Snow peak",
+          "description": "From Gyawula Pass, view Mount Everest and several surrounding 8,000-metre peaks—a stunning panorama in clear weather.",
+          "image": {
+            "alt": "Qomolangma golden sunrise (cover), photo 3"
+          },
+          "gallery": [
+            {
+              "alt": "Qomolangma golden sunrise (cover), photo 3"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Reference vehicle: off-road vehicle (3 guests minimum, 3-4 per vehicle)",
+          "Today’s route: Gangga → Paiku Tso → Gyawula Pass → Dingri"
+        ]
+      },
+      "ending": {
+        "title": "Accommodation",
+        "lines": [
+          "Overnight altitude: about 4,300 m"
+        ],
+        "highlights": [
+          {
+            "title": "Shanzhiji Hotel (Dingri County)",
+            "category": "Upscale",
+            "description": "Shanzhiji Hotel (Dingri County), upscale accommodation, for itinerary reference.",
+            "image": {
+              "alt": "Shanzhiji Hotel (Dingqing County) — real photo 1"
+            },
+            "gallery": [
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 1"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 2"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 3"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 4"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 5"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 6"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 7"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingqing County) — real photo 8"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingri County) photo 9"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingri County) photo 10"
+              },
+              {
+                "alt": "Shanzhiji Hotel (Dingri County) photo 11"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dingri → Shigatse → Lhasa",
+      "stops": [
+        "Dingri",
+        "Shigatse",
+        "Lhasa"
+      ],
+      "stay": "Accommodation: Lhasa (tour ends, no accommodation)",
+      "breakfast": "Breakfast included at hotel",
+      "chips": [
+        {
+          "text": "Karuola Glacier"
+        },
+        {
+          "text": "Tour ends in Lhasa"
+        }
+      ],
+      "desc": "After breakfast, return to Lhasa via Shigatse, with a view of Karuola Glacier en route; the tour ends in Lhasa in the evening, concluding the 8-day Himalayan border journey.",
+      "overview": {
+        "segment": "Dingri → Lhasa",
+        "stay": "Lhasa (tour ends, no accommodation)",
+        "keyword": "Karuola Glacier · tour ends in Lhasa"
+      },
+      "highlights": [
+        {
+          "title": "Karuola Glacier",
+          "category": "Glacier",
+          "description": "A large glacier along the Shigatse–Lhasa route whose terminus lies beside the road, a classic sightseeing stop on the way back.",
+          "image": {
+            "alt": "Karola Glacier (cover)"
+          },
+          "gallery": [
+            {
+              "alt": "Karola Glacier (cover)"
+            }
+          ]
+        }
+      ],
+      "opening": {
+        "title": "Vehicle",
+        "lines": [
+          "Reference vehicle: off-road vehicle (3 guests minimum, 3-4 per vehicle)",
+          "Today’s route: Dingri → Shigatse → Lhasa"
+        ]
+      },
+      "ending": {
+        "title": "Tour ends",
+        "lines": [
+          "Arrive in Lhasa in the evening; tour ends",
+          "Book onward flights or trains for the following day"
+        ]
+      }
+    }
+  ],
+  "included": [
+    {
+      "label": "Transport",
+      "lines": [
+        "Full-trip vehicle use (3 guests minimum, 3-4 per vehicle)",
+        "Tolls, parking fees and fuel"
+      ]
+    },
+    {
+      "label": "Accommodation",
+      "lines": [
+        "7 nights of accommodation, twin rooms",
+        "Listed hotels may be replaced by similar ones when fully booked"
+      ]
+    },
+    {
+      "label": "Entrance fees / experiences",
+      "lines": [
+        "Kayaking on Gongga Tso (when weather and water levels allow)",
+        "Entrance fees for scenic sites along the route"
+      ]
+    },
+    {
+      "label": "Services",
+      "lines": [
+        "Professional guide service",
+        "Airport / station transfers"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "label": "Meals",
+      "lines": [
+        "Meals along the route are self-arranged"
+      ]
+    },
+    {
+      "label": "Single-room supplement",
+      "lines": [
+        "Twin rooms by default; a supplement applies for single occupancy"
+      ]
+    },
+    {
+      "label": "Major transport",
+      "lines": [
+        "Flights or train tickets to and from Lhasa"
+      ]
+    },
+    {
+      "label": "Personal expenses",
+      "lines": [
+        "Personal expenses and extra costs from force majeure"
+      ]
+    }
+  ],
+  "refund": [
+    {
+      "condition": "11 days or more before meet-up",
+      "policy": "1% of the total tour fee as penalty"
+    },
+    {
+      "condition": "10–8 days before meet-up",
+      "policy": "10% of the total tour fee as penalty"
+    },
+    {
+      "condition": "7–5 days before meet-up",
+      "policy": "30% of the total tour fee as penalty"
+    },
+    {
+      "condition": "4–2 days before meet-up",
+      "policy": "50% of the total tour fee as penalty"
+    },
+    {
+      "condition": "1 day before meet-up",
+      "policy": "70% of the total tour fee as penalty"
+    },
+    {
+      "condition": "On the meet-up day",
+      "policy": "Only unincurred entrance fees can be refunded"
+    }
+  ],
+  "vehicles": [
+    {
+      "cn": "Range Rover Sport",
+      "rows": [
+        [
+          "Positioning",
+          "Road + light off-road"
+        ],
+        [
+          "Capacity",
+          "3-4 guests / car"
+        ],
+        [
+          "Suited to",
+          "Comfort first"
+        ]
+      ],
+      "image": {
+        "alt": "Range Rover Sport"
+      }
+    },
+    {
+      "cn": "Discovery 4",
+      "rows": [
+        [
+          "Positioning",
+          "Serious expedition"
+        ],
+        [
+          "Capacity",
+          "3-4 guests / car"
+        ],
+        [
+          "Suited to",
+          "Complex terrain"
+        ]
+      ],
+      "image": {
+        "alt": "Discovery 4"
+      }
+    },
+    {
+      "cn": "Tank 500",
+      "rows": [
+        [
+          "Positioning",
+          "Serious off-road"
+        ],
+        [
+          "Capacity",
+          "3-4 guests / car"
+        ],
+        [
+          "Suited to",
+          "Heavy expedition"
+        ]
+      ],
+      "image": {
+        "alt": "Tank 500"
+      }
+    },
+    {
+      "cn": "Tank 400",
+      "rows": [
+        [
+          "Positioning",
+          "Serious off-road + hybrid"
+        ],
+        [
+          "Capacity",
+          "3-4 guests / car"
+        ],
+        [
+          "Suited to",
+          "Long-distance travel with fuel efficiency"
+        ]
+      ],
+      "image": {
+        "alt": "Tank 400"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a border permit for this route?",
+      "a": "The route passes through border areas such as Shannan, Yadong and Dingqing. A <b>border permit must be arranged in advance</b>; we can assist, so please have your ID documents ready before departure."
+    },
+    {
+      "q": "Is the altitude high, and how should I acclimatize?",
+      "a": "The route crosses several passes above 4,000 m, with Gyawula reaching over 5,000 m, before dropping to about 2,900 m in Yadong. <b>Acclimatize in Lhasa the night before</b>; the pace allows room to adjust."
+    },
+    {
+      "q": "Is kayaking on Gongga Tso guaranteed?",
+      "a": "Kayaking is an experience subject to weather and water levels; <b>in high winds, cold spells or unsuitable water, the guide will switch to lakeside viewing</b>, subject to on-site arrangements."
+    },
+    {
+      "q": "Is it suitable for first-time visitors to Tibet?",
+      "a": "This route includes high-altitude sections and light hiking, <b>suited to travelers with basic fitness and a habit of walking</b>; please advise in advance if you have a history of severe altitude sickness or knee problems."
+    }
+  ],
+  "tips": [
+    {
+      "title": "Border documents",
+      "text": "The group visits border counties such as Yadong and Dingqing; arrange your border permit in advance and carry ID documents at all times."
+    },
+    {
+      "title": "Altitude acclimatization",
+      "text": "Passes are high—keep warm, slow your pace, and bring your own oxygen and common medications."
+    },
+    {
+      "title": "Weather and road conditions",
+      "text": "Border roads are weather-sensitive; snowfall or rockfalls may require itinerary changes, subject to the guide’s on-site decisions."
+    }
+  ],
+  "footer": {
+    "headline": "Eight days along the Himalayan border to Everest’s south face.",
+    "meta": [
+      {
+        "k": "Duration",
+        "v": "8 days, 7 nights"
+      },
+      {
+        "k": "Start / end cities",
+        "v": "Lhasa → Lhasa"
+      },
+      {
+        "k": "Highlights",
+        "v": "Kula Kangri · Yadong · Kanchenjunga · Everest"
+      }
+    ],
+    "fine": "This itinerary includes high-altitude sections, border travel and light hiking; the actual schedule may change due to weather, road conditions or policy, subject to the guide’s notice before departure. Inclusions and exclusions follow the Cost section on this page; accommodation is in twin rooms with a single-room supplement."
+  },
+  "whyCards": [
+    {
+      "title": "Southward from Shannan",
+      "desc": "Kaqingla, Kajiu Monastery and Kula Kangri let you ease into the rhythm among alpine lakes and snow peaks."
+    },
+    {
+      "title": "Snow peaks along the border",
+      "desc": "Chomo Lhari, Kanchenjunga and Ama Zhimi link several of the Himalayas’ notable peaks along the way."
+    },
+    {
+      "title": "Reach Everest’s south face",
+      "desc": "View the 8,000-metre peaks from Gyawula Pass and approach the foot of Everest at Dingri."
+    }
+  ],
+  "images": [
+    {
+      "alt": "Atour Hotel Lhasa University photo 1"
+    },
+    {
+      "alt": "Atour Hotel Lhasa University photo 2"
+    },
+    {
+      "alt": "Atour Hotel Lhasa University photo 3"
+    },
+    {
+      "alt": "Atour Hotel Lhasa University photo 4"
+    },
+    {
+      "alt": "Atour Hotel Lhasa University photo 5"
+    },
+    {
+      "alt": "Looking down on the bays of Yamdrok Tso and snow peaks from the Kaqingla viewpoint"
+    },
+    {
+      "alt": "Kajiu Monasterygolden-roof shrine on clifftop，backed by dense forest and cliffs"
+    },
+    {
+      "alt": "Lhakang Hotel photo 1"
+    },
+    {
+      "alt": "Lhakang Hotel photo 2"
+    },
+    {
+      "alt": "Lhakang Hotel photo 3"
+    },
+    {
+      "alt": "Lhakang Hotel photo 4"
+    },
+    {
+      "alt": "Traveler in an orange jacket on the shore of Gongga Tso viewing snow peaks and the lake"
+    },
+    {
+      "alt": "Golden sunrise over the pyramid-shaped peak of Kula Kangri"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo 1"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo 2"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo 3"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo 4"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Luozha) — real photo 5"
+    },
+    {
+      "alt": "Vienna Hotel (Shannan Lhozha) photo 6"
+    },
+    {
+      "alt": "Pumo Yumco alpine lake and snow peaks with a traveler holding a lamp (cover)"
+    },
+    {
+      "alt": "Chongba Yumco alpine lake, photo 1 (cover)"
+    },
+    {
+      "alt": "Jomolhari snow peak and the border road, photo 1 (cover)"
+    },
+    {
+      "alt": "Lawutabu Hotel (Yadong) photo 1"
+    },
+    {
+      "alt": "Lawutabu Hotel (Yadong) photo 2"
+    },
+    {
+      "alt": "Lawutabu Hotel (Yadong) photo 3"
+    },
+    {
+      "alt": "Lawutabu Hotel (Yadong) photo 4"
+    },
+    {
+      "alt": "Lawutabu Hotel (Yadong) photo 5"
+    },
+    {
+      "alt": "Lawutabu Hotel (Yadong) photo 6"
+    },
+    {
+      "alt": "Lawutabu Hotel (Yadong) photo 7"
+    },
+    {
+      "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 1"
+    },
+    {
+      "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 2"
+    },
+    {
+      "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 3"
+    },
+    {
+      "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 4"
+    },
+    {
+      "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 5"
+    },
+    {
+      "alt": "Shangkeyoupin Hotel (G219 Dingqing County) photo 6"
+    },
+    {
+      "alt": "Ama Zhimi golden sunrise in Tibet, photo 1 (cover)"
+    },
+    {
+      "alt": "Niangjue Zongma Glacier, photo 10 (cover)"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo 1"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo 2"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo 3"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo 4"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo 5"
+    },
+    {
+      "alt": "Wangshan Hotel — real photo 6"
+    },
+    {
+      "alt": "Peiku Tso and Lhapu village viewpoint (cover)"
+    },
+    {
+      "alt": "Qomolangma golden sunrise (cover), photo 3"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 1"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 2"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 3"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 4"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 5"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 6"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 7"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingqing County) — real photo 8"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingri County) photo 9"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingri County) photo 10"
+    },
+    {
+      "alt": "Shanzhiji Hotel (Dingri County) photo 11"
+    },
+    {
+      "alt": "Karola Glacier (cover)"
+    }
+  ],
+  "presentation": {
+    "heroBrand": "Himalayan Border Route · Everest South Face",
+    "navBrand": [
+      "Himalayan Border Route",
+      "Everest South Face"
+    ],
+    "heroLine": {
+      "before": "Along the border route,",
+      "emphasis": "to Everest",
+      "after": "’s south face"
+    },
+    "routeTitle": "Eight days of the Himalayas",
+    "whyTitle": {
+      "before": "Three",
+      "emphasis": "unconventional",
+      "after": "moments on this route"
+    },
+    "vehicleSubtitle": "Off-road convoy",
+    "vehicleIntro": "Border roads, mountain passes and gobi sections are served by Range Rover Sport, Discovery 4, Tank 500 and Tank 400 off-road vehicles, 3 guests minimum and 3-4 per vehicle; the specific model depends on the departure batch, with independent rear seats and luggage space.",
+    "costNote": "3 guests minimum, 3-4 per vehicle; a private charter is priced separately.",
+    "costBasis": "3 guests minimum · 3-4 per vehicle",
+    "footerLine": {
+      "before": "Eight days,",
+      "emphasis": "the Himalayan border route",
+      "after": "to Everest’s south face."
+    }
+  },
+  "routeDiagram": {
+    "nodes": [
+      {
+        "name": "Lhasa",
+        "sub": "Meet-up"
+      },
+      {
+        "name": "Lhakang",
+        "sub": "Shannan"
+      },
+      {
+        "name": "Lhozha",
+        "sub": "Kula Kangri"
+      },
+      {
+        "name": "Yadong",
+        "sub": "Chomo Lhari"
+      },
+      {
+        "name": "Dingqing",
+        "sub": "Kanchenjunga"
+      },
+      {
+        "name": "Gangga",
+        "sub": "Glacier"
+      },
+      {
+        "name": "Dingri",
+        "sub": "Everest"
+      },
+      {
+        "name": "Lhasa",
+        "sub": "Tour ends"
+      }
+    ],
+    "regions": [
+      {
+        "label": "Himalayan Border Route　D1 — D8"
+      }
+    ]
+  },
+  "elevation": {
+    "peak": {
+      "label": "Gyawula Pass ~5,200 m"
+    },
+    "legend": [
+      {
+        "label": "Overnight altitude",
+        "text": "Reference altitudes of daily stops"
+      },
+      {
+        "label": "Lowest point",
+        "text": "Yadong about 2,900 m"
+      },
+      {
+        "label": "Highest point",
+        "text": "Gyawula Pass about 5,200 m"
+      }
+    ],
+    "note": "Altitudes are approximate values for counties, villages and stops; passes and viewpoints are higher, for itinerary reference only."
+  },
+  "promotions": [
+    {
+      "label": "Early-bird offer",
+      "theme": "Christmas",
+      "title": "Dec 19 departure · Early-bird offer",
+      "desc": "Save CNY 880 per person on this departure; the discounted price is 7,000 CNY / person. Your exact spot and departure time are confirmed by your travel advisor.",
+      "terms": [
+        "Early-bird saving of CNY 880 per person; the discounted price is 7,000 CNY / person and the regular price of 7,880 CNY / person returns after the departure window.",
+        "Based on the departure date (Beijing time); 3 travelers minimum, 3-4 per vehicle."
+      ]
+    },
+    {
+      "label": "Early-bird offer",
+      "theme": "New Year",
+      "title": "Jan 1 departure · Early-bird offer",
+      "desc": "Save CNY 880 per person on this departure; the discounted price is 7,000 CNY / person. Your exact spot and departure time are confirmed by your travel advisor.",
+      "terms": [
+        "Early-bird saving of CNY 880 per person; the discounted price is 7,000 CNY / person and the regular price of 7,880 CNY / person returns after the departure window.",
+        "Based on the departure date (Beijing time); 3 travelers minimum, 3-4 per vehicle."
+      ]
+    }
+  ]
+}

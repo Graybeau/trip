@@ -10,6 +10,8 @@
  * 带 `#route-variant` hash 的跳转由 router scrollBehavior 等元素出现后定位到这里。
  */
 import { nextTick, onMounted, ref } from 'vue'
+import { formatPrice } from '@/composables/useConsult'
+import { routePricingNow } from '@/composables/usePromotion'
 import { tripHref } from '@/composables/shareUrl'
 import { markVariantSwitch, ROUTE_VARIANT_ID, useRouteVariants } from '@/composables/useRouteVariants'
 import { useTripData } from '@/composables/useTripData'
@@ -52,6 +54,14 @@ onMounted(async () => {
         >
           <b>{{ item.variant?.label }} · {{ item.variant?.note }}</b>
           <span v-if="item.variant?.summary" class="route-variant__desc">{{ item.variant.summary }}</span>
+          <span class="route-variant__price" :aria-label="t('trip.priceAria')">
+            <template v-if="routePricingNow(item).price > 0">
+              <strong>¥{{ formatPrice(routePricingNow(item).price) }}</strong>
+              <s v-if="routePricingNow(item).originalPrice">¥{{ formatPrice(routePricingNow(item).originalPrice!) }}</s>
+              <small>{{ t('price.perPersonShort') }}</small>
+            </template>
+            <template v-else>{{ formatPrice(routePricingNow(item).price) }}</template>
+          </span>
         </span>
         <RouterLink
           v-else
@@ -63,6 +73,14 @@ onMounted(async () => {
         >
           <b>{{ item.variant?.label }} · {{ item.variant?.note }}</b>
           <span v-if="item.variant?.summary" class="route-variant__desc">{{ item.variant.summary }}</span>
+          <span class="route-variant__price" :aria-label="t('trip.priceAria')">
+            <template v-if="routePricingNow(item).price > 0">
+              <strong>¥{{ formatPrice(routePricingNow(item).price) }}</strong>
+              <s v-if="routePricingNow(item).originalPrice">¥{{ formatPrice(routePricingNow(item).originalPrice!) }}</s>
+              <small>{{ t('price.perPersonShort') }}</small>
+            </template>
+            <template v-else>{{ formatPrice(routePricingNow(item).price) }}</template>
+          </span>
         </RouterLink>
       </template>
     </nav>

@@ -25,10 +25,21 @@ export function promotionPhase(promotion: TripPromotion, now: number): Promotion
   return 'ended'
 }
 
-/** 当前展示特价的团期（多个同时有效时取最低价） */
+/**
+ * 早鸟价是否仍在提前报名窗口内：距集合日（首个出发日）≥ N 天才算早鸟价。
+ * 不足 N 天时早鸟价失效——价格恢复原价、早鸟标识隐藏，但团期本身仍有效（卡片照常显示）。
+ * 未配置 earlyBirdCutoffDays 的团期（如限时特价）不受此规则限制。
+ */
+export function isEarlyBirdWindow(item: TripPromotion, now: number): boolean {
+  if (item.earlyBirdCutoffDays === undefined) return true
+  const cutoff = parsePromotionTime(item.departureStart) - item.earlyBirdCutoffDays * 24 * 60 * 60 * 1000
+  return now < cutoff
+}
+
+/** 当前展示特价的团期（须在早鸟提前报名窗口内；多个同时有效时取最低价） */
 export function activePromotion(promotions: readonly TripPromotion[] | undefined, now: number): TripPromotion | undefined {
   return (promotions ?? [])
-    .filter(item => promotionPhase(item, now) === 'active')
+    .filter(item => promotionPhase(item, now) === 'active' && isEarlyBirdWindow(item, now))
     .sort((a, b) => a.price - b.price)[0]
 }
 
@@ -53,10 +64,14 @@ export function promotionPricing(basePrice: number, promotions: readonly TripPro
   return active ? { price: active.price, originalPrice: basePrice, active } : { price: basePrice }
 }
 
-/** 下一个会改变展示状态的时刻（公开或团期结束）；没有则 undefined。用于在边界时刻精确刷新 */
+/** 下一个会改变展示状态的时刻（公开 / 早鸟价截止 / 团期结束）；没有则 undefined。用于在边界时刻精确刷新 */
 export function nextPromotionBoundary(promotions: readonly TripPromotion[] | undefined, now: number): number | undefined {
   const times = (promotions ?? [])
-    .flatMap(item => [item.publishAt === undefined ? Number.NaN : parsePromotionTime(item.publishAt), parsePromotionTime(item.departureEnd)])
+    .flatMap(item => [
+      item.publishAt === undefined ? Number.NaN : parsePromotionTime(item.publishAt),
+      item.earlyBirdCutoffDays === undefined ? Number.NaN : parsePromotionTime(item.departureStart) - item.earlyBirdCutoffDays * 24 * 60 * 60 * 1000,
+      parsePromotionTime(item.departureEnd),
+    ])
     .filter(time => Number.isFinite(time) && time > now)
   return times.length ? Math.min(...times) : undefined
 }
