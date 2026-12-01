@@ -1,5 +1,4 @@
-import { reactive, watch } from 'vue'
-import { currentLocale, t, type AppLocale } from '@/i18n'
+import { onLocaleChange, t, type AppLocale } from '@/i18n'
 import { assignDeep, cloneContent, mergeOverlay } from '@/i18n/content'
 import { localizeHomeContent, routeCards, type HeroPresentation, type TripSummary } from './home'
 import scenes from './scenes.json'
@@ -101,16 +100,16 @@ function buildOverlay(locale: AppLocale): { slides: Record<string, { presentatio
   return { slides }
 }
 
-const SCENERY_OVERLAYS: Partial<Record<AppLocale, unknown>> = {
-  en: buildOverlay('en'),
-  'zh-TW': buildOverlay('zh-TW'),
-}
+const SCENERY_OVERLAYS: Partial<Record<AppLocale, unknown>> = {}
 
 export function localizeSceneryContent(locale: AppLocale) {
+  if (locale !== 'zh-CN' && !SCENERY_OVERLAYS[locale]) {
+    SCENERY_OVERLAYS[locale] = buildOverlay(locale)
+  }
   return mergeOverlay(sceneryContentSource, SCENERY_OVERLAYS[locale])
 }
-const sceneryState = reactive(cloneContent(sceneryContentSource))
-watch(currentLocale, locale => assignDeep(sceneryState, localizeSceneryContent(locale)), { immediate: true, flush: 'sync' })
+const sceneryState = cloneContent(sceneryContentSource)
+onLocaleChange(locale => assignDeep(sceneryState, localizeSceneryContent(locale)), true)
 
 /** route 指向 home.ts 的响应式摘要；presentation 指向当前语言的响应式副本 */
 export const scenerySlides: ScenerySlide[] = staticSlides.map(slide => ({ ...slide, presentation: sceneryState.slides[slide.id]!.presentation }))

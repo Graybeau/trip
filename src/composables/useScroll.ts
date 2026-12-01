@@ -1,4 +1,4 @@
-import { onMounted, onUnmounted, ref, type Ref } from 'vue'
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 type FrameCallback = () => void
 
@@ -35,29 +35,29 @@ function subscribe(cb: FrameCallback) {
 
 /** 订阅每帧最多一次的滚动 / 尺寸变化回调（挂载即执行一次） */
 export function useScrollFrame(cb: FrameCallback) {
-  let off: (() => void) | null = null
-  onMounted(() => {
-    cb()
-    off = subscribe(cb)
+  const cbRef = useRef(cb)
+  useLayoutEffect(() => {
+    cbRef.current = cb
   })
-  onUnmounted(() => off?.())
+  useEffect(() => {
+    const run = () => cbRef.current()
+    run()
+    return subscribe(run)
+  }, [])
 }
 
-/** 滚动超过阈值时返回 true（只跨越阈值那一刻才触发响应式更新） */
+/** 滚动超过阈值时返回 true（只跨越阈值那一刻才触发状态更新） */
 export function useScrollTrigger(threshold: number) {
-  const active = ref(false)
-  let off: (() => void) | null = null
+  const [active, setActive] = useState(false)
 
-  const sync = () => {
-    const next = window.scrollY > threshold
-    if (next !== active.value) active.value = next
-  }
-
-  onMounted(() => {
+  useEffect(() => {
+    const sync = () => {
+      const next = window.scrollY > threshold
+      setActive(prev => (prev === next ? prev : next))
+    }
     sync()
-    off = subscribe(sync)
-  })
-  onUnmounted(() => off?.())
+    return subscribe(sync)
+  }, [threshold])
 
   return active
 }
@@ -66,108 +66,85 @@ export function useScrollTrigger(threshold: number) {
  * 元素越过视口顶部后返回 true（用于首屏之后才浮出的吸顶栏）。
  * P2-16：改用 IntersectionObserver，不再每帧读 getBoundingClientRect。
  */
-export function useScrolledPast(target: Ref<HTMLElement | null>) {
-  const passed = ref(false)
-  let io: IntersectionObserver | null = null
+export function useScrolledPast(target: RefObject<HTMLElement | null>) {
+  const [passed, setPassed] = useState(false)
 
-  onMounted(() => {
-    const element = target.value
+  useEffect(() => {
+    const element = target.current
     if (!element || typeof IntersectionObserver === 'undefined') return
-    io = new IntersectionObserver(([entry]) => {
+    const io = new IntersectionObserver(([entry]) => {
       if (!entry) return
       const next = !entry.isIntersecting && entry.boundingClientRect.top <= 0
-      if (next !== passed.value) passed.value = next
+      setPassed(prev => (prev === next ? prev : next))
     })
     io.observe(element)
-  })
-  onUnmounted(() => io?.disconnect())
+    return () => io.disconnect()
+  }, [target])
 
   return passed
 }
 
 /**
  * 详情页吸顶导航 / 底部价格栏的显隐：每次都按 `scrollY > 首屏底部 - 导航高` 现算，不依赖 IntersectionObserver 的「跨越」事件。
- * 原因：首屏结束标记在 1280×800 下落在视口外（Hero 高 803），瞬时回顶 / 锚点跳转时标记从「视口上方」直接变到
- * 「视口下方」，isIntersecting 都是 false，IO 不触发，两条栏会卡在已显示状态。
- * 重算时机：滚动 / 尺寸变化（共用 rAF 节流）、scrollend、hashchange / popstate / pageshow / load，
- * 以及挂载后的几次延迟补算（刷新带 hash 时浏览器与路由的滚动恢复会晚于挂载）。
- * 标记元素只负责提供首屏底部位置，仍可保留为辅助。
  */
-export function useHeroPassed(target: Ref<HTMLElement | null>) {
-  const passed = ref(false)
-  let off: (() => void) | null = null
-  const timers: number[] = []
-  const events = ['scrollend', 'hashchange', 'popstate', 'pageshow', 'load'] as const
+export function useHeroPassed(target: RefObject<HTMLElement | null> | (() => HTMLElement | null)) {
+  const [passed, setPassed] = useState(false)
+  const targetRef = useRef(target)
+  useLayoutEffect(() => {
+    targetRef.current = target
+  })
 
-  const sync = () => {
-    const element = target.value
-    if (!element) return
-    const root = document.querySelector<HTMLElement>('.trip-page') ?? document.documentElement
-    const navHeight = readPx(getComputedStyle(root), '--nav-h') || 56
-    const heroBottom = window.scrollY + element.getBoundingClientRect().top
-    const next = window.scrollY > heroBottom - navHeight
-    if (next !== passed.value) passed.value = next
-  }
+  useEffect(() => {
+    const timers: number[] = []
+    const events = ['scrollend', 'hashchange', 'popstate', 'pageshow', 'load'] as const
 
-  onMounted(() => {
+    const sync = () => {
+      const getter = targetRef.current
+      const element = typeof getter === 'function' ? getter() : getter.current
+      if (!element) return
+      const root = document.querySelector<HTMLElement>('.trip-page') ?? document.documentElement
+      const navHeight = readPx(getComputedStyle(root), '--nav-h') || 56
+      const heroBottom = window.scrollY + element.getBoundingClientRect().top
+      const next = window.scrollY > heroBottom - navHeight
+      setPassed(prev => (prev === next ? prev : next))
+    }
+
     sync()
-    off = subscribe(sync)
+    const off = subscribe(sync)
     for (const name of events) window.addEventListener(name, sync, { passive: true })
     for (const delay of [0, 120, 400, 1000]) timers.push(window.setTimeout(sync, delay))
-  })
-  onUnmounted(() => {
-    off?.()
-    for (const name of events) window.removeEventListener(name, sync)
-    timers.forEach(id => window.clearTimeout(id))
-  })
+
+    return () => {
+      off()
+      for (const name of events) window.removeEventListener(name, sync)
+      timers.forEach(id => window.clearTimeout(id))
+    }
+  }, [])
 
   return passed
 }
 
 /**
- * 元素顶部进入视口某一比例以上（或已整体滚过）时返回 true。
- * 例：ratio = .5 → 元素顶部到达视口中线即为 true。
- */
-export function useReachedRatio(id: string, ratio: number) {
-  const reached = ref(false)
-  let io: IntersectionObserver | null = null
-
-  onMounted(() => {
-    const element = document.getElementById(id)
-    if (!element || typeof IntersectionObserver === 'undefined') return
-    io = new IntersectionObserver(([entry]) => {
-      if (!entry) return
-      const next = entry.isIntersecting || entry.boundingClientRect.top < 0
-      if (next !== reached.value) reached.value = next
-    }, { rootMargin: `0px 0px -${Math.round((1 - ratio) * 100)}% 0px` })
-    io.observe(element)
-  })
-  onUnmounted(() => io?.disconnect())
-
-  return reached
-}
-
-/**
  * 阅读进度条：直接写 transform，不走响应式，滚动时零 VDOM 开销。
  */
-export function useScrollProgress(bar: Ref<HTMLElement | null>) {
-  let max = 0
-  let off: (() => void) | null = null
-  let ro: ResizeObserver | null = null
+export function useScrollProgress() {
+  const barRef = useRef<HTMLElement | null>(null)
 
-  const measure = () => {
-    max = document.documentElement.scrollHeight - window.innerHeight
-  }
+  useEffect(() => {
+    let max = 0
+    const measure = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight
+    }
+    const paint = () => {
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      const el = barRef.current
+      if (el) el.style.transform = `scaleX(${ratio})`
+    }
 
-  const paint = () => {
-    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
-    if (bar.value) bar.value.style.transform = `scaleX(${ratio})`
-  }
-
-  onMounted(() => {
     measure()
     paint()
-    off = subscribe(paint)
+    const off = subscribe(paint)
+    let ro: ResizeObserver | null = null
     if ('ResizeObserver' in window) {
       ro = new ResizeObserver(() => {
         measure()
@@ -175,12 +152,14 @@ export function useScrollProgress(bar: Ref<HTMLElement | null>) {
       })
       ro.observe(document.body)
     }
-  })
 
-  onUnmounted(() => {
-    off?.()
-    ro?.disconnect()
-  })
+    return () => {
+      off()
+      ro?.disconnect()
+    }
+  }, [])
+
+  return barRef
 }
 
 /** 尊重「减少动态效果」偏好 */
@@ -188,11 +167,6 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
-/**
- * P1-14：锚点偏移单一来源。
- * CSS 在 .trip-page 上定义 --nav-h（吸顶导航高）与 --anchor-gap（安全留白），
- * scroll-margin-top、scrollToId、路由 scrollBehavior、滚动高亮阈值都从这里读，保证落点一致。
- */
 function readPx(style: CSSStyleDeclaration, name: string) {
   const value = parseFloat(style.getPropertyValue(name))
   return Number.isFinite(value) ? value : 0

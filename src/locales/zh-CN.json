@@ -13,7 +13,7 @@
     }
   },
   "meta": {
-    "homeTitle": "TRIP · 沿着风景，去远方",
+    "homeTitle": "TRIP · 挑一条路，进高原",
     "homeDescription": "全屏探索南迦巴瓦、鲁朗、墨脱、帕隆藏布与丹巴藏寨，查看藏东秘境 · 川藏中线各日安排与完整12日行程。",
     "missingTitle": "路线不存在 | TRIP",
     "missingDescription": "该路线不存在或尚未录入，请返回首页选择已录入的路线。"
@@ -33,10 +33,10 @@
     "perPerson": "元 / 人",
     "perPersonBar": "元 / 人",
     "maxAltitude": "最高 {altitude} m",
-    "imageCredits": "图片来源",
-    "originalWork": "原作品",
     "closeImage": "关闭图片",
-    "brandHome": "TRIP 首页"
+    "brandHome": "TRIP 首页",
+    "loadErrorTitle": "页面加载失败",
+    "loadErrorDesc": "网络或资源加载出现异常，请重试或返回首页。"
   },
   "price": {
     "pending": "价格待定",
@@ -66,13 +66,26 @@
   },
   "home": {
     "navAria": "首页导航",
+    "hero": {
+      "kicker": "TRIP 路书",
+      "lede": "每天走多远、经过哪些山口和湖泊，全部按天写进路书了。",
+      "index": "旅途索引",
+      "routeLabel": "条路线",
+      "sceneryLabel": "处风景"
+    },
     "routes": "旅行路线",
     "categoryEnter": "进藏",
     "categoryAll": "全部",
     "categoryWinter": "冬游西藏",
+    "categoryChuanxi": "川西",
+    "categoryXinjiang": "新疆",
     "categoryAria": "路线类别",
     "winterEmptyTitle": "冬游西藏 · 即将开启",
     "winterEmptyDesc": "雪季线路正在踩线，确认后会第一时间在这里发布。",
+    "chuanxiEmptyTitle": "川西 · 即将开启",
+    "chuanxiEmptyDesc": "川西线路正在踩线，确认后会第一时间在这里发布。",
+    "xinjiangEmptyTitle": "新疆 · 即将开启",
+    "xinjiangEmptyDesc": "新疆线路正在踩线，确认后会第一时间在这里发布。",
     "about": "关于我们",
     "aboutTitle": "关于我们",
     "aboutText": "这一页还在路上。我们正把路上的故事整理成册，很快与你见面。",
@@ -114,9 +127,13 @@
     "noteDaySr": "行程第 {day} 天",
     "notesTitleLine1": "{title}，",
     "notesTitleLine2": "值得被慢慢走完的三段风景。",
+    "spotsWall": {
+      "aria": "全部路线景点一览",
+      "title": "你会路过的地方",
+      "subtitle": "{routes} 条路线共标出 {count} 处山湖与村镇，点开任意一个，直接看当天的行程。"
+    },
     "footerNotice": "出行须知",
-    "footerFine": "本行程为越野穿越线路，部分路段为非铺装路面，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。",
-    "coverCreditSuffix": "（路线卡封面）"
+    "footerFine": "本行程为越野穿越线路，部分路段为非铺装路面，实际行程可能因天气、路况、政策等因素调整，以出行前领队通知为准。"
   },
   "trip": {
     "navAria": "页面章节",

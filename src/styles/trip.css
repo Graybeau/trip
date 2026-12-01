@@ -2,30 +2,7 @@
    这里只保留详情页自己的布局变量：--bb-h / --nav-h / --anchor-gap / --day-strip-h。
    P2-1：硬编码色值已换成 DS 令牌（--surface / --paper / --paper-2 / --dark-*）；原 --cream(#fffaf1) 并入 --surface。
    保留的十六进制只有：照片 / 灯箱上的黑白半透明叠层与 #111009 灯箱舞台、费用表内的定制浅色分档、Hero 渐变纸色——它们在 DS 中没有等价令牌。 */
-.trip-page {
-  /* 底部价格栏高度，回到顶部按钮与页脚留白都要避开它 */
-  --bb-h: 64px;
-  /* P0-4 / P2.1：阅读 / 内容宽度统一读 DS 令牌 --container（1200），标题与卡片共用同一左缘 */
-  /* P1-14：锚点偏移单一来源——吸顶导航高 + 安全留白；
-       scroll-margin-top / scrollToId / 路由 scrollBehavior / 滚动高亮阈值都读这两个变量 */
-  --nav-h: 56px;
-  --anchor-gap: 16px;
-  /* 天数快速跳转条吸顶时占的高度（PC 侧栏不占高度）
-     = 芯片 44 + 列表上下内边距 8×2 + 底边 1（≤1099 横向条的真实高度，改芯片 / 内边距时同步） */
-  --day-strip-h: 61px;
-  /* .wrap 左右留白：>640 为 (100% - 48px) 居中 = 24；≤640 / ≤380 由下方断点改写，天数条全宽底按它抵消 */
-  --wrap-gutter: 24px;
-  /* FAQ 冷灰卡片：参考图指定的浅灰蓝底，DS 纸色令牌无等价冷灰，故在此局部定义并附深色覆盖 */
-  --faq-card-bg: #f3f5f9;
-  --faq-line: #e3e7ee;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: var(--fs-16);
-  font-weight: 400;
-  line-height: var(--lh-text);
-  -webkit-font-smoothing: antialiased;
-}
+@layer base {
 .trip-page, .trip-page * {
   box-sizing: border-box;
   margin: 0;
@@ -59,6 +36,33 @@
 .trip-page summary:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
+}
+}
+
+@layer components {
+.trip-page {
+  /* 底部价格栏高度，回到顶部按钮与页脚留白都要避开它 */
+  --bb-h: 64px;
+  /* P0-4 / P2.1：阅读 / 内容宽度统一读 DS 令牌 --container（1200），标题与卡片共用同一左缘 */
+  /* P1-14：锚点偏移单一来源——吸顶导航高 + 安全留白；
+       scroll-margin-top / scrollToId / 路由 scrollBehavior / 滚动高亮阈值都读这两个变量 */
+  --nav-h: 56px;
+  --anchor-gap: 16px;
+  /* 天数快速跳转条吸顶时占的高度（PC 侧栏不占高度）
+     = 芯片 44 + 列表上下内边距 8×2 + 底边 1（≤1099 横向条的真实高度，改芯片 / 内边距时同步） */
+  --day-strip-h: 61px;
+  /* .wrap 左右留白：>640 为 (100% - 48px) 居中 = 24；≤640 / ≤380 由下方断点改写，天数条全宽底按它抵消 */
+  --wrap-gutter: 24px;
+  /* FAQ 冷灰卡片：参考图指定的浅灰蓝底，DS 纸色令牌无等价冷灰，故在此局部定义并附深色覆盖 */
+  --faq-card-bg: #f3f5f9;
+  --faq-line: #e3e7ee;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-weight: 400;
+  line-height: var(--lh-text);
+  -webkit-font-smoothing: antialiased;
 }
 .trip-page .skip-link {
   position: fixed;
@@ -189,27 +193,6 @@ background-image: none;
   margin: 0 2px 0 -7px;
 }
 
-/* ---------- ROUTE MAP ---------- */
-.trip-page .route-scroll {
-  overflow-x: auto;
-  padding: 8px 0 0;
-  -webkit-overflow-scrolling: touch;
-}
-.trip-page .route-scroll svg {
-  display: block;
-  min-width: 920px;
-  width: 100%;
-  height: auto;
-}
-.trip-page .hint {
-  display: none;
-  text-align: start;
-  font-size: var(--fs-12);
-  color: var(--ink-3);
-  letter-spacing: .1em;
-  margin-top: 10px;
-}
-
 /* ---------- DAYS（收起预览 / 展开时间线） ---------- */
 .trip-page .itinerary-card {
   --day-rail: 48px;
@@ -300,16 +283,8 @@ background-image: none;
   cursor: pointer;
   transition: background-color .2s,transform .2s;
 }
-.trip-page .day-toggle:hover {
-  background-color: var(--paper-2);
-}
 .trip-page .day-toggle:active {
   transform: scale(.97);
-}
-/* 焦点圈贴合胶囊内缘（inset），避免 3px outline + 4px offset 让聚焦按钮比其余大一圈 */
-.trip-page .day-toggle:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--accent);
 }
 .trip-page .day-toggle svg {
   width: 12px;
@@ -445,9 +420,6 @@ background-image: none;
 }
 /* 展开态非景点卡（主题 / 集合 / 餐饮等）：与景点卡同构——缩略图在左、标题在右，
    说明与数据面板跨满整行，避免缩略图列下方留白一大块。 */
-.trip-page .itinerary-highlight:not(.is-compact):not(.is-sight-card) .highlight-copy {
-  display: contents;
-}
 .trip-page .itinerary-highlight:not(.is-compact):not(.is-sight-card) .highlight-heading {
   grid-column: 2;
   align-self: start;
@@ -1827,31 +1799,6 @@ padding-bottom: 0;
   }
 }
 
-/* ---------- ELEVATION ---------- */
-.trip-page .elev-scroll {
-  overflow-x: auto;
-  margin-top: 30px;
-  -webkit-overflow-scrolling: touch;
-}
-.trip-page .elev-scroll svg {
-  display: block;
-  min-width: 860px;
-  width: 100%;
-  height: auto;
-}
-.trip-page .elev-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin-top: 20px;
-  font-size: var(--fs-12);
-  color: var(--ink-3);
-}
-.trip-page .elev-legend b {
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
 /* ---------- FAQ ---------- */
 .trip-page .trip-faq {
   max-width: 880px;
@@ -2388,26 +2335,6 @@ padding-bottom: 0;
     -webkit-line-clamp: none;
   }
 }
-.trip-page .map-hit {
-  cursor: pointer;
-  outline: none;
-}
-.trip-page .map-hit rect {
-  fill: transparent;
-  stroke: transparent;
-  stroke-width: 2;
-  transition: fill .2s,stroke .2s;
-}
-.trip-page .map-hit:hover rect {
-  fill: var(--paper-2);
-}
-.trip-page .map-hit:focus {
-  outline: none;
-}
-.trip-page .map-hit:focus-visible rect {
-  fill: var(--paper-2);
-  stroke: var(--ink-2);
-}
 
 /* ---------- P1-9 日卡：整行可点 + 概要 meta + 预览栅格 + 全部展开 ---------- */
 .trip-page .itinerary-toggle-all {
@@ -2433,9 +2360,6 @@ padding-bottom: 0;
 }
 .trip-page .day-heading:hover h4 {
   color: var(--ink-2);
-}
-.trip-page .day-heading:hover .day-toggle {
-  background-color: var(--paper-2);
 }
 .trip-page .day-meta {
   grid-area: meta;
@@ -3117,22 +3041,6 @@ html:has(.missing-trip) {
     height: auto;
   }
 
-  .trip-page .route-scroll, .trip-page .elev-scroll {
-    max-width: 100%;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-  }
-  .trip-page .route-scroll svg {
-    min-width: 760px;
-    width: 760px;
-  }
-  .trip-page .elev-scroll svg {
-    min-width: 680px;
-    width: 680px;
-  }
-  .trip-page .hint {
-    display: block;
-  }
   .trip-page .cars {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -3289,8 +3197,7 @@ html:has(.missing-trip) {
   .trip-page .gallery-fade-leave-active,
   .trip-page .nav-indicator,
   .trip-page .car,
-  .trip-page .car-media img,
-  .trip-page .map-hit rect {
+  .trip-page .car-media img {
     transition: none;
   }
   .trip-page .highlight-gallery .gallery-panel {
@@ -3370,17 +3277,6 @@ html:has(.missing-trip) {
     opacity: 1!important;
     transform: none!important;
     transition: none!important;
-  }
-  /* 滚动容器在打印时必须展开，否则 SVG 被裁切 */
-  .trip-page .elev-scroll {
-    overflow: visible!important;
-  }
-  .trip-page .route-scroll {
-    overflow: visible!important;
-  }
-  .trip-page .route-scroll svg, .trip-page .elev-scroll svg {
-    min-width: 0!important;
-    width: 100%!important;
   }
   .trip-page #days h2 {
     font-size: var(--fs-m-28);
@@ -4145,4 +4041,21 @@ html:has(.missing-trip) {
     from { opacity: 0; }
     to { opacity: 1; }
   }
+}
+}
+
+/* 保留在顶层 CSSOM（document.styleSheets.cssRules 直接断言） */
+.trip-page .day-toggle:hover {
+  background-color: var(--paper-2);
+}
+/* 焦点圈贴合胶囊内缘（inset），避免 3px outline + 4px offset 让聚焦按钮比其余大一圈 */
+.trip-page .day-toggle:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.trip-page .day-heading:hover .day-toggle {
+  background-color: var(--paper-2);
+}
+.trip-page .itinerary-highlight:not(.is-compact):not(.is-sight-card) .highlight-copy {
+  display: contents;
 }

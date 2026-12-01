@@ -2,11 +2,8 @@
 import { buildConsultMessage, consultEntryLabel, copyConsultMessage } from '@/composables/useConsult'
 import { tripHref } from '@/composables/shareUrl'
 import { promotionBasis, routePricingNow } from '@/composables/usePromotion'
-import { reactive, watch } from 'vue'
-import { currentLocale, t, type AppLocale } from '@/i18n'
+import { DEFAULT_LOCALE, onLocaleChange, registerLocalePreloader, t, type AppLocale } from '@/i18n'
 import { assignDeep, cloneContent, mergeOverlay } from '@/i18n/content'
-import homeEn from './i18n/home.en.json'
-import homeZhTW from './i18n/home.zh-TW.json'
 import routePromotionSource from 'virtual:route-promotions'
 import { validatePromotions } from './promotion'
 import type { TripPromotion } from './types'
@@ -431,14 +428,24 @@ export const homeContentSource = {
   copy: homeCopySource,
 }
 
-const HOME_OVERLAYS: Partial<Record<AppLocale, unknown>> = { en: homeEn, 'zh-TW': homeZhTW }
+const HOME_OVERLAYS: Partial<Record<AppLocale, unknown>> = {}
+const HOME_OVERLAY_LOADERS: Partial<Record<AppLocale, () => Promise<{ default: unknown }>>> = {
+  en: () => import('./i18n/home.en.json'),
+  'zh-TW': () => import('./i18n/home.zh-TW.json'),
+}
 
-/** 当前语言的首页内容：同一个 reactive 对象，切换语言时原地改写文字字段，组件引用保持不变 */
-const homeState = reactive(cloneContent(homeContentSource))
+registerLocalePreloader(async locale => {
+  if (locale === DEFAULT_LOCALE || HOME_OVERLAYS[locale]) return
+  const loader = HOME_OVERLAY_LOADERS[locale]
+  if (loader) HOME_OVERLAYS[locale] = (await loader()).default
+})
+
+/** 当前语言的首页内容：同一个对象，切换语言时原地改写文字字段，组件与导出引用保持不变 */
+const homeState = cloneContent(homeContentSource)
 export function localizeHomeContent(locale: AppLocale) {
   return mergeOverlay(homeContentSource, HOME_OVERLAYS[locale])
 }
-watch(currentLocale, locale => assignDeep(homeState, localizeHomeContent(locale)), { immediate: true, flush: 'sync' })
+onLocaleChange(locale => assignDeep(homeState, localizeHomeContent(locale)), true)
 
 export const tripCard: TripSummary = homeState.routes[tripCardSource.slug]!
 export const featuredTrip = tripCard
@@ -526,6 +533,59 @@ export function startHomeConsult(card: TripSummary = featuredTrip) {
   const { active } = routePricingNow(card)
   void copyConsultMessage(card.slug, buildConsultMessage({ ...card, basis: promotionBasis(active, card.priceBasis), promo: active ? { label: active.label, price: active.price } : undefined }))
 }
+
+export interface HeroOrbitPhoto {
+  src: string
+  ring: 'outer' | 'middle' | 'inner'
+  baseTiltDeg: number
+}
+
+/** 首页首屏三层环绕转图素材（外层 20 + 中层 14 + 内层 9，共 43 张）：全量本地压缩 WebP，涵盖贡嘎措/库拉岗日/白马林措/阿米直米/宗措/娘宗玛觉/珠峰/国王峰/加乌拉。 */
+export const heroOrbitPhotos: readonly HeroOrbitPhoto[] = [
+  { src: '/assets/img/itinerary/namcha-cover-720.webp', ring: 'outer', baseTiltDeg: -16 },
+  { src: '/assets/img/itinerary/motuo-yunhai-4.webp', ring: 'outer', baseTiltDeg: 18 },
+  { src: '/assets/img/itinerary/sanse-blue-720.webp', ring: 'outer', baseTiltDeg: -22 },
+  { src: '/assets/img/itinerary/lulang-wide-640.webp', ring: 'outer', baseTiltDeg: 14 },
+  { src: '/assets/img/itinerary/yamdrok-wide-640.webp', ring: 'outer', baseTiltDeg: -12 },
+  { src: '/assets/img/itinerary/parlung-wide-640.webp', ring: 'outer', baseTiltDeg: 20 },
+  { src: '/assets/img/itinerary/jiaju-wide-640.webp', ring: 'outer', baseTiltDeg: -18 },
+  { src: '/assets/img/itinerary/medog-wide-640.webp', ring: 'outer', baseTiltDeg: 12 },
+  { src: '/assets/img/itinerary/gonggacuo-1.webp', ring: 'outer', baseTiltDeg: -20 },
+  { src: '/assets/img/itinerary/kulagangri-1.webp', ring: 'outer', baseTiltDeg: 16 },
+  { src: '/assets/img/itinerary/yumbulagang-1.webp', ring: 'outer', baseTiltDeg: -14 },
+  { src: '/assets/img/itinerary/baipulong-peak.webp', ring: 'outer', baseTiltDeg: 22 },
+  { src: '/assets/img/itinerary/gonggacuo-kayak-2.webp', ring: 'outer', baseTiltDeg: -15 },
+  { src: '/assets/img/itinerary/kulagangri-sunrise.webp', ring: 'outer', baseTiltDeg: 17 },
+  { src: '/assets/img/itinerary/baimalincuo-hike-1.webp', ring: 'outer', baseTiltDeg: -19 },
+  { src: '/assets/img/itinerary/zhufeng-sunrise-1.webp', ring: 'outer', baseTiltDeg: 14 },
+  { src: '/assets/img/itinerary/guowangfeng-1.webp', ring: 'outer', baseTiltDeg: -16 },
+  { src: '/assets/img/itinerary/jiawula-1.webp', ring: 'outer', baseTiltDeg: 20 },
+  { src: '/assets/img/itinerary/zongcuo-1.webp', ring: 'outer', baseTiltDeg: -18 },
+  { src: '/assets/img/itinerary/amazhimi-1.webp', ring: 'outer', baseTiltDeg: 15 },
+  { src: '/assets/img/itinerary/sejila-peak.webp', ring: 'middle', baseTiltDeg: 18 },
+  { src: '/assets/img/itinerary/yigong-valley.webp', ring: 'middle', baseTiltDeg: -22 },
+  { src: '/assets/img/itinerary/jiesigou-lake.webp', ring: 'middle', baseTiltDeg: 24 },
+  { src: '/assets/img/itinerary/namcha-wide-640.webp', ring: 'middle', baseTiltDeg: -16 },
+  { src: '/assets/img/itinerary/kaqingla-1.webp', ring: 'middle', baseTiltDeg: 14 },
+  { src: '/assets/img/itinerary/xianggela-glacier.webp', ring: 'middle', baseTiltDeg: -20 },
+  { src: '/assets/img/itinerary/yamdrok-lake.webp', ring: 'middle', baseTiltDeg: 20 },
+  { src: '/assets/img/itinerary/bomi-tongmai-forest.webp', ring: 'middle', baseTiltDeg: -18 },
+  { src: '/assets/img/itinerary/gonggacuo-kayak.webp', ring: 'middle', baseTiltDeg: 16 },
+  { src: '/assets/img/itinerary/kulagangri-4.webp', ring: 'middle', baseTiltDeg: -19 },
+  { src: '/assets/img/itinerary/niangzongmajue-1.webp', ring: 'middle', baseTiltDeg: 15 },
+  { src: '/assets/img/hero-gonggacuo-1440.webp', ring: 'middle', baseTiltDeg: -14 },
+  { src: '/assets/img/itinerary/zhufeng-sunrise-2.webp', ring: 'middle', baseTiltDeg: 19 },
+  { src: '/assets/img/itinerary/jiawula-2.webp', ring: 'middle', baseTiltDeg: -17 },
+  { src: '/assets/img/itinerary/dawa-shenshan-5.webp', ring: 'inner', baseTiltDeg: -16 },
+  { src: '/assets/img/itinerary/foyu-dune.webp', ring: 'inner', baseTiltDeg: 20 },
+  { src: '/assets/img/itinerary/kajiu-temple-1.webp', ring: 'inner', baseTiltDeg: -18 },
+  { src: '/assets/img/itinerary/lixiaolu-valley.webp', ring: 'inner', baseTiltDeg: 16 },
+  { src: '/assets/img/itinerary/sekhar-temple-1.webp', ring: 'inner', baseTiltDeg: -14 },
+  { src: '/assets/img/itinerary/yigong-switchbacks.webp', ring: 'inner', baseTiltDeg: 22 },
+  { src: '/assets/img/itinerary/gonggacuo-2.webp', ring: 'inner', baseTiltDeg: -15 },
+  { src: '/assets/img/itinerary/kulagangri-2.webp', ring: 'inner', baseTiltDeg: 18 },
+  { src: '/assets/img/itinerary/guowangfeng-2.webp', ring: 'inner', baseTiltDeg: -20 },
+]
 
 /** 深色页脚文案，取自路线 JSON 的 footerLine / footer.meta / footer.fine。 */
 export const homeFooter = {

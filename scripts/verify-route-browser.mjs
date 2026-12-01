@@ -498,8 +498,19 @@ assert.equal(await evaluate('/12 天\\s*11 晚/.test(document.querySelector("#co
   await waitFor('!document.querySelector(".qr-dialog").open')
   await scrollThroughHeroEnd('0')
   const navigate = async target => evaluate(`(async()=>{
-    const router=document.querySelector('#app').__vue_app__.config.globalProperties.$router;
-    await router.push(${JSON.stringify(target)});await new Promise(requestAnimationFrame);
+    window.__tripNavigate(${JSON.stringify(target)});
+    await new Promise(resolve=>{
+      const deadline=Date.now()+8000;
+      const check=()=>{
+        const page=document.querySelector('.trip-page');
+        const loading=page?.hasAttribute('data-loading');
+        const readyPath=page?.getAttribute('data-route-ready');
+        if(page&&!loading&&readyPath===location.pathname)requestAnimationFrame(()=>resolve());
+        else if(Date.now()>deadline)resolve();
+        else requestAnimationFrame(check);
+      };
+      requestAnimationFrame(check);
+    });
     return {path:location.pathname,title:document.title,days:document.querySelectorAll('.day').length,body:document.body.innerText}
   })()`)
   for (const target of ['/trip/not-entered', '/trip/toString', '/trip/not-entered/nested']) {
@@ -1123,6 +1134,26 @@ assert.deepEqual(await evaluate(`(()=>{const has=n=>[...document.querySelectorAl
 
   // 首屏全宽轮播 + 信息卡（尺寸、圆点、自动播放 / reduced-motion、锚点、促销价、吸顶导航触发点）
   await checkHeroCarousel({ send, evaluate, waitFor, sessionId, baseUrl })
+
+  // 详情页多语言切换：滚到费用区后切语言，阅读位置保持且标题 / 导航同步更新
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }, sessionId)
+  await send('Page.navigate', { url: `${baseUrl}/trip/cangdong-12d` }, sessionId)
+  await waitFor('document.querySelectorAll(".day").length === 12')
+  await evaluate('(()=>{const el=document.querySelector("#cost");scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:"instant"})})()')
+  await waitFor('document.querySelector(".nav.is-on")')
+  const costTopBeforeLocale = await evaluate('Math.round(document.querySelector("#cost").getBoundingClientRect().top)')
+  const switchDetailLocale = async code => {
+    await evaluate(`(()=>{const s=document.querySelector('.nav .locale-switcher__select');const set=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;set.call(s,${JSON.stringify(code)});s.dispatchEvent(new Event('change',{bubbles:true}))})()`)
+    await waitFor(`document.documentElement.lang === ${JSON.stringify(code)}`)
+  }
+  await switchDetailLocale('en')
+  await waitFor('document.querySelector("#cost h2")?.textContent.includes("Price") && document.title.includes("Hidden Eastern Tibet")')
+  const costTopAfterLocale = await evaluate('Math.round(document.querySelector("#cost").getBoundingClientRect().top)')
+  assert.ok(await evaluate('scrollY > 500') && Math.abs(costTopAfterLocale - costTopBeforeLocale) <= 80, `详情页切英文后应保持当前阅读位置（top ${costTopBeforeLocale} → ${costTopAfterLocale}）`)
+  await switchDetailLocale('zh-CN')
+  await waitFor('document.querySelector("#cost h2")?.textContent.includes("费用说明")')
+  await evaluate('localStorage.removeItem("trip.locale")')
+
   assert.deepEqual(errors, [])
   console.log('详情回归通过：首页入口、12天内容、景点预览、独立展开、底栏二维码、A/B 线分享地址按 slug 定位、复制分享链接、未知路线、折叠复位、历史链接、390/1280布局、珠峰9日新路线（住宿图库/报价/4款用车/景点图轮播）和首屏轮播。')
 } finally {

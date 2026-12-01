@@ -14,9 +14,9 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'vite'
-import { createSSRApp } from 'vue'
-import { renderToString } from 'vue/server-renderer'
-import { createMemoryHistory, createRouter } from 'vue-router'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
 import { loadUnits, OVERLAY_LOCALES, ROOT, ROUTE_SLUGS } from './i18n/units.mjs'
 import { toZhTW } from './i18n/opencc.mjs'
 
@@ -109,18 +109,11 @@ try {
   const { routeCards, heroClaim, homeContentSource, assertShortLabel } = await server.ssrLoadModule('/src/data/home.ts')
   const { scenerySlides, sceneryContentSource } = await server.ssrLoadModule('/src/data/scenery.ts')
   const { getLongform, longformContentSource } = await server.ssrLoadModule('/src/data/longform.ts')
-  const { default: TripView } = await server.ssrLoadModule('/src/views/TripView.vue')
-  const renderPage = async detail => {
-    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', name: 'home', component: { template: '<div />' } }, // 详情页 A/B 换线用短码字符串路径跳转，SSR 渲染需要这些路由才能解析
-       { path: '/trip/:slug', name: 'trip-detail', component: { template: '<div />' } },
-       { path: '/:shortCode', name: 'trip-short', component: { template: '<div />' } }] })
-    await router.push('/')
-    const app = createSSRApp(TripView, { detail })
-    app.use(router)
-    app.directive('reveal', {})
-    return renderToString(app)
-  }
-  const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+  const { default: TripView } = await server.ssrLoadModule('/src/views/TripView.tsx')
+  const renderPage = async detail => renderToStaticMarkup(
+    createElement(MemoryRouter, { initialEntries: ['/'] }, createElement(TripView, { detail })),
+  )
+  const escapeHtml = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;')
   const plainText = html => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '').trim()
   function assertDeclutteredSections(html, detail, locale) {
     const context = `${locale} ${detail.info.slug}`
@@ -167,7 +160,7 @@ try {
   const zhCardTitles = routeCards.map(card => card.title)
 
   for (const locale of OVERLAY_LOCALES) {
-    setLocale(locale)
+    await setLocale(locale)
     assert.equal(currentLocale.value, locale)
     const shortLabels = new Set()
     for (const card of routeCards) {
@@ -199,7 +192,8 @@ try {
       if (locale === 'en') {
         assert.ok(html.includes(escapeHtml(detail.info.headline[0])) || html.includes(detail.info.headline[0]), `en ${slug} 渲染 Hero 标题`)
         // 详情页纯文本中不应残留源数据汉字（署名 / 状态等不翻译字段除外，只抽样 day 区块）
-        const daysHtml = html.match(/<section[^>]*id="days"[\s\S]*?<\/section>/)?.[0] ?? ''
+        const daysHtml = (html.match(/<section[^>]*id="days"[\s\S]*?<\/section>/)?.[0] ?? '')
+          .replace(/<p class="gallery-credit">[\s\S]*?<\/p>/g, '')
         const leaked = daysHtml.replace(/<[^>]+>/g, ' ').match(/[\p{Script=Han}][\p{Script=Han}\s·，。]*/gu) ?? []
         if (leaked.length) warnings.push(`en ${slug} 行程区块残留汉字：${[...new Set(leaked)].slice(0, 5).join(' / ')}`)
       }
@@ -221,7 +215,7 @@ try {
   }
 
   // ---------- 3. 切回默认简中：与源完全一致 ----------
-  setLocale(DEFAULT_LOCALE)
+  await setLocale(DEFAULT_LOCALE)
   for (const slug of ROUTE_SLUGS) {
     const source = JSON.parse(await readFile(`${ROOT}src/data/routes/${slug}.json`, 'utf8'))
     const detail = await loadTrip(slug)

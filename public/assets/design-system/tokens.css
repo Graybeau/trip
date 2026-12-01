@@ -520,6 +520,7 @@
 @supports (corner-shape: squircle) {
   .home-page .trip-card-plate,
   .home-page .trip-card-face,
+  .home-page .trip-card-frame,
   .home-page .note-card-media,
   .home-page .note-card--placeholder,
   .home-page .trip-empty,

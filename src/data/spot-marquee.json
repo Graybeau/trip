@@ -1,0 +1,1142 @@
+[
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "白朗沟",
+    "category": "山谷路段",
+    "thumb": "/assets/img/spots/63634345a6.webp",
+    "alt": "冬季白朗沟：白朗沟石碑与雪覆森林中的牦牛",
+    "i18n": {
+      "en": {
+        "title": "Bailang Gully",
+        "category": "Mountain valley"
+      },
+      "zh-TW": {
+        "title": "白朗溝",
+        "category": "山谷路段"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "巴松措",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/55e277c6e7.webp",
+    "alt": "冬季巴松措：雪山云雾下的碧蓝湖面与雪覆村庄",
+    "i18n": {
+      "en": {
+        "title": "Basum Tso",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "巴松措",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "佛掌沙丘",
+    "category": "自然景观",
+    "thumb": "/assets/img/spots/2e33fe3fca.webp",
+    "alt": "佛掌沙丘与雅鲁藏布江、雪山同框",
+    "i18n": {
+      "en": {
+        "title": "Buddha's Palm Dunes",
+        "category": "Natural landscape"
+      },
+      "zh-TW": {
+        "title": "佛掌沙丘",
+        "category": "自然景觀"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "南迦巴瓦峰",
+    "category": "雪山观景",
+    "thumb": "/assets/img/spots/432dfe3f44.webp",
+    "alt": "南迦巴瓦日照金山与江面皮划艇",
+    "i18n": {
+      "en": {
+        "title": "Namcha Barwa",
+        "category": "Snow-peak views"
+      },
+      "zh-TW": {
+        "title": "南迦巴瓦峰",
+        "category": "雪山觀景"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "色季拉山",
+    "category": "山口 · 4728m",
+    "thumb": "/assets/img/spots/33b15b0e0c.webp",
+    "alt": "色季拉山日照金山峰峦",
+    "i18n": {
+      "en": {
+        "title": "Sejila Mountain",
+        "category": "Pass · 4728m"
+      },
+      "zh-TW": {
+        "title": "色季拉山",
+        "category": "山口 · 4728m"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "鲁朗林海",
+    "category": "森林风光",
+    "thumb": "/assets/img/spots/46c2ed0c27.webp",
+    "alt": "鲁朗林海历史实景",
+    "i18n": {
+      "en": {
+        "title": "Lulang forest",
+        "category": "Forest scenery"
+      },
+      "zh-TW": {
+        "title": "魯朗林海",
+        "category": "森林風光"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "岗云杉林",
+    "category": "森林漫步",
+    "thumb": "/assets/img/spots/ceb985fa60.webp",
+    "alt": "冬季岗云杉林：越野车穿行在白雪覆盖的云杉林间公路",
+    "i18n": {
+      "en": {
+        "title": "Gangyun Spruce Forest",
+        "category": "Forest walk"
+      },
+      "zh-TW": {
+        "title": "崗雲杉林",
+        "category": "森林漫步"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "墨脱云海",
+    "category": "清晨风光",
+    "thumb": "/assets/img/spots/3be17ba8ed.webp",
+    "alt": "墨脱云海拼图与峡谷",
+    "i18n": {
+      "en": {
+        "title": "Medog sea of clouds",
+        "category": "Morning scenery"
+      },
+      "zh-TW": {
+        "title": "墨脫雲海",
+        "category": "清晨風光"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "墨脱",
+    "category": "雨林山城",
+    "thumb": "/assets/img/spots/6f88ca7156.webp",
+    "alt": "墨脱镇及周围山谷历史实景",
+    "i18n": {
+      "en": {
+        "title": "Medog",
+        "category": "Rainforest town"
+      },
+      "zh-TW": {
+        "title": "墨脫",
+        "category": "雨林山城"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "果果塘大拐弯",
+    "category": "峡谷风光",
+    "thumb": "/assets/img/spots/b0b24e3ab3.webp",
+    "alt": "果果塘大拐弯：雅鲁藏布江环绕植被小岛形成的 Omega 形江湾",
+    "i18n": {
+      "en": {
+        "title": "Guoguotang Great Bend",
+        "category": "Canyon scenery"
+      },
+      "zh-TW": {
+        "title": "果果塘大拐彎",
+        "category": "峽谷風光"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "通麦 · 帕隆藏布",
+    "category": "沿途风光",
+    "thumb": "/assets/img/spots/2e0b20dada.webp",
+    "alt": "通麦东部帕隆藏布江畔森林",
+    "i18n": {
+      "en": {
+        "title": "Tongmai · Parlung Tsangpo",
+        "category": "Along the way"
+      },
+      "zh-TW": {
+        "title": "通麥 · 帕隆藏布",
+        "category": "沿途風光"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "易贡藏布大峡谷",
+    "category": "峡谷穿行",
+    "thumb": "/assets/img/spots/4164495d68.webp",
+    "alt": "易贡藏布大峡谷与雪山河谷",
+    "i18n": {
+      "en": {
+        "title": "Yigong Tsangpo Grand Canyon",
+        "category": "Through the canyon"
+      },
+      "zh-TW": {
+        "title": "易貢藏布大峽谷",
+        "category": "峽谷穿行"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d7",
+    "dayLabel": "D7",
+    "title": "三色湖",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/b39563df28.webp",
+    "alt": "边坝三色湖蓝湖",
+    "i18n": {
+      "en": {
+        "title": "Three-Color Lakes",
+        "category": "Plateau lakes"
+      },
+      "zh-TW": {
+        "title": "三色湖",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d7",
+    "dayLabel": "D7",
+    "title": "祥格拉冰川",
+    "category": "冰川观景",
+    "thumb": "/assets/img/spots/e04d0b8843.webp",
+    "alt": "祥格拉冰川雪峰与冰湖",
+    "i18n": {
+      "en": {
+        "title": "Xianggela Glacier",
+        "category": "Glacier views"
+      },
+      "zh-TW": {
+        "title": "祥格拉冰川",
+        "category": "冰川觀景"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d9",
+    "dayLabel": "D9",
+    "title": "M线",
+    "category": "川藏中线风光",
+    "thumb": "/assets/img/spots/28d88ec5ed.webp",
+    "alt": "M线外冲村「入藏第一村」路牌",
+    "i18n": {
+      "en": {
+        "title": "M Line",
+        "category": "Sichuan–Tibet route scenery"
+      },
+      "zh-TW": {
+        "title": "M線",
+        "category": "川藏中線風光"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d10",
+    "dayLabel": "D10",
+    "title": "蓝松湖皮划艇",
+    "category": "湖泊体验",
+    "thumb": "/assets/img/spots/5490a6d5c3.webp",
+    "alt": "蓝松湖碧蓝湖面上划皮划艇的人",
+    "i18n": {
+      "en": {
+        "title": "Lansong Lake kayaking",
+        "category": "Lake experience"
+      },
+      "zh-TW": {
+        "title": "藍松湖皮划艇",
+        "category": "湖泊體驗"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d10",
+    "dayLabel": "D10",
+    "title": "蓝松湖",
+    "category": "湖泊风光",
+    "thumb": "/assets/img/spots/5490a6d5c3.webp",
+    "alt": "蓝松湖碧蓝湖面上划皮划艇的人",
+    "i18n": {
+      "en": {
+        "title": "Lansong Lake",
+        "category": "Lake scenery"
+      },
+      "zh-TW": {
+        "title": "藍松湖",
+        "category": "湖泊風光"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d10",
+    "dayLabel": "D10",
+    "title": "亚青寺 · 觉姆岛",
+    "category": "人文风光",
+    "thumb": "/assets/img/spots/18f4e2c0ec.webp",
+    "alt": "亚青寺觉姆岛的红色僧舍群与河湾全景",
+    "i18n": {
+      "en": {
+        "title": "Yarchen Gar · Nuns' Island",
+        "category": "Culture"
+      },
+      "zh-TW": {
+        "title": "亞青寺 · 覺姆島",
+        "category": "人文風光"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d11",
+    "dayLabel": "D11",
+    "title": "达瓦神山",
+    "category": "雪山攀登",
+    "thumb": "/assets/img/spots/bf6200d294.webp",
+    "alt": "登山者在达瓦神山 5020 米峰顶迎风雪自拍，经幡与雪山为背景",
+    "i18n": {
+      "en": {
+        "title": "Dawu Sacred Mountain",
+        "category": "Snow-peak climb"
+      },
+      "zh-TW": {
+        "title": "達瓦神山",
+        "category": "雪山攀登"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d12",
+    "dayLabel": "D12",
+    "title": "结斯沟",
+    "category": "自然景观",
+    "thumb": "/assets/img/spots/6d9bc91042.webp",
+    "alt": "结斯沟秋色湖景与雪山",
+    "i18n": {
+      "en": {
+        "title": "Jiesigou",
+        "category": "Natural landscape"
+      },
+      "zh-TW": {
+        "title": "結斯溝",
+        "category": "自然景觀"
+      }
+    }
+  },
+  {
+    "slug": "cangdong-12d",
+    "dayId": "d12",
+    "dayLabel": "D12",
+    "title": "理小路",
+    "category": "返程风光",
+    "thumb": "/assets/img/spots/8acb454da0.webp",
+    "alt": "理小路秋色河谷与雪山",
+    "i18n": {
+      "en": {
+        "title": "Lixiao Road",
+        "category": "Scenic road"
+      },
+      "zh-TW": {
+        "title": "理小路",
+        "category": "返程風光"
+      }
+    }
+  },
+  {
+    "slug": "cuomei-2d",
+    "dayId": "d1",
+    "dayLabel": "D1",
+    "title": "羊湖 · 喀庆拉观景台",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/935ac098d6.webp",
+    "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+    "i18n": {
+      "en": {
+        "title": "Yamdrok Tso · Kaqingla viewpoint",
+        "category": "Plateau lakes"
+      },
+      "zh-TW": {
+        "title": "羊湖 · 喀慶拉觀景臺",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "cuomei-2d",
+    "dayId": "d1",
+    "dayLabel": "D1",
+    "title": "日托寺",
+    "category": "湖畔寺院",
+    "thumb": "/assets/img/spots/c8e84b5f1c.webp",
+    "alt": "日托寺伫立在羊卓雍措湖畔",
+    "i18n": {
+      "en": {
+        "title": "Rito Monastery",
+        "category": "Lakeside monastery"
+      },
+      "zh-TW": {
+        "title": "日托寺",
+        "category": "湖畔寺院"
+      }
+    }
+  },
+  {
+    "slug": "cuomei-2d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "古如拉措",
+    "category": "高山湖泊 · 4400m",
+    "thumb": "/assets/img/spots/bac7fd5fd5.webp",
+    "alt": "雪山环抱中的古如拉措心形湖面",
+    "i18n": {
+      "en": {
+        "title": "Gurula Tso",
+        "category": "Alpine lake · 4400m"
+      },
+      "zh-TW": {
+        "title": "古如拉措",
+        "category": "高山湖泊 · 4400m"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "喀庆拉观景台",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/935ac098d6.webp",
+    "alt": "喀庆拉观景台俯瞰羊卓雍措湖湾与雪山",
+    "i18n": {
+      "en": {
+        "title": "Kaqingla viewpoint",
+        "category": "Plateau lakes"
+      },
+      "zh-TW": {
+        "title": "喀慶拉觀景臺",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "卡久寺",
+    "category": "寺院",
+    "thumb": "/assets/img/spots/08375b97b6.webp",
+    "alt": "卡久寺金顶小殿立于崖边，背倚密林与峭壁",
+    "i18n": {
+      "en": {
+        "title": "Kajiu Monastery",
+        "category": "Monastery"
+      },
+      "zh-TW": {
+        "title": "卡久寺",
+        "category": "寺院"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "贡嘎措",
+    "category": "高山湖泊",
+    "thumb": "/assets/img/spots/0039809703.webp",
+    "alt": "贡嘎措湖岸，身着橙色外套的旅人眺望雪山与湖面",
+    "i18n": {
+      "en": {
+        "title": "Gongga Tso",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "貢嘎措",
+        "category": "高山湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "贡嘎措皮划艇",
+    "category": "湖泊体验",
+    "thumb": "/assets/img/spots/e2dec03386.webp",
+    "alt": "贡嘎措湖面金色反光中的两艘皮划艇",
+    "i18n": {
+      "en": {
+        "title": "Gongga Tso kayaking",
+        "category": "On the lake"
+      },
+      "zh-TW": {
+        "title": "貢嘎措皮划艇",
+        "category": "湖泊體驗"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "赛卡古托寺",
+    "category": "寺院",
+    "thumb": "/assets/img/spots/5dc2bbdfb9.webp",
+    "alt": "赛卡古托寺白色石砌高塔，顶部金顶飞檐与橙色经幡在阴云下鲜明",
+    "i18n": {
+      "en": {
+        "title": "Sekhar Guthog Monastery",
+        "category": "Monastery"
+      },
+      "zh-TW": {
+        "title": "賽卡古托寺",
+        "category": "寺院"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "库拉岗日日照金山",
+    "category": "雪山观景",
+    "thumb": "/assets/img/spots/4cf48d6f8e.webp",
+    "alt": "库拉岗日金字塔形雪峰日照金山实拍",
+    "i18n": {
+      "en": {
+        "title": "Kula Kangri golden sunrise",
+        "category": "Snow-peak views"
+      },
+      "zh-TW": {
+        "title": "庫拉崗日日照金山",
+        "category": "雪山觀景"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "白马林措轻徒步",
+    "category": "徒步 · 轻量",
+    "thumb": "/assets/img/spots/2b0331d40a.webp",
+    "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+    "i18n": {
+      "en": {
+        "title": "Pema Ling Tso light hike",
+        "category": "Hike · Light"
+      },
+      "zh-TW": {
+        "title": "白馬林措輕徒步",
+        "category": "徒步 · 輕量"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "桑耶寺",
+    "category": "寺院",
+    "thumb": "/assets/img/spots/702949042d.webp",
+    "alt": "桑耶寺赭红主殿外墙与成排白塔，墙下行人经过",
+    "i18n": {
+      "en": {
+        "title": "Samye Monastery",
+        "category": "Monastery"
+      },
+      "zh-TW": {
+        "title": "桑耶寺",
+        "category": "寺院"
+      }
+    }
+  },
+  {
+    "slug": "zangnan-6d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "雍布拉康",
+    "category": "古堡 / 寺院",
+    "thumb": "/assets/img/spots/6555a28a31.webp",
+    "alt": "雍布拉康矗立山巅俯瞰雅砻河谷与农田，背倚连绵群山",
+    "i18n": {
+      "en": {
+        "title": "Yumbulagang",
+        "category": "Palace / monastery"
+      },
+      "zh-TW": {
+        "title": "雍布拉康",
+        "category": "古堡 / 寺院"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "羊湖东南岸",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/7263f09c4e.webp",
+    "alt": "羊湖（羊卓雍措）雪山湖泊打卡实拍",
+    "i18n": {
+      "en": {
+        "title": "SE shore of Yamdrok",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "羊湖東南岸",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d2",
+    "dayLabel": "D2",
+    "title": "普莫雍错",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/83bba2ed49.webp",
+    "alt": "普莫雍措雪山湖泊与持灯人物实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Pumo Yumco",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "普莫雍錯",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "库拉岗日",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/4cf48d6f8e.webp",
+    "alt": "库拉岗日金字塔形雪峰日照金山实拍",
+    "i18n": {
+      "en": {
+        "title": "Kula Kangri",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "庫拉崗日",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d3",
+    "dayLabel": "D3",
+    "title": "白马林措",
+    "category": "高原湖泊 / 徒步",
+    "thumb": "/assets/img/spots/2b0331d40a.webp",
+    "alt": "冰川雪山下的白马林措湖谷，徒步者坐在岩石上远眺",
+    "i18n": {
+      "en": {
+        "title": "Pema Ling Tso",
+        "category": "Alpine lake / Hike"
+      },
+      "zh-TW": {
+        "title": "白馬林措",
+        "category": "高原湖泊 / 徒步"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "冲巴雍错",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/c6c4629248.webp",
+    "alt": "冲巴雍错高原湖泊实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Chongba Yumco",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "衝巴雍錯",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "多情措",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/a73e6dad48.webp",
+    "alt": "多情措如河流般嵌在山脉间的高原湖泊（封面）",
+    "i18n": {
+      "en": {
+        "title": "Doqing Tso",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "多情措",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "卓木拉日雪山",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/fdffb603cc.webp",
+    "alt": "卓木拉日雪山与边境公路实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Jomolhari",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "卓木拉日雪山",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "阿玛直米",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/d47ae4210c.webp",
+    "alt": "阿玛直米日照金山实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Amadri",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "阿瑪直米",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "宗措",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/6e88ce871b.webp",
+    "alt": "宗措与金山同框实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Zong Tso",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "宗措",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "十万个沙丘",
+    "category": "戈壁沙丘",
+    "thumb": "/assets/img/spots/65a48631b9.webp",
+    "alt": "定结途中遇见的十万个沙丘（封面）",
+    "i18n": {
+      "en": {
+        "title": "Hundred Thousand Dunes",
+        "category": "Gobi dunes"
+      },
+      "zh-TW": {
+        "title": "十萬個沙丘",
+        "category": "戈壁沙丘"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "珠峰",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/878670c2de.webp",
+    "alt": "珠峰日照金山实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Qomolangma",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "珠峰",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "卓奥友峰",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/05b764e9ab.webp",
+    "alt": "卓奥友峰日照金山实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Cho Oyu",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "卓奧友峰",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "娘觉宗玛冰川",
+    "category": "冰川",
+    "thumb": "/assets/img/spots/0cd7dbb936.webp",
+    "alt": "娘觉宗玛冰川实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Niangjue Zongma Glacier",
+        "category": "Glacier"
+      },
+      "zh-TW": {
+        "title": "娘覺宗瑪冰川",
+        "category": "冰川"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "娘觉宗玛冰川皮划艇",
+    "category": "湖泊体验",
+    "thumb": "/assets/img/spots/4246f16c8c.webp",
+    "alt": "娘觉宗玛冰川前的湖面皮划艇实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Kayaking at Niangjue Zongma Glacier",
+        "category": "On the lake"
+      },
+      "zh-TW": {
+        "title": "娘覺宗瑪冰川皮划艇",
+        "category": "湖泊體驗"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "乔拉藏雪山",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/d94f7034c9.webp",
+    "alt": "乔拉藏雪山实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Qolha Kangri",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "喬拉藏雪山",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d7",
+    "dayLabel": "D7",
+    "title": "希夏邦马峰",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/878a311221.webp",
+    "alt": "希夏邦马峰与彩循措日照金山实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Shishapangma",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "希夏邦馬峰",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d7",
+    "dayLabel": "D7",
+    "title": "佩枯措",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/0af569be20.webp",
+    "alt": "佩枯措湖与拉普村小众机位实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Peiku Tso",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "佩枯措",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d8",
+    "dayLabel": "D8",
+    "title": "扎什伦布寺",
+    "category": "寺院",
+    "thumb": "/assets/img/spots/6193f307f1.webp",
+    "alt": "扎什伦布寺红墙金顶实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Tashilhunpo Monastery",
+        "category": "Monastery"
+      },
+      "zh-TW": {
+        "title": "扎什倫布寺",
+        "category": "寺院"
+      }
+    }
+  },
+  {
+    "slug": "zhufeng-9d",
+    "dayId": "d9",
+    "dayLabel": "D9",
+    "title": "卡若拉冰川",
+    "category": "冰川",
+    "thumb": "/assets/img/spots/7c73301f10.webp",
+    "alt": "卡若拉冰川实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Karola Glacier",
+        "category": "Glacier"
+      },
+      "zh-TW": {
+        "title": "卡若拉冰川",
+        "category": "冰川"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "普莫雍措",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/83bba2ed49.webp",
+    "alt": "普莫雍措雪山湖泊与持灯人物实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Pumo Yumco",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "普莫雍措",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d4",
+    "dayLabel": "D4",
+    "title": "冲巴雍措",
+    "category": "高原湖泊",
+    "thumb": "/assets/img/spots/c6c4629248.webp",
+    "alt": "冲巴雍错高原湖泊实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Chongba Yumco",
+        "category": "Alpine lake"
+      },
+      "zh-TW": {
+        "title": "衝巴雍措",
+        "category": "高原湖泊"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "吉楚椎柯冰川",
+    "category": "冰川",
+    "thumb": "/assets/img/spots/f43229a44b.webp",
+    "alt": "吉楚椎柯冰川与冰湖倒影实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Jichu Chuiko Glacier",
+        "category": "Glacier"
+      },
+      "zh-TW": {
+        "title": "吉楚椎柯冰川",
+        "category": "冰川"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d5",
+    "dayLabel": "D5",
+    "title": "干城章嘉峰",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/1fc442e5d9.webp",
+    "alt": "干城章嘉峰日照金山全景（封面）",
+    "i18n": {
+      "en": {
+        "title": "Kanchenjunga",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "干城章嘉峰",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-8d",
+    "dayId": "d6",
+    "dayLabel": "D6",
+    "title": "娘宗玛觉冰川",
+    "category": "冰川",
+    "thumb": "/assets/img/spots/0cd7dbb936.webp",
+    "alt": "娘觉宗玛冰川实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Niangzong Majue Glacier",
+        "category": "Glacier"
+      },
+      "zh-TW": {
+        "title": "娘宗瑪覺冰川",
+        "category": "冰川"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-10d-b",
+    "dayId": "d8",
+    "dayLabel": "D8",
+    "title": "国王峰",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/b7bc2346f7.webp",
+    "alt": "国王峰日照金山与云海冰湖（封面）",
+    "i18n": {
+      "en": {
+        "title": "Guowang Peak",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "國王峰",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-10d-b",
+    "dayId": "d9",
+    "dayLabel": "D9",
+    "title": "蓝塘里壤峰",
+    "category": "雪山",
+    "thumb": "/assets/img/spots/7a14d0f6df.webp",
+    "alt": "蓝塘里壤峰冰川雪脊实拍（封面）",
+    "i18n": {
+      "en": {
+        "title": "Langtang Lirung",
+        "category": "Snow peak"
+      },
+      "zh-TW": {
+        "title": "藍塘裡壤峰",
+        "category": "雪山"
+      }
+    }
+  },
+  {
+    "slug": "himalaya-border-10d-b",
+    "dayId": "d9",
+    "dayLabel": "D9",
+    "title": "加乌拉山口",
+    "category": "山口",
+    "thumb": "/assets/img/spots/b75a201cf9.webp",
+    "alt": "加乌拉山口的日落金山与山脊上的人影（封面）",
+    "i18n": {
+      "en": {
+        "title": "Gyawula Pass",
+        "category": "Mountain pass"
+      },
+      "zh-TW": {
+        "title": "加烏拉山口",
+        "category": "山口"
+      }
+    }
+  }
+]

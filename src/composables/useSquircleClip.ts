@@ -1,4 +1,4 @@
-import { nextTick, onMounted, watch, type Ref } from 'vue'
+import { useEffect } from 'react'
 
 /**
  * 全站卡片的 Apple 式「连续曲率」超椭圆圆角（Squircle / G2 Curvature Continuity）。
@@ -141,9 +141,8 @@ export const CARD_SELECTORS = [
   // 首页卡片与浮层
   '.home-page .trip-card-plate',
   '.home-page .trip-card-face',
+  '.home-page .trip-card-frame',
   '.home-page .hero-route-card',
-  '.home-page .note-card-media',
-  '.home-page .note-card--placeholder',
   '.home-page .trip-empty',
   '.home-page .winter-empty',
   '.home-page .explore-dialog',
@@ -189,6 +188,7 @@ interface Snapshot {
 }
 
 const snapshots = new WeakMap<HTMLElement, Snapshot>()
+const clipKeys = new WeakMap<HTMLElement, string>()
 const targets = new Set<HTMLElement>()
 let resizeObserver: ResizeObserver | null = null
 let mutationObserver: MutationObserver | null = null
@@ -308,6 +308,10 @@ function apply(): void {
       el.style.setProperty('--sq-radius', `${maxR}px`)
     }
 
+    const key = `${w}x${h}:${rtl},${rtr},${rbr},${rbl}`
+    if (clipKeys.get(el) === key) return
+    clipKeys.set(el, key)
+
     const pathData = superellipsePath(w, h, rtl, rtr, rbr, rbl)
     const clipVal = `path("${pathData}")`
     el.style.setProperty('--sq-clip', clipVal)
@@ -333,6 +337,7 @@ function bind(): void {
     if (!el.isConnected) {
       resizeObserver?.unobserve(el)
       snapshots.delete(el)
+      clipKeys.delete(el)
       targets.delete(el)
     }
   })
@@ -361,9 +366,9 @@ export function startContinuousCorners(): void {
 }
 
 /** 兼容旧调用：产品卡组件 refresh 变化时重新测量。 */
-export function useSquircleClip(refresh?: Ref<unknown>): void {
-  onMounted(() => {
+export function useSquircleClip(refresh?: unknown): void {
+  useEffect(() => {
     startContinuousCorners()
-    if (refresh) watch(refresh, () => nextTick(scheduleBind))
-  })
+    scheduleBind()
+  }, [refresh])
 }

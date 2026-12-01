@@ -1,10 +1,10 @@
 /*
- * 详情页首屏 v2：全宽轮播（HeroCarousel.vue，样式 scoped）+ 下方全宽内容区（顶部圆角轻压图片底边）。
- * 由 TripHero.vue 引入；trip.css 里旧的左文右图 / 图注 / .topbar / .hero-price / .hero-meta 规则已删除，首屏样式只看这里。
+ * 详情页首屏 v2：全宽轮播（HeroCarousel.tsx）+ 下方全宽内容区（顶部圆角轻压图片底边）。
+ * 由 TripHero.tsx 引入；trip.css 里旧的左文右图 / 图注 / .topbar / .hero-price / .hero-meta 规则已删除，首屏样式只看这里。
  * 价格 / 事实行沿用 .hero-price__* / .hero-meta .hm .v 类名（verify-trip-data 的 SSR 断言按这些类名取值），
  * 统一挂在 .trip-page .trip-hero 下。
  */
-
+@layer components {
 /* ---------- 左上角返回条（叠在图片上） ---------- */
 .trip-page .trip-hero__back {
   display: flex;
@@ -248,4 +248,5 @@
   .trip-page .trip-hero__title {
     font-size: var(--fs-m-28);
   }
+}
 }

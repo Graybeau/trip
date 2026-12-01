@@ -33,13 +33,13 @@ export function hasShortCode(slug: string): boolean {
 
 /** slug → 短码；未登记的路线返回空串，由调用方决定是否回退长链接 */
 export function shortCodeFor(slug: string): string {
-  return SHORT_CODE_BY_SLUG[slug] ?? ''
+  return Object.hasOwn(SHORT_CODE_BY_SLUG, slug) ? SHORT_CODE_BY_SLUG[slug]! : ''
 }
 
 /** 短码 → slug；非法 / 未登记短码返回空串，绝不回退到某条默认路线 */
 export function slugForShortCode(code: string): string {
   if (!SHORT_CODE_PATTERN.test(code)) return ''
-  return SLUG_BY_SHORT_CODE[code] ?? ''
+  return Object.hasOwn(SLUG_BY_SHORT_CODE, code) ? SLUG_BY_SHORT_CODE[code]! : ''
 }
 
 /** 数据接入自检：每个登记的短码合法、无重复、双向可逆、slug 均在白名单内 */

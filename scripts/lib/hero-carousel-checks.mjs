@@ -199,7 +199,7 @@ export async function checkHeroCarousel({ send, evaluate, waitFor, sessionId, ba
     await sleep(300)
     assert.equal(await daysTop(), before, `${width} 首图加载前后 #days 位置不应变化（无布局跳动）`)
     await send('Network.setCacheDisabled', { cacheDisabled: false }, sessionId).catch(() => {})
-    await evaluate(`(async()=>{const router=document.querySelector('#app').__vue_app__.config.globalProperties.$router;await router.push({hash:'#days'});await new Promise(r=>setTimeout(r,900))})()`)
+    await evaluate(`(async()=>{window.__tripNavigate({hash:'#days'});await new Promise(r=>setTimeout(r,900))})()`)
     const pos = await evaluate(`(()=>{const el=document.querySelector('#days');return {top:Math.round(el.getBoundingClientRect().top),margin:Math.round(parseFloat(getComputedStyle(el).scrollMarginTop)||0)}})()`)
     assert.ok(Math.abs(pos.top - pos.margin) <= 2, `${width} 跳 #days 应落在锚点留白处（top=${pos.top} margin=${pos.margin}）`)
     const st = await state()

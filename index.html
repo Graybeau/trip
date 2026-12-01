@@ -10,15 +10,12 @@
     <!-- og:url / og:image / canonical 由 vite.config.ts（siteOriginMeta）按 VITE_SITE_ORIGIN 在生产构建时注入 -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TRIP" />
-    <meta property="og:title" content="TRIP · 沿着风景，去远方" />
+    <meta property="og:title" content="TRIP · 挑一条路，进高原" />
     <meta property="og:description" content="从南迦巴瓦雪山到墨脱雨林，从帕隆藏布峡谷到丹巴藏寨。全屏探索藏东川藏中线的五重风景，查看各日安排与完整12日行程。" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>@layer theme, ds, base, components, utilities;</style>
     <link rel="stylesheet" href="/assets/design-system/tokens.css" />
-    <link rel="stylesheet" href="/assets/design-system/base.css" />
-    <link rel="stylesheet" href="/assets/design-system/components.css" />
-    <link rel="stylesheet" href="/assets/design-system/components-ext.css" />
-    <link rel="stylesheet" href="/assets/design-system/icons.css" />
-    <title>TRIP · 沿着风景，去远方</title>
+    <title>TRIP · 挑一条路，进高原</title>
     <style>
       /* 首帧与全屏照片一致；详情页通过路由应用自身的暖纸色。 */
       html { background: #3c5052; }
@@ -82,6 +79,6 @@
       }
     </script>
     <noscript>请开启 JavaScript 后查看完整行程。</noscript>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

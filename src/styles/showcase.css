@@ -1,0 +1,180 @@
+.showcase-page {
+  --sc-background: #ffffff;
+  --sc-foreground: #0a0a0a;
+  --sc-muted: #f5f5f5;
+  --sc-muted-foreground: #737373;
+  --sc-border: #e5e5e5;
+  --sc-ring: #0066ff;
+  --sc-surface: #0a0a0a;
+  --sc-surface-foreground: #ffffff;
+  color-scheme: light;
+  background-color: var(--sc-background);
+  color: var(--sc-foreground);
+  font-family: var(--font-sans, "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Override @ds/base.css element baselines inside .showcase-page without leaking out */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@layer base {
+  .showcase-page h1,
+  .showcase-page h2,
+  .showcase-page h3,
+  .showcase-page h4 {
+    margin: 0;
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .showcase-page p {
+    margin: 0;
+  }
+
+  .showcase-page button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  .showcase-page a:hover {
+    color: inherit;
+  }
+}
+
+.showcase-page[data-theme="dark"] {
+  --sc-background: #0a0a0a;
+  --sc-foreground: #fafafa;
+  --sc-muted: #171717;
+  --sc-muted-foreground: #a3a3a3;
+  --sc-border: #262626;
+  --sc-ring: #3b82f6;
+  --sc-surface: #333333;
+  --sc-surface-foreground: #fafafa;
+  color-scheme: dark;
+}
+
+.showcase-page .sc-focus-ring:focus-visible {
+  outline: 2px solid var(--sc-ring);
+  outline-offset: 2px;
+}
+
+.showcase-page .sc-skip-link {
+  position: absolute;
+  top: 1rem;
+  left: -9999px;
+  z-index: 9999;
+  border-radius: 0.375rem;
+  border: 2px solid var(--sc-ring);
+  background: var(--sc-background);
+  color: var(--sc-foreground);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.showcase-page .sc-skip-link:focus {
+  left: 1rem;
+}
+
+.showcase-page .sc-border-probe {
+  color: var(--sc-border);
+}
+
+.showcase-page .sc-preloader {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-page .sc-preloader[data-done="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.showcase-page .sc-preloader-card {
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-page .sc-hero-reveal {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-page .sc-hero-canvas-wrap {
+  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1), transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-page .sc-nav-header {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.showcase-page .sc-drawer-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-page .sc-drawer-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.showcase-page .sc-drawer-inner {
+  overflow: hidden;
+}
+
+.showcase-page .sc-drawer-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.showcase-page .sc-drawer-panel[data-open="true"] .sc-drawer-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(0.14s + var(--sc-item-index, 0) * 0.045s);
+}
+
+.showcase-page .sc-reel-frame {
+  animation: sc-ken-burns 14s ease-in-out infinite alternate;
+}
+
+@keyframes sc-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+}
+
+@keyframes sc-bounce-y {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.showcase-page .sc-scroll-arrow {
+  animation: sc-bounce-y 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-page *,
+  .showcase-page *::before,
+  .showcase-page *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

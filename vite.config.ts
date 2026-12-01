@@ -2,7 +2,8 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 
-import vue from '@vitejs/plugin-vue'
+import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
 const ROUTES_DIR = fileURLToPath(new URL('./src/data/routes', import.meta.url))
@@ -86,16 +87,11 @@ function siteOriginMeta(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), routePromotions(), siteOriginMeta()],
-  // vue-i18n esm-bundler 特性开关：只用 Composition API，关闭 legacy 与生产 devtools
-  define: {
-    __VUE_I18N_FULL_INSTALL__: true,
-    __VUE_I18N_LEGACY_API__: false,
-    __INTLIFY_PROD_DEVTOOLS__: false,
-  },
+  plugins: [react(), tailwindcss(), routePromotions(), siteOriginMeta()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@ds': fileURLToPath(new URL('./public/assets/design-system', import.meta.url)),
     },
   },
   server: {
@@ -116,5 +112,14 @@ export default defineConfig({
     sourcemap: false,
     // 产出构建清单供 scripts/harden-dist.mjs 精确清理历史 hash 产物（旧 JS 也能被下载）
     manifest: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/react/') || id.includes('/node_modules/react-dom/') || id.includes('/node_modules/react-router')) {
+            return 'react-vendor'
+          }
+        },
+      },
+    },
   },
 })

@@ -66,6 +66,18 @@ export function validateTrip(detail: TripDetail): void {
   validatePromotions(detail.promotions, info.price, fail)
 }
 
+const detailCache = new Map<string, TripDetail>()
+const inflightCache = new Map<string, Promise<TripDetail | null>>()
+
+function tripCacheKey(slug: string, locale: AppLocale) {
+  return `${locale}:${slug}`
+}
+
+/** 读取已预热并校验过的路线详情缓存（仅用于无闪烁转场同步初始化）。 */
+export function getCachedTrip(slug: string, locale: AppLocale = currentLocale.value): TripDetail | null {
+  return detailCache.get(tripCacheKey(slug, locale)) ?? null
+}
+
 /**
  * 加载路线：先用简中源做全部校验，再按 locale 合并文字 overlay（缺字段回退简中）。默认取当前界面语言。
  *
@@ -73,20 +85,43 @@ export function validateTrip(detail: TripDetail): void {
  * `src/api/trip.ts` 的 fetchRouteDetail 与 `server/` 保留，后续要接后端时在这里再接回即可。
  */
 export async function loadTrip(slug: string, locale: AppLocale = currentLocale.value): Promise<TripDetail | null> {
-  const summary = getTripSummarySource(slug)
-  if (!summary || !Object.hasOwn(tripLoaders, slug)) return null
-  assertRouteStatus(summary)
-  const detail = await tripLoaders[slug]!()
-  validateTrip(detail)
-  if (detail.info.slug !== slug) throw new Error(`路线 ${slug} 加载了其它路线的数据`)
-  for (const field of ['days', 'nights', 'price', 'start', 'end'] as const) {
-    if (summary[field] !== detail.info[field]) throw new Error(`路线 ${slug} 的摘要与详情 ${field} 不一致`)
+  const key = tripCacheKey(slug, locale)
+  const cached = detailCache.get(key)
+  if (cached) return cached
+
+  const inflight = inflightCache.get(key)
+  if (inflight) return inflight
+
+  const task = (async (): Promise<TripDetail | null> => {
+    const summary = getTripSummarySource(slug)
+    if (!summary || !Object.hasOwn(tripLoaders, slug)) return null
+    assertRouteStatus(summary)
+    const detail = await tripLoaders[slug]!()
+    validateTrip(detail)
+    if (detail.info.slug !== slug) throw new Error(`路线 ${slug} 加载了其它路线的数据`)
+    for (const field of ['days', 'nights', 'price', 'start', 'end'] as const) {
+      if (summary[field] !== detail.info[field]) throw new Error(`路线 ${slug} 的摘要与详情 ${field} 不一致`)
+    }
+    // 首页路线卡的特价团期与详情页必须是同一份（同源于路线 JSON），否则两边展示价会不一致
+    if (JSON.stringify(routePromotions(slug) ?? []) !== JSON.stringify(detail.promotions ?? [])) throw new Error(`路线 ${slug} 的摘要与详情 promotions 不一致`)
+    // P0-1：首页与详情页对「是否有真实咨询渠道」必须一致，否则会一边显示「预约」一边只能复制
+    if ((summary.consultHref?.trim() ?? '') !== (detail.presentation.consultHref?.trim() ?? '')) throw new Error(`路线 ${slug} 的摘要与详情 consultHref 不一致`)
+    const overlay = await loadOverlay(slug, locale)
+    // 无 overlay 时也返回副本，调用方改动不会污染模块缓存里的源数据
+    const merged = mergeOverlay(detail, overlay)
+    detailCache.set(key, merged)
+    return merged
+  })()
+
+  inflightCache.set(key, task)
+  try {
+    return await task
+  } finally {
+    if (inflightCache.get(key) === task) inflightCache.delete(key)
   }
-  // 首页路线卡的特价团期与详情页必须是同一份（同源于路线 JSON），否则两边展示价会不一致
-  if (JSON.stringify(routePromotions(slug) ?? []) !== JSON.stringify(detail.promotions ?? [])) throw new Error(`路线 ${slug} 的摘要与详情 promotions 不一致`)
-  // P0-1：首页与详情页对「是否有真实咨询渠道」必须一致，否则会一边显示「预约」一边只能复制
-  if ((summary.consultHref?.trim() ?? '') !== (detail.presentation.consultHref?.trim() ?? '')) throw new Error(`路线 ${slug} 的摘要与详情 consultHref 不一致`)
-  const overlay = await loadOverlay(slug, locale)
-  // 无 overlay 时也返回副本，调用方改动不会污染模块缓存里的源数据
-  return mergeOverlay(detail, overlay)
+}
+
+/** 预加载指定路线 JSON 与译文 overlay。 */
+export function preloadTrip(slug: string, locale: AppLocale = currentLocale.value): Promise<TripDetail | null> {
+  return loadTrip(slug, locale).catch(() => null)
 }

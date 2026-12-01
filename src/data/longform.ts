@@ -1,7 +1,5 @@
-import { currentLocale, type AppLocale } from '@/i18n'
+import { currentLocale, DEFAULT_LOCALE, registerLocalePreloader, type AppLocale } from '@/i18n'
 import { mergeOverlay } from '@/i18n/content'
-import longformEn from './i18n/longform.en.json'
-import longformZhTW from './i18n/longform.zh-TW.json'
 
 /**
  * 手帐长图：按路线 slug 挂营销资源。
@@ -11,15 +9,12 @@ export interface Longform {
   title: string
   stops: string[]
   alt: string
-  /** 1x 资源（原始 720 宽），「新窗口查看原图」也指向它 */
   webp: string
   jpg: string
-  /** 2x 资源（1440 宽），供高分屏 srcset 与全屏查看 */
   webp2x: string
   jpg2x: string
   width: number
   height: number
-  /** 24px 宽的模糊占位（LQIP），图片加载前铺底 */
   lqip: string
 }
 
@@ -42,10 +37,23 @@ const LONGFORMS: Record<string, Longform> = {
 
 /** i18n 二期：简中源骨架（按 slug 分键）；overlay 为 `i18n/longform.<locale>.json`，只含 title / stops / alt */
 export const longformContentSource: Readonly<Record<string, Longform>> = LONGFORMS
-const LONGFORM_OVERLAYS: Partial<Record<AppLocale, unknown>> = { en: longformEn, 'zh-TW': longformZhTW }
+const LONGFORM_OVERLAYS: Partial<Record<AppLocale, unknown>> = {}
+const LONGFORM_OVERLAY_LOADERS: Partial<Record<AppLocale, () => Promise<{ default: unknown }>>> = {
+  en: () => import('./i18n/longform.en.json'),
+  'zh-TW': () => import('./i18n/longform.zh-TW.json'),
+}
 const cache = new Map<AppLocale, Record<string, Longform>>()
 
-/** 按当前（或指定）语言返回长图文案；在 computed 里调用会随语言切换重算。长图本身是中文手写图，只翻译标题与 alt。 */
+registerLocalePreloader(async locale => {
+  if (locale === DEFAULT_LOCALE || LONGFORM_OVERLAYS[locale]) return
+  const loader = LONGFORM_OVERLAY_LOADERS[locale]
+  if (loader) {
+    LONGFORM_OVERLAYS[locale] = (await loader()).default
+    cache.delete(locale)
+  }
+})
+
+/** 按当前（或指定）语言返回长图文案；长图本身是中文手写图，只翻译标题与 alt。 */
 export function getLongform(slug: string, locale: AppLocale = currentLocale.value): Longform | null {
   if (!Object.hasOwn(LONGFORMS, slug)) return null
   let localized = cache.get(locale)

@@ -1,0 +1,448 @@
+@layer theme, ds, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "@ds/base.css" layer(ds);
+@import "@ds/components.css" layer(ds);
+@import "@ds/components-ext.css" layer(ds);
+@import "@ds/icons.css" layer(ds);
+
+@source "../";
+@source "../../index.html";
+@source not inline("container ring");
+
+/**
+ * Tailwind CSS v4 design token bridge (`@theme inline`).
+ * Single source of truth remains `public/assets/design-system/tokens.css`,
+ * allowing `.home-page` / `.trip-page` scoped variable overrides to propagate cleanly.
+ */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-jade: var(--jade);
+  --color-jade-soft: var(--jade-soft);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --color-dark-bg: var(--dark-bg);
+  --color-dark-1: var(--dark-1);
+  --color-dark-2: var(--dark-2);
+  --color-dark-3: var(--dark-3);
+  --color-dark-accent: var(--dark-accent);
+
+  --color-night: var(--color-night);
+  --color-night-deep: var(--color-night-deep);
+  --color-night-steel: var(--color-night-steel);
+  --color-moon-steel: var(--color-moon-steel);
+  --color-moonlight: var(--color-moonlight);
+  --color-champagne: var(--color-champagne);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-glass: var(--font-glass);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+  --radius-glass-card: var(--radius-glass-card);
+  --radius-glass-panel: var(--radius-glass-panel);
+  --radius-glass-button: var(--radius-glass-button);
+
+  --shadow-float: var(--shadow-float);
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-glass: var(--shadow-glass);
+  --shadow-glass-hover: var(--shadow-glass-hover);
+}
+
+@keyframes rb-fade-in {
+  from {
+    opacity: 0.2;
+    filter: blur(var(--rb-fade-blur, 0px));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes rb-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(.45em);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@layer components {
+  .rb-fade-content {
+    animation: rb-fade-in var(--rb-fade-dur, 420ms) cubic-bezier(.16, 1, .3, 1) var(--rb-fade-delay, 0ms) both;
+  }
+  .rb-text-reveal__unit {
+    display: inline-block;
+    animation: rb-reveal var(--rb-reveal-dur, 480ms) cubic-bezier(.16, 1, .3, 1) var(--rb-reveal-delay, 0ms) both;
+  }
+  .rb-number-ticker {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    .rb-fade-content,
+    .rb-text-reveal__unit {
+      animation: none;
+      opacity: 1;
+      filter: none;
+      transform: none;
+    }
+    /* AnimatedContent：JS 未执行 / 打印时也不能因初始 visibility 隐藏内容 */
+    .rb-animated-content {
+      visibility: visible !important;
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* React Bits 轻量适配组件：全部读 tokens.css 令牌，reduced-motion / print 有静态终态。 */
+@layer components {
+  /* SpecularButton：玻璃按钮 + 跟随鼠标高光 */
+  .rb-specular-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-min);
+    padding: 0 var(--sp-6);
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-pill);
+    background: var(--surface-glass);
+    color: var(--ink);
+    font-size: var(--fs-body-s);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color var(--dur-calm) var(--ease-standard), background var(--dur-calm) var(--ease-standard);
+  }
+  .rb-specular-button:hover { border-color: var(--border-glass-hover); background: var(--surface-glass-raised); }
+  .rb-specular-button__shine {
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(120px circle at var(--spec-x, 50%) var(--spec-y, 50%), color-mix(in srgb, var(--spec-sheen, var(--color-champagne)) 45%, transparent), transparent 70%);
+    opacity: .85;
+  }
+  .rb-specular-button__label { position: relative; z-index: 1; }
+
+  /* ReflectiveCard：金属反光 + 倾斜 */
+  .rb-reflective-card {
+    --refl-rx: 0deg; --refl-ry: 0deg; --refl-x: 50%; --refl-y: 50%;
+    position: relative;
+    perspective: 900px;
+    width: 100%;
+    max-width: 26rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(150deg, var(--surface), var(--paper-2));
+    box-shadow: var(--shadow-1);
+    transform: rotateX(var(--refl-rx)) rotateY(var(--refl-ry));
+    transform-style: preserve-3d;
+    transition: transform 240ms var(--ease-standard), box-shadow var(--dur-calm) var(--ease-standard);
+  }
+  .rb-reflective-card__sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--refl-x) var(--refl-y), color-mix(in srgb, var(--color-champagne) 32%, transparent), transparent 65%);
+    mix-blend-mode: screen;
+    opacity: .7;
+  }
+  .rb-reflective-card--night { background: linear-gradient(150deg, var(--color-night-steel), var(--color-night)); color: var(--moonlight); border-color: var(--color-night-steel); }
+  .rb-reflective-card__inner { position: relative; z-index: 1; display: grid; gap: var(--sp-3); padding: var(--sp-6); }
+  .rb-reflective-card__eyebrow { color: var(--accent); font-size: var(--fs-micro); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .rb-reflective-card__title { font-family: var(--font-serif); font-size: var(--fs-h3); font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
+  .rb-reflective-card__subtitle { color: var(--ink-3); font-size: var(--fs-body-s); line-height: var(--lh-relaxed); }
+  .rb-reflective-card__fields { display: grid; gap: var(--sp-2); margin: 0; padding-top: var(--sp-3); border-top: var(--hairline-soft); }
+  .rb-reflective-card__fields > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+  .rb-reflective-card__fields dt { color: var(--ink-3); font-size: var(--fs-caption); }
+  .rb-reflective-card__fields dd { margin: 0; font-size: var(--fs-body-s); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+
+  /* ProfileCard：全息箔 + 倾斜（作为产品卡视觉增强层） */
+  .rb-profile-card {
+    --pc-rx: 0deg; --pc-ry: 0deg; --pc-x: 50%; --pc-y: 50%; --pc-foil: var(--accent);
+    position: relative;
+    isolation: isolate;
+    perspective: 1000px;
+    border-radius: var(--radius-lg);
+    transform: rotateX(var(--pc-rx)) rotateY(var(--pc-ry));
+    transform-style: preserve-3d;
+    transition: transform 260ms var(--ease-standard);
+  }
+  .rb-profile-card__foil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: inherit;
+    background:
+      radial-gradient(200px circle at var(--pc-x) var(--pc-y), color-mix(in srgb, var(--pc-foil) 26%, transparent), transparent 68%),
+      repeating-linear-gradient(115deg, transparent 0 12px, color-mix(in srgb, var(--color-champagne) 12%, transparent) 12px 13px);
+    mix-blend-mode: soft-light;
+    opacity: .5;
+  }
+  .rb-profile-card__inner { position: relative; z-index: 1; display: grid; gap: var(--sp-2); padding: var(--sp-6); }
+  .rb-profile-card__eyebrow { color: var(--accent); font-size: var(--fs-micro); font-weight: var(--fw-semibold); letter-spacing: var(--ls-label); text-transform: uppercase; }
+  .rb-profile-card__title { font-family: var(--font-serif); font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: var(--lh-heading); }
+  .rb-profile-card__subtitle { color: var(--ink-3); font-size: var(--fs-body-s); }
+  .rb-profile-card__footer { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-3); border-top: var(--hairline-soft); }
+
+  /* GooeyNavIndicator：粘滞流动的选中药丸 */
+  .rb-gooey-nav__filter { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .rb-gooey-nav__indicator {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    filter: url(#rb-gooey-nav-goo);
+    transition: transform 420ms cubic-bezier(.34,1.56,.64,1), width 420ms cubic-bezier(.34,1.56,.64,1);
+  }
+  /* 赭红描边环独立一层，不进 goo 滤镜，始终保持清晰 */
+  .rb-gooey-nav__ring {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: var(--radius-pill);
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    transition: transform 420ms cubic-bezier(.34,1.56,.64,1), width 420ms cubic-bezier(.34,1.56,.64,1);
+  }
+  .rb-gooey-nav__blob { position: absolute; top: 12%; width: 36%; height: 76%; border-radius: var(--radius-full); background: var(--ink); opacity: 0; }
+  .rb-gooey-nav__blob--a { left: -14%; }
+  .rb-gooey-nav__blob--b { right: -14%; }
+  .rb-gooey-nav__indicator.is-animated .rb-gooey-nav__blob--a { animation: rb-gooey-drift-a 460ms ease-out; }
+  .rb-gooey-nav__indicator.is-animated .rb-gooey-nav__blob--b { animation: rb-gooey-drift-b 460ms ease-out; }
+  @keyframes rb-gooey-drift-a { 0%,100% { transform: translateX(0) scale(.4); opacity: 0; } 45% { transform: translateX(-46%) scale(1.1); opacity: 1; } }
+  @keyframes rb-gooey-drift-b { 0%,100% { transform: translateX(0) scale(.4); opacity: 0; } 45% { transform: translateX(46%) scale(1.1); opacity: 1; } }
+
+  /* ChromaGrid：灰度照片 + 聚光恢复颜色（官方 mask 算法） */
+  .rb-chroma-grid {
+    --chroma-x: -9999px; --chroma-y: -9999px; --chroma-power: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(180px, calc((100% - (var(--chroma-cols,3) - 1) * var(--sp-3)) / var(--chroma-cols,3)))), 1fr));
+    gap: var(--sp-3);
+  }
+  .rb-chroma-grid__card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--sp-2);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .rb-chroma-grid__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius-md);
+    background: var(--paper-2);
+  }
+  .rb-chroma-grid__media img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  /* 灰度底图：聚光外始终灰度 */
+  .rb-chroma-grid__gray { filter: grayscale(var(--chroma-gray, 1)); }
+  /* 彩色层：用径向 mask 只在聚光圆内显现，opacity 由 --chroma-power 控制淡入淡出 */
+  .rb-chroma-grid__color {
+    opacity: var(--chroma-power, 0);
+    -webkit-mask-image: radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)), var(--chroma-stops));
+    mask-image: radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)), var(--chroma-stops));
+  }
+  /* 聚光内的边缘辉光 */
+  .rb-chroma-grid__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--chroma-accent, var(--accent)), inset 0 0 16px -8px var(--chroma-accent, var(--accent));
+    opacity: var(--chroma-power, 0);
+    -webkit-mask-image: radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)), var(--chroma-stops));
+    mask-image: radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)), var(--chroma-stops));
+  }
+  .rb-chroma-grid__info { display: grid; gap: 2px; padding: var(--sp-2) var(--sp-1); }
+  .rb-chroma-grid__info strong { font-family: var(--font-serif); font-size: var(--fs-body-s); line-height: var(--lh-snug); }
+  .rb-chroma-grid__info small { color: var(--ink-3); font-size: var(--fs-caption); }
+  @media (prefers-reduced-motion: reduce), print {
+    /* 静态终态：直接显示完整彩色，不做聚光跟随 */
+    .rb-chroma-grid__gray { filter: none; }
+    .rb-chroma-grid__color { opacity: 0; }
+    .rb-chroma-grid__glow { opacity: 0; }
+  }
+  @media (hover: none), (pointer: coarse) {
+    /* 触控设备无 hover：直接显示彩色 */
+    .rb-chroma-grid__gray { filter: none; }
+    .rb-chroma-grid__color { opacity: 0; }
+  }
+
+  /* FlexCarousel：官方 OGL/WebGL2 玻璃弯曲轮播；画布由组件动态注入，容器只负责尺寸与文案层 */
+  .flex-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: contain;
+    outline: none;
+  }
+  .flex-carousel[data-hover='open'] { cursor: zoom-in; }
+  .flex-carousel[data-hover='close'] { cursor: zoom-out; }
+  .flex-carousel[data-dragging] { cursor: grabbing; }
+  .flex-carousel:focus-visible { box-shadow: inset 0 0 0 2px rgba(128, 128, 140, 0.55); }
+  .flex-carousel canvas { display: block; width: 100%; height: 100%; max-width: none; }
+  .flex-carousel__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(50% + var(--flex-carousel-half) * var(--flex-carousel-lift, 1) + 22px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    pointer-events: none;
+    text-align: center;
+    animation: flex-carousel-reveal 900ms ease both;
+  }
+  .flex-carousel__title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    animation: flex-carousel-title 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flex-carousel__subtitle { color: var(--ink-3); font-weight: 400; opacity: 0.7; }
+  .flex-carousel__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--ink-2);
+    font-size: 12px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.5;
+    transition: opacity 400ms ease;
+  }
+  .flex-carousel__count[data-hidden] { opacity: 0; }
+  .flex-carousel__digits { display: inline-flex; }
+  .flex-carousel__digit { display: inline-block; height: 1em; overflow: hidden; }
+  .flex-carousel__reel { display: flex; flex-direction: column; transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .flex-carousel__reel span { height: 1em; }
+  .flex-carousel__slash { opacity: 0.6; }
+  .flex-carousel__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .flex-carousel__fallback { display: flex; gap: var(--sp-3); width: 100%; height: 100%; align-items: center; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .flex-carousel__fallback img { flex: none; width: clamp(220px, 36vw, 380px); height: 76%; object-fit: cover; border-radius: var(--radius-lg); scroll-snap-align: center; }
+  .flex-carousel__fallback img[data-active] { box-shadow: 0 0 0 2px var(--accent); }
+  @keyframes flex-carousel-title {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes flex-carousel-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* AccordionGallery：手风琴图片展开 */
+  .rb-accordion-gallery { display: flex; gap: var(--sp-2); height: var(--rb-gallery-h, 320px); }
+  .rb-accordion-gallery__panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--paper-2); transition: flex-grow 480ms var(--ease-standard); }
+  .rb-accordion-gallery__panel.is-active { flex-grow: 3.4; }
+  .rb-accordion-gallery__media { position: absolute; inset: 0; }
+  .rb-accordion-gallery__media img { width: 100%; height: 100%; object-fit: cover; }
+  .rb-accordion-gallery__trigger { position: absolute; inset: auto 0 0 0; z-index: 2; display: flex; align-items: end; min-height: 44%; padding: var(--sp-4); border: 0; background: linear-gradient(transparent, rgba(27,26,23,.7)); color: #fff; cursor: pointer; text-align: left; }
+  .rb-accordion-gallery__trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .rb-accordion-gallery__label { font-family: var(--font-serif); font-size: var(--fs-body-l); font-weight: var(--fw-semibold); }
+
+  @media (prefers-reduced-motion: reduce), print {
+    .rb-reflective-card, .rb-profile-card { transform: none; }
+    .rb-gooey-nav__indicator { filter: none; transition: none; }
+    .rb-gooey-nav__blob { display: none; }
+    .rb-chroma-grid__card img { filter: none; }
+    .flex-carousel__caption, .flex-carousel__title { animation: none; }
+    .flex-carousel__reel { transition: none; }
+    .rb-accordion-gallery__panel { transition: none; }
+    .rb-specular-button__shine, .rb-reflective-card__sheen, .rb-profile-card__foil { background: none; }
+  }
+  @media (hover: none), (pointer: coarse) {
+    .rb-chroma-grid__card img { filter: none; }
+    .rb-reflective-card, .rb-profile-card { transform: none; }
+  }
+}
