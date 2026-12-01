@@ -13,7 +13,7 @@
     }
   },
   "meta": {
-    "homeTitle": "TRIP · Follow the Landscape, Go Far",
+    "homeTitle": "TRIP · Pick a Route, Head High",
     "homeDescription": "Explore Namcha Barwa, Lulang, Medog, the Parlung Tsangpo and the Tibetan villages of Danba, with day-by-day plans for the 12-day East Tibet · Sichuan–Tibet Central Route.",
     "missingTitle": "Route Not Found | TRIP",
     "missingDescription": "This route does not exist or has not been published yet. Please go back and choose an available route."
@@ -33,10 +33,10 @@
     "perPerson": "CNY / person",
     "perPersonBar": "/ person",
     "maxAltitude": "Max {altitude} m",
-    "imageCredits": "Image credits",
-    "originalWork": "Original",
     "closeImage": "Close image",
-    "brandHome": "TRIP home"
+    "brandHome": "TRIP home",
+    "loadErrorTitle": "Failed to load page",
+    "loadErrorDesc": "Something went wrong while loading this route. Please retry or return home."
   },
   "price": {
     "pending": "Price TBD",
@@ -66,13 +66,26 @@
   },
   "home": {
     "navAria": "Home navigation",
+    "hero": {
+      "kicker": "TRIP Field Guide",
+      "lede": "Daily mileage, mountain passes and lakesides — all mapped out day by day.",
+      "index": "Journey Index",
+      "routeLabel": "Routes",
+      "sceneryLabel": "Scenic stops"
+    },
     "routes": "Routes",
     "categoryEnter": "Into Tibet",
     "categoryAll": "All",
     "categoryWinter": "Winter in Tibet",
+    "categoryChuanxi": "Western Sichuan",
+    "categoryXinjiang": "Xinjiang",
     "categoryAria": "Route category",
     "winterEmptyTitle": "Winter in Tibet · Coming soon",
     "winterEmptyDesc": "Snow-season routes are being scouted and will be published here as soon as they are confirmed.",
+    "chuanxiEmptyTitle": "Western Sichuan · Coming soon",
+    "chuanxiEmptyDesc": "Western Sichuan routes are being scouted and will be published here as soon as they are confirmed.",
+    "xinjiangEmptyTitle": "Xinjiang · Coming soon",
+    "xinjiangEmptyDesc": "Xinjiang routes are being scouted and will be published here as soon as they are confirmed.",
     "about": "About",
     "aboutTitle": "About us",
     "aboutText": "This page is still on the road. We're gathering the stories from the trail — we'll be with you soon.",
@@ -114,9 +127,13 @@
     "noteDaySr": "Day {day} of the trip",
     "notesTitleLine1": "{title},",
     "notesTitleLine2": "Three stretches of landscape worth taking slowly.",
+    "spotsWall": {
+      "aria": "Scenic spots across all routes",
+      "title": "Places You'll Pass",
+      "subtitle": "{count} peaks, lakes and villages across {routes} routes. Click any stop to open that day's plan."
+    },
     "footerNotice": "Travel notice",
-    "footerFine": "This is an off-road route with some unpaved sections. The itinerary may change due to weather, road conditions or regulations; the tour leader's notice before departure prevails.",
-    "coverCreditSuffix": " (route card cover)"
+    "footerFine": "This is an off-road route with some unpaved sections. The itinerary may change due to weather, road conditions or regulations; the tour leader's notice before departure prevails."
   },
   "trip": {
     "navAria": "Page sections",

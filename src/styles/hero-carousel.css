@@ -1,0 +1,168 @@
+@layer components {
+.trip-page .hero-carousel {
+  /* 内容区（TripHero 的 .trip-hero__card）顶部圆角轻压图片底边的高度：PC 24 / ≤640 16；圆点、箭头据此避开 */
+  --hero-card-overlap: 24px;
+  /* 全宽画布、高度按视口定；图片按比例 contain 居中（横图上下留白、竖图左右留白），不裁切不拉伸 */
+  --hero-h: min(88vh, 900px);
+  position: relative;
+  width: 100%;
+  height: var(--hero-h);
+  overflow: hidden;
+  background: var(--paper-2, #efe8dc);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.trip-page .hero-carousel:focus { outline: none; }
+.trip-page .hero-carousel:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.trip-page .hero-carousel:not(.is-single) { cursor: grab; }
+.trip-page .hero-carousel.is-dragging { cursor: grabbing; }
+
+.trip-page .hero-carousel__track,
+.trip-page .hero-carousel__slide {
+  position: absolute;
+  inset: 0;
+}
+.trip-page .hero-carousel__slide { will-change: transform; }
+.trip-page .hero-carousel__backdrop {
+  position: absolute;
+  inset: -24px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(26px) saturate(.82) brightness(.78);
+  opacity: .68;
+  transform: scale(1.06);
+}
+.trip-page .hero-carousel__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* 固定 3:4 画布里 contain 居中：竖图填满，横图上下留白，都不裁切、不拉伸 */
+  object-fit: contain;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.trip-page .hero-carousel__shade {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 160px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.trip-page .hero-carousel__top {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+/* 与 .wrap 同宽同左缘（1280 下 1200） */
+.trip-page .hero-carousel__top-inner {
+  width: min(calc(100% - 48px), var(--container, 1200px));
+  margin: 0 auto;
+  pointer-events: auto;
+}
+
+.trip-page .hero-carousel__arrow {
+  position: absolute;
+  top: calc((100% - var(--hero-card-overlap)) / 2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity .2s ease;
+}
+.trip-page .hero-carousel__arrow--prev { left: 32px; }
+.trip-page .hero-carousel__arrow--next { right: 32px; }
+@media (hover: hover) and (pointer: fine) {
+  .trip-page .hero-carousel:hover .hero-carousel__arrow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.trip-page .hero-carousel__arrow:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.trip-page .hero-carousel__dots {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--hero-card-overlap) + 16px);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+/* 视觉 6×6 / 20×6，按钮本身 24 高、伪元素把横向点击区补到 ≥24 */
+.trip-page .hero-carousel__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6px;
+  height: 24px;
+  margin: -9px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 240ms ease;
+}
+.trip-page .hero-carousel__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0 -9px;
+}
+.trip-page .hero-carousel__dot.is-active { width: 20px; }
+.trip-page .hero-carousel__dot.is-active::after { inset: 0 -2px; }
+.trip-page .hero-carousel__dot span {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .5);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .25);
+  transition: background-color 240ms ease;
+}
+.trip-page .hero-carousel__dot.is-active span { background: #fff; }
+.trip-page .hero-carousel__dot:focus-visible { outline: none; }
+.trip-page .hero-carousel__dot:focus-visible span { box-shadow: 0 0 0 2px var(--accent), 0 1px 3px rgba(0, 0, 0, .25); }
+
+@media (max-width: 640px) {
+  .trip-page .hero-carousel {
+    --hero-card-overlap: 16px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+  .trip-page .hero-carousel__top { top: 16px; }
+  .trip-page .hero-carousel__top-inner { width: auto; margin: 0 16px; }
+  .trip-page .hero-carousel__arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-page .hero-carousel { transition: none; }
+  .trip-page .hero-carousel__dot,
+  .trip-page .hero-carousel__dot span,
+  .trip-page .hero-carousel__arrow { transition: none; }
+}
+}

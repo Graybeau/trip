@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'vite'
-import { createSSRApp } from 'vue'
-import { renderToString } from 'vue/server-renderer'
-import { createMemoryHistory, createRouter } from 'vue-router'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
 
 const tripCss = readFileSync(new URL('../src/styles/trip.css', import.meta.url), 'utf8')
 const designTokenSources = [
@@ -104,7 +104,7 @@ assert.notEqual(tripPath('himalaya-border-8d'), tripPath('himalaya-border-10d-b'
     assert.ok(detail, `${slide.id} 必须关联真实路线`)
     if (slide.dayId) assert.ok(detail.days.some(day => day.id === slide.dayId), `${slide.id} 必须关联该路线的有效日期`)
   }
-const { default: DayTimeline } = await server.ssrLoadModule('/src/components/trip/DayTimeline.vue')
+const { DayTimeline } = await server.ssrLoadModule('/src/components/trip/DayTimeline.tsx')
 // 节点类型标题全部可见（集合 / 交通 / 景点 / 体验 / 住宿 / 餐饮 / 散团 / 解散）。
 // 白名单按当前语言的实际渲染文案（含 i18n 译法与数据 overlay 的译法，如 en 的 Transport / Vehicle）维护。
 // 「当日安排 / info」节点已按用户要求移除，不再列入。
@@ -114,29 +114,22 @@ const visibleTimelineTitles = {
   en: new Set(['Meet-up', 'Trip ends', 'Tour ends', 'Farewell', 'Travel tip', 'Meals', 'Stay', 'Sights', 'Vehicle', 'Transport', 'Experience', 'Snow-peak climb · Dawu Sacred Mountain', 'Lansong Lake kayaking', 'Kayaking at Niangjue Zongma Glacier', 'Pre-trip briefing', 'Accommodation', 'Dismissal', 'Trip meeting']),
 }
 for (const locale of ['zh-CN', 'zh-TW', 'en']) {
-  setLocale(locale)
+  await setLocale(locale)
   for (const summary of routeCards) {
     const detail = await loadTrip(summary.slug, locale)
     assert.ok(detail, `${summary.slug} ${locale} 路线必须可加载`)
     for (const day of detail.days) {
-      const html = await renderToString(createSSRApp(DayTimeline, { day, expanded: true }))
+      const html = renderToStaticMarkup(createElement(DayTimeline, { day, expanded: true }))
       const titles = [...html.matchAll(/<h5 class="timeline-title">([^<]*)<\/h5>/g)].map(([, title]) => title)
       assert.ok(titles.every(title => visibleTimelineTitles[locale].has(title)), `${summary.slug} ${locale} ${day.label} 时间线可见标题非法：${titles.join('、')}`)
     }
   }
 }
-setLocale('zh-CN')
-const { default: TripView } = await server.ssrLoadModule('/src/views/TripView.vue')
-const renderPage = async detail => {
-    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', name: 'home', component: { template: '<div />' } }, // 详情页 A/B 换线用短码字符串路径跳转，SSR 渲染需要这些路由才能解析
-       { path: '/trip/:slug', name: 'trip-detail', component: { template: '<div />' } },
-       { path: '/:shortCode', name: 'trip-short', component: { template: '<div />' } }] })
-    await router.push('/')
-    const app = createSSRApp(TripView, { detail })
-    app.use(router)
-    app.directive('reveal', {})
-    return renderToString(app)
-  }
+await setLocale('zh-CN')
+const { default: TripView } = await server.ssrLoadModule('/src/views/TripView.tsx')
+const renderPage = async detail => renderToStaticMarkup(
+  createElement(MemoryRouter, { initialEntries: ['/'] }, createElement(TripView, { detail })),
+)
 
 
   assert.equal(new Set(routeCards.map(item => item.slug)).size, routeCards.length)
@@ -151,7 +144,7 @@ const renderPage = async detail => {
       const nodes = buildTimeline(day).filter(event => event.kind === 'sight')
       assert.equal(nodes.length, expected.length ? 1 : 0, `${day.label} 单景点节点`)
       assert.deepEqual(nodes.flatMap(node => node.highlights ?? []), expected)
-      const html = await renderToString(createSSRApp(DayTimeline, { day, expanded: index === 0 }))
+      const html = renderToStaticMarkup(createElement(DayTimeline, { day, expanded: index === 0 }))
       const preview = html.match(/<div[^>]*class="day-previews"[^>]*>([\s\S]*?)<div[^>]*class="day-panel"/)?.[1] ?? ''
       // 收起态预览放全部景点：无图景点由 scenicPlaceholder 用统一占位图兜底，不再隐藏
       const noPhoto = expected.filter(item => !item.image)
@@ -172,8 +165,8 @@ const renderPage = async detail => {
       assert.ok(placeholderHits >= noPhoto.length, `${day.label} 无图景点均用占位图（卡片+相册共 ${placeholderHits} 处）`)
       assert.equal((panel.match(/class="[^"]*is-textonly[^"]*"/g) ?? []).length, 0, `${day.label} 不再有纯文字景点卡`)
       const panelTag = html.match(/<div[^>]*class="day-panel"[^>]*>/)?.[0] ?? ''
-      if (index === 0) assert.ok(!panelTag.includes('display:none;'), `${day.label} 默认展开`)
-      else assert.match(panelTag, /display:none;/, `${day.label} 默认收起`)
+      if (index === 0) assert.ok(!/display:\s*none;?/.test(panelTag), `${day.label} 默认展开`)
+      else assert.match(panelTag, /display:\s*none;?/, `${day.label} 默认收起`)
       // 用户要求移除「当日安排」节点：当日描述文字不再渲染进时间线
       assert.ok(!panel.includes(day.desc), `${day.label} 不再渲染「当日安排」节点`)
     }
@@ -243,7 +236,7 @@ const renderPage = async detail => {
       }
       const html = await renderPage(detail)
       assert.match(html, new RegExp(`aria-roledescription="carousel"[^>]*data-count="${count}"`), `${slug} SSR 首屏有 ${count} 张轮播`)
-      assert.equal((html.match(/class="hero-carousel__dot/g) ?? []).length, count > 1 ? count : 0, `${slug} 圆点数 = 图片数`)
+      assert.equal((html.match(/class="hero-carousel__dot(?:\s|")/g) ?? []).length, count > 1 ? count : 0, `${slug} 圆点数 = 图片数`)
       assert.ok(!html.includes('<figcaption') || !html.includes('hero-visual'), `${slug} 首屏不再有图注`)
     }
     const zhufeng = await loadTrip('zhufeng-9d')
@@ -424,16 +417,10 @@ const heroVehicle = html => html.match(/<div[^>]*data-role="vehicle"[^>]*>([\s\S
       assert.equal(routePromotions('__proto__'), undefined)
       assert.equal(homeCangdong.price, 13880, '首页摘要 price 保持原价，与 info.price 一致')
       assert.equal(homeCangdong.price, cangdong.info.price)
-      const { default: TripCardList } = await server.ssrLoadModule('/src/components/home/TripCard.vue')
-      const renderHomeCards = async () => {
-        const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', name: 'home', component: { template: '<div />' } }, { path: '/trip/:slug', name: 'trip-detail', component: { template: '<div />' } }, { path: '/:shortCode', name: 'trip-short', component: { template: '<div />' } }] })
-        await router.push('/')
-        const app = createSSRApp(TripCardList)
-        app.use(router)
-        app.directive('reveal', {})
-        app.directive('img-skeleton', {})
-        return renderToString(app)
-      }
+      const { TripCard: TripCardList } = await server.ssrLoadModule('/src/components/home/TripCard.tsx')
+      const renderHomeCards = async () => renderToStaticMarkup(
+        createElement(MemoryRouter, { initialEntries: ['/'] }, createElement(TripCardList)),
+      )
       const cardPrice = (html, slug) => {
         const article = html.match(new RegExp(`<article[^>]*aria-labelledby="trip-${slug}-title"[\\s\\S]*?</article>`))?.[0] ?? ''
         return article.match(/<p class="[^"]*\btrip-card-price\b[^"]*">[\s\S]*?<\/p>/)?.[0] ?? ''
@@ -504,7 +491,7 @@ const heroVehicle = html => html.match(/<div[^>]*data-role="vehicle"[^>]*>([\s\S
   }
   const noSight = { ...a.days[0], highlights: [{ title: '仅散团安排', category: '结束', description: '无景点', kind: 'finish' }] }
   assert.equal(buildTimeline(noSight).some(event => event.kind === 'sight'), false)
-  const noSightHtml = await renderToString(createSSRApp(DayTimeline, { day: noSight, expanded: false }))
+  const noSightHtml = renderToStaticMarkup(createElement(DayTimeline, { day: noSight, expanded: false }))
   assert.ok(!noSightHtml.includes('class="day-previews"'))
   const invalid = { ...a, info: { ...a.info, days: 2 } }
   assert.throws(() => validateTrip(invalid), /天数与每日行程不一致/)

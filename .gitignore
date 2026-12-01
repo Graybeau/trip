@@ -1,7 +1,8 @@
 *.local
 .DS_Store
 .agents/
-.workbuddy-ai/
+.workbuddy-ai/*
+!.workbuddy-ai/skills/
 .codex/
 .impeccable/
 .taste-skill/

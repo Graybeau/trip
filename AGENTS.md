@@ -2,24 +2,26 @@
 
 ## Project Structure & Module Organization
 
-Vue 3 + Vite 旅行站（PC 优先、全自适应），两个页面：`/`（线路入口）与 `/trip/cangdong-12d`（行程详情）。
+React 19 + TypeScript + Vite + Tailwind CSS v4 旅行站（PC 优先、全自适应），入口路由：`/`（线路入口）、`/trip/:slug`（历史长链接兼容）与 `/:shortCode`（短码详情页，如 `/cd1`）。
 
 ```
 src/
-├── main.ts              # 入口：挂载 app、注册 v-reveal、引入全局样式
-├── App.vue              # 只有 <RouterView />
-├── router/index.ts      # 路由 + 每页 title / description / theme-color
-├── views/               # HomeView.vue / TripView.vue（页面级骨架）
-├── components/          # SiteHeader、SiteFooter、home/*、trip/*
-├── data/                # trip.ts / home.ts：所有文案与行程数据
-├── composables/         # useScroll：全局 rAF 合并的滚动订阅
-├── directives/          # reveal：IntersectionObserver 淡入指令
-└── styles/              # home.css（.home-page 作用域）/ trip.css（.trip-page 作用域）
+├── main.tsx             # 入口：按需初始化语言、挂载 App、启用连续曲率兜底
+├── App.tsx              # BrowserRouter + ErrorBoundary + AppRoutes
+├── router/index.tsx     # 路由表、短码白名单、懒加载 TripView、meta / canonical 与滚动控制
+├── views/               # HomeView.tsx / TripView.tsx（页面级骨架）
+├── components/          # ErrorBoundary、BrandMark、LocaleSwitcher、SiteFooter、ui/*（shadcn/ui）、reactbits/*（轻量动效）、home/*、trip/*
+├── hooks/               # revealRef、imgSkeletonRef、useAnimatedDialog
+├── lib/                 # store.ts：基于 useSyncExternalStore 的轻量外部状态容器；utils.ts：cn() 样式合并
+├── data/                # home.ts / trips.ts / scenery.ts / routes/*.json：所有文案与行程数据
+├── composables/         # useScroll、useScrollSpy、usePromotion、usePoster、useRouteCarousel 等业务 Hooks
+├── i18n/                # index.ts（三语 UI 词典懒加载）/ content.ts（overlay 深合并）
+└── styles/              # tailwind.css（@theme 令牌映射与图层顺序）/ home.css（.home-page）/ trip.css（.trip-page，按需拆包）
 public/                  # 静态资源：assets/img 首屏图、assets/design-system、design-system.html、favicon.svg
-scripts/                 # 构建后处理：inline-entry-css.mjs
+scripts/                 # 构建与校验：build-scenes、inline-entry-css、harden-dist、verify-*、test-unit
 ```
 
-**内容改动只动 `src/data/*.ts`**，不要直接改组件里的文案。页面样式按页面作用域隔离（`.home-page` / `.trip-page`），避免两个页面互相污染。
+**内容改动只动 `src/data/*.ts` 与 `src/data/routes/*.json`**，不要直接改组件里的文案。样式统一基于 Tailwind CSS v4（`src/styles/tailwind.css` 声明 `@layer theme, ds, base, components, utilities` 并在 `@theme inline` 映射 `tokens.css` 令牌）；页面私有样式保留 `.home-page` / `.trip-page` 作用域，避免互相污染。
 
 设计令牌仍以 `public/assets/design-system/tokens.css` 为唯一事实来源，`design-system.html` 是可查阅的规范站；`spec.css` 只给规范站用。
 
@@ -28,36 +30,41 @@ scripts/                 # 构建后处理：inline-entry-css.mjs
 ```bash
 npm install          # 首次
 npm run dev          # 本地开发（默认 5173）
-npm run build        # vue-tsc 类型检查 → vite build → 内联入口 CSS
+npm run lint         # ESLint（含 react-hooks 规则）
+npm run typecheck    # tsc -b 类型检查
+npm run build        # scenes → tsc -b → vite build → 内联入口 CSS → dist 加固
 npm run preview      # 预览 dist 产物
-npm run typecheck    # 只跑类型检查
+npm run test:unit    # 纯逻辑单元测试（node --test）
+npm run test:routes  # 路线数据 / SSR 渲染 / 特价团期校验
+npm run test:i18n    # 三语词典与 overlay 结构/渲染校验
+npm run test:home    # 无头 Chrome 首页回归（需先启动 dev 服务）
+npm run test:route-browser # 无头 Chrome 详情页回归（需先启动 dev 服务）
 ```
 
 `npm run build` 里的 `emptyOutDir` 为 false，CI 部署前请先 `rm -rf dist`，避免旧 hash 文件堆积。
 
 ## Coding Style & Naming Conventions
 
-- 组件文件名 PascalCase（`HeroSection.vue`），其余文件 kebab-case；组件内类名沿用原有 BEM-like 命名。
-- 缩进 2 空格，`<script setup lang="ts">` 放最前，`<template>` 其次。
-- 数据统一放 `src/data/`，用 `v-for` 渲染，不要在模板里重复写死同一份内容。
-- 交互状态用 `ref` + 组合式函数，滚动类逻辑走 `composables/useScroll.ts`，不要在组件里各自绑 `scroll`。
-- 保留可见 focus ring、`prefers-reduced-motion`、44px 触控尺寸；SVG 必须带 `role="img"` 与完整 `aria-label`。
+- 组件文件名 PascalCase（`HeroSection.tsx`），其余文件 camelCase 或 kebab-case；组件内类名沿用原有 BEM-like 命名。
+- 缩进 2 空格，导出组件使用具名导出（需要 `React.lazy` 的视图附默认导出）。
+- 数据统一放 `src/data/`，用 `.map()` 渲染，不要在模板里重复写死同一份内容。
+- 共享状态走 `src/lib/store.ts`（`useSyncExternalStore`），路由数据注入走 `TripDataContext`，滚动监听走 `composables/useScroll.ts`。
+- 遵循 `eslint-plugin-react-hooks` 规则：不在 render 期间读写 ref、不在 `useEffect` 内同步 `setState` 派生状态。
+- 保留可见 focus ring、`prefers-reduced-motion`、44px 触控尺寸；SVG 必须带 `role="img"` / `aria-hidden` 与完整 `aria-label`。
 
 ## Testing Guidelines
 
-没有自动化测试。提交前手动过一遍：
+提交前过一遍自动化与手动检查：
 
-1. `npm run build` 通过（含类型检查）；
-2. 375px / 390px / 桌面三档宽度下两个页面无横向滚动、无遮挡；
-3. 首页 → 详情页 → 返回，路由切换后滚动位置归零、标题正确；
-4. 详情页导航栏在滚动 420px 后出现、进度条随滚动增长、回到顶部按钮可用；
-5. 键盘 Tab 走查一遍，`prefers-reduced-motion` 下动画关闭；
-6. 详情页「打印 / 存为 PDF」预览正常。
+1. `npm run lint && npm run typecheck && npm run build` 通过；
+2. `npm run test:unit && npm run test:routes && npm run test:i18n` 通过；
+3. 启动 `npm run dev` 后运行 `npm run test:home && npm run test:route-browser` 通过；
+4. 375px / 390px / 桌面三档宽度与 `prefers-reduced-motion`、`打印 / 存为 PDF` 预览正常。
 
 ## Commit & Pull Request Guidelines
 
-短祈使句标题，例如 `Migrate itinerary to data-driven components`。PR 需说明影响页面、附改动前后截图，并列出已手动验证的检查项。
+短祈使句标题，例如 `Migrate itinerary to React components`。PR 需说明影响页面、附改动前后截图，并列出已验证的检查项。
 
 ## Security & Configuration Tips
 
-保持纯静态部署，不加服务端依赖、不写死密钥。外链资源尽量本地化；`src/data/` 中的 FAQ 文案通过 `v-html` 渲染，只允许项目内静态内容进入该字段。
+保持纯静态部署，不加服务端依赖、不写死密钥。外链资源尽量本地化；`src/data/` 中的 FAQ 文案通过 `dangerouslySetInnerHTML` 渲染，只允许项目内静态内容进入该字段。

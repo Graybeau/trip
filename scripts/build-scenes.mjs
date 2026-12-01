@@ -6,12 +6,15 @@
  * 标题 / 类别 / 说明 / 图片 / 所属日全部取自路线数据，不另外手写文案。
  * 改完路线 JSON 后执行 `npm run scenes`（dev / build 前也会自动跑）。
  */
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { access, readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..')
 const routesDir = path.join(root, 'src/data/routes')
 const outFile = path.join(root, 'src/data/scenes.json')
+const marqueeOutFile = path.join(root, 'src/data/spot-marquee.json')
+const spotsImgDir = path.join(root, 'public/assets/img/spots')
 /** 每条路线最多展示几屏，避免首屏轮播过长 */
 const MAX_PER_ROUTE = 5
 const LOCALES = ['en', 'zh-TW']
@@ -20,7 +23,7 @@ const LOCALES = ['en', 'zh-TW']
  * 不能只按文件名排序——`cangdong-12d-b.json` 的字典序在 `cangdong-12d.json` 之前，
  * 会让反向线抢占首屏，并且先占掉图片，导致 A 线的画面被换掉。
  */
-const ROUTE_ORDER = ['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d', 'himalaya-border-8d']
+const ROUTE_ORDER = ['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d', 'zhufeng-9d', 'himalaya-border-8d', 'himalaya-border-10d-b']
 /**
  * 同一产品的 A/B 变体不重复贡献首屏风景。
  * 边境线 B 线 D1—D6 与 A 线逐字共用同一批实拍，纳入后只会让同一张湖 / 雪山照片出现两次，
@@ -29,16 +32,16 @@ const ROUTE_ORDER = ['cangdong-12d', 'cangdong-12d-b', 'cuomei-2d', 'zangnan-6d'
  */
 const SCENE_EXCLUDED_ROUTES = new Set(['himalaya-border-10d-b'])
 
+const rankFile = name => {
+  const index = ROUTE_ORDER.indexOf(name.replace(/\.json$/, ''))
+  return index === -1 ? ROUTE_ORDER.length : index
+}
+
 // 只取主文件（cangdong-12d.json）；.en.json / .zh-TW.json 是同一条路线的其它语言版本
-const files = (await readdir(routesDir))
-  .filter(file => file.endsWith('.json') && !file.slice(0, -5).includes('.') && !SCENE_EXCLUDED_ROUTES.has(file.slice(0, -5)))
-  .sort((a, b) => {
-    const rank = name => {
-      const index = ROUTE_ORDER.indexOf(name.replace(/\.json$/, ''))
-      return index === -1 ? ROUTE_ORDER.length : index
-    }
-    return rank(a) - rank(b) || a.localeCompare(b)
-  })
+const allRouteFiles = (await readdir(routesDir))
+  .filter(file => file.endsWith('.json') && !file.slice(0, -5).includes('.'))
+  .sort((a, b) => rankFile(a) - rankFile(b) || a.localeCompare(b))
+const files = allRouteFiles.filter(file => !SCENE_EXCLUDED_ROUTES.has(file.slice(0, -5)))
 
 const readJson = async file => {
   try { return JSON.parse(await readFile(path.join(routesDir, file), 'utf8')) }
@@ -120,3 +123,56 @@ for (const file of files) {
 
 await writeFile(outFile, `${JSON.stringify(scenes, null, 2)}\n`, 'utf8')
 console.log(`scenes.json：${scenes.length} 处景点（来自 ${files.length} 条路线）`)
+
+/** 现有全部路线中的所有去重景点 + 本地封面缩略图，供首页胶囊墙渲染。 */
+const resolveSpotThumb = async src => {
+  const hash = createHash('sha1').update(src).digest('hex').slice(0, 10)
+  const localFile = `${hash}.webp`
+  try {
+    await access(path.join(spotsImgDir, localFile))
+    return `/assets/img/spots/${localFile}`
+  } catch {
+    return src
+  }
+}
+
+const spotTitles = new Set()
+const spotMarquee = []
+for (const file of allRouteFiles) {
+  const detail = await readJson(file)
+  if (!detail?.days?.length) continue
+  const localized = {}
+  for (const locale of LOCALES) localized[locale] = await readJson(`${detail.info.slug}.${locale}.json`)
+
+  for (const [dayIndex, day] of detail.days.entries()) {
+    for (const [highlightIndex, highlight] of (day.highlights ?? []).entries()) {
+      if ((highlight.kind !== 'sight' && highlight.kind !== 'activity') || !highlight.image?.src) continue
+      if (spotTitles.has(highlight.title)) continue
+      spotTitles.add(highlight.title)
+
+      const i18n = {}
+      for (const locale of LOCALES) {
+        const translated = localized[locale]?.days?.[dayIndex]?.highlights?.[highlightIndex]
+        if (!translated?.title) continue
+        i18n[locale] = {
+          title: translated.title,
+          category: translated.category ?? highlight.category ?? '',
+        }
+      }
+
+      spotMarquee.push({
+        slug: detail.info.slug,
+        dayId: day.id,
+        dayLabel: day.label,
+        title: highlight.title,
+        category: highlight.category ?? '',
+        thumb: await resolveSpotThumb(highlight.image.src),
+        alt: highlight.image.alt,
+        ...(Object.keys(i18n).length ? { i18n } : {}),
+      })
+    }
+  }
+}
+
+await writeFile(marqueeOutFile, `${JSON.stringify(spotMarquee, null, 2)}\n`, 'utf8')
+console.log(`spot-marquee.json：${spotMarquee.length} 处去重景点（覆盖 ${allRouteFiles.length} 条路线）`)
